@@ -1,0 +1,46 @@
+{
+  "concept": "Stopping whenever a fixed-horizon p-value becomes significant generally inflates false positives. Sequential methods account for repeated looks through alpha spending, group-sequential boundaries or always-valid inference under their assumptions.",
+  "example": "import numpy as np\nfrom scipy.stats import norm\nrng=np.random.default_rng(42)\nx=rng.normal(size=(10000,100))\nlooks=np.array([20,40,60,80,100])\nz=x.cumsum(1)[:,looks-1]/np.sqrt(looks)\nprint((abs(z[:,-1])>norm.ppf(.975)).mean())\nprint((abs(z)>norm.ppf(.975)).any(1).mean())",
+  "breakdown": [
+    "Simulate data under a true zero mean.",
+    "Compute cumulative z statistics at five planned looks.",
+    "Final-look rejection is near .05.",
+    "Any-look rejection is larger; the simulation is illustrative, not universal."
+  ],
+  "practice": "Plan five interim looks with overall alpha=.05 using a conservative correction.",
+  "answer": "Prespecify threshold .01 per look. Bonferroni's union bound controls overall false rejection at .05 even with dependent looks if each p-value is valid.",
+  "takeaways": [
+    "Multiple opportunities to reject change the stopping rule's null behavior.",
+    "Do not use ordinary fixed-horizon confidence intervals as sequential guarantees."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Why is unadjusted repeated stopping problematic?",
+    "options": [
+      "It changes the rejection probability under the null",
+      "It guarantees unbiased effects",
+      "It removes dependence",
+      "It fixes sample size"
+    ],
+    "correct": 0,
+    "explanation": "Multiple opportunities to reject change the stopping rule's null behavior."
+  },
+  "writing_prompt": "Explain optional stopping, alpha spending, futility and harm monitoring.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not use ordinary fixed-horizon confidence intervals as sequential guarantees."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
