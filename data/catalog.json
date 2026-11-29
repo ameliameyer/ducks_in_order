@@ -298,9 +298,9 @@
   {
     "id": "experimentation-a-b-test-design",
     "track": "Experimentation",
-    "title": "A/B test design",
+    "title": "A/B testing: design and analysis",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-a-b-test-design.json"
   },
   {
