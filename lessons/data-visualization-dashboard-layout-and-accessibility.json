@@ -1,0 +1,55 @@
+{
+  "concept": "An effective dashboard supports a specific audience and decision. Arrange information from summary to drivers to detail; prioritize visual hierarchy and provide context, definitions and freshness. Accessibility requires readable contrast, meaningful labels, keyboard access where supported and alternatives to color-only encoding.",
+  "example": "Dashboard wireframe (synthetic support operations)\nTOP: Open backlog | SLA compliance | Median resolution hours | As of timestamp\nMIDDLE: Weekly backlog trend | Breach rate by priority\nBOTTOM: Actionable overdue case table\nFILTERS: Date range, queue, priority (show active filters)",
+  "breakdown": [
+    "The top row answers whether operations are within expectations.",
+    "Trends establish context and highlight changes over time.",
+    "Driver charts support investigation by priority.",
+    "The detailed table supports action; use authorized identifiers only.",
+    "Provide text labels and markers alongside colors, clear filter states and an explanation of excluded cases."
+  ],
+  "practice": "Design a mobile-friendly executive dashboard for monthly sales and retention. Specify layout, accessibility checks and how users reset filters.",
+  "answer": "Start with revenue and retention KPIs with definitions and period comparison; use a monthly trend and segment breakdown; offer accessible detail and reset controls. Test small screens, legible labels, contrast, keyboard navigation, text alternatives and empty/filtered states. Distinguish partial current-month values from complete periods.",
+  "takeaways": [
+    "Redundant visual and text cues avoid reliance on color perception alone.",
+    "Do not use color as the sole signal or assume the desktop layout works on mobile."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/accessibility_overview.htm"
+    }
+  ],
+  "check": {
+    "question": "What is the most accessible way to distinguish status categories?",
+    "options": [
+      "Color plus meaningful text or shape",
+      "Red and green alone",
+      "Tiny unlabeled icons",
+      "Decorative background patterns only"
+    ],
+    "correct": 0,
+    "explanation": "Redundant visual and text cues avoid reliance on color perception alone."
+  },
+  "writing_prompt": "Explain visual hierarchy, dashboard audience, accessible encoding, responsive layout and filter usability.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not use color as the sole signal or assume the desktop layout works on mobile.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Dashboard acceptance criteria",
+    "paragraphs": [
+      "Test with a representative user completing a realistic task, such as identifying the largest overdue queue. Measure whether the user can answer accurately and locate metric definitions.",
+      "Include an as-of timestamp, error/empty states and clear comparison periods. Avoid exposing identifiers to audiences without permission. Accessibility capabilities vary across BI products and embedding methods."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
