@@ -1,0 +1,51 @@
+{
+  "concept": "This advanced security lesson covers role inheritance, managed access, future grants and governed access. Policies such as masking and row access can protect sensitive data subject to account features and privileges. Test effective access with intended roles, not administrator accounts.",
+  "example": "-- Inspect grants in an authorized sandbox.\nSHOW GRANTS TO ROLE DIO_READER;\nSHOW GRANTS OF ROLE DIO_READER;\n-- Authorized grant administrator only:\nGRANT SELECT ON FUTURE TABLES IN SCHEMA DIO_LAB.REPORTING TO ROLE DIO_READER;",
+  "breakdown": [
+    "SHOW GRANTS TO inspects privileges received by the role.",
+    "SHOW GRANTS OF inspects assignments of the role.",
+    "Future grants apply to future objects, not automatically existing tables.",
+    "Restrict the reporting schema to approved data; review future grants and inheritance."
+  ],
+  "practice": "A new sensitive table is created in a schema with broad future SELECT grants. Explain the risk and mitigation.",
+  "answer": "The role may receive SELECT automatically. Separate sensitive schemas, scope future grants, review effective privileges, use authorized masking/row policies where appropriate, and test with reader role. Audit existing grants separately.",
+  "takeaways": [
+    "Existing objects need separate privilege review.",
+    "Avoid granting access to a broad schema that mixes sensitive and public data."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/security-access-control-configure"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What do future grants target?",
+    "options": [
+      "New objects of the specified type",
+      "All existing objects automatically",
+      "Only current users",
+      "Only query results"
+    ],
+    "correct": 0,
+    "explanation": "Existing objects need separate privilege review."
+  },
+  "writing_prompt": "Explain inheritance, future grants, managed access, masking, row access and audit testing.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Avoid granting access to a broad schema that mixes sensitive and public data.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
