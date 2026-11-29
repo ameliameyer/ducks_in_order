@@ -1,0 +1,53 @@
+{
+  "concept": "A generalized linear model (GLM) specifies a response distribution from the exponential family, a linear predictor η=Xβ, and a link g connecting the conditional mean μ to η. Gaussian identity, binomial logit and Poisson log links are common. GLMs allow variance to depend on the mean.",
+  "example": "import numpy as np\nimport statsmodels.api as sm\nx=np.array([0,0,1,1,2,2]); y=np.array([1,2,2,3,4,6])\nfit=sm.GLM(y,sm.add_constant(x),family=sm.families.Poisson()).fit()\nprint(fit.params,fit.predict([[1,0],[1,2]]))",
+  "breakdown": [
+    "The response is a nonnegative count.",
+    "Poisson GLM uses log link by default, so μ=exp(η) stays positive.",
+    "Coefficients act multiplicatively on expected count when exponentiated.",
+    "Inspect residuals and dispersion; overdispersion can invalidate conventional Poisson standard errors.",
+    "For differing observation durations, include log exposure as an offset rather than modeling raw counts as comparable rates."
+  ],
+  "practice": "A count model has intercept log(2) and slope log(1.5). Compute expected count at x=2. If exposure doubles, what happens when log exposure is an offset?",
+  "answer": "μ=2×1.5²=4.5. Doubling exposure doubles expected count to 9 at the same rate. Check count assumptions, exposure and overdispersion.",
+  "takeaways": [
+    "The log link ensures a positive conditional mean and multiplicative effects.",
+    "Using ordinary linear regression for sparse counts without checking fit."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.statsmodels.org/stable/glm.html"
+    }
+  ],
+  "check": {
+    "question": "Which link is standard for a Poisson GLM?",
+    "options": [
+      "Identity only",
+      "Log",
+      "Logit",
+      "Square root only"
+    ],
+    "correct": 1,
+    "explanation": "The log link ensures a positive conditional mean and multiplicative effects."
+  },
+  "writing_prompt": "Explain distribution family, linear predictor, link, offset and when to choose logistic, Poisson or Gaussian regression.",
+  "objectives": [
+    "Explain Generalized linear models mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Using ordinary linear regression for sparse counts without checking fit.",
+    "Ignoring exposure or overdispersion.",
+    "Interpreting log-scale coefficients as additive raw-count changes."
+  ],
+  "deep_dive": {
+    "heading": "Model selection and diagnostics",
+    "paragraphs": [
+      "For binary outcomes, binomial logit models probability; for counts, Poisson log models expected counts; for continuous positive skewed outcomes, a Gamma GLM may be suitable.",
+      "Check conditional variance, residuals, influential observations and out-of-sample fit. Negative binomial models are one option for overdispersed counts.",
+      "A link is not the same as transforming the observed target; it transforms the conditional mean."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
