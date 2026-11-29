@@ -1,0 +1,53 @@
+{
+  "concept": "An eigenvector v≠0 of a square matrix A satisfies Av=λv, where λ is its eigenvalue. A transformation scales that direction without rotating it out of its span. Symmetric covariance matrices have real eigenvalues and an orthonormal eigenbasis; PCA uses the directions of largest variance.",
+  "example": "import numpy as np\nC=np.array([[2.,1.],[1.,2.]])\nvals,vecs=np.linalg.eigh(C)\nprint(vals,vecs)\nprint(vals[-1]/vals.sum())",
+  "breakdown": [
+    "The matrix is symmetric and positive definite.",
+    "Eigenvalues are 1 and 3.",
+    "The leading eigenvector is proportional to [1,1], with sign arbitrary.",
+    "Explained variance fraction is 3/(1+3)=.75.",
+    "PCA projects centered observations onto selected eigenvector directions."
+  ],
+  "practice": "For diagonal covariance [[9,0],[0,1]], identify eigenvalues and leading direction; compute variance explained. Explain what feature scaling could change.",
+  "answer": "Eigenvalues 9 and 1; leading direction [1,0] up to sign; explained fraction .9. Standardization changes covariance to correlation for nonconstant features and can alter principal directions and explained variance.",
+  "takeaways": [
+    "Covariance eigenvalues quantify variance along orthonormal principal directions.",
+    "Treating eigenvector sign as intrinsically meaningful."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html"
+    }
+  ],
+  "check": {
+    "question": "What does the largest covariance eigenvalue represent in PCA?",
+    "options": [
+      "Largest variance along a unit principal direction",
+      "Largest raw observation",
+      "Number of clusters",
+      "A regression intercept"
+    ],
+    "correct": 0,
+    "explanation": "Covariance eigenvalues quantify variance along orthonormal principal directions."
+  },
+  "writing_prompt": "Explain eigenvalues, eigenvectors, covariance, explained variance and why PCA is sensitive to scaling.",
+  "objectives": [
+    "Explain Eigenvalues and eigenvectors mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Treating eigenvector sign as intrinsically meaningful.",
+    "Applying PCA before the train/test split.",
+    "Confusing eigenvalues with coordinates of observations."
+  ],
+  "deep_dive": {
+    "heading": "PCA connections",
+    "paragraphs": [
+      "For centered X, covariance is XᵀX/(n−1); its eigenvectors are right singular vectors of X, and eigenvalues are squared singular values divided by n−1.",
+      "PCA is unsupervised: maximizing explained variance does not necessarily preserve the most predictive features.",
+      "Fit centering, scaling and PCA on training data when evaluating predictive workflows."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
