@@ -804,7 +804,7 @@
     "track": "Ethics and Responsible Data Science",
     "title": "Privacy and sensitive data handling",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/ethics-and-responsible-data-science-privacy-and-sensitive-data-handling.json"
   },
   {
@@ -812,7 +812,7 @@
     "track": "Ethics and Responsible Data Science",
     "title": "Fairness and bias in data and models",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models.json"
   },
   {
@@ -820,7 +820,7 @@
     "track": "Ethics and Responsible Data Science",
     "title": "Reproducibility and research integrity",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/ethics-and-responsible-data-science-reproducibility-and-research-integrity.json"
   },
   {
@@ -828,7 +828,7 @@
     "track": "Ethics and Responsible Data Science",
     "title": "Model governance and documentation",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/ethics-and-responsible-data-science-model-governance-and-documentation.json"
   },
   {
@@ -836,7 +836,7 @@
     "track": "Ethics and Responsible Data Science",
     "title": "Communicating uncertainty and limitations",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/ethics-and-responsible-data-science-communicating-uncertainty-and-limitations.json"
   },
   {
@@ -844,7 +844,7 @@
     "track": "Career and Research Practice",
     "title": "Framing analytical questions",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-framing-analytical-questions.json"
   },
   {
@@ -852,7 +852,7 @@
     "track": "Career and Research Practice",
     "title": "Literature review and source evaluation",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-literature-review-and-source-evaluation.json"
   },
   {
@@ -860,7 +860,7 @@
     "track": "Career and Research Practice",
     "title": "Writing technical case studies",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-writing-technical-case-studies.json"
   },
   {
@@ -876,7 +876,7 @@
     "track": "Career and Research Practice",
     "title": "Stakeholder communication and decision-making",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-stakeholder-communication-and-decision-making.json"
   },
   {
@@ -1484,7 +1484,7 @@
     "track": "Career and Research Practice",
     "title": "SQL and Python technical interviews",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-sql-and-python-technical-interviews.json"
   },
   {
@@ -1492,7 +1492,7 @@
     "track": "Career and Research Practice",
     "title": "Statistics and machine learning interviews",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-statistics-and-machine-learning-interviews.json"
   },
   {
@@ -1500,7 +1500,7 @@
     "track": "Career and Research Practice",
     "title": "Analytical business case interviews",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-analytical-business-case-interviews.json"
   },
   {
