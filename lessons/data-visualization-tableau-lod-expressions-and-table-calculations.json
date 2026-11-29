@@ -1,0 +1,55 @@
+{
+  "concept": "Level of Detail (LOD) expressions specify aggregation grain independently of some view dimensions. FIXED computes at named dimensions; INCLUDE adds dimensions to the view grain; EXCLUDE removes them. Table calculations operate on aggregated marks in the view and depend on addressing and partitioning. Filter order affects both.",
+  "example": "// Create these as separate Tableau calculated fields.\n// Customer Sales\n{ FIXED [Customer ID] : SUM([Sales]) }\n// Category Sales Across View Dimensions\n{ EXCLUDE [Sub-Category] : SUM([Sales]) }\n// Percent of Total (table calculation)\nSUM([Sales]) / WINDOW_SUM(SUM([Sales]))",
+  "breakdown": [
+    "FIXED computes customer-level totals independent of dimensions displayed in the view, subject to relevant earlier filters.",
+    "EXCLUDE removes Sub-Category from the view aggregation level, assuming it is in the view.",
+    "The table calculation divides each mark by the sum over its configured partition.",
+    "Configure Compute Using to define which marks are addressed.",
+    "A normal dimension filter generally occurs after FIXED; context filters can affect FIXED."
+  ],
+  "practice": "A customer buys $30 in January and $70 in February. A FIXED Customer Sales field is displayed on a January-only view. What can happen with a regular date dimension filter versus a context filter? Explain why summing repeated customer totals is risky.",
+  "answer": "A regular dimension filter may leave the FIXED total at $100 because it occurs after FIXED; making the relevant date filter a context filter can restrict the calculation to $30. Exact behavior depends on filter type and model. A customer-level value can repeat across marks or detail rows; aggregate at the intended grain and validate.",
+  "takeaways": [
+    "Table calculations operate on the result marks and their configured window.",
+    "Do not assume FIXED ignores all filters or that summing repeated LOD values is valid."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_calculatedfields_lod.htm"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm"
+    }
+  ],
+  "check": {
+    "question": "Which calculation depends on addressing and partitioning of displayed marks?",
+    "options": [
+      "WINDOW_SUM table calculation",
+      "A raw customer ID",
+      "A physical file name",
+      "A static parameter value alone"
+    ],
+    "correct": 0,
+    "explanation": "Table calculations operate on the result marks and their configured window."
+  },
+  "writing_prompt": "Compare FIXED, INCLUDE, EXCLUDE and table calculations, including order of operations, grain and filter behavior.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not assume FIXED ignores all filters or that summing repeated LOD values is valid.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Practice matrix",
+    "paragraphs": [
+      "Build a worksheet with Category and Sub-Category, add sales, percent-of-total and an EXCLUDE calculation, then change Compute Using and inspect results. Add a customer FIXED calculation to a separate sheet.",
+      "Test ordinary dimension filters, context filters and table-calculation filters. Document which denominator should change when users filter the view and reconcile against SQL or a small fixture."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
