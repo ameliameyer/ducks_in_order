@@ -1,6 +1,6 @@
 {
   "concept": "An ordinary view is a named relational query whose results are generally not stored. A stored procedure is an executable database object that can accept parameters, run statements and return result sets. An inline table-valued function can provide reusable parameterized relational results. Choose the interface based on how consumers need to compose and invoke it.",
-  "example": "CREATE VIEW dbo.vCustomerSales AS\nSELECT CustomerID,SUM(Amount) AS TotalSales\nFROM dbo.Orders GROUP BY CustomerID;\nGO\nCREATE PROCEDURE dbo.uspSalesByDate @StartDate date,@EndDate date AS\nBEGIN\n SET NOCOUNT ON;\n SELECT CustomerID,SUM(Amount) AS TotalSales FROM dbo.Orders\n WHERE OrderDate>=@StartDate AND OrderDate<@EndDate\n GROUP BY CustomerID;\nEND;\nGO\nEXEC dbo.uspSalesByDate @StartDate='20260101',@EndDate='20260201';",
+  "example": "-- Authorized disposable development database only; never run against production.\nCREATE VIEW dbo.vCustomerSales AS\nSELECT CustomerID,SUM(Amount) AS TotalSales\nFROM dbo.Orders GROUP BY CustomerID;\nGO\nCREATE PROCEDURE dbo.uspSalesByDate @StartDate date,@EndDate date AS\nBEGIN\n SET NOCOUNT ON;\n SELECT CustomerID,SUM(Amount) AS TotalSales FROM dbo.Orders\n WHERE OrderDate>=@StartDate AND OrderDate<@EndDate\n GROUP BY CustomerID;\nEND;\nGO\nEXEC dbo.uspSalesByDate @StartDate='20260101',@EndDate='20260201';",
   "breakdown": [
     "Create a sandbox Orders table with OrderID, CustomerID, OrderDate and Amount; insert several January and February orders.",
     "The view groups all order rows by customer and exposes a reusable SELECT interface.",
@@ -8,8 +8,8 @@
     "The procedure uses input parameters and a half-open date range for correct timestamp filtering.",
     "Validate procedure output against a direct query using the same date range."
   ],
-  "practice": "Write a procedure returning monthly revenue by customer over a supplied date range. Explain why a standard view cannot accept dates as parameters and why calling a procedure is not the same as joining a view.",
-  "answer": "SELECT CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS MonthStart,SUM(Amount) AS Revenue FROM dbo.Orders WHERE OrderDate>=@StartDate AND OrderDate<@EndDate GROUP BY CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1); place inside procedure above. A standard view has no input parameters; a procedure is invoked with EXEC and is not directly composable in FROM like a view.",
+  "practice": "Write a procedure returning monthly revenue by customer over a supplied date range. Explain why a standard view cannot accept dates as parameters and why calling a procedure is not the same as joining a view.\n\nDebugging challenge: A dashboard needs a reusable date-parameterized result that can be joined to a customer dimension. Explain why EXEC is not ideal and propose alternatives.",
+  "answer": "SELECT CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS MonthStart,SUM(Amount) AS Revenue FROM dbo.Orders WHERE OrderDate>=@StartDate AND OrderDate<@EndDate GROUP BY CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1); place inside procedure above. A standard view has no input parameters; a procedure is invoked with EXEC and is not directly composable in FROM like a view.\n\nDebugging solution: Consider an inline TVF with @StartDate and @EndDate returning a table expression, or a view exposing sufficient date grain for consumers to filter. Use an authorized sandbox, validate date boundaries and grain, and review permissions and performance.",
   "takeaways": [
     "Stored procedures declare parameters; views expose a fixed query.",
     "Views do not guarantee ordering."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "Which object directly accepts declared input parameters?",
+    "question": "Which object directly declares input parameters?",
     "options": [
-      "Ordinary view",
       "Stored procedure",
-      "Index",
-      "Schema"
+      "Ordinary view",
+      "Index"
     ],
-    "correct": 1,
-    "explanation": "Stored procedures declare parameters; views expose a fixed query."
+    "correct": 0,
+    "explanation": "A procedure can accept declared parameters; a standard view cannot."
   },
   "writing_prompt": "Compare views, stored procedures and inline table-valued functions, including security, reuse and performance.",
   "objectives": [
@@ -49,5 +48,57 @@
       "Document expected row grain, inputs, output columns and permissions. Use read-only reporting access and test boundary dates."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nA dashboard needs a reusable date-parameterized result that can be joined to a customer dimension. Explain why EXEC is not ideal and propose alternatives.",
+  "questions": [
+    {
+      "question": "Which object directly declares input parameters?",
+      "options": [
+        "Stored procedure",
+        "Ordinary view",
+        "Index"
+      ],
+      "correct": 0,
+      "explanation": "A procedure can accept declared parameters; a standard view cannot."
+    },
+    {
+      "question": "Which object can normally be joined directly in FROM like a relation?",
+      "options": [
+        "Stored procedure invoked with EXEC",
+        "A transaction",
+        "View"
+      ],
+      "correct": 2,
+      "explanation": "Views expose relational results; procedure invocation is a separate statement."
+    },
+    {
+      "question": "Are ordinary view results generally stored automatically?",
+      "options": [
+        "Only when a WHERE clause exists",
+        "No",
+        "Yes, all views are materialized"
+      ],
+      "correct": 1,
+      "explanation": "Ordinary views store definitions; indexed views are a special case with requirements."
+    },
+    {
+      "question": "Which reusable object can expose parameterized relational results in FROM?",
+      "options": [
+        "Inline table-valued function",
+        "Ordinary view with parameters",
+        "Index"
+      ],
+      "correct": 0,
+      "explanation": "An inline TVF accepts parameters and returns a relational expression."
+    },
+    {
+      "question": "What does SET NOCOUNT ON do in a procedure?",
+      "options": [
+        "Removes every result set",
+        "Disables @@ROWCOUNT",
+        "Suppresses row-count messages"
+      ],
+      "correct": 2,
+      "explanation": "It suppresses affected-row count messages, not the actual query results."
+    }
+  ]
 }
