@@ -1,0 +1,55 @@
+{
+  "concept": "A semantic layer defines reusable business measures, entities, dimensions and aggregation rules independently of individual dashboards. The goal is consistent meaning across consumers, with governed joins and denominator handling. A metric contract must specify time grain, filters, currency, null policy and owner.",
+  "example": "-- Portable SQL illustration of a governed metric at monthly grain.\nSELECT DATE_TRUNC('MONTH',OrderDate) AS MonthStart,\n SUM(NetAmount) AS NetRevenue,COUNT(DISTINCT OrderID) AS Orders,\n SUM(NetAmount)/NULLIF(COUNT(DISTINCT OrderID),0) AS AverageOrderValue\nFROM FactOrders WHERE Status='Completed'\nGROUP BY DATE_TRUNC('MONTH',OrderDate);",
+  "breakdown": [
+    "Assume Snowflake-style DATE_TRUNC and consistent reporting currency.",
+    "Revenue sums eligible amounts; order count uses distinct identifiers.",
+    "AOV is a ratio of totals, not an average of monthly or customer ratios.",
+    "Zero denominators produce NULL, which should have a documented display policy.",
+    "Semantic-layer products can expose these definitions to BI tools; configuration and availability vary."
+  ],
+  "practice": "Two teams define active customers as anyone with a login and anyone with a purchase, respectively. Design a semantic contract that resolves ambiguity.",
+  "answer": "Keep separate named metrics such as monthly_login_users and monthly_purchasing_customers. Define distinct ID, qualifying events, time zone, window and exclusions. Agree which supports each business decision, document owners and validate against event-level examples.",
+  "takeaways": [
+    "Ratios need their underlying totals at the requested grain.",
+    "Do not reuse the same metric name for materially different definitions."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "How should AOV be recomputed across months?",
+    "options": [
+      "Total eligible revenue divided by total eligible orders",
+      "Average monthly AOV without weights",
+      "Sum monthly AOV",
+      "Maximum monthly AOV"
+    ],
+    "correct": 0,
+    "explanation": "Ratios need their underlying totals at the requested grain."
+  },
+  "writing_prompt": "Explain semantic layers, measures, entities, dimensions, metric contracts and fanout prevention.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Do not reuse the same metric name for materially different definitions.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Governance",
+    "paragraphs": [
+      "Define additive and nonadditive measures and permissible join paths. A semantic layer cannot correct unreliable source grain automatically.",
+      "Version breaking changes, assign business and implementation owners, and reconcile dashboard results against independent SQL. Check current product-specific syntax before implementing a semantic model."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
