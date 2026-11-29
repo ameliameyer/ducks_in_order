@@ -1,0 +1,51 @@
+{
+  "concept": "The shell runs commands in a working directory and passes arguments and environment variables to programs. A Python virtual environment isolates installed packages for a project. Reproducibility requires compatible Python versions, explicit dependencies and instructions to recreate the environment.",
+  "example": "# In a new project directory on macOS/Linux or Windows with Python installed:\npython -m venv .venv\n# macOS/Linux: source .venv/bin/activate\n# Windows PowerShell: .venv\\Scripts\\Activate.ps1\npython -m pip install pandas pytest\npython -m pip freeze > requirements.txt\npython -m pytest\n# Later, recreate the environment and run:\n# python -m pip install -r requirements.txt",
+  "breakdown": [
+    "A venv isolates site-packages from unrelated projects.",
+    "Activation changes shell PATH; alternatively invoke the environment's Python directly.",
+    "python -m pip binds package installation to that interpreter.",
+    "requirements.txt captures installed versions in this simple workflow; production projects may use pyproject.toml and lockfiles.",
+    "Exclude .venv and secret .env files from Git. Do not overwrite an existing dependency file unintentionally."
+  ],
+  "practice": "A notebook works on your laptop but fails on another machine because pandas is missing. Describe a reproducible setup and diagnose interpreter mismatch.",
+  "answer": "Record Python version and project dependencies, create a fresh venv, install the declared dependencies, and verify python -c \"import sys; print(sys.executable)\" plus python -m pip show pandas. Select the matching notebook kernel and run tests from the documented working directory.",
+  "takeaways": [
+    "Invoking pip through Python reduces interpreter mismatch.",
+    "Do not assume a notebook kernel uses the same interpreter as the terminal; avoid committing secrets."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.python.org/3/tutorial/venv.html"
+    }
+  ],
+  "check": {
+    "question": "Why use python -m pip rather than an ambiguous pip executable?",
+    "options": [
+      "It targets the selected Python interpreter",
+      "It guarantees all packages are secure",
+      "It installs packages globally by design",
+      "It makes dependency versions irrelevant"
+    ],
+    "correct": 0,
+    "explanation": "Invoking pip through Python reduces interpreter mismatch."
+  },
+  "writing_prompt": "Explain absolute/relative paths, shell working directory, virtual environments, PATH, dependency pinning and environment variables.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not assume a notebook kernel uses the same interpreter as the terminal; avoid committing secrets.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Command-line practice",
+    "paragraphs": [
+      "Practice pwd (or Get-Location), ls (or Get-ChildItem), cd and quoting paths containing spaces. Inspect commands before execution, particularly deletion and redirection, which can destroy or overwrite files.",
+      "Keep configuration separate from code. Use an example environment file with placeholder values, document required variables and use an appropriate secret manager for deployed workloads."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
