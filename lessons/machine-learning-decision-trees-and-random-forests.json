@@ -1,0 +1,48 @@
+{
+  "concept": "A classification tree chooses splits to reduce impurity such as Gini or entropy. A regression tree reduces target variance or another loss. Random forests average many trees trained on bootstrap samples with random feature subsets, reducing correlation and variance. This lesson focuses on split calculations and forest diagnostics.",
+  "example": "from sklearn.datasets import load_iris\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import accuracy_score\nX,y=load_iris(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,stratify=y,random_state=42)\nm=RandomForestClassifier(n_estimators=200,max_features='sqrt',oob_score=True,random_state=42).fit(Xtr,ytr)\nprint(m.oob_score_,accuracy_score(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Bootstrap samples leave roughly 36.8% of training observations out of any large sample drawn with replacement.",
+    "Random feature subsets decorrelate trees.",
+    "Out-of-bag score uses trees that did not train on each observation.",
+    "OOB can help diagnose forest performance under appropriate independent sampling; preserve final test data."
+  ],
+  "practice": "Parent node contains 4 positive and 4 negative. Split left contains 3 positive,1 negative; right 1 positive,3 negative. Calculate weighted Gini reduction.",
+  "answer": "Parent=.5. Each child=1−.75²−.25²=.375. Weighted child impurity=.375; reduction=.125.",
+  "takeaways": [
+    "Less-correlated trees can yield lower ensemble variance.",
+    "Do not use OOB as a substitute for group or temporal validation when observations are dependent."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    }
+  ],
+  "check": {
+    "question": "Why randomize features at tree splits?",
+    "options": [
+      "Reduce correlation between trees",
+      "Force every tree to be identical",
+      "Remove all model bias",
+      "Guarantee causal interpretation"
+    ],
+    "correct": 0,
+    "explanation": "Less-correlated trees can yield lower ensemble variance."
+  },
+  "writing_prompt": "Explain Gini, entropy, depth, bootstrap, feature randomization and OOB evaluation.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Do not use OOB as a substitute for group or temporal validation when observations are dependent."
+  ],
+  "deep_dive": {
+    "heading": "Forest diagnostics",
+    "paragraphs": [
+      "Tune depth, minimum leaf size, feature fraction and tree count using validation. Increasing trees usually stabilizes the ensemble but increases computation. Impurity-based importance can favor continuous/high-cardinality predictors; compare permutation importance and inspect correlated features."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
