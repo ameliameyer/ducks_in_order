@@ -7,8 +7,8 @@
     "Permutation preserves pooled values while reassigning labels under exchangeability.",
     "The two-sided p-value compares absolute differences; the plus-one correction avoids zero Monte Carlo p-values."
   ],
-  "practice": "Describe how to bootstrap a median for repeated purchases from the same customers and how to test a randomized customer-level intervention.",
-  "answer": "Resample whole customers with replacement and retain their purchase records, using an estimand appropriate to customer or transaction weighting. Permute treatment assignments at customer level consistent with actual randomization, respecting strata or clusters.",
+  "practice": "Describe how to bootstrap a median for repeated purchases from the same customers and how to test a randomized customer-level intervention.\n\nDebugging challenge: A treatment was randomized by account but an analyst permutes individual transactions. Repair.",
+  "answer": "Resample whole customers with replacement and retain their purchase records, using an estimand appropriate to customer or transaction weighting. Permute treatment assignments at customer level consistent with actual randomization, respecting strata or clusters.\n\nDebugging solution: Permute account assignments respecting the actual randomization and any strata; keep transactions grouped. Use a statistic aligned to the estimand and account-aware uncertainty.",
   "takeaways": [
     "Bootstrap approximates sampling variability by replacement sampling.",
     "Resampling rows independently when observations are clustered."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "Which method normally resamples observations with replacement?",
+    "question": "What characterizes an ordinary nonparametric bootstrap?",
     "options": [
-      "Permutation test",
-      "Bootstrap",
-      "Ordinary train/test split",
-      "ANOVA"
+      "Sampling observations with replacement",
+      "Shuffling labels only",
+      "Always sampling without replacement"
     ],
-    "correct": 1,
-    "explanation": "Bootstrap approximates sampling variability by replacement sampling."
+    "correct": 0,
+    "explanation": "Bootstrap replicates approximate estimator variability under assumptions."
   },
   "writing_prompt": "Explain bootstrap versus permutation, exchangeability, confidence intervals and cluster-aware resampling.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Resampling rows independently when observations are clustered.",
     "Permuting labels when the null does not justify exchangeability."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "What characterizes an ordinary nonparametric bootstrap?",
+      "options": [
+        "Sampling observations with replacement",
+        "Shuffling labels only",
+        "Always sampling without replacement"
+      ],
+      "correct": 0,
+      "explanation": "Bootstrap replicates approximate estimator variability under assumptions."
+    },
+    {
+      "question": "What makes a label permutation valid?",
+      "options": [
+        "Any sample size alone",
+        "A significant observed effect",
+        "Exchangeability under the null or consistency with the randomization design"
+      ],
+      "correct": 2,
+      "explanation": "Permutation must respect the structure that makes assignments interchangeable."
+    },
+    {
+      "question": "For repeated purchases by customer, what resampling unit may be appropriate?",
+      "options": [
+        "Only the largest purchase",
+        "Whole customers",
+        "Individual purchases regardless of dependence"
+      ],
+      "correct": 1,
+      "explanation": "Cluster resampling preserves within-customer dependence."
+    },
+    {
+      "question": "What does a bootstrap interval estimate?",
+      "options": [
+        "Uncertainty in an estimator under the resampling assumptions",
+        "Probability that any observation is correct",
+        "A guaranteed causal effect"
+      ],
+      "correct": 0,
+      "explanation": "Bootstrap targets sampling variability, not identification."
+    },
+    {
+      "question": "Why add one to numerator and denominator for sampled permutation p-values?",
+      "options": [
+        "Guarantee significance",
+        "Eliminate need for exchangeability",
+        "Avoid zero Monte Carlo p-values using a valid rank-based convention"
+      ],
+      "correct": 2,
+      "explanation": "The observed statistic is included in the Monte Carlo reference ranking under appropriate sampling."
+    }
+  ]
 }
