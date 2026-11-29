@@ -1,0 +1,55 @@
+{
+  "concept": "Dashboard performance is an end-to-end property of queries, data models, calculations, network transfer and rendering. Optimize by measuring bottlenecks first, limiting unnecessary detail, reducing high-cardinality visuals and using suitable aggregation or extracts. Preserve semantic correctness and test representative interactions.",
+  "example": "-- Compare an aggregated serving query to a detail export.\nSELECT CAST(OrderDate AS DATE) AS OrderDay, Region,\n SUM(NetAmount) AS Revenue, COUNT(DISTINCT OrderID) AS Orders\nFROM FactOrders\nWHERE OrderDate >= '20260101' AND OrderDate < '20260201'\nGROUP BY CAST(OrderDate AS DATE), Region;",
+  "breakdown": [
+    "Return only the grain needed for the trend chart.",
+    "Filter to the requested period rather than downloading full history.",
+    "Validate totals and distinct-order semantics before materializing an aggregate.",
+    "Distinct counts may not be additive across overlapping days or regions; document allowed rollups.",
+    "Measure query time, rendering and interaction latency separately."
+  ],
+  "practice": "A dashboard takes 25 seconds to open and 10 seconds per slicer change. Propose a diagnostic and optimization sequence.",
+  "answer": "Measure initial and interaction timings, inspect generated queries and plans, identify expensive visuals/calculations and row volumes, validate relationship cardinality, reduce unnecessary visuals or use appropriate aggregates, then benchmark the same interactions with comparable cache conditions. Verify metrics and usability after changes.",
+  "takeaways": [
+    "Evidence identifies the actual bottleneck and protects correctness.",
+    "Do not sum nonadditive metrics from preaggregated tables or compare warm and cold caches unfairly."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-performance-analyzer"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/perf_record_create_desktop.htm"
+    }
+  ],
+  "check": {
+    "question": "What should happen before performance tuning?",
+    "options": [
+      "Measure the bottleneck and establish a correct baseline",
+      "Remove all validation",
+      "Change every chart to a table",
+      "Always increase warehouse size"
+    ],
+    "correct": 0,
+    "explanation": "Evidence identifies the actual bottleneck and protects correctness."
+  },
+  "writing_prompt": "Explain live versus cached data, aggregation, cardinality, query/rendering bottlenecks, benchmarking and freshness tradeoffs.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not sum nonadditive metrics from preaggregated tables or compare warm and cold caches unfairly.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Usability testing",
+    "paragraphs": [
+      "Measure realistic tasks, not just initial load. Test filters with high and low selectivity, mobile views and empty states. Track median and tail latency where representative telemetry is available.",
+      "An extract or Import model trades freshness and refresh cost for interaction performance. Direct/live queries may be justified by data size or freshness needs. Choose based on requirements rather than a universal preference."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
