@@ -1,0 +1,51 @@
+{
+  "concept": "Debugging isolates and corrects unexpected behavior using reproducible inputs, tracebacks, assertions, breakpoints and tests. Logging records operational events with severity and useful context. Logs should help identify failures without exposing credentials or sensitive records.",
+  "example": "import logging\nlogging.basicConfig(level=logging.INFO,format='%(levelname)s %(message)s')\nlog=logging.getLogger(__name__)\ndef total(rows):\n    log.info('Processing %d records',len(rows))\n    if any('amount' not in r for r in rows):\n        raise ValueError('Missing required amount field')\n    return sum(r['amount'] for r in rows)\ntry:\n    print(total([{'amount':25},{}]))\nexcept ValueError:\n    log.exception('Revenue calculation failed')",
+  "breakdown": [
+    "Log the record count without logging source values.",
+    "Validate required fields before aggregation.",
+    "The missing field triggers a ValueError.",
+    "log.exception called inside the handler records traceback context.",
+    "A production pipeline should propagate or handle failure according to policy; this fixture catches the error for demonstration."
+  ],
+  "practice": "A scheduled revenue job suddenly returns half the expected total. Outline your investigation and useful log fields.",
+  "answer": "Reproduce using the same data interval and configuration. Compare source and target counts and amounts, check joins, filters, duplicate keys and late arrivals. Log batch ID, interval, stage counts, rejected count and elapsed time. Add a small regression fixture and reconcile before republishing.",
+  "takeaways": [
+    "Structured operational context supports investigation while minimizing disclosure.",
+    "Avoid broad exception handlers that silently return success; never log passwords or tokens."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.python.org/3/howto/logging.html"
+    }
+  ],
+  "check": {
+    "question": "Which practice helps identify a recurring pipeline failure without exposing private records?",
+    "options": [
+      "Log run identifiers, stage counts and error context",
+      "Print all customer records",
+      "Suppress every exception",
+      "Delete historical logs immediately"
+    ],
+    "correct": 0,
+    "explanation": "Structured operational context supports investigation while minimizing disclosure."
+  },
+  "writing_prompt": "Explain debugging versus logging, tracebacks, severity levels, reproducible examples and regression tests.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Avoid broad exception handlers that silently return success; never log passwords or tokens.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Production observability",
+    "paragraphs": [
+      "Logs describe events, metrics measure trends and traces connect operations across services. Choose correlation identifiers and alerts tied to actionable failure modes.",
+      "Use breakpoints and a minimal failing fixture for local debugging. Verify hypotheses before modifying code; add a test that fails before the fix and passes afterward."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
