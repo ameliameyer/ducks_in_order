@@ -1,0 +1,46 @@
+{
+  "concept": "CUPED adjusts outcomes using a pre-treatment covariate: Yadj=Y−theta(X−mean(X)), where population theta=Cov(Y,X)/Var(X). A predictive baseline covariate can improve precision without changing the target treatment contrast under suitable assumptions.",
+  "example": "import numpy as np\nrng=np.random.default_rng(42)\nx=rng.normal(size=2000); t=rng.integers(0,2,2000)\ny=2*x+.3*t+rng.normal(size=2000)\ntheta=np.cov(y,x)[0,1]/np.var(x,ddof=1)\nprint(y.var(),(y-theta*(x-x.mean())).var())",
+  "breakdown": [
+    "X is pre-treatment.",
+    "Theta estimates the linear association.",
+    "Centering X preserves the pooled mean.",
+    "Adjustment reduces variance in this simulation; use appropriate regression-based uncertainty for estimated adjustment."
+  ],
+  "practice": "If outcome variance is 100 and correlation with baseline is .6, calculate ideal linear residual variance.",
+  "answer": "100(1-.6²)=64, a 36% reduction. A treatment-affected covariate is not valid for ordinary CUPED.",
+  "takeaways": [
+    "Baseline predictors must not be consequences of treatment.",
+    "Handle missing baseline values and clustering explicitly."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Which is a suitable CUPED covariate?",
+    "options": [
+      "Activity measured before assignment",
+      "Treatment-induced clicks",
+      "Future outcome",
+      "A variable chosen only for favorable p-values"
+    ],
+    "correct": 0,
+    "explanation": "Baseline predictors must not be consequences of treatment."
+  },
+  "writing_prompt": "Explain centering, theta, variance reduction and baseline covariate selection.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Handle missing baseline values and clustering explicitly."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
