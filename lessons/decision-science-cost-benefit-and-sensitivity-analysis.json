@@ -1,0 +1,54 @@
+{
+  "concept": "Cost-benefit analysis compares incremental benefits and costs against a clearly defined alternative. For multi-period cash flows, net present value (NPV) discounts future net flows by an appropriate rate: NPV=sum(CF_t/(1+r)^t). Sensitivity analysis examines how conclusions change when assumptions vary; scenario analysis varies coherent combinations of inputs.",
+  "example": "initial_cost=10000\nannual_net=4500\nrate=.08\nnpv=-initial_cost+sum(annual_net/(1+rate)**t for t in range(1,4))\nprint(round(npv,2))\nfor benefit in [3000,4500,6000]:\n    print(benefit,round(-initial_cost+sum(benefit/(1+rate)**t for t in range(1,4)),2))",
+  "breakdown": [
+    "The initial cost occurs at time zero and is not discounted.",
+    "Annual net benefit is assumed to arrive at each year-end for three years.",
+    "Discount each flow according to timing; baseline NPV is approximately $1,596.94.",
+    "The low-benefit scenario has negative NPV and high scenario positive NPV.",
+    "The rate, duration and benefits are illustrative assumptions, not known facts."
+  ],
+  "practice": "A dashboard automation costs $5,000 upfront and $500 annually to maintain. It saves 200 labor hours annually valued at $30/hour. Calculate first-year undiscounted net benefit and break-even annual hours for first-year payback. State a limitation.",
+  "answer": "Annual gross benefit=200×30=$6,000. First-year net after initial and maintenance costs=$500. Break-even hours=(5000+500)/30≈183.33 hours. Savings may represent released capacity rather than cash savings; verify actual adoption and opportunity value. For multi-year evaluation discount incremental net flows and test assumptions.",
+  "takeaways": [
+    "Sensitivity analysis identifies assumptions and thresholds that materially affect the decision.",
+    "Do not count sunk costs as incremental costs or assume all estimated time savings convert into cash savings."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://www.sec.gov/edgar/search/"
+    }
+  ],
+  "check": {
+    "question": "What is a sensitivity analysis intended to reveal?",
+    "options": [
+      "How a recommendation changes as uncertain assumptions vary",
+      "The one guaranteed future outcome",
+      "Whether a dashboard uses SQL",
+      "The causal effect of every cost"
+    ],
+    "correct": 0,
+    "explanation": "Sensitivity analysis identifies assumptions and thresholds that materially affect the decision."
+  },
+  "writing_prompt": "Explain incremental costs/benefits, NPV, opportunity cost, break-even, sensitivity analysis and scenarios.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not count sunk costs as incremental costs or assume all estimated time savings convert into cash savings."
+  ],
+  "deep_dive": {
+    "heading": "Decision communication",
+    "paragraphs": [
+      "Create a baseline, downside and upside scenario using internally consistent assumptions. Include adoption, ongoing maintenance, failure risk and alternatives where relevant. Identify the break-even values that would reverse the recommendation.",
+      "Use Monte Carlo simulation when justified probability distributions and dependencies are available. Report uncertainty honestly and distinguish monetizable benefits from qualitative outcomes; avoid false precision."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
