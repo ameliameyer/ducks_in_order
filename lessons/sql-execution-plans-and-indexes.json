@@ -1,14 +1,14 @@
 {
   "concept": "An execution plan shows how SQL Server chooses to access and combine data. Indexes can accelerate selective lookups but have storage and write costs.",
-  "example": "CREATE INDEX IX_Orders_CustomerID_OrderDate\nON dbo.Orders (CustomerID, OrderDate)\nINCLUDE (Amount);\n\nSELECT OrderDate, Amount\nFROM dbo.Orders\nWHERE CustomerID = 42\n  AND OrderDate >= '2026-01-01';",
+  "example": "-- Authorized development database only; inspect existing indexes first.\nCREATE INDEX IX_Orders_CustomerID_OrderDate\nON dbo.Orders (CustomerID, OrderDate)\nINCLUDE (Amount);\n\nSELECT OrderDate, Amount\nFROM dbo.Orders\nWHERE CustomerID = 42\n  AND OrderDate >= '2026-01-01';",
   "breakdown": [
     "The composite key starts with CustomerID, matching an equality predicate.",
     "OrderDate is next, supporting the range predicate within that customer.",
     "INCLUDE (Amount) may cover the SELECT without an extra lookup.",
     "Use the actual execution plan and logical reads to evaluate benefit; do not assume an index always wins."
   ],
-  "practice": "Explain why an index on (OrderDate, CustomerID) might be less useful for this particular predicate pattern. Name two measurements you would check.",
-  "answer": "-- Example evaluation in SSMS:\nSET STATISTICS IO ON;\nSET STATISTICS TIME ON;\nSELECT OrderDate, Amount FROM dbo.Orders\nWHERE CustomerID = 42 AND OrderDate >= '2026-01-01';\n-- Compare logical reads, elapsed time, and the actual execution plan.\nSET STATISTICS IO OFF;\nSET STATISTICS TIME OFF;",
+  "practice": "Explain why an index on (OrderDate, CustomerID) might be less useful for this particular predicate pattern. Name two measurements you would check.\n\nDebugging challenge: A new index yields a seek but increases total logical reads. Explain how to evaluate the change.",
+  "answer": "The equality-first key can isolate CustomerID=42 before applying a date range, whereas a date-first range may scan more customer values. Actual benefit depends on selectivity, estimates and coverage.\n\n-- Example evaluation in SSMS:\nSET STATISTICS IO ON;\nSET STATISTICS TIME ON;\nSELECT OrderDate, Amount FROM dbo.Orders\nWHERE CustomerID = 42 AND OrderDate >= '2026-01-01';\n-- Compare logical reads, elapsed time, and the actual execution plan.\nSET STATISTICS IO OFF;\nSET STATISTICS TIME OFF;\n\nDebugging solution: Inspect actual rows, lookup counts, estimates, elapsed time and representative parameter values. Consider index coverage and write overhead; a seek is not itself evidence of improvement.",
   "takeaways": [
     "Index key order matters.",
     "Compare plans and IO before and after changes; test on representative data."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "What does an execution plan primarily describe?",
+    "question": "Which key order commonly suits CustomerID equality plus OrderDate range?",
     "options": [
-      "The operations SQL Server chooses to execute a query.",
-      "The exact SQL text originally typed by the user.",
-      "A guarantee that an index will improve every query.",
-      "A list of all future database transactions."
+      "(CustomerID, OrderDate)",
+      "(Amount, OrderDate)",
+      "(OrderDate, CustomerID) is always superior"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "An equality prefix followed by a range often supports efficient access, subject to workload and estimates."
   },
   "objectives": [
     "Explain the purpose of execution plans and indexes in sql workflows",
@@ -50,7 +49,60 @@
   "common_mistakes": [
     "Copying the example without checking assumptions or input data",
     "Ignoring missing values, duplicate rows, or the unit of analysis",
-    "Failing to validate results against a simpler baseline or hand calculation"
+    "Failing to validate results against a simpler baseline or hand calculation",
+    "Do not create or drop indexes in production without authorization and workload review."
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use execution plans and indexes, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use execution plans and indexes, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nDebugging challenge: A new index yields a seek but increases total logical reads. Explain how to evaluate the change.",
+  "questions": [
+    {
+      "question": "Which key order commonly suits CustomerID equality plus OrderDate range?",
+      "options": [
+        "(CustomerID, OrderDate)",
+        "(Amount, OrderDate)",
+        "(OrderDate, CustomerID) is always superior"
+      ],
+      "correct": 0,
+      "explanation": "An equality prefix followed by a range often supports efficient access, subject to workload and estimates."
+    },
+    {
+      "question": "What is the purpose of INCLUDE (Amount) in the example?",
+      "options": [
+        "Make Amount the first seek key",
+        "Automatically enforce Amount uniqueness",
+        "Potentially cover the output without an extra lookup"
+      ],
+      "correct": 2,
+      "explanation": "Included columns can supply output values without being key columns."
+    },
+    {
+      "question": "Which observation helps diagnose cardinality estimation issues?",
+      "options": [
+        "The table name length",
+        "Estimated versus actual rows at operators",
+        "The number of query comments"
+      ],
+      "correct": 1,
+      "explanation": "Large estimation differences can influence join strategy and memory grants."
+    },
+    {
+      "question": "Which measure compares data-page access between query variants?",
+      "options": [
+        "Logical reads",
+        "Number of aliases",
+        "Number of characters in the SQL"
+      ],
+      "correct": 0,
+      "explanation": "STATISTICS IO reports logical reads; compare equivalent results and representative conditions."
+    },
+    {
+      "question": "Is an index seek always preferable to a scan?",
+      "options": [
+        "Yes, regardless of rows",
+        "No; scans are always faster",
+        "No; selectivity, coverage and workload matter"
+      ],
+      "correct": 2,
+      "explanation": "A scan can be efficient when many rows are needed; use measured workload evidence."
+    }
+  ]
 }
