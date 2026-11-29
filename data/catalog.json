@@ -292,7 +292,7 @@
     "track": "Experimentation",
     "title": "Randomization and assignment",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-randomization-and-assignment.json"
   },
   {
@@ -308,7 +308,7 @@
     "track": "Experimentation",
     "title": "Power and sample size",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-power-and-sample-size.json"
   },
   {
@@ -316,7 +316,7 @@
     "track": "Experimentation",
     "title": "Multiple comparisons",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-multiple-comparisons.json"
   },
   {
@@ -324,7 +324,7 @@
     "track": "Experimentation",
     "title": "Causal inference",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-causal-inference.json"
   },
   {
@@ -1124,7 +1124,7 @@
     "track": "Experimentation",
     "title": "Randomization and validity",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-randomization-and-validity.json"
   },
   {
@@ -1132,7 +1132,7 @@
     "track": "Experimentation",
     "title": "Sequential testing and peeking",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-sequential-testing-and-peeking.json"
   },
   {
@@ -1140,7 +1140,7 @@
     "track": "Experimentation",
     "title": "Variance reduction and CUPED",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-variance-reduction-and-cuped.json"
   },
   {
@@ -1148,7 +1148,7 @@
     "track": "Experimentation",
     "title": "Quasi-experimental designs",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-quasi-experimental-designs.json"
   },
   {
@@ -1356,7 +1356,7 @@
     "track": "Experimentation",
     "title": "A/B/n testing and sample ratio mismatch",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-a-b-n-testing-and-sample-ratio-mismatch.json"
   },
   {
@@ -1364,7 +1364,7 @@
     "track": "Experimentation",
     "title": "Experiment readouts and practical significance",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/experimentation-experiment-readouts-and-practical-significance.json"
   },
   {
