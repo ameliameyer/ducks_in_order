@@ -1,0 +1,48 @@
+{
+  "concept": "Model fairness assesses whether performance and decisions are appropriate across relevant groups and contexts. Robustness concerns stability under distribution changes, perturbations and rare cases. Metrics such as demographic parity, equal opportunity and equalized odds represent different objectives and may conflict. Use appropriate legal, ethical and domain review rather than choosing a metric mechanically.",
+  "example": "import pandas as pd\nd=pd.DataFrame({'group':['A']*4+['B']*4,'y':[1,1,0,0,1,1,0,0],'pred':[1,1,0,1,1,0,0,0]})\nfor g,s in d.groupby('group'):\n    pos=s[s.y==1]; neg=s[s.y==0]\n    print(g,pos.pred.mean(),neg.pred.mean(),s.pred.mean())",
+  "breakdown": [
+    "Compute true-positive, false-positive and selection rates by group.",
+    "A: TPR=1, FPR=.5, selection=.75.",
+    "B: TPR=.5, FPR=0, selection=.25.",
+    "Tiny groups illustrate metrics but yield very uncertain estimates."
+  ],
+  "practice": "Two groups have similar accuracy but very different false-negative rates. Explain why this matters and propose a robustness audit.",
+  "answer": "Aggregate accuracy can conceal unequal missed opportunities or harms. Define relevant outcomes and costs; report group sizes, intervals, TPR/FPR/calibration, missingness and intersectional results where sample sizes permit. Stress-test temporal and population shifts and review data collection and thresholds.",
+  "takeaways": [
+    "Equal opportunity concerns parity of true-positive rates.",
+    "Removing a sensitive feature does not necessarily remove proxy effects; do not infer fairness from one score."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+  ],
+  "check": {
+    "question": "Which metric compares true-positive rates across groups?",
+    "options": [
+      "Equal opportunity",
+      "Overall accuracy",
+      "Mean squared error alone",
+      "Demographic parity"
+    ],
+    "correct": 0,
+    "explanation": "Equal opportunity concerns parity of true-positive rates."
+  },
+  "writing_prompt": "Explain fairness metric tradeoffs, proxy features, distribution shift, uncertainty and monitoring.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Removing a sensitive feature does not necessarily remove proxy effects; do not infer fairness from one score."
+  ],
+  "deep_dive": {
+    "heading": "Robustness review",
+    "paragraphs": [
+      "Audit training coverage and label quality, especially where historical decisions influence labels. Compare performance across time, source systems and realistic perturbations. Document intended use, escalation procedures and retraining criteria; protect sensitive audit data."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
