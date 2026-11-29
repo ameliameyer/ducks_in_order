@@ -1,0 +1,42 @@
+{
+  "concept": "EXISTS tests whether a subquery returns any row. A correlated subquery references the outer row. EXISTS filters without multiplying outer rows; NOT EXISTS is often preferable to NOT IN when NULLs are possible.",
+  "example": "SELECT C.CustomerID FROM Customers C\nWHERE NOT EXISTS (SELECT 1 FROM Orders O WHERE O.CustomerID=C.CustomerID AND O.Status='Paid');",
+  "breakdown": [
+    "The outer table supplies customer IDs.",
+    "The inner query matches paid orders for each customer.",
+    "NOT EXISTS keeps customers with no match.",
+    "A NULL order customer ID cannot equal a non-NULL customer ID."
+  ],
+  "practice": "Customers 1,2,3; orders (1,Paid),(1,Paid),(2,Pending),(NULL,Paid). Predict the example result.",
+  "answer": "2 and 3. NOT IN against a set containing NULL may instead evaluate to UNKNOWN for nonmatching IDs.",
+  "takeaways": [
+    "EXISTS tests whether a subquery returns any row. A correlated subquery references the outer row. EXISTS filters without multiplying outer rows; NOT EXISTS is often preferable to NOT IN when NULLs are possible."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/subqueries"
+    }
+  ],
+  "check": {
+    "question": "Which predicate tests for the absence of a matching row?",
+    "options": [
+      "NOT EXISTS",
+      "CROSS JOIN",
+      "UNION ALL",
+      "COUNT(*)"
+    ],
+    "correct": 0,
+    "explanation": "NOT EXISTS. EXISTS tests whether a subquery returns any row. A correlated subquery references the outer row. EXISTS filters without multiplying outer rows; NOT EXISTS is often preferable to NOT IN when NULLs are possible."
+  },
+  "writing_prompt": "Explain correlated subqueries, EXISTS versus JOIN and the NOT IN NULL trap.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
