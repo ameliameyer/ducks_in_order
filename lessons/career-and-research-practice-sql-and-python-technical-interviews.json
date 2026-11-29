@@ -1,0 +1,50 @@
+{
+  "concept": "Technical interviews assess problem framing, correctness, reasoning, edge cases and communication. For SQL, clarify grain, keys, nulls and expected output before writing queries. For Python, clarify input/output types, algorithm, complexity and boundary cases; test with small fixtures and explain tradeoffs.",
+  "example": "-- SQL Server: latest order per customer, stable tie breaker\nWITH Ranked AS (\n SELECT CustomerID,OrderID,OrderDate,\n ROW_NUMBER() OVER(PARTITION BY CustomerID ORDER BY OrderDate DESC,OrderID DESC) AS RN\n FROM Orders\n)\nSELECT CustomerID,OrderID,OrderDate FROM Ranked WHERE RN=1;\n\n# Python: count occurrences in one pass\n# from collections import Counter\n# counts = Counter(['A','B','A'])",
+  "breakdown": [
+    "ROW_NUMBER ranks within each customer.",
+    "The order ID resolves date ties deterministically if unique.",
+    "The filter returns one row for customers with orders; include a customer table if zero-order customers are required.",
+    "Counter uses hashing; typical time O(n), space O(k) for k distinct hashable values.",
+    "Explain assumptions aloud and test ties, nulls and empty input."
+  ],
+  "practice": "SQL: find customers with at least two paid orders in November 2026. Python: return the first repeated hashable item in a sequence, or None if no repeat. Explain complexity.",
+  "answer": "SQL: SELECT CustomerID FROM Orders WHERE Status='Paid' AND OrderDate>='20261101' AND OrderDate<'20261201' GROUP BY CustomerID HAVING COUNT(DISTINCT OrderID)>=2; clarify null IDs. Python: seen=set(); iterate items, return item if in seen, else add; return None after loop. Typical O(n) time, O(k) space; None as an actual repeated value is ambiguous, so use a sentinel or explicit result if needed.",
+  "takeaways": [
+    "Ties otherwise leave the selected row unspecified.",
+    "Do not memorize solutions without explaining edge cases; do not assume rows are ordered without ORDER BY."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql"
+    }
+  ],
+  "check": {
+    "question": "Why add a deterministic tie breaker to ROW_NUMBER?",
+    "options": [
+      "To define which row wins when ordering values tie",
+      "To guarantee faster execution",
+      "To remove all nulls",
+      "To change the partition key"
+    ],
+    "correct": 0,
+    "explanation": "Ties otherwise leave the selected row unspecified."
+  },
+  "writing_prompt": "Explain your SQL grain, joins, window functions and Python complexity using a small test example.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not memorize solutions without explaining edge cases; do not assume rows are ordered without ORDER BY.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Interview practice",
+    "paragraphs": [
+      "Work independently under a reasonable time limit, then review and rerun with fixtures. Practice joins, anti-joins, CTEs, windows, aggregation and date boundaries; for Python practice lists, dictionaries, sets, pandas and debugging. Explain a simple correct solution before optimizing."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
