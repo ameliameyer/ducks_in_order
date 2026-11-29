@@ -1,0 +1,51 @@
+{
+  "concept": "VARIANT stores semi-structured values such as JSON objects and arrays. Access fields using path expressions, cast to desired SQL types and use LATERAL FLATTEN to expand arrays. Flatten changes row grain; missing fields and JSON null require explicit handling.",
+  "example": "WITH RAW AS (SELECT PARSE_JSON('{\"order_id\":1,\"items\":[{\"sku\":\"A\",\"qty\":2},{\"sku\":\"B\",\"qty\":1}]}') AS V)\nSELECT V:order_id::NUMBER AS ORDER_ID,F.VALUE:sku::STRING AS SKU,F.VALUE:qty::NUMBER AS QTY\nFROM RAW,LATERAL FLATTEN(INPUT=>V:items) F;",
+  "breakdown": [
+    "PARSE_JSON produces a VARIANT object.",
+    "Path expressions access object keys; JSON keys are case sensitive.",
+    "FLATTEN emits one row per array element, exposing VALUE and INDEX.",
+    "Expected rows: (1,A,2),(1,B,1). Order-level values repeat across lines."
+  ],
+  "practice": "Add an order-level shipping fee of 5 to the example. Explain how to calculate total quantity and shipping without doubling shipping.",
+  "answer": "Sum quantities after flattening (3); sum shipping at unique order grain separately (5). Keep separate header/line models or allocate with a documented rule.",
+  "takeaways": [
+    "Flatten creates rows for array elements.",
+    "Do not sum header amounts after fanout. Consider OUTER=>TRUE when preserving empty arrays is required."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/semistructured-intro"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What changes when an array is flattened?",
+    "options": [
+      "The row grain can become one row per element",
+      "Every value becomes a date",
+      "Objects are automatically deduplicated",
+      "The warehouse is suspended"
+    ],
+    "correct": 0,
+    "explanation": "Flatten creates rows for array elements."
+  },
+  "writing_prompt": "Explain VARIANT, path extraction, casting, FLATTEN and SQL NULL versus JSON null.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not sum header amounts after fanout. Consider OUTER=>TRUE when preserving empty arrays is required.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
