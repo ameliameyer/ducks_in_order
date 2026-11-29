@@ -1,0 +1,43 @@
+{
+  "concept": "Monte Carlo approximates expectations or probabilities by simulating draws from an explicit model. For independent draws, the simulation standard error of a mean is estimated by the sample SD divided by sqrt(number of draws). More simulations reduce numerical uncertainty, not errors in model assumptions.",
+  "example": "import numpy as np\nrng=np.random.default_rng(42)\nx=rng.uniform(0,1,(100000,2))\nhit=(x[:,0]**2+x[:,1]**2<=1)\np=hit.mean()\nprint(4*p,4*np.sqrt(p*(1-p)/len(hit)))",
+  "breakdown": [
+    "Uniform points cover a unit square.",
+    "The quarter-circle area is π/4.",
+    "Four times the hit fraction estimates π.",
+    "The reported standard error scales the Bernoulli proportion SE by four."
+  ],
+  "practice": "Simulate the probability total demand exceeds 120 when independent normal demands have means 50 and 60 and SDs 10 and 8. Give an analytic cross-check.",
+  "answer": "Draw both variables independently and estimate (a+b>120).mean(). Sum mean=110, SD=sqrt(164)≈12.806; analytic tail 1−Φ(10/12.806)≈.217. Compare differences using simulation SE.",
+  "takeaways": [
+    "SE scales as 1/sqrt(N).",
+    "Using a seed as proof of accuracy."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://numpy.org/doc/stable/reference/random/index.html"
+    }
+  ],
+  "check": {
+    "question": "How does increasing independent simulations from N to 4N affect Monte Carlo SE?",
+    "options": [
+      "Doubles",
+      "Quarters",
+      "Approximately halves",
+      "Eliminates it"
+    ],
+    "correct": 2,
+    "explanation": "SE scales as 1/sqrt(N)."
+  },
+  "writing_prompt": "Explain simulation inputs, random seeds, numerical uncertainty and model uncertainty.",
+  "objectives": [
+    "Explain Monte Carlo simulation in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Using a seed as proof of accuracy.",
+    "Ignoring correlation between simulated inputs."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
