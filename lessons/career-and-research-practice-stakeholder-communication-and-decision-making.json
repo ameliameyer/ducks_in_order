@@ -1,0 +1,49 @@
+{
+  "concept": "Stakeholder communication connects analytical evidence to decisions at the appropriate level of detail. Clarify goals, metric definitions, constraints, uncertainty and ownership. A recommendation should identify the action, rationale, expected tradeoffs and follow-up measurement rather than simply describe charts.",
+  "example": "Synthetic executive readout:\nFinding: eligible resolved-ticket SLA rate fell from 90% to 82%.\nMagnitude: −8 percentage points.\nCaveat: open breached cases excluded; queue mix changed.\nRecommendation: investigate priority mix and staffing coverage before reallocating staff.\nFollow-up: include backlog breaches and compare like-for-like queues.",
+  "breakdown": [
+    "State the finding and magnitude with the denominator definition.",
+    "Disclose material exclusions and possible alternative explanations.",
+    "Recommend an investigation rather than asserting unproven causation.",
+    "Assign a follow-up measure and responsible owner in a real project."
+  ],
+  "practice": "Finance and Product disagree on the definition of revenue. Describe how to resolve the request and communicate interim results.",
+  "answer": "Document both definitions, dates, eligibility, refunds, currency and grain; reconcile sample records and totals; identify the decision each definition supports; agree a canonical definition or label distinct measures; obtain stakeholder signoff and version the change. Mark interim figures clearly.",
+  "takeaways": [
+    "Metric clarity prevents conflicting decisions.",
+    "Do not conceal data defects to meet a deadline or confuse a plausible explanation with proof."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.storytellingwithdata.com/"
+    }
+  ],
+  "check": {
+    "question": "What is a good response to ambiguous KPI requirements?",
+    "options": [
+      "Clarify the decision and document an agreed definition",
+      "Choose silently based on convenience",
+      "Publish both under the same name",
+      "Assume the largest number is correct"
+    ],
+    "correct": 0,
+    "explanation": "Metric clarity prevents conflicting decisions."
+  },
+  "writing_prompt": "Explain stakeholder discovery, metric contracts, executive summaries, uncertainty, disagreement and action ownership.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not conceal data defects to meet a deadline or confuse a plausible explanation with proof.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Communication practice",
+    "paragraphs": [
+      "Offer a concise decision summary and a technical appendix. Ask what evidence would change the decision, surface tradeoffs and document unresolved questions. Adapt terminology to the audience without weakening the accuracy of the claim."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
