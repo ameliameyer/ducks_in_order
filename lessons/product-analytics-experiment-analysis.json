@@ -1,0 +1,48 @@
+{
+  "concept": "Product experiment analysis links randomized assignment, outcome windows, statistical inference and launch decisions. Aggregate at the assignment unit, verify sample ratio and instrumentation, report intention-to-treat lift with uncertainty, and evaluate prespecified guardrails.",
+  "example": "from statsmodels.stats.proportion import proportions_ztest,confint_proportions_2indep\nprint(proportions_ztest([240,200],[2000,2000]))\nprint(confint_proportions_2indep(240,2000,200,2000,method='newcomb'))",
+  "breakdown": [
+    "Treatment conversion=12%; control=10%.",
+    "Absolute lift=2 percentage points, relative lift=20%.",
+    "Pooled z statistic is about 2.02; two-sided p≈.043.",
+    "The interval quantifies uncertainty; evaluate guardrails and practical significance before shipping."
+  ],
+  "practice": "Treatment improves conversion 10% to 12%, but support contacts rise 4% to 7%. Describe a readout and decision criteria.",
+  "answer": "Report absolute and relative lift, confidence intervals and sample counts, verify assignment and follow-up, quantify incremental contribution versus support costs, compare the guardrail against a prespecified harm limit, and avoid an unconditional launch if guardrails fail.",
+  "takeaways": [
+    "Intention-to-treat preserves the assigned population.",
+    "Dropping treatment failures from the denominator."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "What should be the primary denominator for a user-randomized ITT test?",
+    "options": [
+      "Eligible assigned users",
+      "Successful checkout users only",
+      "Users with positive feedback",
+      "Page views"
+    ],
+    "correct": 0,
+    "explanation": "Intention-to-treat preserves the assigned population."
+  },
+  "writing_prompt": "Explain the complete product experiment workflow from design to decision.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Dropping treatment failures from the denominator."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Readouts should include eligibility, exposure definitions, dates, sample ratio, metric specifications, intervals and decision rationale. Distinguish modeled future value from measured outcomes."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
