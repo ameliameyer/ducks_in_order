@@ -884,7 +884,7 @@
     "track": "SQL",
     "title": "Recursive CTEs",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-recursive-ctes.json"
   },
   {
@@ -892,7 +892,7 @@
     "track": "SQL",
     "title": "Subqueries and EXISTS",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-subqueries-and-exists.json"
   },
   {
@@ -900,7 +900,7 @@
     "track": "SQL",
     "title": "Set operations and NULL semantics",
     "order": 12,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-set-operations-and-null-semantics.json"
   },
   {
@@ -916,7 +916,7 @@
     "track": "SQL",
     "title": "Query optimization and SARGability",
     "order": 14,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-query-optimization-and-sargability.json"
   },
   {
@@ -940,7 +940,7 @@
     "track": "Python",
     "title": "NumPy arrays and broadcasting",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-numpy-arrays-and-broadcasting.json"
   },
   {
@@ -948,7 +948,7 @@
     "track": "Python",
     "title": "File handling and JSON",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-file-handling-and-json.json"
   },
   {
