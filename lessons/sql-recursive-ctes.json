@@ -1,0 +1,42 @@
+{
+  "concept": "Recursive CTEs repeatedly traverse a hierarchy from anchor rows until the recursive member returns no rows. SQL Server uses UNION ALL between anchor and recursive members; a recursion limit bounds failures but does not detect cycles.",
+  "example": "WITH H AS (\n SELECT EmployeeID, ManagerID, 0 AS Depth FROM Employees WHERE ManagerID IS NULL\n UNION ALL\n SELECT E.EmployeeID,E.ManagerID,H.Depth+1 FROM Employees E JOIN H ON E.ManagerID=H.EmployeeID\n)\nSELECT * FROM H OPTION (MAXRECURSION 100);",
+  "breakdown": [
+    "Anchor selects roots.",
+    "Each iteration joins the preceding level to its children.",
+    "Depth increases by one; no children means termination.",
+    "MAXRECURSION bounds malformed or excessively deep traversal."
+  ],
+  "practice": "Given employees (ID,ManagerID)=(1,NULL),(2,1),(3,1),(4,2), return descendants of 2, excluding 2.",
+  "answer": "Change anchor to WHERE EmployeeID=2 and final SELECT to WHERE Depth>0. Only employee 4 at depth 1 is returned.",
+  "takeaways": [
+    "Recursive CTEs repeatedly traverse a hierarchy from anchor rows until the recursive member returns no rows. SQL Server uses UNION ALL between anchor and recursive members; a recursion limit bounds failures but does not detect cycles."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/recursive-common-table-expression-transact-sql"
+    }
+  ],
+  "check": {
+    "question": "What is the anchor member?",
+    "options": [
+      "The initial result set",
+      "The final sort",
+      "The recursion limit",
+      "The index"
+    ],
+    "correct": 0,
+    "explanation": "The initial result set. Recursive CTEs repeatedly traverse a hierarchy from anchor rows until the recursive member returns no rows. SQL Server uses UNION ALL between anchor and recursive members; a recursion limit bounds failures but does not detect cycles."
+  },
+  "writing_prompt": "Explain anchor, recursive member, termination and cycle risks.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
