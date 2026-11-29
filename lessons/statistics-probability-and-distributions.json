@@ -7,8 +7,8 @@
     "Variance measures expected squared deviation from the mean.",
     "Standard deviation is the square root of variance: 0.7 here."
   ],
-  "practice": "For X with P(0)=0.5, P(2)=0.5, compute E[X] and Var(X).",
-  "answer": "E[X] = 0(0.5) + 2(0.5) = 1\nE[X²] = 0 + 4(0.5) = 2\nVar(X) = 2 - 1² = 1",
+  "practice": "For X with P(0)=0.5, P(2)=0.5, compute E[X] and Var(X).\n\nDebugging challenge: An analyst calculates variance as E[X²]−E[X]. Fix the formula.",
+  "answer": "E[X] = 0(0.5) + 2(0.5) = 1\nE[X²] = 0 + 4(0.5) = 2\nVar(X) = 2 - 1² = 1\n\nDebugging solution: Subtract the squared mean: Var(X)=E[X²]−(E[X])². For the worked example, 1.7−1.21=.49.",
   "takeaways": [
     "Expected value need not be a possible outcome.",
     "Distinguish variability in individuals from uncertainty in an estimated mean."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "Which statement describes a probability distribution?",
+    "question": "For X=0 or 2 with equal probability, what is E[X]?",
     "options": [
-      "It specifies probabilities for possible outcomes of a random variable.",
-      "It proves that observed patterns are causal.",
-      "It always has a bell-shaped curve.",
-      "It is the same as a confidence interval."
+      "1",
+      "2",
+      "0"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "The probability-weighted mean is 1."
   },
   "objectives": [
     "Explain the purpose of probability and distributions in statistics workflows",
@@ -48,5 +47,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use probability and distributions, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use probability and distributions, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "questions": [
+    {
+      "question": "For X=0 or 2 with equal probability, what is E[X]?",
+      "options": [
+        "1",
+        "2",
+        "0"
+      ],
+      "correct": 0,
+      "explanation": "The probability-weighted mean is 1."
+    },
+    {
+      "question": "What is E[X²] in that example?",
+      "options": [
+        "1",
+        "4",
+        "2"
+      ],
+      "correct": 2,
+      "explanation": "0²(.5)+2²(.5)=2."
+    },
+    {
+      "question": "What is Var(X)?",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "correct": 1,
+      "explanation": "E[X²]−E[X]²=2−1=1."
+    },
+    {
+      "question": "What units does standard deviation have?",
+      "options": [
+        "The original variable's units",
+        "Squared units",
+        "Always percentages"
+      ],
+      "correct": 0,
+      "explanation": "Taking the square root of variance restores the original units."
+    },
+    {
+      "question": "Must an expected value be a possible observed outcome?",
+      "options": [
+        "Yes",
+        "Only for discrete variables",
+        "No"
+      ],
+      "correct": 2,
+      "explanation": "The weighted average can lie between possible values."
+    }
+  ]
 }
