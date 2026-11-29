@@ -1,0 +1,55 @@
+{
+  "concept": "Tableau dashboards combine worksheets, filters, parameters and actions into an interactive view. Filter actions pass selected values to target sheets; highlight actions emphasize related marks; parameter actions update a parameter value. Design interactions around specific user tasks and make selection/reset behavior explicit.",
+  "example": "Hands-on lab: Sample Superstore or approved synthetic sales data\n1. Build KPI sheet: SUM(Sales), SUM(Profit), profit margin.\n2. Build monthly sales line and category sales bar.\n3. Place sheets in a tiled dashboard container.\n4. Dashboard > Actions > Add Action > Filter.\n5. Source: category bar; targets: trend and KPI; run on Select; clearing selection: Show all values.\n6. Add visible instructions and test reset.",
+  "breakdown": [
+    "The KPI sheet summarizes the current filter scope.",
+    "The trend provides time context and the category bar supports drilling into drivers.",
+    "A filter action changes target data based on a selected mark.",
+    "Clearing the selection should restore the documented default view.",
+    "Check that the KPI and trend agree with filtered independent totals."
+  ],
+  "practice": "Build an executive dashboard where clicking a region filters product trends, but the overall revenue target remains fixed. Describe the action configuration and verification.",
+  "answer": "Target the regional detail sheets but exclude the overall-target sheet from the filter action, or implement a documented fixed target parameter. Test each region, multi-selection, clearing, and filter scope. Label the overall target so users understand it does not change.",
+  "takeaways": [
+    "A filter action applies selected values to designated target sheets.",
+    "Avoid ambiguous interactions that silently change the meaning of KPIs."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/actions.htm"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://public.tableau.com/app/learn/sample-data"
+    }
+  ],
+  "check": {
+    "question": "Which action is intended to restrict target marks to selected source values?",
+    "options": [
+      "Filter action",
+      "Highlight action only",
+      "A worksheet title",
+      "A static image"
+    ],
+    "correct": 0,
+    "explanation": "A filter action applies selected values to designated target sheets."
+  },
+  "writing_prompt": "Explain worksheets, dashboard containers, filter/highlight/parameter actions, scope and reset behavior.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Avoid ambiguous interactions that silently change the meaning of KPIs.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Portfolio exercise",
+    "paragraphs": [
+      "Create one dashboard for a specific stakeholder with three to five purposeful views, a clear title, accessible labels, a date filter and one meaningful action. Use device layouts where appropriate.",
+      "Record a short README with data source, metric definitions, interaction instructions and screenshots. Use only datasets approved for public sharing."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
