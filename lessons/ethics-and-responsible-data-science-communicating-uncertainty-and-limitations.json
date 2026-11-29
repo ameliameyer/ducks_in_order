@@ -1,0 +1,50 @@
+{
+  "concept": "Uncertainty may come from sampling, measurement, model assumptions, future variability and missing information. A confidence interval describes a repeated-sampling procedure; a prediction interval targets future observations under assumptions. A useful analytical report communicates magnitude, uncertainty, limitations and the consequences of alternative explanations.",
+  "example": "import math\np=0.12;n=1000\nse=math.sqrt(p*(1-p)/n)\nprint(p-1.96*se,p+1.96*se)",
+  "breakdown": [
+    "The example uses an approximate Wald interval for an independent binomial proportion.",
+    "Standard error is about .01028.",
+    "Approximate bounds are .0999 and .1401.",
+    "Wilson or other suitable intervals may have better coverage, especially near boundaries or with small samples.",
+    "Sampling intervals do not capture systematic measurement bias or confounding."
+  ],
+  "practice": "A randomized experiment estimates a +1 percentage-point effect with 95% CI [−0.5,+2.5] points. Explain it to a stakeholder whose minimum worthwhile lift is +2 points.",
+  "answer": "The estimate is positive but uncertain; the interval includes possible harm, negligible benefit and worthwhile benefit. Do not claim equivalence or proven improvement. Discuss guardrails, costs, design validity and whether additional evidence is worthwhile under a valid plan.",
+  "takeaways": [
+    "Precision under a model is distinct from systematic error.",
+    "Do not hide uncertainty or interpret a nonsignificant result as proof of no effect."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "Does a narrow confidence interval eliminate measurement bias?",
+    "options": [
+      "No",
+      "Yes, always",
+      "Only if it excludes zero",
+      "Only for large samples"
+    ],
+    "correct": 0,
+    "explanation": "Precision under a model is distinct from systematic error."
+  },
+  "writing_prompt": "Explain sampling uncertainty, model uncertainty, confidence/prediction intervals, practical significance and limitations.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not hide uncertainty or interpret a nonsignificant result as proof of no effect.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Reporting uncertainty",
+    "paragraphs": [
+      "Show absolute and relative effects with denominators. Explain assumptions in plain language and distinguish measured results from scenarios. When uncertainty cannot be quantified credibly, describe its direction, potential magnitude and what evidence would reduce it."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
