@@ -1,0 +1,54 @@
+{
+  "concept": "ARIMA(p,d,q) combines autoregressive lags (p), differencing (d), and moving-average terms in past innovations (q). Seasonal ARIMA adds seasonal orders and period. Exponential smoothing weights recent observations and can represent level, trend and seasonality. Model selection depends on series characteristics, diagnostics and out-of-sample forecasting.",
+  "example": "import numpy as np\nfrom statsmodels.tsa.arima.model import ARIMA\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nrng=np.random.default_rng(42)\nt=np.arange(72)\ny=100+.4*t+8*np.sin(2*np.pi*t/12)+rng.normal(0,1,len(t))\ntrain=y[:-12]; test=y[-12:]\nets=ExponentialSmoothing(train,trend='add',seasonal='add',seasonal_periods=12).fit()\narima=ARIMA(train,order=(1,1,1),seasonal_order=(0,1,1,12)).fit()\nfor name,m in [('ETS',ets),('SARIMA',arima)]:\n    pred=m.forecast(12)\n    print(name,np.mean(abs(test-pred)))",
+  "breakdown": [
+    "Reserve the last 12 observations for an illustrative chronological comparison.",
+    "The smoothing model estimates level, additive trend and annual seasonality.",
+    "SARIMA includes ordinary and seasonal differences with autoregressive/moving-average terms.",
+    "Each predicts the same 12-month horizon; compare MAE against seasonal naive too.",
+    "These fixed specifications are illustrative, not a claim of optimal order; inspect convergence warnings and residual diagnostics."
+  ],
+  "practice": "Explain ARIMA(1,1,0), and choose a reasonable first smoothing model for monthly sales with a stable additive annual pattern and upward trend.",
+  "answer": "ARIMA(1,1,0) applies one ordinary difference and models the differenced series using one autoregressive lag, with no MA error lag. Holt-Winters additive trend and additive seasonality with period 12 is a candidate. Compare against seasonal naive using rolling-origin validation and inspect residual autocorrelation.",
+  "takeaways": [
+    "Differencing is used to model integrated/nonstationary behavior where justified.",
+    "Do not confuse MA innovation terms with a rolling average of observed values or ignore convergence warnings."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://otexts.com/fpp3/arima.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://otexts.com/fpp3/expsmooth.html"
+    }
+  ],
+  "check": {
+    "question": "What does the d parameter in ARIMA(p,d,q) represent?",
+    "options": [
+      "Order of ordinary differencing",
+      "Number of forecast horizons",
+      "Number of categories",
+      "Number of seasonal cycles alone"
+    ],
+    "correct": 0,
+    "explanation": "Differencing is used to model integrated/nonstationary behavior where justified."
+  },
+  "writing_prompt": "Explain AR, MA innovations, integration, seasonal ARIMA, exponential smoothing, damping and model selection.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not confuse MA innovation terms with a rolling average of observed values or ignore convergence warnings."
+  ],
+  "deep_dive": {
+    "heading": "Diagnostics and model choice",
+    "paragraphs": [
+      "Use residual autocorrelation plots and appropriate Ljung-Box tests to check remaining dependence, accounting for estimated model parameters. Inspect forecast errors and structural changes.",
+      "Information criteria such as AIC can compare appropriate fitted specifications on comparable data, but rolling-origin accuracy and operational loss matter for deployment. Prediction intervals depend on model assumptions; evaluate their coverage."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
