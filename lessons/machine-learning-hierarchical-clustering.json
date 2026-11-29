@@ -1,0 +1,48 @@
+{
+  "concept": "Hierarchical clustering builds nested groups. Agglomerative clustering starts with individual observations and merges clusters using a linkage rule. Single linkage uses the nearest pair, complete the farthest pair, average the mean pairwise distance, and Ward minimizes increase in within-cluster squared error for Euclidean data.",
+  "example": "import numpy as np\nfrom scipy.cluster.hierarchy import linkage,fcluster\nX=np.array([[0.],[1.],[5.],[6.]])\nZ=linkage(X,method='complete')\nprint(Z)\nprint(fcluster(Z,t=2,criterion='distance'))",
+  "breakdown": [
+    "Nearest pairs (0,1) and (5,6) merge at distance 1.",
+    "Complete linkage distance between these clusters is 6.",
+    "The linkage matrix records merges, heights and resulting cluster sizes.",
+    "Cutting at height 2 yields two clusters; numeric labels are arbitrary."
+  ],
+  "practice": "For clusters A={0,2}, B={5,9}, compute single, complete and average linkage distances.",
+  "answer": "Cross distances: 5,9,3,7. Single=3, complete=9, average=6. Choice affects group shape and sensitivity to chaining.",
+  "takeaways": [
+    "Complete linkage defines distance by the maximum pairwise distance.",
+    "Do not read dendrogram leaf order as a metric ranking; distance-based clustering is sensitive to scaling."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html"
+    }
+  ],
+  "check": {
+    "question": "Which linkage uses the farthest cross-cluster pair?",
+    "options": [
+      "Single",
+      "Complete",
+      "Average",
+      "Ward"
+    ],
+    "correct": 1,
+    "explanation": "Complete linkage defines distance by the maximum pairwise distance."
+  },
+  "writing_prompt": "Explain agglomeration, dendrograms, linkage choices and how to select a cut.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Do not read dendrogram leaf order as a metric ranking; distance-based clustering is sensitive to scaling."
+  ],
+  "deep_dive": {
+    "heading": "When to use it",
+    "paragraphs": [
+      "Hierarchical clustering is useful when nested segments are meaningful or K is not known beforehand. Pairwise-distance methods can require quadratic memory or time depending on implementation. Validate cluster stability and interpretability rather than treating the dendrogram as ground truth."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
