@@ -1,0 +1,54 @@
+{
+  "concept": "Data quality testing validates assumptions about datasets, not just whether SQL executes. Test uniqueness, nonnull keys, referential integrity, accepted values, freshness and reconciled business totals. Documentation communicates grain, semantics, owners, known limitations and expected update cadence.",
+  "example": "-- Return duplicate order IDs (should return zero rows at order grain)\nSELECT OrderID,COUNT(*) AS RowCount\nFROM Orders GROUP BY OrderID HAVING COUNT(*)>1;\n\n-- Return unmatched dimension keys\nSELECT F.OrderID FROM FactOrders F\nLEFT JOIN DimCustomer D ON F.CustomerKey=D.CustomerKey\nWHERE D.CustomerKey IS NULL;",
+  "breakdown": [
+    "A passing assertion query returns no violating rows.",
+    "Uniqueness does not itself establish nonnull keys; test both.",
+    "Referential-integrity tests expose unmatched keys; document unknown-member policies.",
+    "Business reconciliation checks compare amounts and counts at consistent grain and cutoff."
+  ],
+  "practice": "A mart contains 9,990 orders totaling 500,000; its source contains 10,000 orders totaling 501,000. Build a validation investigation.",
+  "answer": "Align eligibility, timing and refund definitions, anti-join stable keys to find missing orders, compare duplicates and nulls, inspect excluded statuses and invalid records, and reconcile amounts. Document any intentional exclusions; do not publish unexplained discrepancies.",
+  "takeaways": [
+    "Tests are designed to identify exceptions to an explicit rule.",
+    "A passing uniqueness test does not prove that the business metric is correct."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/build/data-tests"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "What should a SQL assertion query normally return when the tested invariant holds?",
+    "options": [
+      "Zero violating rows",
+      "All source rows",
+      "Exactly one random row",
+      "A chart"
+    ],
+    "correct": 0,
+    "explanation": "Tests are designed to identify exceptions to an explicit rule."
+  },
+  "writing_prompt": "Explain schema, integrity, freshness, reconciliation and regression tests and their different purposes.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "A passing uniqueness test does not prove that the business metric is correct.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Quality strategy",
+    "paragraphs": [
+      "Distinguish unit tests on known fixtures from data tests on actual relations. Add edge cases such as duplicate source records, late arrivals and zero denominators.",
+      "Assign severity and ownership to failures. Establish a policy for blocking publication versus warning on noncritical issues; measure freshness separately from correctness."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
