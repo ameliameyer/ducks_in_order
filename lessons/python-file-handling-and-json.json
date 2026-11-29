@@ -1,14 +1,14 @@
 {
   "concept": "Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema.",
-  "example": "import json\nfrom pathlib import Path\np=Path('orders.json')\nwith p.open('w',encoding='utf-8') as f:\n    json.dump([{'id':1,'amount':25}],f)\nwith p.open(encoding='utf-8') as f:\n    rows=json.load(f)\nprint(sum(r['amount'] for r in rows))",
+  "example": "import json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as directory:\n    p=Path(directory)/'orders.json'\n    with p.open('w',encoding='utf-8') as f:\n        json.dump([{'id':1,'amount':25}],f)\n    with p.open(encoding='utf-8') as f:\n        rows=json.load(f)\n    print(sum(r['amount'] for r in rows))",
   "breakdown": [
     "Opening with w creates or replaces a file.",
     "json.dump serializes to the file.",
     "json.load parses the file.",
     "The result is 25; real inputs need type and key checks."
   ],
-  "practice": "Describe a function rejecting malformed JSON and rows missing numeric amounts.",
-  "answer": "Catch FileNotFoundError and JSONDecodeError with context; require a list of dictionaries and numeric amounts, rejecting booleans. Do not silently treat errors as empty data.",
+  "practice": "Describe a function rejecting malformed JSON and rows missing numeric amounts.\n\nDebugging challenge: A script opens orders.json in write mode and overwrites a real file. Improve the example.",
+  "answer": "Catch FileNotFoundError and JSONDecodeError with context; require a list of dictionaries and numeric amounts, rejecting booleans. Do not silently treat errors as empty data.\n\nDebugging solution: Use a temporary directory or exclusive creation, validate JSON structure and numeric finite amounts, and surface parsing errors. Never silently replace user data.",
   "takeaways": [
     "Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema."
   ],
@@ -19,15 +19,14 @@
     }
   ],
   "check": {
-    "question": "Which function reads JSON from an open file?",
+    "question": "Why use with open(...)?",
     "options": [
-      "json.load",
-      "json.loads",
-      "json.dump",
-      "json.dumps"
+      "Close the file when the block exits, including on exceptions",
+      "Guarantee JSON validity",
+      "Prevent all permission errors"
     ],
     "correct": 0,
-    "explanation": "json.load. Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema."
+    "explanation": "A context manager handles resource cleanup."
   },
   "writing_prompt": "Explain context managers, JSON serialization, schema validation and error handling.",
   "objectives": [
@@ -38,5 +37,57 @@
     "Assuming the example applies without checking its input assumptions.",
     "Failing to validate the output against a small known case."
   ],
-  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output.\n\nA script opens orders.json in write mode and overwrites a real file. Improve the example.",
+  "questions": [
+    {
+      "question": "Why use with open(...)?",
+      "options": [
+        "Close the file when the block exits, including on exceptions",
+        "Guarantee JSON validity",
+        "Prevent all permission errors"
+      ],
+      "correct": 0,
+      "explanation": "A context manager handles resource cleanup."
+    },
+    {
+      "question": "What does json.load read?",
+      "options": [
+        "Only a Python dictionary literal",
+        "A SQL table",
+        "JSON from a file-like object"
+      ],
+      "correct": 2,
+      "explanation": "json.load parses a readable stream."
+    },
+    {
+      "question": "What does valid JSON guarantee about required fields?",
+      "options": [
+        "Every amount is numeric",
+        "Nothing beyond syntactic validity",
+        "Every field exists"
+      ],
+      "correct": 1,
+      "explanation": "Validate schema separately."
+    },
+    {
+      "question": "What does opening an existing file in mode 'w' do?",
+      "options": [
+        "Truncates it",
+        "Always appends",
+        "Preserves all prior bytes"
+      ],
+      "correct": 0,
+      "explanation": "Write mode can overwrite existing content."
+    },
+    {
+      "question": "Why reject bool when validating numeric amounts?",
+      "options": [
+        "JSON cannot contain booleans",
+        "True is always missing",
+        "bool is a subclass of int in Python"
+      ],
+      "correct": 2,
+      "explanation": "Explicit type checks prevent accidental acceptance of Boolean amounts."
+    }
+  ]
 }
