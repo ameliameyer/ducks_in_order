@@ -1,0 +1,51 @@
+{
+  "concept": "Discrete mathematics studies countable structures including sets, logic, combinatorics and graphs. Analytics uses set membership for cohorts, Boolean predicates for filters, counting for probability, and graphs for relationships. De Morgan's laws state NOT(A AND B)=(NOT A) OR (NOT B), and the analogous dual.",
+  "example": "a={1,2,3}; b={3,4}\nprint(a|b,a&b,a-b)\nprint(not(True and False),(not True) or (not False))",
+  "breakdown": [
+    "Union contains 1,2,3,4; intersection contains 3.",
+    "Difference a−b contains 1,2 and is directional.",
+    "Both Boolean expressions evaluate True by De Morgan's law.",
+    "Python sets discard duplicates; SQL NULL introduces three-valued logic rather than ordinary two-valued logic."
+  ],
+  "practice": "Of 100 customers, 40 use feature A, 30 use B, and 10 use both. Calculate union and neither. Rewrite NOT(A OR B) using De Morgan's law.",
+  "answer": "Union=40+30−10=60; neither=40. NOT(A OR B)=(NOT A) AND (NOT B). For SQL nullable predicates, UNKNOWN can affect filtering; define null policy explicitly.",
+  "takeaways": [
+    "Inclusion-exclusion subtracts the overlap counted twice.",
+    "Adding overlapping cohort sizes without subtracting overlap."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://discrete.openmathbooks.org/dmoi3.html"
+    }
+  ],
+  "check": {
+    "question": "How many members are in A union B if |A|=5, |B|=4, |intersection|=2?",
+    "options": [
+      "7",
+      "9",
+      "3",
+      "11"
+    ],
+    "correct": 0,
+    "explanation": "Inclusion-exclusion subtracts the overlap counted twice."
+  },
+  "writing_prompt": "Explain sets, Boolean logic, inclusion-exclusion, graphs and why duplicates and NULL matter in SQL.",
+  "objectives": [
+    "Explain Discrete mathematics and logic mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Adding overlapping cohort sizes without subtracting overlap.",
+    "Assuming SQL predicates involving NULL behave like Python booleans."
+  ],
+  "deep_dive": {
+    "heading": "Counting and graphs",
+    "paragraphs": [
+      "Permutations count ordered selections; combinations count unordered selections. For example choosing two of five gives 5×4/2=10.",
+      "A graph contains vertices and edges. Directed graphs can represent dependencies, and directed acyclic graphs support topological ordering of pipeline tasks.",
+      "Validate whether a relationship is a set or multiset, whether edges are directed and whether cycles are possible."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
