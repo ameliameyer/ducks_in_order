@@ -1,0 +1,55 @@
+{
+  "concept": "dbt transforms data already available in a warehouse using SQL models and a dependency graph. source() references declared raw sources; ref() resolves model relations and creates dependencies. Materializations determine whether a model is a view, table, incremental relation or another supported form. dbt Core requires a compatible adapter and configured target.",
+  "example": "-- models/staging/stg_orders.sql\nSELECT OrderID AS order_id, CustomerID AS customer_id,\n       CAST(OrderDate AS DATE) AS order_date, NetAmount AS net_amount\nFROM {{ source('raw','orders') }}\n\n-- models/marts/fct_orders.sql (separate file)\n{{ config(materialized='table') }}\nSELECT order_id, customer_id, order_date, net_amount\nFROM {{ ref('stg_orders') }}",
+  "breakdown": [
+    "Declare the raw source and table in a separate YAML file.",
+    "The staging model standardizes names and types while preserving order grain.",
+    "ref('stg_orders') resolves its relation in the current target and establishes a dependency.",
+    "Run dbt build --select +fct_orders in an authorized development target to include upstream dependencies and applicable tests.",
+    "Inspect compiled SQL to understand what the warehouse executes."
+  ],
+  "practice": "Create a mart returning customer revenue from fct_orders. Describe how dbt knows its dependency and how a development target avoids overwriting production.",
+  "answer": "In a separate model: SELECT customer_id, SUM(net_amount) AS revenue FROM {{ ref('fct_orders') }} GROUP BY customer_id. ref creates the graph edge; configure a separate development schema and restricted credentials. Test customer grain and reconcile totals.",
+  "takeaways": [
+    "ref() resolves model relations and records DAG dependencies.",
+    "Do not hardcode production relations in models that should resolve through ref or source."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/build/sql-models"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Which dbt function references another model and establishes a dependency?",
+    "options": [
+      "source() only",
+      "ref()",
+      "print()",
+      "SUM()"
+    ],
+    "correct": 1,
+    "explanation": "ref() resolves model relations and records DAG dependencies."
+  },
+  "writing_prompt": "Explain dbt versus ETL ingestion, sources, ref, DAGs, materializations and dev targets.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Do not hardcode production relations in models that should resolve through ref or source.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Hands-on setup",
+    "paragraphs": [
+      "Use dbt with an authorized Snowflake target or a compatible local adapter such as dbt-duckdb for inexpensive practice. Adapter SQL dialects and materialization capabilities differ.",
+      "Create sources.yml with version: 2 and sources listing raw/orders; keep profiles and credentials outside source control. Use dbt debug, dbt compile and dbt build to inspect configuration, generated SQL and results."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
