@@ -1,0 +1,48 @@
+{
+  "concept": "A north-star metric represents durable customer value and is supported by controllable input metrics. Guardrails detect unacceptable harm elsewhere. A good metric has a defined population, event, time window and unit, and is difficult to improve without providing real value.",
+  "example": "-- Events(UserID, EventName, EventTime)\nSELECT COUNT(DISTINCT UserID) AS WeeklyActiveLearners\nFROM Events\nWHERE EventName='lesson_completed'\n AND EventTime >= '20261102' AND EventTime < '20261109';",
+  "breakdown": [
+    "A completed lesson is a candidate value event, unlike a simple page view.",
+    "Count distinct users rather than raw events.",
+    "Use a half-open weekly window and a documented time zone.",
+    "Guardrails might include error rate, refund rate and learning assessment outcomes."
+  ],
+  "practice": "A learning app increases weekly active learners from 4,000 to 4,800, but quiz pass rate falls from 80% to 65%. Calculate relative active growth and discuss a decision.",
+  "answer": "Growth=(4800−4000)/4000=20%. Quiz pass rate falls 15 percentage points. Investigate cohort mix, assessment changes and low-quality engagement before declaring success. Compare to a prespecified guardrail threshold.",
+  "takeaways": [
+    "Payment errors can reveal harm despite improved conversion.",
+    "Choosing page views solely because they are easy to increase."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://amplitude.com/"
+    }
+  ],
+  "check": {
+    "question": "Which is a guardrail for a checkout conversion experiment?",
+    "options": [
+      "Payment error rate",
+      "Number of dashboard colors",
+      "Number of SQL scripts",
+      "Experiment name"
+    ],
+    "correct": 0,
+    "explanation": "Payment errors can reveal harm despite improved conversion."
+  },
+  "writing_prompt": "Explain north-star metrics, input metrics, guardrails, metric gaming and the difference between activity and delivered value.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Choosing page views solely because they are easy to increase."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Build a metric specification with owner, grain, exclusions, time zone and validation. Guardrails need explicit harm thresholds, not merely a chart. Distinguish leading indicators from outcomes that confirm long-term value."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
