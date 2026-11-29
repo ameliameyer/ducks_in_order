@@ -1,0 +1,50 @@
+{
+  "concept": "Statistics and ML interviews assess whether you can choose a suitable method, explain its assumptions, evaluate models honestly and connect results to decisions. Start from the target and available information; distinguish estimation, prediction and causal inference. Explain metrics using concrete examples rather than slogans.",
+  "example": "# Synthetic classification outcomes\nTP,FP,FN,TN=30,20,10,940\nprint('precision',TP/(TP+FP),'recall',TP/(TP+FN),'accuracy',(TP+TN)/(TP+FP+FN+TN))",
+  "breakdown": [
+    "Precision=30/50=.6.",
+    "Recall=30/40=.75.",
+    "Accuracy=970/1000=.97; a negative-only classifier would achieve .96.",
+    "The incremental usefulness depends on alert costs, missed-event costs, calibration and deployment constraints.",
+    "Compare on an appropriate held-out split and report uncertainty."
+  ],
+  "practice": "Answer aloud: (1) why is p=.08 not proof of no effect? (2) why fit scaling inside CV? (3) how would you evaluate a churn model with repeated customer records?",
+  "answer": "(1) Failure to reject does not establish equivalence; inspect effect size and interval. (2) Training-only scaling prevents held-out data from influencing fitted transformations. (3) Define prediction timestamp, target horizon and feature availability; use chronological or group-aware splits matching deployment, compare baseline, PR metrics and calibration, choose thresholds on validation, and assess costs and subgroup errors.",
+  "takeaways": [
+    "Evaluation and business context determine whether an imbalance intervention is useful.",
+    "Do not claim causation from predictive feature importance or tune against final test results."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+  ],
+  "check": {
+    "question": "What is the right first response to an imbalanced classification problem?",
+    "options": [
+      "Define the decision, costs, baseline and appropriate metrics",
+      "Always oversample the entire dataset before splitting",
+      "Always report accuracy alone",
+      "Immediately choose a neural network"
+    ],
+    "correct": 0,
+    "explanation": "Evaluation and business context determine whether an imbalance intervention is useful."
+  },
+  "writing_prompt": "Explain bias/variance, leakage, validation, statistical significance, regression/classification, model assumptions and threshold choice as if speaking to an interviewer.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not claim causation from predictive feature importance or tune against final test results.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Interview drills",
+    "paragraphs": [
+      "Practice short verbal explanations followed by derivations and concrete examples: confidence intervals, power, gradient descent, regularization, trees, K-means, PCA and model evaluation. If an assumption is uncertain, state it and describe how to check it rather than bluff."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
