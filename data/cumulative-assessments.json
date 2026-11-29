@@ -177,5 +177,188 @@
         ]
       }
     ]
+  },
+  {
+    "id": "python-proficiency-v1",
+    "title": "Python · Cumulative proficiency assessment",
+    "scenario": "Analyze a synthetic customer and orders dataset using Python, pandas, NumPy and SQLite. Unknown customers and a deliberately invalid lookup test your validation skills.",
+    "task": "Complete eight sections in order, retaining variables from earlier sections. Suggested first attempt: 90–120 minutes without AI or reference solutions. Use a local Python environment with pandas, NumPy, matplotlib and pytest. Self-score after executing and reviewing your work.",
+    "datasetLabel": "Shared Python practice dataset",
+    "copyLabel": "Copy dataset Python",
+    "dataset": "import pandas as pd\nimport numpy as np\ncustomers = pd.DataFrame({'customer_id':[1,2,3,4], 'region':['West','East','West','East']})\norders = pd.DataFrame({\n 'order_id':[101,102,103,104,105,106,107],\n 'customer_id':[1,1,2,3,9,2,1],\n 'date':pd.to_datetime(['2026-10-20','2026-11-01','2026-11-15','2026-11-20','2026-11-22','2026-12-01','2026-11-30']),\n 'status':['Paid','Paid','Paid','Pending','Paid','Paid','Paid'],\n 'amount':[20,50,70,40,30,90,50],\n 'discount':[0,.1,0,.2,0,0,.1]\n})\n# Deliberately invalid lookup for a validation test only:\nbad_customers = pd.concat([customers, customers.iloc[[0]]], ignore_index=True)\n# All amounts are synthetic, in one currency, before discounts.",
+    "sections": [
+      {
+        "title": "Python fundamentals and data structures",
+        "points": 15,
+        "task": "Using only Python functions, dictionaries and loops on orders.to_dict('records'), return November paid gross revenue and order counts per customer. Do not silently accept duplicate order IDs. Include empty-input handling.",
+        "solution": "def summarize(rows):\n    totals, seen = {}, set()\n    for r in rows:\n        oid = r['order_id']\n        if oid in seen:\n            raise ValueError('Duplicate order ID')\n        seen.add(oid)\n        if r['status']=='Paid' and pd.Timestamp('2026-11-01') <= r['date'] < pd.Timestamp('2026-12-01'):\n            c = r['customer_id']\n            entry = totals.setdefault(c, {'gross':0, 'count':0})\n            entry['gross'] += r['amount']\n            entry['count'] += 1\n    return totals\nprint(summarize(orders.to_dict('records')))\n# {1: {'gross':100,'count':2}, 2:{'gross':70,'count':1}, 9:{'gross':30,'count':1}}\n# Empty input returns {}. Assumes required fields and valid amounts.",
+        "rubric": [
+          [
+            "Function and correct dictionary accumulation",
+            5
+          ],
+          [
+            "Correct status and date eligibility",
+            4
+          ],
+          [
+            "Duplicate ID detection",
+            4
+          ],
+          [
+            "Empty input and stated assumptions",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "pandas manipulation and aggregation",
+        "points": 20,
+        "task": "Create a November paid-orders DataFrame without modifying orders. Calculate net amount after discount, then aggregate gross, net and order count per customer. Sort by net descending with customer ID as tie-breaker; reconcile totals.",
+        "solution": "mask = (orders.status.eq('Paid') & orders.date.ge('2026-11-01') & orders.date.lt('2026-12-01'))\npaid = orders.loc[mask].copy()\npaid['net'] = paid.amount * (1-paid.discount)\nsummary = paid.groupby('customer_id', as_index=False, dropna=False).agg(\n    gross=('amount','sum'), net=('net','sum'), orders=('order_id','nunique'))\nsummary = summary.sort_values(['net','customer_id'],ascending=[False,True])\nassert np.isclose(summary.net.sum(), paid.net.sum())\nprint(summary)\n# IDs 1,2,9: gross 100,70,30; net 90,70,30; counts 2,1,1.\n# Total gross 200; total net 190; four orders.",
+        "rubric": [
+          [
+            "Correct filter and independent copy",
+            5
+          ],
+          [
+            "Net calculation",
+            4
+          ],
+          [
+            "Correct aggregation and grain",
+            6
+          ],
+          [
+            "Deterministic sorting and reconciliation",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Joins and data quality",
+        "points": 15,
+        "task": "Join November paid orders to customers, retaining unknown IDs. Reject bad_customers and missing lookup keys, explain pandas null-key behavior, calculate regional net revenue and unmatched net revenue, and reconcile.",
+        "solution": "def attach_region(paid, lookup):\n    if lookup.customer_id.isna().any() or not lookup.customer_id.is_unique:\n        raise ValueError('Invalid lookup keys')\n    if paid.customer_id.isna().any():\n        raise ValueError('Missing order customer key')\n    return paid.merge(lookup,on='customer_id',how='left',validate='many_to_one',indicator=True)\nmerged = attach_region(paid,customers)\nregional = merged.groupby('region',dropna=False).net.sum()\nunknown = merged.loc[merged['_merge'].eq('left_only'),'net'].sum()\nassert len(merged)==len(paid)\nassert np.isclose(regional.sum(),paid.net.sum())\nprint(regional,unknown)\n# West 90, East 70, missing region 30; unmatched revenue 30.\n# attach_region(paid,bad_customers) raises ValueError.\n# pandas may match null keys to each other, unlike ordinary SQL equality.",
+        "rubric": [
+          [
+            "Lookup key validation and duplicate test",
+            5
+          ],
+          [
+            "Left join, cardinality and null reasoning",
+            4
+          ],
+          [
+            "Correct unknown and regional totals",
+            4
+          ],
+          [
+            "Row and revenue reconciliation",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "NumPy and vectorization",
+        "points": 10,
+        "task": "Use November paid orders in their original order. Compute gross and net as a two-column NumPy array, center columns, and verify centered means. Explain shape and broadcasting; avoid division by zero when computing discounts.",
+        "solution": "gross = paid.amount.to_numpy(dtype=float)\nnet = paid.net.to_numpy(dtype=float)\nx = np.column_stack([gross,net])\ncentered = x-x.mean(axis=0)\nassert np.allclose(centered.mean(axis=0),0)\nratio = np.divide(gross-net,gross,out=np.full_like(gross,np.nan),where=gross!=0)\n# x shape (4,2); column means [50,47.5].\n# Means shape (2,) broadcasts across four rows.\n# Ratios [.1,0,0,.1]; zero gross leaves an explicit NaN.",
+        "rubric": [
+          [
+            "Correct array construction and shape",
+            3
+          ],
+          [
+            "Centering and broadcasting explanation",
+            4
+          ],
+          [
+            "Safe division and verification",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Exploratory data analysis",
+        "points": 10,
+        "task": "Summarize November paid net amounts with count, mean, median, minimum and maximum. Propose two useful charts and explain whether this fixture establishes a regional performance difference.",
+        "solution": "print(paid.net.agg(['count','mean','median','min','max']))\n# count 4, mean 47.5, median 45, min 30, max 70.\npaid.net.plot.hist(bins=4,title='November paid net amounts')\n# Also use a regional revenue bar chart with explicit unknown region\n# and counts of contributing orders. Four synthetic orders cannot\n# support a generalizable or causal regional performance conclusion.\n# Examine missing keys, coverage, customer concentration and distribution.",
+        "rubric": [
+          [
+            "Accurate summary statistics",
+            4
+          ],
+          [
+            "Appropriate charts and rationale",
+            3
+          ],
+          [
+            "Limitations and quality checks",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Debugging and automated testing",
+        "points": 10,
+        "task": "An analyst inner-joins paid orders to customers and reports net revenue of 160. Diagnose the discrepancy. Write tests for unmatched records, duplicate lookup keys and date boundaries.",
+        "solution": "# Inner join loses customer 9's $30; correct total is $190.\nimport pytest\ndef test_unknown():\n    result=attach_region(paid,customers)\n    assert np.isclose(result.net.sum(),190)\n    assert result['_merge'].eq('left_only').sum()==1\ndef test_duplicate_lookup():\n    with pytest.raises(ValueError):\n        attach_region(paid,bad_customers)\ndef test_dates():\n    assert set(paid.order_id)=={102,103,105,107}\n    assert paid.date.ge('2026-11-01').all()\n    assert paid.date.lt('2026-12-01').all()\n# Run pytest in a configured test file or invoke these functions in a notebook.",
+        "rubric": [
+          [
+            "Diagnoses missing $30 from inner join",
+            3
+          ],
+          [
+            "Tests unmatched and duplicate lookup",
+            4
+          ],
+          [
+            "Correct boundary and eligibility tests",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "APIs and data pipelines",
+        "points": 15,
+        "task": "Design a paginated API ingestion for these orders. Using SQLite in memory, load order IDs and integer gross amounts, replay the batch without duplicates, and demonstrate an update. Explain retry and checkpoint policies.",
+        "solution": "import sqlite3\nfrom contextlib import closing\nwith closing(sqlite3.connect(':memory:')) as conn:\n    conn.execute('CREATE TABLE orders(id INTEGER PRIMARY KEY, amount INTEGER NOT NULL)')\n    sql='INSERT INTO orders VALUES (?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount'\n    rows=list(orders[['order_id','amount']].itertuples(index=False,name=None))\n    with conn:\n        conn.executemany(sql,rows)\n        conn.executemany(sql,rows)\n    assert conn.execute('SELECT COUNT(*) FROM orders').fetchone()[0]==7\n    with conn: conn.execute(sql,(101,25))\n    assert conn.execute('SELECT amount FROM orders WHERE id=?',(101,)).fetchone()[0]==25\n# Validate response status/schema, follow documented pagination,\n# use timeouts and bounded transient retries; honor rate limits.\n# Validate stable IDs, reconcile totals, commit checkpoint with data\n# when possible. Define source version ordering and deletion policy.",
+        "rubric": [
+          [
+            "API validation, pagination and bounded retries",
+            5
+          ],
+          [
+            "Parameterized transactional upsert",
+            5
+          ],
+          [
+            "Replay and update verification",
+            3
+          ],
+          [
+            "Checkpoint and failure policy",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "Technical communication",
+        "points": 5,
+        "task": "Write a concise stakeholder summary of November paid gross/net revenue, unknown customer revenue and limitations. Recommend a next step.",
+        "solution": "Four eligible paid orders generated $200 gross and $190 net revenue after $10 in discounts. $30 net (about 15.8%) belongs to an unmatched customer ID. Investigate lookup completeness before regional reporting; retain unknown revenue in totals. The fixture is synthetic and not evidence of actual business trends.",
+        "rubric": [
+          [
+            "Accurate totals and unknown amount",
+            3
+          ],
+          [
+            "Clear limitation and actionable recommendation",
+            2
+          ]
+        ]
+      }
+    ]
   }
 ]
