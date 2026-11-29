@@ -1,0 +1,55 @@
+{
+  "concept": "Slowly changing dimensions (SCD) manage changing descriptive attributes. Type 1 overwrites prior values; Type 2 preserves versions with surrogate keys and validity intervals. Historical facts should join to the version valid at the event timestamp when the metric requires as-of context.",
+  "example": "-- Synthetic customer history: [ValidFrom,ValidTo) intervals.\nWITH D AS (\n SELECT 1 AS CustomerKey,10 AS CustomerID,'West' AS Region,CAST('2026-01-01' AS DATE) AS ValidFrom,CAST('2026-07-01' AS DATE) AS ValidTo\n UNION ALL SELECT 2,10,'East',CAST('2026-07-01' AS DATE),CAST('9999-12-31' AS DATE)\n), F AS (\n SELECT 100 AS OrderID,10 AS CustomerID,CAST('2026-06-30' AS DATE) AS OrderDate\n UNION ALL SELECT 101,10,CAST('2026-07-01' AS DATE)\n)\nSELECT F.OrderID,D.CustomerKey,D.Region FROM F JOIN D\nON F.CustomerID=D.CustomerID AND F.OrderDate>=D.ValidFrom AND F.OrderDate<D.ValidTo;",
+  "breakdown": [
+    "Customer 10 has two historical versions.",
+    "The half-open interval avoids double matching at a boundary.",
+    "Order 100 maps to West, key 1; order 101 maps to East, key 2.",
+    "Tests should detect overlapping intervals and unexpected gaps.",
+    "Facts may store the resolved surrogate key to make later joins simpler."
+  ],
+  "practice": "A customer moves region twice in one day and late events arrive. What must change in the design?",
+  "answer": "Use appropriately precise timestamps, deterministic change sequence and effective-time policy; dates alone are insufficient. Test for overlaps, late changes and one matching version per fact. Repair historical fact keys or temporal joins if source effective times change.",
+  "takeaways": [
+    "Type 2 stores separate versions with validity intervals.",
+    "Joining historical facts to current attributes silently changes historical segmentation."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/build/snapshots"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Which SCD type preserves prior attribute versions?",
+    "options": [
+      "Type 1",
+      "Type 2",
+      "A plain overwrite",
+      "A current-only view"
+    ],
+    "correct": 1,
+    "explanation": "Type 2 stores separate versions with validity intervals."
+  },
+  "writing_prompt": "Explain natural and surrogate keys, Type 1/2, half-open intervals, late changes and historical reporting.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Joining historical facts to current attributes silently changes historical segmentation.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Snapshots",
+    "paragraphs": [
+      "dbt snapshots can capture changes observed across snapshot runs using timestamp or check strategies. They do not recover intermediate changes missed between runs unless the source provides that history.",
+      "Choose whether business effective time or observation time governs reporting; they are not interchangeable. Validate one current version and nonoverlapping validity intervals for each natural key."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
