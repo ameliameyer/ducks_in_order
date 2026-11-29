@@ -1,0 +1,48 @@
+{
+  "concept": "Advanced event-level funnel analysis enforces step order and deadlines across repeated events. Select the first qualifying event after each preceding step, not merely the earliest occurrence of each event type. SQL Server OUTER APPLY can preserve users who have not progressed.",
+  "example": "-- Signups(UserID, SignupAt), Events(UserID, EventName, EventTime)\nSELECT S.UserID,V.EventTime AS VerifiedAt,P.EventTime AS PurchasedAt\nFROM Signups S\nOUTER APPLY (SELECT TOP (1) E.EventTime FROM Events E WHERE E.UserID=S.UserID AND E.EventName='verify' AND E.EventTime>=S.SignupAt AND E.EventTime<DATEADD(DAY,7,S.SignupAt) ORDER BY E.EventTime) V\nOUTER APPLY (SELECT TOP (1) E.EventTime FROM Events E WHERE E.UserID=S.UserID AND E.EventName='purchase' AND E.EventTime>=V.EventTime AND E.EventTime<DATEADD(DAY,7,S.SignupAt) ORDER BY E.EventTime) P;",
+  "breakdown": [
+    "Each signup is a single funnel entry; adapt if repeated entries are allowed.",
+    "OUTER APPLY retains entries with no matching verification or purchase.",
+    "Purchase must follow a qualifying verification and fit the original deadline.",
+    "Use strict ordering or a stable event sequence key if equal timestamps cannot establish order."
+  ],
+  "practice": "User signs up Monday, purchases Tuesday, verifies Wednesday and purchases Thursday. Which purchase counts in a verify-before-purchase funnel? How would you count completed funnels?",
+  "answer": "Thursday purchase qualifies; Tuesday does not. Count rows where PurchasedAt IS NOT NULL and divide by all mature eligible signup rows. Validate one entry row per user or use a distinct entry ID.",
+  "takeaways": [
+    "The qualifying event depends on the preceding event and window.",
+    "Using independent event flags without enforcing sequence."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql"
+    }
+  ],
+  "check": {
+    "question": "Why not simply take MIN(purchase time) for every user?",
+    "options": [
+      "An earlier purchase may precede required steps",
+      "MIN always returns NULL",
+      "Purchase counts must be negative",
+      "MIN only works with numbers"
+    ],
+    "correct": 0,
+    "explanation": "The qualifying event depends on the preceding event and window."
+  },
+  "writing_prompt": "Explain event-level ordering, repeated attempts, OUTER APPLY, timestamp ties and conversion windows.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Using independent event flags without enforcing sequence."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Index user, event type and timestamp where appropriate. Test out-of-order ingestion, late events and missing steps with small fixtures. Compare funnel counts to raw logs before publishing."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
