@@ -908,7 +908,7 @@
     "track": "SQL",
     "title": "Transactions and isolation levels",
     "order": 13,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-transactions-and-isolation-levels.json"
   },
   {
@@ -924,7 +924,7 @@
     "track": "SQL",
     "title": "Views and stored procedures",
     "order": 15,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-views-and-stored-procedures.json"
   },
   {
@@ -932,7 +932,7 @@
     "track": "SQL",
     "title": "Data modeling and dimensional schemas",
     "order": 16,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/sql-data-modeling-and-dimensional-schemas.json"
   },
   {
@@ -956,7 +956,7 @@
     "track": "Python",
     "title": "Type hints and dataclasses",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-type-hints-and-dataclasses.json"
   },
   {
@@ -964,7 +964,7 @@
     "track": "Python",
     "title": "APIs with requests",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-apis-with-requests.json"
   },
   {
@@ -972,7 +972,7 @@
     "track": "Python",
     "title": "Debugging and profiling",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-debugging-and-profiling.json"
   },
   {
@@ -980,7 +980,7 @@
     "track": "Python",
     "title": "SQL connections and data pipelines",
     "order": 12,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/python-sql-connections-and-data-pipelines.json"
   },
   {
