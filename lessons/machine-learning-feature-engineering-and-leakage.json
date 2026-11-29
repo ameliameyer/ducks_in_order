@@ -1,0 +1,42 @@
+{
+  "concept": "Feature engineering transforms inputs into predictors. Leakage occurs when unavailable future information, target information or held-out data influence fitting. Fit imputation, scaling, encoding and selection only on training folds using a pipeline.",
+  "example": "from sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.datasets import load_breast_cancer\nX,y=load_breast_cancer(return_X_y=True)\np=make_pipeline(SimpleImputer(strategy='median'),StandardScaler(),LogisticRegression(max_iter=2000))\nprint(cross_val_score(p,X,y,cv=5,scoring='roc_auc').mean())",
+  "breakdown": [
+    "Pipeline bundles preprocessing and estimator.",
+    "Each fold learns medians and scaling from training rows only.",
+    "Validation uses the training transformations.",
+    "AUC assesses ranking, not calibration or causality."
+  ],
+  "practice": "A churn model uses future cancellation date, lifetime revenue and prior 30-day purchases. Identify leakage risks.",
+  "answer": "Future cancellation reveals outcome. Lifetime revenue must be calculated as of scoring time. Prior purchases are valid only if available at scoring and correctly windowed. Audit lineage and timestamp cutoffs.",
+  "takeaways": [
+    "Training-only fitting avoids using held-out information.",
+    "Avoid target encoding using validation labels or future aggregates."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+    }
+  ],
+  "check": {
+    "question": "Where should an imputer fit during CV?",
+    "options": [
+      "On all rows",
+      "On validation rows",
+      "Only on each training fold",
+      "On target labels"
+    ],
+    "correct": 2,
+    "explanation": "Training-only fitting avoids using held-out information."
+  },
+  "writing_prompt": "Explain target leakage, temporal leakage, pipelines and point-in-time features.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Reproduce the example and independently validate the result."
+  ],
+  "common_mistakes": [
+    "Avoid target encoding using validation labels or future aggregates."
+  ],
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+}
