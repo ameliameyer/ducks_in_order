@@ -1,0 +1,51 @@
+{
+  "concept": "Warehouse credits accrue while compute runs, with billing rules depending on warehouse type and configuration. Optimize workload, size, concurrency and idle time together. Resource monitors can limit some warehouse credit use but do not cover all serverless services; budgets and usage review complement them.",
+  "example": "SELECT WAREHOUSE_NAME,SUM(CREDITS_USED_COMPUTE) AS COMPUTE_CREDITS\nFROM SNOWFLAKE.ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY\nWHERE START_TIME>=DATEADD(DAY,-7,CURRENT_TIMESTAMP())\nGROUP BY WAREHOUSE_NAME ORDER BY COMPUTE_CREDITS DESC;",
+  "breakdown": [
+    "ACCOUNT_USAGE requires authorized access and has latency.",
+    "Aggregate compute credits across the seven-day window.",
+    "Identify high-consumption workloads and compare query history.",
+    "Review warehouse auto-suspend, queueing, workload isolation and query design."
+  ],
+  "practice": "Warehouse A uses 10 credits for 100 reports; B uses 8 for 40 comparable reports. Compare credits per report and describe why this is not sufficient.",
+  "answer": "A=.10; B=.20 credits/report. Check report complexity, latency, cache, concurrency, cloud services and idle time before concluding A is better.",
+  "takeaways": [
+    "Avoid unnecessary idle compute while meeting service needs.",
+    "Do not assume a resource monitor covers every Snowflake charge."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/warehouses-considerations"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What is a sensible first cost control?",
+    "options": [
+      "Right-size compute and configure appropriate auto-suspend",
+      "Always use the largest warehouse",
+      "Disable all monitoring",
+      "Keep every warehouse running"
+    ],
+    "correct": 0,
+    "explanation": "Avoid unnecessary idle compute while meeting service needs."
+  },
+  "writing_prompt": "Explain scaling up versus out, auto-suspend, credits, resource monitors and workload cost metrics.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not assume a resource monitor covers every Snowflake charge.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
