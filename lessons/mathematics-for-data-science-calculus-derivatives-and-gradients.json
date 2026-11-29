@@ -1,0 +1,52 @@
+{
+  "concept": "A derivative measures local rate of change. A gradient is the vector of partial derivatives of a scalar function. It points toward steepest local increase in Euclidean geometry; its negative provides a descent direction when nonzero. At a differentiable unconstrained interior optimum the gradient is zero, but this alone does not guarantee a minimum.",
+  "example": "import numpy as np\ndef f(w): return (w-3)**2+2\ndef grad(w): return 2*(w-3)\nw=0.; h=1e-5\nprint(grad(w),(f(w+h)-f(w-h))/(2*h))",
+  "breakdown": [
+    "The derivative of (w−3)^2 is 2(w−3).",
+    "At w=0 the derivative is −6.",
+    "A negative derivative indicates increasing w locally reduces loss.",
+    "Central finite differences approximate the derivative for debugging.",
+    "The minimum is at w=3, with f=2."
+  ],
+  "practice": "For f(x,y)=x²+3y², find the gradient at (2,−1), then take one gradient-descent step with learning rate .1.",
+  "answer": "Gradient=(2x,6y)=(4,−6). Update (2,−1)−.1(4,−6)=(1.6,−.4). Loss decreases from 7 to 3.04.",
+  "takeaways": [
+    "The directional derivative is maximized along the normalized gradient.",
+    "Assuming zero gradient guarantees a global minimum."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://openstax.org/details/books/calculus-volume-3"
+    }
+  ],
+  "check": {
+    "question": "Which direction is steepest local increase for a differentiable scalar function under Euclidean geometry?",
+    "options": [
+      "Negative gradient",
+      "Gradient",
+      "Any perpendicular vector",
+      "The origin"
+    ],
+    "correct": 1,
+    "explanation": "The directional derivative is maximized along the normalized gradient."
+  },
+  "writing_prompt": "Explain derivatives, gradients, stationary points and their connection to model loss.",
+  "objectives": [
+    "Explain Calculus: derivatives and gradients mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Assuming zero gradient guarantees a global minimum.",
+    "Using large finite-difference steps without checking numerical error."
+  ],
+  "deep_dive": {
+    "heading": "From derivatives to model training",
+    "paragraphs": [
+      "For mean squared error L(w)=||Xw−y||²/n, the gradient is 2Xᵀ(Xw−y)/n.",
+      "A Hessian describes second derivatives and curvature; positive definite curvature at a stationary point supports a strict local minimum.",
+      "Differentiability and conditioning affect how reliably optimization methods converge."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
