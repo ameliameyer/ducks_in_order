@@ -1,0 +1,50 @@
+{
+  "concept": "Retraining updates a model using newly available data. Strategies include scheduled retraining, performance-triggered review and event-triggered updates. A new model is a challenger, not automatically an improvement. Validate with deployment-representative splits, matured labels, business metrics, subgroup checks and operational constraints before promotion.",
+  "example": "# Illustrative promotion gate using synthetic validation metrics.\nchampion={'mae':12.0,'worst_group_mae':17.0}\nchallenger={'mae':10.5,'worst_group_mae':19.0}\nmin_improvement=1.0; max_group_regression=1.0\npromote=(champion['mae']-challenger['mae']>=min_improvement and challenger['worst_group_mae']-champion['worst_group_mae']<=max_group_regression)\nprint(promote)",
+  "breakdown": [
+    "Define promotion criteria before comparing candidates.",
+    "Overall MAE improves by 1.5, exceeding the illustrative target.",
+    "Worst-group MAE worsens by 2, exceeding the illustrative tolerance.",
+    "The gate returns False; investigate subgroup errors and uncertainty.",
+    "Real criteria require sufficient group sample sizes, representative evaluation and appropriate review."
+  ],
+  "practice": "A model's recall declines after a change in customer behavior, and new labels are available. Propose a retraining and release plan.",
+  "answer": "Verify measurement and source integrity, quantify performance change and affected groups, establish a chronological training/validation/test design, train a challenger with versioned features, compare against champion and simple baseline, assess calibration, business cost and uncertainty, then release through approved staged rollout with rollback and monitoring.",
+  "takeaways": [
+    "Drift alone does not demonstrate improved performance from retraining.",
+    "Do not promote solely on training performance or one unadjusted metric."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://mlflow.org/docs/latest/ml/model-registry/"
+    }
+  ],
+  "check": {
+    "question": "When should a drift alert automatically replace a production model?",
+    "options": [
+      "Not by itself; evaluate a challenger against predefined promotion criteria",
+      "Whenever one feature mean changes",
+      "Whenever the newest model trains successfully",
+      "Whenever training accuracy rises"
+    ],
+    "correct": 0,
+    "explanation": "Drift alone does not demonstrate improved performance from retraining."
+  },
+  "writing_prompt": "Explain scheduled versus triggered retraining, champion/challenger evaluation, delayed labels, promotion gates and rollback.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not promote solely on training performance or one unadjusted metric.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Lifecycle strategy",
+    "paragraphs": [
+      "Keep model, feature, data and configuration versions linked. Account for delayed outcomes, feedback loops and changes to the intervention itself. Compare on the same representative evaluation data, document approval and monitor the released version; retain a compatible recovery option."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
