@@ -1,0 +1,50 @@
+{
+  "concept": "A reproducible machine learning pipeline makes data preparation, feature construction, training and evaluation repeatable using versioned code, dependencies, configuration and data provenance. A scikit-learn Pipeline bundles fitted transformations with an estimator so the same transformations are applied during training and inference.",
+  "example": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nfrom sklearn.metrics import mean_absolute_error\nX,y=load_diabetes(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\nm=make_pipeline(StandardScaler(),Ridge(alpha=1)).fit(Xtr,ytr)\nprint(mean_absolute_error(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Record the dataset identity, split seed, package versions and configuration.",
+    "Fit the scaler on training data only as part of the pipeline.",
+    "Ridge consumes the transformed training features.",
+    "Test data uses the same fitted transformations; MAE measures held-out prediction error.",
+    "A seed alone does not guarantee identical results across hardware, versions or nondeterministic operations."
+  ],
+  "practice": "A model trained last month cannot be reproduced because its source table changed. Design a reproducibility manifest.",
+  "answer": "Record code commit, immutable dataset snapshot or reconstructible source versions, query and cutoff, split IDs, feature definitions, dependencies, seed, parameters, metrics and artifact identity. Preserve approved data access and retention. Rebuild and compare predictions within documented tolerances.",
+  "takeaways": [
+    "Training-only fitting protects evaluation and packages transformation state.",
+    "Do not load untrusted serialized model objects; formats such as pickle can execute code."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://scikit-learn.org/stable/modules/compose.html"
+    }
+  ],
+  "check": {
+    "question": "Why fit preprocessing inside the training pipeline?",
+    "options": [
+      "Prevent evaluation leakage and preserve consistent inference transformations",
+      "Guarantee the lowest possible error",
+      "Remove the need to record dependencies",
+      "Make the model causal"
+    ],
+    "correct": 0,
+    "explanation": "Training-only fitting protects evaluation and packages transformation state."
+  },
+  "writing_prompt": "Explain reproducibility, provenance, preprocessing pipelines, configuration, versioning and deterministic limitations.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not load untrusted serialized model objects; formats such as pickle can execute code.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Reproducibility standard",
+    "paragraphs": [
+      "Keep a small known-answer fixture and an automated training entry point. Record source licenses and permissions. Save model artifacts with immutable identifiers, compatible environments and checksums where appropriate; verify reproducibility rather than merely listing a seed."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
