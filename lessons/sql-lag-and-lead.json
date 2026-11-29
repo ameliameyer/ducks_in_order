@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "Which function retrieves a value from an earlier row in the window order?",
+    "question": "What does LAG normally retrieve?",
     "options": [
-      "LAG()",
-      "LEAD()",
-      "RANK()",
-      "SUM()"
+      "A value from an earlier ordered row",
+      "The previous calendar month in every dataset",
+      "A value from the next row"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "LAG uses row offsets, not calendar intervals."
   },
   "objectives": [
     "Explain the purpose of lag and lead in sql workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use lag and lead, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use lag and lead, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nDebugging challenge: A March report labels January revenue as February revenue. Explain the missing-period problem and sketch a calendar-spine solution.",
+  "questions": [
+    {
+      "question": "What does LAG normally retrieve?",
+      "options": [
+        "A value from an earlier ordered row",
+        "The previous calendar month in every dataset",
+        "A value from the next row"
+      ],
+      "correct": 0,
+      "explanation": "LAG uses row offsets, not calendar intervals."
+    },
+    {
+      "question": "Observed revenues are January 100 and March 150. What is March's LAG(Revenue)?",
+      "options": [
+        "0",
+        "150",
+        "100"
+      ],
+      "correct": 2,
+      "explanation": "January is the previous observed row because February is absent."
+    },
+    {
+      "question": "What is the default LAG result for a first row with no predecessor?",
+      "options": [
+        "Current row's value",
+        "NULL",
+        "Zero"
+      ],
+      "correct": 1,
+      "explanation": "The default when no offset row exists is NULL."
+    },
+    {
+      "question": "How do you retrieve revenue two observed rows ahead?",
+      "options": [
+        "LEAD(Revenue,2) OVER (...)",
+        "LAG(Revenue,2) OVER (...)",
+        "SUM(Revenue,2)"
+      ],
+      "correct": 0,
+      "explanation": "LEAD uses a forward row offset."
+    },
+    {
+      "question": "How do you compare to the actual prior calendar month even when no orders occur?",
+      "options": [
+        "Sort rows by revenue",
+        "Use ROW_NUMBER without dates",
+        "Build a complete customer-month spine before LAG"
+      ],
+      "correct": 2,
+      "explanation": "A complete calendar grain makes adjacent months adjacent rows; distinguish zero activity from unavailable data."
+    }
+  ]
 }
