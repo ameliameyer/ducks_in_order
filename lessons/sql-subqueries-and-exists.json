@@ -7,8 +7,8 @@
     "NOT EXISTS keeps customers with no match.",
     "A NULL order customer ID cannot equal a non-NULL customer ID."
   ],
-  "practice": "Customers 1,2,3; orders (1,Paid),(1,Paid),(2,Pending),(NULL,Paid). Predict the example result.",
-  "answer": "2 and 3. NOT IN against a set containing NULL may instead evaluate to UNKNOWN for nonmatching IDs.",
+  "practice": "Customers 1,2,3; orders (1,Paid),(1,Paid),(2,Pending),(NULL,Paid). Predict the example result.\n\nDebugging challenge: A report uses NOT IN (SELECT CustomerID FROM Orders WHERE Status='Paid') and unexpectedly returns no customers. Diagnose and rewrite.",
+  "answer": "2 and 3. NOT IN against a set containing NULL may instead evaluate to UNKNOWN for nonmatching IDs.\n\nDebugging solution: Check whether the subquery contains NULL. Use WHERE NOT EXISTS (SELECT 1 FROM Orders O WHERE O.CustomerID=C.CustomerID AND O.Status='Paid'), and explicitly decide how outer NULL IDs should be handled.",
   "takeaways": [
     "EXISTS tests whether a subquery returns any row. A correlated subquery references the outer row. EXISTS filters without multiplying outer rows; NOT EXISTS is often preferable to NOT IN when NULLs are possible."
   ],
@@ -19,15 +19,14 @@
     }
   ],
   "check": {
-    "question": "Which predicate tests for the absence of a matching row?",
+    "question": "What does EXISTS test?",
     "options": [
-      "NOT EXISTS",
-      "CROSS JOIN",
-      "UNION ALL",
-      "COUNT(*)"
+      "Whether its subquery returns at least one row",
+      "Whether the first selected value is nonnull",
+      "Whether all rows match"
     ],
     "correct": 0,
-    "explanation": "NOT EXISTS. EXISTS tests whether a subquery returns any row. A correlated subquery references the outer row. EXISTS filters without multiplying outer rows; NOT EXISTS is often preferable to NOT IN when NULLs are possible."
+    "explanation": "EXISTS tests row existence regardless of selected value."
   },
   "writing_prompt": "Explain correlated subqueries, EXISTS versus JOIN and the NOT IN NULL trap.",
   "objectives": [
@@ -38,5 +37,57 @@
     "Assuming the example applies without checking its input assumptions.",
     "Failing to validate the output against a small known case."
   ],
-  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output.\n\nA report uses NOT IN (SELECT CustomerID FROM Orders WHERE Status='Paid') and unexpectedly returns no customers. Diagnose and rewrite.",
+  "questions": [
+    {
+      "question": "What does EXISTS test?",
+      "options": [
+        "Whether its subquery returns at least one row",
+        "Whether the first selected value is nonnull",
+        "Whether all rows match"
+      ],
+      "correct": 0,
+      "explanation": "EXISTS tests row existence regardless of selected value."
+    },
+    {
+      "question": "Customers 1,2,3; paid orders for 1 and NULL. What does a correlated NOT EXISTS on CustomerID return?",
+      "options": [
+        "No rows",
+        "1 only",
+        "2 and 3"
+      ],
+      "correct": 2,
+      "explanation": "Neither 2 nor 3 has a matching paid order; NULL does not equal either ID."
+    },
+    {
+      "question": "Why can NOT IN fail when its subquery returns NULL?",
+      "options": [
+        "NOT IN duplicates outer rows",
+        "Nonmatching comparisons can become UNKNOWN",
+        "NULL always equals every ID"
+      ],
+      "correct": 1,
+      "explanation": "SQL three-valued logic can make the predicate UNKNOWN, which WHERE excludes."
+    },
+    {
+      "question": "What happens if ten orders match an EXISTS predicate for one customer?",
+      "options": [
+        "That outer customer row passes once",
+        "Ten customer rows are produced",
+        "The predicate fails"
+      ],
+      "correct": 0,
+      "explanation": "EXISTS does not multiply outer rows; duplicates already present in the outer relation remain."
+    },
+    {
+      "question": "What does a correlated subquery reference?",
+      "options": [
+        "Only its own table",
+        "A permanent temporary table",
+        "A column from the outer query"
+      ],
+      "correct": 2,
+      "explanation": "Correlation connects inner evaluation to the outer row."
+    }
+  ]
 }
