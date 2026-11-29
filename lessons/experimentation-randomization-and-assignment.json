@@ -1,0 +1,46 @@
+{
+  "concept": "Random assignment balances potential outcomes in expectation. Choose the unit (user, account or cluster) to match exposure and avoid interference. Analyze by assignment (intention to treat), not by whether treatment was received.",
+  "example": "import numpy as np\nrng=np.random.default_rng(42)\nids=rng.permutation(1000)\nassignment=dict(zip(ids,['A']*500+['B']*500))",
+  "breakdown": [
+    "Shuffle unique user IDs.",
+    "Assign exactly 500 to each group in this fixed cohort.",
+    "Persist assignment for repeat visits.",
+    "Measure all eligible assigned users over the same follow-up window."
+  ],
+  "practice": "A pricing intervention affects an entire company account. Choose the unit and analysis.",
+  "answer": "Randomize accounts; use account-level or cluster-aware inference. Specify whether the target effect weights accounts or users. Check spillover across accounts.",
+  "takeaways": [
+    "Stable assignment preserves the intended contrast.",
+    "Do not exclude noncompliers after assignment."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Why persist assignment?",
+    "options": [
+      "Prevent conflicting exposures",
+      "Guarantee equal outcomes",
+      "Eliminate sampling error",
+      "Increase lift"
+    ],
+    "correct": 0,
+    "explanation": "Stable assignment preserves the intended contrast."
+  },
+  "writing_prompt": "Explain random assignment versus sampling, interference, unit of analysis and intention to treat.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not exclude noncompliers after assignment."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
