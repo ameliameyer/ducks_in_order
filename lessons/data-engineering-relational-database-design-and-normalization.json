@@ -1,0 +1,50 @@
+{
+  "concept": "Normalization reduces redundancy and update anomalies by organizing relations around functional dependencies. First normal form requires atomic values relative to the model; second normal form removes partial dependencies on composite candidate keys; third normal form removes inappropriate transitive dependencies of nonkey attributes on keys.",
+  "example": "-- SQLite-compatible synthetic example\nCREATE TABLE Customers (CustomerID INTEGER PRIMARY KEY, CustomerName VARCHAR(100) NOT NULL);\nCREATE TABLE Orders (OrderID INTEGER PRIMARY KEY, CustomerID INTEGER NOT NULL REFERENCES Customers(CustomerID));\nCREATE TABLE Products (ProductID INTEGER PRIMARY KEY, ProductName VARCHAR(100) NOT NULL);\nCREATE TABLE OrderLines (OrderID INTEGER REFERENCES Orders(OrderID), LineNo INTEGER, ProductID INTEGER NOT NULL REFERENCES Products(ProductID), Quantity INTEGER NOT NULL CHECK(Quantity>0), PRIMARY KEY(OrderID,LineNo));",
+  "breakdown": [
+    "Separate customer and product attributes from orders.",
+    "An order line has composite key (OrderID,LineNo).",
+    "Foreign keys preserve references when enforcement is enabled; SQLite requires PRAGMA foreign_keys=ON per connection.",
+    "Quantity depends on the entire order-line key, not merely OrderID.",
+    "Historical sales price belongs at line grain rather than relying on current product price."
+  ],
+  "practice": "A flat table has OrderID, LineNo, CustomerID, CustomerName, ProductID, ProductName, Quantity and SoldPrice. Identify dependencies and propose a normalized schema.",
+  "answer": "OrderID determines CustomerID; CustomerID determines CustomerName; ProductID determines ProductName; (OrderID,LineNo) determines ProductID,Quantity,SoldPrice. Separate Customers, Products, Orders and OrderLines. Preserve SoldPrice on the line. Confirm actual business dependencies and keys.",
+  "takeaways": [
+    "Storing a customer attribute once reduces conflicting updates.",
+    "Do not normalize blindly without considering actual dependencies and historical attributes."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+    }
+  ],
+  "check": {
+    "question": "Which anomaly can normalization reduce?",
+    "options": [
+      "Inconsistent customer names across duplicate order records",
+      "All query latency",
+      "Every missing value",
+      "All data-entry errors"
+    ],
+    "correct": 0,
+    "explanation": "Storing a customer attribute once reduces conflicting updates."
+  },
+  "writing_prompt": "Explain candidate keys, functional dependencies, 1NF, 2NF, 3NF and normalization versus dimensional modeling.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not normalize blindly without considering actual dependencies and historical attributes.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Tradeoffs",
+    "paragraphs": [
+      "Operational models prioritize consistent updates; analytical models may deliberately denormalize for consumption. Constraints and indexes are physical implementation choices. Normal forms are not a substitute for business validation."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
