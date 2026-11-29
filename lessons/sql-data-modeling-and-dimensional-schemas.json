@@ -1,0 +1,53 @@
+{
+  "concept": "Data modeling defines entities, relationships, keys and constraints. Normalized operational schemas reduce redundant facts and update anomalies. Dimensional models organize facts (measurable events) and dimensions (descriptive context) for analytics. The grain of a fact table states precisely what one row represents; it determines valid measures and joins.",
+  "example": "-- FactSales: one row per order line\n-- DimDate: one row per date\n-- DimCustomer: one row per customer version\nSELECT D.CalendarYear,C.Region,SUM(F.NetAmount) AS Revenue\nFROM FactSales F JOIN DimDate D ON F.OrderDateKey=D.DateKey\nJOIN DimCustomer C ON F.CustomerKey=C.CustomerKey\nGROUP BY D.CalendarYear,C.Region;",
+  "breakdown": [
+    "Declare the grain before selecting measures or keys.",
+    "Order-line revenue is additive across lines and time if currency and definitions are consistent.",
+    "Dimension surrogate keys identify unique dimension rows, including historical versions where applicable.",
+    "Many-to-one fact-to-dimension joins preserve fact grain if dimension keys are unique.",
+    "Type 1 overwrites an attribute; Type 2 preserves history through versioned dimension rows linked at event time."
+  ],
+  "practice": "Design a model for a dental lab where cases contain several product lines and invoices may cover multiple cases. Explain how you would model revenue without double-counting and identify three data-quality tests.",
+  "answer": "Use FactCaseProduct at case-product-line grain and FactInvoice at invoice grain, or FactInvoiceLine if valid allocations exist. Conform lab, customer and date dimensions. If invoices span cases, use documented allocation or a bridge; avoid allocating full invoice totals to each case. Aggregate facts separately to comparable dimensions. Test unique dimension keys, valid foreign keys and source-to-model revenue reconciliation.",
+  "takeaways": [
+    "Grain determines valid keys, measures and aggregation.",
+    "Joining two fact tables directly can multiply rows."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+    }
+  ],
+  "check": {
+    "question": "What must be defined first for a fact table?",
+    "options": [
+      "The dashboard layout",
+      "The index name",
+      "The grain of one row",
+      "The number of dimensions"
+    ],
+    "correct": 2,
+    "explanation": "Grain determines valid keys, measures and aggregation."
+  },
+  "writing_prompt": "Explain conceptual, logical and physical models, normalized versus dimensional schemas, grain, surrogate keys and slowly changing dimensions.",
+  "objectives": [
+    "Explain Data modeling and dimensional schemas and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Joining two fact tables directly can multiply rows.",
+    "A ratio is generally not additive; recompute from numerator and denominator.",
+    "Do not overwrite historical dimensions if reporting requires as-of attributes."
+  ],
+  "deep_dive": {
+    "heading": "Modeling for reliable metrics",
+    "paragraphs": [
+      "A conceptual model describes entities and relationships; a logical model adds attributes, keys and cardinality; a physical model specifies actual types, constraints and platform design.",
+      "Transaction facts represent individual events, periodic snapshots represent recurring states, and accumulating snapshots represent lifecycle milestones.",
+      "Draw a star schema before writing joins. Compare source and modeled counts and amounts at declared grain; distinguish genuine many-to-many relationships from accidental duplicates."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
