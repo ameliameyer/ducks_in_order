@@ -1,0 +1,58 @@
+{
+  "concept": "Tableau connects data to visual marks. Dimensions define grouping; measures are aggregated at the visualization's level of detail. Calculated fields derive values, parameters hold user-selected values, and filters restrict data or displayed marks depending on order of operations.",
+  "example": "// Tableau calculated fields using Sample Superstore\n// Profit Margin (aggregate ratio)\nIF SUM([Sales]) <> 0 THEN SUM([Profit]) / SUM([Sales]) END\n\n// Customer Lifetime Sales (customer-level LOD)\n{ FIXED [Customer ID] : SUM([Sales]) }\n\n// Create numeric parameter [Sales Target], then calculated field:\nIF SUM([Sales]) >= [Sales Target] THEN 'Met' ELSE 'Below' END",
+  "breakdown": [
+    "Connect Sample Superstore, inspect field types and order-line grain.",
+    "Drag Category to Rows and Sales to Columns; Tableau aggregates sales by category.",
+    "Create Profit Margin and format as a percentage; use ratio of sums rather than averaging row-level ratios.",
+    "The FIXED expression computes customer-level sales; context filters can affect it, while ordinary dimension filters generally do not.",
+    "Create and show the Sales Target parameter, place the target-status calculation on Color, and test different target values."
+  ],
+  "practice": "Create a dashboard with sales, profit margin and monthly trends. Include a region filter and adjustable sales target. Validate totals against a separate summary and explain how the filter affects the FIXED calculation.",
+  "answer": "Use SUM(Sales), SUM(Profit)/SUM(Sales) with a zero guard, continuous month of Order Date and Region filter. Show the Sales Target parameter and use the target-status calculation on Color. Compare totals to source aggregates at the same filter scope. If the customer LOD should reflect the selected region, evaluate a context filter or change the LOD design.",
+  "takeaways": [
+    "Understand data grain and aggregation before designing charts.",
+    "Parameters do not filter data unless used by a calculation or action.",
+    "Validate dashboard metrics with independent totals."
+  ],
+  "writing_prompt": "Explain dimensions, measures, calculated fields, parameters, filters and LOD expressions. Describe why a ratio of sums may differ from an average of ratios.",
+  "resources": [
+    {
+      "title": "Tableau free training videos",
+      "url": "https://www.tableau.com/learn/training"
+    },
+    {
+      "title": "Tableau Desktop documentation",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+    },
+    {
+      "title": "Tableau Public sample data",
+      "url": "https://public.tableau.com/app/learn/sample-data"
+    },
+    {
+      "title": "Makeover Monday practice",
+      "url": "https://makeovermonday.co.uk/"
+    }
+  ],
+  "check": {
+    "question": "What does a Tableau parameter do on its own?",
+    "options": [
+      "Stores a selected value for use in calculations or actions",
+      "Automatically filters every worksheet",
+      "Changes the grain of the source table",
+      "Creates a new database column"
+    ],
+    "correct": 0,
+    "explanation": "A parameter must be referenced by a calculation, action or other supported feature to affect the view."
+  },
+  "common_mistakes": [
+    "Averaging row-level profit margins without considering weights.",
+    "Publishing confidential data to Tableau Public.",
+    "Ignoring filter order and data grain."
+  ],
+  "objectives": [
+    "Explain the core concepts in your own words.",
+    "Complete the hands-on exercise and independently validate the result."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and document your assumptions and validation."
+}
