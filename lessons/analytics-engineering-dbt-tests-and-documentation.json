@@ -1,0 +1,55 @@
+{
+  "concept": "dbt generic data tests express reusable assertions in YAML; singular tests are SQL queries returning failing rows. Model and column descriptions document the meaning of relations. Use dbt unit tests where supported to validate transformation logic on fixtures. This lesson implements the earlier general testing principles in dbt.",
+  "example": "# models/marts/schema.yml\nversion: 2\nmodels:\n  - name: fct_orders\n    description: One row per order; net_amount excludes tax.\n    columns:\n      - name: order_id\n        description: Stable order identifier.\n        data_tests:\n          - unique\n          - not_null\n      - name: net_amount\n        description: Net order amount in reporting currency.\n        data_tests:\n          - not_null\n\n# Separate SQL file tests/order_amount_rule.sql:\n# SELECT * FROM {{ ref('fct_orders') }} WHERE net_amount < 0",
+  "breakdown": [
+    "YAML declares the model and column descriptions.",
+    "unique and not_null are separate generic tests.",
+    "The singular SQL example flags negative amounts only if the business rule forbids negatives; refunds may make this rule inappropriate.",
+    "Run dbt test --select fct_orders and dbt docs generate in the configured project.",
+    "Check supported syntax for your installed dbt version; older projects may use tests instead of data_tests."
+  ],
+  "practice": "Add a customer foreign-key test and document how null or unknown customers should be handled.",
+  "answer": "Add a relationships generic test on customer_id referencing ref('dim_customer') field customer_id, using arguments syntax appropriate to your dbt version. Add not_null only if required. Document unknown customer handling and test the dimension key separately.",
+  "takeaways": [
+    "The unique test checks repeated nonnull values; use not_null separately.",
+    "Do not impose arbitrary nonnegative-value rules on datasets that contain legitimate refunds."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/build/data-tests"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Which dbt test catches duplicated order identifiers?",
+    "options": [
+      "not_null",
+      "unique",
+      "accepted_values alone",
+      "A description"
+    ],
+    "correct": 1,
+    "explanation": "The unique test checks repeated nonnull values; use not_null separately."
+  },
+  "writing_prompt": "Explain generic versus singular data tests, unit tests, documentation, relationship tests and source freshness.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Do not impose arbitrary nonnegative-value rules on datasets that contain legitimate refunds.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Practical documentation",
+    "paragraphs": [
+      "Specify grain, source, owner, currency, time zone, exclusions and refresh cadence in model descriptions. Document metric definitions alongside fields.",
+      "A relationships test cannot ensure the referenced key itself is unique; test the dimension too. Source freshness uses configured load timestamps and separate freshness checks."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
