@@ -7,8 +7,8 @@
     "Population-style empirical variance is 1.",
     "Poisson predicts P(0)=exp(−1)≈.368; observed fraction is 3/8=.375, but eight observations are too few to establish fit."
   ],
-  "practice": "A count dataset has mean 4 and variance 25. Explain why ordinary Poisson may be inadequate and propose a model and diagnostic.",
-  "answer": "Poisson assumes conditional mean equals variance. Check exposure differences, clustering and omitted predictors; negative binomial may accommodate overdispersion. Compare residuals and predictive validation rather than relying only on sample moments.",
+  "practice": "A count dataset has mean 4 and variance 25. Explain why ordinary Poisson may be inadequate and propose a model and diagnostic.\n\nDebugging challenge: A count model predicts negative counts using an unrestricted normal distribution. Explain alternatives.",
+  "answer": "Poisson assumes conditional mean equals variance. Check exposure differences, clustering and omitted predictors; negative binomial may accommodate overdispersion. Compare residuals and predictive validation rather than relying only on sample moments.\n\nDebugging solution: Consider a count distribution such as Poisson or negative binomial, account for exposure and conditional dispersion, and validate predictions and uncertainty.",
   "takeaways": [
     "A normal model can assign probability to impossible counts; approximation may still be appropriate in specific regimes.",
     "Fitting a normal model to every dataset."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "Which feature directly contradicts a normal model for strictly nonnegative low counts?",
+    "question": "A conditional Poisson model assumes which relationship?",
     "options": [
-      "Its continuous support includes negative values",
-      "It has a mean",
-      "It has parameters",
-      "It permits estimation"
+      "Conditional mean equals variance",
+      "Variance is always zero",
+      "Mean equals standard deviation"
     ],
     "correct": 0,
-    "explanation": "A normal model can assign probability to impossible counts; approximation may still be appropriate in specific regimes."
+    "explanation": "For Poisson(λ), both mean and variance equal λ."
   },
   "writing_prompt": "Explain how to select a distribution based on support, mechanism and fit diagnostics.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Fitting a normal model to every dataset.",
     "Confusing a fitted distribution with certainty about the data-generating process."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "A conditional Poisson model assumes which relationship?",
+      "options": [
+        "Conditional mean equals variance",
+        "Variance is always zero",
+        "Mean equals standard deviation"
+      ],
+      "correct": 0,
+      "explanation": "For Poisson(λ), both mean and variance equal λ."
+    },
+    {
+      "question": "Count data have conditional variance substantially above the mean. What model is a candidate?",
+      "options": [
+        "Uniform continuous",
+        "Bernoulli for unrestricted counts",
+        "Negative binomial"
+      ],
+      "correct": 2,
+      "explanation": "Negative binomial can accommodate overdispersion."
+    },
+    {
+      "question": "What is the support of a binomial count with n=5?",
+      "options": [
+        "All positive integers",
+        "Integers 0 through 5",
+        "All real values"
+      ],
+      "correct": 1,
+      "explanation": "The count cannot exceed the number of trials."
+    },
+    {
+      "question": "For Poisson rate 2, what is P(X=0)?",
+      "options": [
+        "exp(-2)",
+        "2",
+        "1-exp(-2)"
+      ],
+      "correct": 0,
+      "explanation": "The mass at zero is exp(-λ)."
+    },
+    {
+      "question": "What should guide distribution selection?",
+      "options": [
+        "Only matching the sample mean",
+        "Always choose normal",
+        "Support, mechanism, diagnostics and validation"
+      ],
+      "correct": 2,
+      "explanation": "A distribution must fit the measurement process as well as observed data."
+    }
+  ]
 }
