@@ -220,7 +220,7 @@
     "track": "Snowflake",
     "title": "Loading and transforming data",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-loading-and-transforming-data.json"
   },
   {
@@ -228,7 +228,7 @@
     "track": "Snowflake",
     "title": "Semi-structured data",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-semi-structured-data.json"
   },
   {
@@ -236,7 +236,7 @@
     "track": "Snowflake",
     "title": "Query profiling and cost",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-query-profiling-and-cost.json"
   },
   {
@@ -244,7 +244,7 @@
     "track": "Snowflake",
     "title": "Security and roles",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-security-and-roles.json"
   },
   {
@@ -1188,7 +1188,7 @@
     "track": "Snowflake",
     "title": "Snowflake security and roles",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-snowflake-security-and-roles.json"
   },
   {
@@ -1196,7 +1196,7 @@
     "track": "Snowflake",
     "title": "Micro-partitions and pruning",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-micro-partitions-and-pruning.json"
   },
   {
@@ -1204,7 +1204,7 @@
     "track": "Snowflake",
     "title": "Streams and tasks",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-streams-and-tasks.json"
   },
   {
@@ -1212,7 +1212,7 @@
     "track": "Snowflake",
     "title": "Cost and warehouse optimization",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-cost-and-warehouse-optimization.json"
   },
   {
@@ -1540,7 +1540,7 @@
     "track": "Snowflake",
     "title": "Snowflake SQL and sample data practice",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-snowflake-sql-and-sample-data-practice.json"
   },
   {
@@ -1548,7 +1548,7 @@
     "track": "Snowflake",
     "title": "Snowflake stages and COPY INTO",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-snowflake-stages-and-copy-into.json"
   },
   {
@@ -1556,7 +1556,7 @@
     "track": "Snowflake",
     "title": "Snowflake dimensional warehouse project",
     "order": 12,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-snowflake-dimensional-warehouse-project.json"
   }
 ]
