@@ -1,0 +1,51 @@
+{
+  "concept": "Matrix multiplication composes linear transformations. For A of shape m×n and B of shape n×p, AB has shape m×p, with each entry a row-column dot product. Multiplication is generally not commutative. Transpose exchanges rows and columns.",
+  "example": "import numpy as np\nA=np.array([[1,2],[0,1]])\nB=np.array([[2,0],[0,3]])\nx=np.array([1,1])\nprint(A@B,B@A,A@(B@x))",
+  "breakdown": [
+    "A@B is [[2,6],[0,3]].",
+    "B@A is [[2,4],[0,3]], illustrating noncommutativity.",
+    "B first scales x to [2,3]; A maps that to [8,3].",
+    "Associativity gives A@(B@x)=(A@B)@x."
+  ],
+  "practice": "Given A=[[1,2],[3,4]] and x=[2,1], compute Ax and A transpose. What shape is X transpose times X for a 100×5 design matrix?",
+  "answer": "Ax=[4,10]; A transpose=[[1,3],[2,4]]. XᵀX has shape 5×5 and contains column dot products.",
+  "takeaways": [
+    "The inner dimensions must agree; result shape is (3,4).",
+    "Using * instead of @ for matrix multiplication in NumPy."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.matmul.html"
+    }
+  ],
+  "check": {
+    "question": "Which shapes can multiply in the order shown?",
+    "options": [
+      "(3,2) and (2,4)",
+      "(3,2) and (3,4)",
+      "(2,4) and (3,2)",
+      "(5,1) and (5,1)"
+    ],
+    "correct": 0,
+    "explanation": "The inner dimensions must agree; result shape is (3,4)."
+  },
+  "writing_prompt": "Explain matrix multiplication, transpose, transformation order and XᵀX in regression.",
+  "objectives": [
+    "Explain Matrix multiplication and transformations mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Using * instead of @ for matrix multiplication in NumPy.",
+    "Assuming AB=BA."
+  ],
+  "deep_dive": {
+    "heading": "Linear models and transformations",
+    "paragraphs": [
+      "A linear transformation preserves addition and scalar multiplication. Translation requires an affine transformation or homogeneous coordinates.",
+      "For least squares, the normal equations are XᵀXβ=Xᵀy, but numerically stable QR or SVD solvers are often preferred over explicitly inverting XᵀX.",
+      "Shape checks catch many coding errors in linear models and neural networks."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
