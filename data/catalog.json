@@ -500,7 +500,7 @@
     "track": "Probability",
     "title": "Variance and covariance",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/probability-variance-and-covariance.json"
   },
   {
@@ -508,7 +508,7 @@
     "track": "Probability",
     "title": "Discrete probability distributions",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/probability-discrete-probability-distributions.json"
   },
   {
@@ -516,7 +516,7 @@
     "track": "Probability",
     "title": "Continuous probability distributions",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/probability-continuous-probability-distributions.json"
   },
   {
@@ -524,7 +524,7 @@
     "track": "Probability",
     "title": "Law of large numbers and central limit theorem",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/probability-law-of-large-numbers-and-central-limit-theorem.json"
   },
   {
@@ -532,7 +532,7 @@
     "track": "Probability",
     "title": "Monte Carlo simulation",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/probability-monte-carlo-simulation.json"
   },
   {
@@ -988,7 +988,7 @@
     "track": "Statistics",
     "title": "Probability distributions",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-probability-distributions.json"
   },
   {
@@ -996,7 +996,7 @@
     "track": "Statistics",
     "title": "ANOVA and multiple comparisons",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-anova-and-multiple-comparisons.json"
   },
   {
@@ -1004,7 +1004,7 @@
     "track": "Statistics",
     "title": "Logistic regression",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-logistic-regression.json"
   },
   {
@@ -1012,7 +1012,7 @@
     "track": "Statistics",
     "title": "Model assumptions and diagnostics",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-model-assumptions-and-diagnostics.json"
   },
   {
@@ -1020,7 +1020,7 @@
     "track": "Statistics",
     "title": "Bootstrap and permutation tests",
     "order": 12,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-bootstrap-and-permutation-tests.json"
   },
   {
