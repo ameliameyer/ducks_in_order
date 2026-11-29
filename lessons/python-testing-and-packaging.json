@@ -7,8 +7,8 @@
     "pytest discovers functions named test_* in test files.",
     "Tests should cover edge cases, not just the happy path."
   ],
-  "practice": "Add a test for a negative revenue change and for equal current and previous values.",
-  "answer": "def test_revenue_change_edge_cases():\n    assert revenue_change(100, 300) == -200\n    assert revenue_change(300, 300) == 0",
+  "practice": "Add a test for a negative revenue change and for equal current and previous values.\n\nDebugging challenge: A test is defined but never run when the script is executed. Explain how to verify it.",
+  "answer": "def test_revenue_change_edge_cases():\n    assert revenue_change(100, 300) == -200\n    assert revenue_change(300, 300) == 0\n\nDebugging solution: Place test functions in a discoverable test_*.py file, run python -m pytest, inspect collected tests and failures, and add empty/missing/negative cases. Defining a test alone does not execute it.",
   "takeaways": [
     "Test boundary conditions and missing values.",
     "Keep transformations separate from IO when practical."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "What is the purpose of an automated unit test?",
+    "question": "What is a regression test?",
     "options": [
-      "Check that a small unit of code behaves as expected.",
-      "Guarantee an application has no defects.",
-      "Publish a package automatically.",
-      "Make code execute faster by default."
+      "A test protecting previously expected behavior",
+      "A test only for linear regression",
+      "A deployment command"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Regression tests help prevent fixed bugs from recurring."
   },
   "objectives": [
     "Explain the purpose of testing and packaging in python workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use testing and packaging, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use testing and packaging, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nA test is defined but never run when the script is executed. Explain how to verify it.",
+  "questions": [
+    {
+      "question": "What is a regression test?",
+      "options": [
+        "A test protecting previously expected behavior",
+        "A test only for linear regression",
+        "A deployment command"
+      ],
+      "correct": 0,
+      "explanation": "Regression tests help prevent fixed bugs from recurring."
+    },
+    {
+      "question": "What should revenue_change(100,300) return?",
+      "options": [
+        "200",
+        "0",
+        "-200"
+      ],
+      "correct": 2,
+      "explanation": "The function calculates current minus previous."
+    },
+    {
+      "question": "Why test previous=None?",
+      "options": [
+        "It guarantees speed",
+        "It verifies the specified missing-input behavior",
+        "It proves every input is valid"
+      ],
+      "correct": 1,
+      "explanation": "Boundary cases should have explicit contracts."
+    },
+    {
+      "question": "How do you run pytest with the current Python interpreter?",
+      "options": [
+        "python -m pytest",
+        "python -m pandas",
+        "git commit"
+      ],
+      "correct": 0,
+      "explanation": "Invoking the module uses the selected interpreter."
+    },
+    {
+      "question": "What supports reproducible package setup?",
+      "options": [
+        "A screenshot of installed packages",
+        "An undocumented global environment",
+        "A dependency manifest and documented Python version"
+      ],
+      "correct": 2,
+      "explanation": "Record dependencies and supported environment."
+    }
+  ]
 }
