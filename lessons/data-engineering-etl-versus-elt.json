@@ -1,0 +1,50 @@
+{
+  "concept": "ETL transforms before loading into the analytical target; ELT loads first and transforms in the target. Both require extraction, validation, lineage and error handling. ELT can leverage warehouse compute; ETL may be necessary to redact or minimize sensitive data before loading.",
+  "example": "import csv, io\nraw='id,amount\\n1,25.50\\n2,bad\\n'\nfrom decimal import Decimal, InvalidOperation\nvalid=[]; rejected=[]\nfor row in csv.DictReader(io.StringIO(raw)):\n    try:\n        amount=Decimal(row['amount'])\n        if not amount.is_finite(): raise ValueError('nonfinite')\n        valid.append((int(row['id']),amount))\n    except (ValueError,InvalidOperation): rejected.append(row)\nprint(valid,rejected)",
+  "breakdown": [
+    "Extract CSV rows from a synthetic input.",
+    "Convert numeric fields and check finite values.",
+    "Keep valid rows and rejected rows separate; protect any sensitive rejects.",
+    "The example is ETL if validation/transformation occurs before target loading.",
+    "ELT could land permitted raw strings then run equivalent validation in SQL."
+  ],
+  "practice": "Design a pipeline for an API containing personal identifiers that are unnecessary for analytics. Decide where redaction happens.",
+  "answer": "Remove unnecessary identifiers before persisting to the analytical target if policy requires minimization; preserve allowed provenance and stable pseudonymous keys only when justified. Load approved fields, transform business metrics, and validate counts and rejects. Avoid keeping sensitive payloads in logs.",
+  "takeaways": [
+    "ETL transforms before target load; ELT after load.",
+    "Do not silently drop rejected records or assume raw retention is always permitted."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://cloud.google.com/learn/what-is-etl"
+    }
+  ],
+  "check": {
+    "question": "What is the main distinction between ETL and ELT?",
+    "options": [
+      "When transformation occurs relative to loading",
+      "Whether data is ever validated",
+      "Whether SQL is allowed",
+      "Whether the pipeline can fail"
+    ],
+    "correct": 0,
+    "explanation": "ETL transforms before target load; ELT after load."
+  },
+  "writing_prompt": "Explain ETL and ELT, staging, schema evolution, redaction, quarantine and replay.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not silently drop rejected records or assume raw retention is always permitted.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Choosing an approach",
+    "paragraphs": [
+      "Hybrid pipelines are common. Choose based on sensitive-data boundaries, processing capabilities, latency, replay needs and cost. Define reconciliation rules and keep rejected records in an appropriately secured location."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
