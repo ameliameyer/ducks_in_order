@@ -1,0 +1,55 @@
+{
+  "concept": "Version control records changes to transformation code and documentation. Continuous integration (CI) checks changes before merging: compile, lint, run focused builds and tests in an isolated environment. Continuous delivery is a separate deployment process that publishes approved changes.",
+  "example": "git switch -c feature/order-mart\n# Edit models and tests.\ngit status\ngit diff\ngit add models/\ngit commit -m \"Add validated order mart\"\n# In an isolated, configured CI target:\ndbt deps\ndbt compile --target ci\ndbt build --target ci --select +fct_orders",
+  "breakdown": [
+    "A branch isolates proposed changes.",
+    "Review the diff and commit cohesive code and tests.",
+    "Install declared dbt packages and compile SQL.",
+    "Build affected models and run tests in a restricted CI schema, not production.",
+    "Review results in a pull request; merge only under an agreed policy."
+  ],
+  "practice": "A pull request changes a staging customer ID from integer to string. Identify CI checks and a safe release strategy.",
+  "answer": "Compile dependent models; test schema compatibility, joins, uniqueness and downstream metric reconciliation on representative fixtures. Review contract and consumer impact. Use a versioned migration or compatibility column if breaking, with rollback and communication.",
+  "takeaways": [
+    "Isolated targets protect production while enabling realistic checks.",
+    "Never commit profiles containing credentials or configure untrusted PRs with privileged secrets."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/deploy/continuous-integration"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Why isolate CI database targets?",
+    "options": [
+      "Prevent test builds from modifying production relations",
+      "Remove the need for tests",
+      "Guarantee every PR succeeds",
+      "Avoid documenting code"
+    ],
+    "correct": 0,
+    "explanation": "Isolated targets protect production while enabling realistic checks."
+  },
+  "writing_prompt": "Explain branches, commits, pull requests, CI versus deployment, secrets and rollback.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Never commit profiles containing credentials or configure untrusted PRs with privileged secrets.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "CI design",
+    "paragraphs": [
+      "State-aware selection can reduce CI work when a trusted production manifest is available; deferred upstream relations need compatible schemas and access policies.",
+      "Keep CI reproducible with pinned dependencies, sanitized fixtures and least-privilege credentials. Record failures clearly and make rollback procedures explicit."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
