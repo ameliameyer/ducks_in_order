@@ -7,8 +7,8 @@
     "A second CASE sums only qualifying revenue.",
     "GROUP BY returns one result row per customer."
   ],
-  "practice": "Add SmallOrderRevenue for orders below 500 and compute TotalRevenue.",
-  "answer": "SELECT CustomerID,\n       SUM(CASE WHEN Amount < 500 THEN Amount ELSE 0 END) AS SmallOrderRevenue,\n       SUM(Amount) AS TotalRevenue\nFROM Orders\nGROUP BY CustomerID;",
+  "practice": "Add SmallOrderRevenue for orders below 500 and compute TotalRevenue.\n\nDebugging challenge: A report uses COUNT(CASE WHEN Status='Paid' THEN 1 ELSE 0 END). Explain the inflated count and fix it.",
+  "answer": "SELECT CustomerID,\n       SUM(CASE WHEN Amount < 500 THEN Amount ELSE 0 END) AS SmallOrderRevenue,\n       SUM(Amount) AS TotalRevenue\nFROM Orders\nGROUP BY CustomerID;\n\nDebugging solution: Use COUNT(CASE WHEN Status='Paid' THEN 1 END) or SUM(CASE WHEN Status='Paid' THEN 1 ELSE 0 END). Validate Paid, Unpaid and NULL statuses.",
   "takeaways": [
     "Use ELSE 0 when a zero contribution is intended.",
     "COUNT(*) counts rows; COUNT(column) counts non-NULL values."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "Which expression is commonly used to sum amounts only when a condition is met?",
+    "question": "Amounts are 100,500,700,NULL. How many satisfy Amount >= 500?",
     "options": [
-      "SUM(CASE WHEN condition THEN Amount ELSE 0 END)",
-      "COUNT(*) without a condition",
-      "ORDER BY Amount DESC",
-      "MAX(Amount) without a condition"
+      "2",
+      "3",
+      "4"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Only 500 and 700 satisfy the predicate; NULL produces UNKNOWN."
   },
   "objectives": [
     "Explain the purpose of conditional aggregation in sql workflows",
@@ -48,5 +47,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use conditional aggregation, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use conditional aggregation, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nDebugging challenge: A report uses COUNT(CASE WHEN Status='Paid' THEN 1 ELSE 0 END). Explain the inflated count and fix it.",
+  "questions": [
+    {
+      "question": "Amounts are 100,500,700,NULL. How many satisfy Amount >= 500?",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correct": 0,
+      "explanation": "Only 500 and 700 satisfy the predicate; NULL produces UNKNOWN."
+    },
+    {
+      "question": "What does COUNT(CASE WHEN Amount>=500 THEN 1 ELSE 0 END) count?",
+      "options": [
+        "Only qualifying rows",
+        "Only nonqualifying rows",
+        "Every input row"
+      ],
+      "correct": 2,
+      "explanation": "COUNT(expression) counts every nonnull result, including zero."
+    },
+    {
+      "question": "How can you count qualifying orders using COUNT?",
+      "options": [
+        "COUNT(CASE WHEN Amount>=500 THEN 1 ELSE 0 END)",
+        "COUNT(CASE WHEN Amount>=500 THEN 1 END)",
+        "COUNT(*)"
+      ],
+      "correct": 1,
+      "explanation": "An omitted ELSE yields NULL for nonmatching rows, which COUNT ignores."
+    },
+    {
+      "question": "Why might SUM(SmallOrderRevenue)+SUM(LargeOrderRevenue) require a missing-value policy?",
+      "options": [
+        "NULL amounts are not classified by either comparison",
+        "Every amount is classified twice",
+        "NULL always means zero revenue"
+      ],
+      "correct": 0,
+      "explanation": "SQL comparisons with NULL are UNKNOWN, and missing amounts are not known zero values."
+    },
+    {
+      "question": "Why prefer conditional aggregation to filtering all rows with WHERE Amount>=500 when computing both total and large-order counts?",
+      "options": [
+        "WHERE automatically produces separate totals",
+        "It guarantees faster execution",
+        "It retains nonqualifying rows for the overall denominator"
+      ],
+      "correct": 2,
+      "explanation": "WHERE removes rows before aggregation, changing the total population."
+    }
+  ]
 }
