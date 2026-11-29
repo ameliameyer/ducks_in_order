@@ -1,0 +1,53 @@
+{
+  "concept": "An HTTP API exposes resources through requests and responses. A robust client uses timeouts, status checks, response validation, pagination and bounded retries. GET commonly reads data. Never embed credentials in code or bypass rate limits. The worked example uses a public World Bank endpoint and requires network access and requests.",
+  "example": "import requests\nurl='https://api.worldbank.org/v2/country/USA/indicator/SP.POP.TOTL'\nr=requests.get(url,params={'format':'json','per_page':5,'page':1},timeout=15)\nr.raise_for_status()\npayload=r.json()\nmetadata,records=payload\nprint(metadata['pages'])\nprint([(x['date'],x['value']) for x in records])",
+  "breakdown": [
+    "params encodes query parameters rather than constructing URLs manually.",
+    "Timeout bounds socket waiting, not the whole multi-request job.",
+    "raise_for_status raises on client/server HTTP errors; successful HTTP does not ensure valid JSON.",
+    "The World Bank response normally contains pagination metadata and records; validate the shape before unpacking in production.",
+    "Keep dates and source metadata and explicitly handle null values."
+  ],
+  "practice": "Design a paginated client that fetches every page, handles HTTP 429, and avoids duplicate records after a retry. State what you would test without calling the real API.",
+  "answer": "Read metadata on page 1, loop through its pages with page parameters, and validate each response. Use bounded retries with backoff for suitable transient errors, honoring Retry-After when present. Deduplicate by stable country/indicator/date key; fail visibly if a page is unavailable. Mock successful, malformed, 429 and server-error responses; verify pagination and retry limits.",
+  "takeaways": [
+    "HTTP status checking is separate from JSON parsing, pagination and authentication.",
+    "Never commit tokens or log authorization headers."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+    }
+  ],
+  "check": {
+    "question": "What does raise_for_status() do?",
+    "options": [
+      "Validates the response schema",
+      "Raises for HTTP client or server error status codes",
+      "Fetches every page",
+      "Automatically renews credentials"
+    ],
+    "correct": 1,
+    "explanation": "HTTP status checking is separate from JSON parsing, pagination and authentication."
+  },
+  "writing_prompt": "Explain HTTP methods, status codes, pagination, authentication, timeouts and rate limits.",
+  "objectives": [
+    "Explain APIs with requests and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Never commit tokens or log authorization headers.",
+    "Do not retry indefinitely or blindly retry non-idempotent writes.",
+    "Validate responses even if status is 200."
+  ],
+  "deep_dive": {
+    "heading": "Reliable ingestion",
+    "paragraphs": [
+      "Separate the HTTP client from transformation logic so you can test it with mocked responses.",
+      "Handle schema changes and partial failure explicitly; record extraction time, source URL and parameters for reproducibility.",
+      "Use bounded backoff and cache or checkpoint results when permitted. For secrets use environment variables or a secret manager."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
