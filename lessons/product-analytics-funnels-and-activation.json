@@ -1,0 +1,48 @@
+{
+  "concept": "A funnel measures progression through defined ordered steps for an eligible population. Activation marks the first meaningful value experience, not necessarily signup. Define whether conversion counts users or sessions, the entry window, step ordering and completion deadline.",
+  "example": "-- Users(UserID, SignupAt, FirstValueAt)\nSELECT COUNT(*) AS Signups,\n SUM(CASE WHEN FirstValueAt >= SignupAt AND FirstValueAt < DATEADD(DAY,7,SignupAt) THEN 1 ELSE 0 END) AS Activated\nFROM Users WHERE SignupAt >= '20261101' AND SignupAt < '20261108';",
+  "breakdown": [
+    "One row per user and the first valid value event are assumed.",
+    "The denominator includes all eligible signups, not only active users.",
+    "Activation occurs within seven days of each signup.",
+    "Allow full seven-day follow-up before finalizing the cohort."
+  ],
+  "practice": "Of 1,000 signups, 700 verify email, 400 create a project and 250 complete it in the required order. Compute step conversion and overall activation.",
+  "answer": "Step rates 70%, 400/700≈57.1%, 250/400=62.5%; overall 25%. Largest proportional step loss is verification to project creation (42.9%); investigate reasons and intervention impact.",
+  "takeaways": [
+    "The entry population must be defined independently of the outcome.",
+    "Comparing cohorts with unequal follow-up."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://support.google.com/analytics/"
+    }
+  ],
+  "check": {
+    "question": "What belongs in the activation denominator?",
+    "options": [
+      "All eligible signups with sufficient follow-up",
+      "Only activated users",
+      "Only users who clicked an email",
+      "All historical visitors"
+    ],
+    "correct": 0,
+    "explanation": "The entry population must be defined independently of the outcome."
+  },
+  "writing_prompt": "Explain activation, funnel entry, ordering, conversion windows and denominator choice.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Comparing cohorts with unequal follow-up."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Validate event instrumentation, duplicate events and anonymous-to-authenticated identity mapping. Differentiate open funnels (may enter midway) from closed funnels that require the first step."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
