@@ -1,0 +1,51 @@
+{
+  "concept": "A stage identifies files available for loading or unloading. Internal stages are managed by Snowflake; external stages reference supported cloud storage. File formats specify parsing options. COPY INTO loads staged records and reports errors; use validation and reconciliation rather than trusting file counts alone.",
+  "example": "-- Authorized sandbox, existing ORDERS_RAW(ID NUMBER,AMOUNT NUMBER(12,2)).\nCREATE FILE FORMAT DIO_CSV TYPE=CSV SKIP_HEADER=1 FIELD_OPTIONALLY_ENCLOSED_BY='\"';\nCREATE STAGE DIO_STAGE FILE_FORMAT=DIO_CSV;\n-- Upload a synthetic CSV using a supported client/UI.\nLIST @DIO_STAGE;\nCOPY INTO ORDERS_RAW FROM @DIO_STAGE FILE_FORMAT=(FORMAT_NAME=DIO_CSV) VALIDATION_MODE=RETURN_ERRORS;\nCOPY INTO ORDERS_RAW FROM @DIO_STAGE FILE_FORMAT=(FORMAT_NAME=DIO_CSV) ON_ERROR=ABORT_STATEMENT;",
+  "breakdown": [
+    "Define the file layout explicitly.",
+    "Upload only synthetic or approved files; upload procedure depends on client.",
+    "LIST confirms staged file names.",
+    "Validation checks parsing without loading; actual COPY aborts on errors under this option."
+  ],
+  "practice": "A CSV contains header ID,AMOUNT and rows 1,25.50 and 2,abc. Predict validation and choose a remediation.",
+  "answer": "The invalid numeric value should be reported. Correct or quarantine the source with an audit trail; do not silently skip it. Revalidate, load and reconcile expected rows and amounts.",
+  "takeaways": [
+    "Validation mode checks loading errors without the actual load.",
+    "Avoid FORCE reloads without explicit duplicate strategy; use approved storage integrations and access."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/data-load-local-file-system"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What does VALIDATION_MODE=RETURN_ERRORS do in a supported COPY load?",
+    "options": [
+      "Returns parsing errors without loading rows",
+      "Deletes the stage",
+      "Always converts invalid data to zero",
+      "Grants access to every user"
+    ],
+    "correct": 0,
+    "explanation": "Validation mode checks loading errors without the actual load."
+  },
+  "writing_prompt": "Explain internal/external stages, file formats, validation, load history and duplicate-file handling.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Avoid FORCE reloads without explicit duplicate strategy; use approved storage integrations and access.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
