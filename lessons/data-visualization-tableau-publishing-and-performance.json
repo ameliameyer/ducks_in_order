@@ -1,0 +1,55 @@
+{
+  "concept": "Publishing Tableau workbooks requires a suitable destination, permissions, refresh configuration and privacy review. Tableau Public is intended for public sharing, not confidential data. Performance tuning starts with Performance Recording and workload measurement; live connections and extracts have different freshness and cost tradeoffs.",
+  "example": "Publishing checklist for a synthetic portfolio workbook:\n- Validate source license and remove private records/metadata.\n- Verify calculations, filter scope and dashboard totals.\n- Test device layouts, accessibility and reset behavior.\n- Run Performance Recording in a supported Tableau Desktop environment.\n- Review slow queries and expensive worksheets.\n- Publish to an approved destination; verify what data and workbook access are exposed.",
+  "breakdown": [
+    "Check the publication destination and its sharing behavior before uploading.",
+    "Record source and refresh assumptions in the workbook or accompanying README.",
+    "Performance Recording helps distinguish query execution from other events.",
+    "Simplify expensive views or change data model/connection only after measuring.",
+    "Verify the published experience and permissions with a suitable viewer identity."
+  ],
+  "practice": "A dashboard queries millions of rows and must refresh daily. Compare live and extract approaches and describe a safe publication plan.",
+  "answer": "Live may preserve direct access and freshness but can incur warehouse latency and compute; an extract can improve interactions for daily refresh if volume and policy permit. Test representative load/filter timings, verify metric parity, configure refresh and permissions, and publish only to an approved private destination for confidential data. Use synthetic/public data for Tableau Public.",
+  "takeaways": [
+    "Public publication requires data safe and authorized for public disclosure.",
+    "Hiding a worksheet is not a reliable privacy control; do not publish confidential data publicly."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/perf_record_create_desktop.htm"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://public.tableau.com/app/discover"
+    }
+  ],
+  "check": {
+    "question": "Which data is appropriate for Tableau Public?",
+    "options": [
+      "Public or synthetic data approved for redistribution",
+      "Unredacted employer customer records",
+      "Patient claims from a private system",
+      "Credentials embedded in a workbook"
+    ],
+    "correct": 0,
+    "explanation": "Public publication requires data safe and authorized for public disclosure."
+  },
+  "writing_prompt": "Explain Tableau Public versus governed sharing, live/extract tradeoffs, refresh, permissions and performance recording.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Hiding a worksheet is not a reliable privacy control; do not publish confidential data publicly.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Portfolio delivery",
+    "paragraphs": [
+      "Use a small approved dataset to produce a published dashboard, accompanying README and screenshot. Include source, license, data grain, KPI definitions, limitations and validation evidence.",
+      "Review filters, high-cardinality marks, repeated calculations and query plans. Compare comparable cache states and avoid unnecessary refresh jobs or paid compute."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
