@@ -1,0 +1,48 @@
+{
+  "concept": "A decision tree recursively partitions feature space to reduce impurity or prediction loss. Ensembles combine many learners to improve stability or predictive accuracy. Bagging fits learners independently on resampled data and averages them; boosting builds learners sequentially to reduce an objective.",
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import balanced_accuracy_score\nX,y=load_breast_cancer(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,stratify=y,random_state=42)\nfor m in [DecisionTreeClassifier(max_depth=3,random_state=42),RandomForestClassifier(n_estimators=100,random_state=42)]:\n    m.fit(Xtr,ytr)\n    print(type(m).__name__,balanced_accuracy_score(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Use the same held-out split for a prespecified illustration.",
+    "Depth restriction reduces tree complexity.",
+    "Random forests average decorrelated trees trained with random sampling and feature subsets.",
+    "Compare to a baseline and validate tuning on training data; do not pick a final model using repeated test comparisons."
+  ],
+  "practice": "A node contains 6 positives and 4 negatives. Compute Gini impurity. A split creates pure children of sizes 6 and 4. Compute weighted child impurity and improvement.",
+  "answer": "Parent Gini=1-.6²-.4²=.48. Pure children have impurity zero; improvement=.48. A split may still overfit if selected from many possibilities.",
+  "takeaways": [
+    "Bagging aggregates independent resampled fits; boosting follows a sequential objective.",
+    "Deep trees can memorize noise; feature importance can be biased toward high-cardinality inputs."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    }
+  ],
+  "check": {
+    "question": "What distinguishes bagging from boosting?",
+    "options": [
+      "Bagging fits learners largely independently; boosting fits sequentially",
+      "Bagging always uses one tree",
+      "Boosting cannot use trees",
+      "Both are identical algorithms"
+    ],
+    "correct": 0,
+    "explanation": "Bagging aggregates independent resampled fits; boosting follows a sequential objective."
+  },
+  "writing_prompt": "Explain impurity, recursive splitting, overfitting, bagging, random forests and boosting.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Deep trees can memorize noise; feature importance can be biased toward high-cardinality inputs."
+  ],
+  "deep_dive": {
+    "heading": "Ensemble choices",
+    "paragraphs": [
+      "Tree models capture nonlinear interactions and generally do not need standardized numeric features. They extrapolate poorly beyond training ranges in many regression settings. Use minimum leaf sizes, depth limits and appropriate validation. Ensembles can improve accuracy at the cost of complexity and latency."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
