@@ -1,0 +1,48 @@
+{
+  "concept": "DBSCAN groups observations in dense neighborhoods. A core point has at least min_samples observations within eps, including itself in scikit-learn. Border points are reachable from core points but are not core; noise points are not density-reachable from any core. It can detect irregular shapes and noise without specifying K.",
+  "example": "import numpy as np\nfrom sklearn.cluster import DBSCAN\nX=np.array([[0.],[.1],[.2],[3.],[3.1],[3.2],[10.]])\nm=DBSCAN(eps=.25,min_samples=3).fit(X)\nprint(m.labels_,m.core_sample_indices_)",
+  "breakdown": [
+    "The first three points fall within .25 of one another.",
+    "The next three form a second dense neighborhood.",
+    "The isolated point 10 has insufficient neighbors.",
+    "Expected labels are [0,0,0,1,1,1,-1] up to cluster-label permutation."
+  ],
+  "practice": "With points [0,.1,.2,1] and eps=.11, min_samples=3, classify each point as core, border or noise.",
+  "answer": ".1 is core (neighbors 0,.1,.2). 0 and .2 are border (two neighbors including self, reachable from .1). 1 is noise.",
+  "takeaways": [
+    "DBSCAN explicitly labels points not assigned to a dense cluster as noise.",
+    "A single eps may fail when densities vary; high-dimensional distances can lose usefulness."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html"
+    }
+  ],
+  "check": {
+    "question": "What does label -1 represent in scikit-learn DBSCAN?",
+    "options": [
+      "Noise",
+      "The largest cluster",
+      "A missing feature",
+      "The first core cluster"
+    ],
+    "correct": 0,
+    "explanation": "DBSCAN explicitly labels points not assigned to a dense cluster as noise."
+  },
+  "writing_prompt": "Explain eps, min_samples, density reachability, core/border/noise and comparison with K-means.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "A single eps may fail when densities vary; high-dimensional distances can lose usefulness."
+  ],
+  "deep_dive": {
+    "heading": "Parameter selection",
+    "paragraphs": [
+      "Inspect nearest-neighbor distances, domain distance scales and sensitivity across plausible eps/min_samples choices. Scale features appropriately. DBSCAN does not provide ordinary predict for arbitrary new observations in scikit-learn; plan assignment of future points separately."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
