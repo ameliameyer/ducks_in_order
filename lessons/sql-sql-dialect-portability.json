@@ -1,14 +1,14 @@
 {
   "concept": "SQL dialects share core relational concepts but differ in functions, date handling, quoting, and query syntax. Translate intent rather than copying syntax blindly.",
-  "example": "-- SQL Server (T-SQL)\nSELECT TOP (5) CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC;\n\n-- PostgreSQL / Snowflake\nSELECT CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC\nLIMIT 5;",
+  "example": "-- SQL Server (T-SQL)\nSELECT TOP (5) CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC, OrderID ASC;\n\n-- PostgreSQL / Snowflake\nSELECT CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC\nLIMIT 5;",
   "breakdown": [
     "Both queries select five highest-amount orders.",
     "SQL Server uses TOP; PostgreSQL and Snowflake support LIMIT.",
-    "Without a unique tie-breaker, tied rows can make the chosen five nondeterministic.",
+    "OrderID is the unique tie-breaker in both examples; without it, tied amounts can make the selected five nondeterministic.",
     "DATEFROMPARTS and other date functions also require dialect-specific review."
   ],
-  "practice": "Rewrite the SQL Server example to return the top five with deterministic ordering by Amount descending then OrderID ascending.",
-  "answer": "SELECT TOP (5) CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC, OrderID ASC;",
+  "practice": "Rewrite the SQL Server example to return the top five with deterministic ordering by Amount descending then OrderID ascending.\n\nDebugging challenge: A Snowflake query uses QUALIFY ROW_NUMBER() OVER(PARTITION BY CustomerID ORDER BY OrderDate DESC,OrderID DESC)=1. Translate it to SQL Server.",
+  "answer": "SELECT TOP (5) CustomerID, Amount\nFROM Orders\nORDER BY Amount DESC, OrderID ASC;\n\nDebugging solution: Use a CTE selecting columns plus ROW_NUMBER() with the same partition/order, then SELECT required columns FROM the CTE WHERE rn=1. Test ties and null-date ordering across engines.",
   "takeaways": [
     "Learn portable concepts first; verify dialect-specific functions.",
     "Specify deterministic ordering when selecting top-N records."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "What is a common challenge when moving T-SQL to PostgreSQL or Snowflake?",
+    "question": "Which syntax selects five rows in SQL Server?",
     "options": [
-      "Functions and syntax can differ between SQL dialects.",
-      "SELECT is unsupported outside SQL Server.",
-      "All window functions must be removed.",
-      "Every SQL query must be rewritten in Python."
+      "SELECT TOP (5) ...",
+      "SELECT ... LIMIT 5",
+      "SELECT LIMIT(5) ..."
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "TOP is T-SQL syntax; LIMIT is used in PostgreSQL and Snowflake."
   },
   "objectives": [
     "Explain the purpose of sql dialect portability in sql workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use sql dialect portability, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use sql dialect portability, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nDebugging challenge: A Snowflake query uses QUALIFY ROW_NUMBER() OVER(PARTITION BY CustomerID ORDER BY OrderDate DESC,OrderID DESC)=1. Translate it to SQL Server.",
+  "questions": [
+    {
+      "question": "Which syntax selects five rows in SQL Server?",
+      "options": [
+        "SELECT TOP (5) ...",
+        "SELECT ... LIMIT 5",
+        "SELECT LIMIT(5) ..."
+      ],
+      "correct": 0,
+      "explanation": "TOP is T-SQL syntax; LIMIT is used in PostgreSQL and Snowflake."
+    },
+    {
+      "question": "Which clause can filter window-function results directly in Snowflake?",
+      "options": [
+        "WHERE before window evaluation",
+        "HAVING without any window expression",
+        "QUALIFY"
+      ],
+      "correct": 2,
+      "explanation": "QUALIFY filters after window calculation; use a CTE or derived table in SQL Server."
+    },
+    {
+      "question": "How should top-five results be made reproducible when amounts tie?",
+      "options": [
+        "ORDER BY Amount DESC only",
+        "ORDER BY Amount DESC, OrderID ASC with unique OrderID",
+        "Remove ORDER BY"
+      ],
+      "correct": 1,
+      "explanation": "A unique final ordering key defines which tied rows are selected."
+    },
+    {
+      "question": "What is the safest approach to translating month-start expressions across engines?",
+      "options": [
+        "Check each engine's date functions and verify result types and boundaries",
+        "Replace every function with identical spelling",
+        "Convert all dates to untyped strings"
+      ],
+      "correct": 0,
+      "explanation": "Equivalent business intent can require different functions and return types."
+    },
+    {
+      "question": "What should a cross-dialect regression test compare?",
+      "options": [
+        "Only whether both queries compile",
+        "Only elapsed time",
+        "Equivalent output grain, values, null handling and edge cases"
+      ],
+      "correct": 2,
+      "explanation": "Syntax success does not guarantee semantic equivalence."
+    }
+  ]
 }
