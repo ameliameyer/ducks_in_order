@@ -1,0 +1,54 @@
+{
+  "concept": "Time-series decomposition separates an observed series into trend, seasonality and remainder. An additive representation is y_t=T_t+S_t+R_t; a multiplicative representation is y_t=T_t×S_t×R_t and is useful when seasonal amplitude scales with level. STL uses locally weighted smoothing to estimate additive components. Decomposition describes patterns; it does not itself establish causes.",
+  "example": "import numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.seasonal import STL\nrng=np.random.default_rng(42)\nt=np.arange(60)\ny=pd.Series(100+0.5*t+10*np.sin(2*np.pi*t/12)+rng.normal(0,2,len(t)),index=pd.date_range('2020-01-01',periods=60,freq='MS'))\nfit=STL(y,period=12,robust=True).fit()\nprint(pd.DataFrame({'observed':y,'trend':fit.trend,'seasonal':fit.seasonal,'remainder':fit.resid}).tail())\nfit.plot()",
+  "breakdown": [
+    "Monthly observations contain a gradual upward trend and a repeating annual pattern.",
+    "The seasonal period is 12 observations, not 12 days.",
+    "STL estimates smooth trend and recurring seasonal components; robust=True reduces sensitivity to some outliers.",
+    "The residual is observed minus estimated trend and seasonal components.",
+    "Fit decomposition only using available history when components become forecasting features; full-series smoothing can leak future information."
+  ],
+  "practice": "A monthly revenue series has larger seasonal swings as revenue grows. Propose a decomposition, explain how to estimate seasonally adjusted revenue, and identify two diagnostic checks.",
+  "answer": "Consider multiplicative decomposition or additive STL on positive log revenue. For multiplicative components, divide observed revenue by the seasonal factor; for additive components, subtract the seasonal component. Check residual autocorrelation, remaining seasonality, outliers, missing intervals and whether seasonal amplitude changes over time. Handle zero or negative observations before log transforms.",
+  "takeaways": [
+    "Multiplicative seasonality represents relative rather than constant absolute changes.",
+    "Do not treat a smoothed component as an observed causal driver or use full-series smoothing in an honest forecast backtest."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://otexts.com/fpp3/stl.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html"
+    }
+  ],
+  "check": {
+    "question": "When is a multiplicative seasonal representation often appropriate?",
+    "options": [
+      "Seasonal swings grow in proportion to the series level",
+      "Every series contains negative values",
+      "No seasonal pattern exists",
+      "Observations have no time order"
+    ],
+    "correct": 0,
+    "explanation": "Multiplicative seasonality represents relative rather than constant absolute changes."
+  },
+  "writing_prompt": "Explain additive versus multiplicative decomposition, STL, seasonal periods, residual diagnostics and why decomposition can introduce future leakage.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not treat a smoothed component as an observed causal driver or use full-series smoothing in an honest forecast backtest."
+  ],
+  "deep_dive": {
+    "heading": "Practical decomposition",
+    "paragraphs": [
+      "Inspect plots and calendar regularity before choosing a period. Weekly data may contain annual seasonality, and daily data may contain multiple seasonal periods.",
+      "Use holiday/event indicators where meaningful; distinguish recurring seasonality from one-off shocks. Compare decomposition methods on a held-out forecasting task rather than assuming cleaner components imply better forecasts."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
