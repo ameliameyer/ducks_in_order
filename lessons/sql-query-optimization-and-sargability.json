@@ -1,0 +1,42 @@
+{
+  "concept": "SARGability means a predicate can support efficient index access when appropriate. Half-open ranges avoid transforming date columns and handle timestamps correctly. Actual plans and logical reads establish whether an optimization helps; scans may be optimal.",
+  "example": "SELECT OrderID, OrderDate FROM Orders\nWHERE OrderDate >= '20260101' AND OrderDate < '20270101';\n-- Compare with WHERE YEAR(OrderDate)=2026 using actual plans and STATISTICS IO.",
+  "breakdown": [
+    "The lower bound is inclusive.",
+    "The upper bound excludes the following year regardless of fractional seconds.",
+    "An index on OrderDate may support a range seek.",
+    "Compare actual rows, estimates, logical reads and identical results."
+  ],
+  "practice": "Rewrite CAST(InvoiceDate AS date)='2026-11-01' as a range and describe how to validate performance.",
+  "answer": "WHERE InvoiceDate >= '20261101' AND InvoiceDate < '20261102'. Compare actual plans, logical reads and result equality; some casts can already be optimized.",
+  "takeaways": [
+    "SARGability means a predicate can support efficient index access when appropriate. Half-open ranges avoid transforming date columns and handle timestamps correctly. Actual plans and logical reads establish whether an optimization helps; scans may be optimal."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/execution-plans"
+    }
+  ],
+  "check": {
+    "question": "Why is a half-open range useful for timestamps?",
+    "options": [
+      "It includes every time on the day without including the next day",
+      "It guarantees a seek",
+      "It removes indexes",
+      "It converts dates to strings"
+    ],
+    "correct": 0,
+    "explanation": "It includes every time on the day without including the next day. SARGability means a predicate can support efficient index access when appropriate. Half-open ranges avoid transforming date columns and handle timestamps correctly. Actual plans and logical reads establish whether an optimization helps; scans may be optimal."
+  },
+  "writing_prompt": "Explain SARGability, index tradeoffs and evidence-based tuning.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
