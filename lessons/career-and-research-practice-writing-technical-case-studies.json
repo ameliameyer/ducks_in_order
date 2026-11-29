@@ -1,0 +1,50 @@
+{
+  "concept": "A technical case study explains a problem, method, evidence, decision and limitations in a reproducible narrative. Portfolio readers need to see your own reasoning and contribution, not just screenshots or library calls. Separate observed results from hypothetical business impact.",
+  "example": "Case study outline (synthetic)\n1. Decision: allocate support staffing\n2. Data: public/synthetic tickets; one row per ticket\n3. Baseline: prior-week volume\n4. Method: chronological backtest of forecasts\n5. Results: report actual measured MAE and comparison\n6. Limitations: holidays and missing queue history\n7. Recommendation: staffing scenario conditional on costs\n8. Reproduction: README, dependencies, queries and tests",
+  "breakdown": [
+    "Lead with the business decision.",
+    "Specify data provenance, grain and scope.",
+    "Explain the baseline and why the method fits.",
+    "Report measured outcomes, including unfavorable results.",
+    "Make recommendations conditional on evidence and provide reproduction instructions."
+  ],
+  "practice": "Draft a case study outline for a customer segmentation project. Include how to establish credibility without real deployment outcomes.",
+  "answer": "Define the segmentation decision, licensed dataset and scoring cutoff; describe EDA, RFM features, scaling, K-means and alternatives; report cluster stability, separation and profiles; explain actionable hypotheses and limitations; propose a randomized outreach test. Include code, environment and README. Do not claim actual retention improvement without measured intervention evidence.",
+  "takeaways": [
+    "Hypothetical impact must be distinguished from observed results.",
+    "Do not invent performance figures, employer outcomes or personal contributions."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+    }
+  ],
+  "check": {
+    "question": "What is the strongest way to describe an untested business impact?",
+    "options": [
+      "As a clearly labeled scenario or proposed evaluation",
+      "As a realized revenue increase",
+      "As a guaranteed outcome",
+      "Omit the assumptions"
+    ],
+    "correct": 0,
+    "explanation": "Hypothetical impact must be distinguished from observed results."
+  },
+  "writing_prompt": "Explain the structure of a technical case study, baseline, validation, reproducibility and evidence-based claims.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not invent performance figures, employer outcomes or personal contributions.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Portfolio review",
+    "paragraphs": [
+      "Make the first screen useful to a hiring manager: problem, result and link to evidence. Include a technical appendix for reproducibility and tradeoffs. Keep private data out of code, notebooks, screenshots, commit history and generated artifacts."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
