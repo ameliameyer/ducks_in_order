@@ -7,8 +7,8 @@
     "Each CTE reduces a source to one row per customer.",
     "The final joins preserve customer grain and avoid double counting."
   ],
-  "practice": "Explain why a customer with 2 orders and 3 tickets could show 6 joined rows. Then write a query that counts orders and tickets separately.",
-  "answer": "WITH O AS (SELECT CustomerID, COUNT(*) AS OrderCount FROM Orders GROUP BY CustomerID),\nT AS (SELECT CustomerID, COUNT(*) AS TicketCount FROM Tickets GROUP BY CustomerID)\nSELECT c.CustomerID, COALESCE(O.OrderCount, 0) AS OrderCount,\n       COALESCE(T.TicketCount, 0) AS TicketCount\nFROM Customers c\nLEFT JOIN O ON c.CustomerID = O.CustomerID\nLEFT JOIN T ON c.CustomerID = T.CustomerID;",
+  "practice": "Explain why a customer with 2 orders and 3 tickets could show 6 joined rows. Then write a query that counts orders and tickets separately.\n\nDebugging challenge: A customer has two separate $50 orders and three tickets. The analyst fixes fanout with SUM(DISTINCT Amount). Explain why it fails.",
+  "answer": "WITH O AS (SELECT CustomerID, COUNT(*) AS OrderCount FROM Orders GROUP BY CustomerID),\nT AS (SELECT CustomerID, COUNT(*) AS TicketCount FROM Tickets GROUP BY CustomerID)\nSELECT c.CustomerID, COALESCE(O.OrderCount, 0) AS OrderCount,\n       COALESCE(T.TicketCount, 0) AS TicketCount\nFROM Customers c\nLEFT JOIN O ON c.CustomerID = O.CustomerID\nLEFT JOIN T ON c.CustomerID = T.CustomerID;\n\nDebugging solution: The result becomes $50 rather than $100. Aggregate orders by customer independently before joining ticket totals; reconcile original order amounts and customer key uniqueness.",
   "takeaways": [
     "Always state output grain before writing joins.",
     "Pre-aggregate separate fact tables to a common grain."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "Why can joining order headers to order lines inflate a header-level revenue total?",
+    "question": "Two orders and three tickets match the same customer. How many inner-joined detail combinations occur?",
     "options": [
-      "Each header may be repeated once for every matching line.",
-      "LEFT JOIN automatically removes duplicate headers.",
-      "A join changes numeric values stored in the source table.",
-      "GROUP BY always preserves original row counts."
+      "6",
+      "5",
+      "3"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "A many-to-many join at customer grain produces the Cartesian combinations within the key."
   },
   "objectives": [
     "Explain the purpose of query grain and join duplication in sql workflows",
@@ -48,7 +47,7 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
+  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nDebugging challenge: A customer has two separate $50 orders and three tickets. The analyst fixes fanout with SUM(DISTINCT Amount). Explain why it fails.",
   "deep_dive": {
     "heading": "Diagnosing one-to-many join inflation",
     "paragraphs": [
@@ -61,5 +60,57 @@
       "What is the expected row count after the join if Cases has one row per CaseID?"
     ],
     "code": "WITH ItemTotals AS (\n    SELECT CaseID, SUM(LineAmount) AS ItemRevenue\n    FROM CaseItems\n    GROUP BY CaseID\n)\nSELECT c.CaseID, c.CustomerID, i.ItemRevenue\nFROM Cases AS c\nLEFT JOIN ItemTotals AS i ON i.CaseID = c.CaseID;"
-  }
+  },
+  "questions": [
+    {
+      "question": "Two orders and three tickets match the same customer. How many inner-joined detail combinations occur?",
+      "options": [
+        "6",
+        "5",
+        "3"
+      ],
+      "correct": 0,
+      "explanation": "A many-to-many join at customer grain produces the Cartesian combinations within the key."
+    },
+    {
+      "question": "Orders of $30 and $20 join to three tickets. What does SUM(order amount) return after the raw join?",
+      "options": [
+        "50",
+        "100",
+        "150"
+      ],
+      "correct": 2,
+      "explanation": "Each order is repeated three times, inflating $50 to $150."
+    },
+    {
+      "question": "Why is SUM(DISTINCT Amount) not a general fix for duplicate joins?",
+      "options": [
+        "It cannot operate on numeric values",
+        "Different legitimate orders may have identical amounts",
+        "DISTINCT always increases totals"
+      ],
+      "correct": 1,
+      "explanation": "Deduplicate by business key or align grain, not by numeric value alone."
+    },
+    {
+      "question": "What should be checked before joining a customer-level aggregate to Customers?",
+      "options": [
+        "CustomerID uniqueness in both relations",
+        "Whether every amount is positive",
+        "Whether both tables have equal row counts"
+      ],
+      "correct": 0,
+      "explanation": "A one-row-per-key relationship is necessary to preserve customer grain."
+    },
+    {
+      "question": "A LEFT JOIN is followed by WHERE right.Status='Paid'. What happens to unmatched left rows?",
+      "options": [
+        "They are always retained",
+        "They are duplicated",
+        "They are excluded by the WHERE predicate"
+      ],
+      "correct": 2,
+      "explanation": "The predicate evaluates UNKNOWN on unmatched NULLs; filter in ON when unmatched rows must remain."
+    }
+  ]
 }
