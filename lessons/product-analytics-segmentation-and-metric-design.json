@@ -1,0 +1,48 @@
+{
+  "concept": "Segmentation compares meaningful subpopulations using consistently defined measures. Aggregate rates must be weighted by their denominators. Simpson's paradox occurs when aggregate patterns differ from within-group patterns because group composition changes.",
+  "example": "import pandas as pd\nd=pd.DataFrame({'segment':['A','B'],'users':[100,900],'converted':[80,90]})\nd['rate']=d.converted/d.users\nprint(d.rate.mean(),d.converted.sum()/d.users.sum())",
+  "breakdown": [
+    "Segment rates are 80% and 10%.",
+    "Unweighted mean is 45%, which treats groups equally.",
+    "User-weighted conversion is 170/1000=17%.",
+    "Choose weighting according to the estimand and report sample sizes."
+  ],
+  "practice": "Channel A converts 30/100 and B converts 100/1000. Compute overall conversion and explain why segmenting by post-purchase behavior could mislead.",
+  "answer": "Overall=130/1100≈11.82%. Post-purchase segments are consequences of conversion and can introduce selection bias. Define pre-outcome segments for predictive or causal comparisons.",
+  "takeaways": [
+    "The denominator-weighted rate reflects all eligible users.",
+    "Overinterpreting tiny segments or comparing inconsistent denominators."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "How should overall user conversion be calculated?",
+    "options": [
+      "Total conversions divided by total eligible users",
+      "Mean of segment percentages regardless of size",
+      "Maximum segment rate",
+      "Sum of percentages"
+    ],
+    "correct": 0,
+    "explanation": "The denominator-weighted rate reflects all eligible users."
+  },
+  "writing_prompt": "Explain segmentation, weighting, Simpson's paradox and pre-treatment versus post-treatment attributes.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Overinterpreting tiny segments or comparing inconsistent denominators."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Check overlap and mutually exclusive categories. Segment exploratory analyses may require multiplicity control and uncertainty intervals. Protect small groups from disclosure."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
