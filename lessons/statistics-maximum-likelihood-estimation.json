@@ -1,0 +1,52 @@
+{
+  "concept": "Maximum likelihood estimation chooses parameter values that maximize the likelihood of observed data under a specified probability model. For independent observations the likelihood is a product; log-likelihood converts it to a sum without changing its maximizer. MLE is not guaranteed unbiased or well behaved in small samples.",
+  "example": "import numpy as np\nfrom scipy.special import xlogy\nx=np.array([1,0,1,1,0]); p=x.mean()\nprint(p, xlogy(x.sum(),p)+xlogy(len(x)-x.sum(),1-p))",
+  "breakdown": [
+    "Independent Bernoulli likelihood is p^s(1-p)^(n-s).",
+    "Log-likelihood is s log(p)+(n-s)log(1-p).",
+    "Setting its derivative to zero gives p=s/n for interior solutions.",
+    "Here p=3/5=.6 and log-likelihood is about -3.365.",
+    "When all observations agree, the maximizer lies at a boundary."
+  ],
+  "practice": "Derive the MLE for the rate λ of independent exponential waiting times 2,3,5. Explain why logs are used.",
+  "answer": "Log-likelihood n log λ−λ sum(x); derivative n/λ−sum(x)=0. λ_hat=3/10=.3; second derivative −n/λ² is negative. Logs prevent products of tiny probabilities from underflowing and simplify derivatives.",
+  "takeaways": [
+    "Logarithms transform products into sums.",
+    "Assuming all optimization problems have a unique interior maximum."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3652.htm"
+    }
+  ],
+  "check": {
+    "question": "For independent observations, log-likelihood is what?",
+    "options": [
+      "The sum of individual log-likelihoods",
+      "The product of log-likelihoods",
+      "The sum of parameter values",
+      "Always zero"
+    ],
+    "correct": 0,
+    "explanation": "Logarithms transform products into sums."
+  },
+  "writing_prompt": "Explain likelihood versus probability, log-likelihood, optimization, boundary solutions and uncertainty.",
+  "objectives": [
+    "Explain Maximum likelihood estimation mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Assuming all optimization problems have a unique interior maximum.",
+    "Confusing maximizing likelihood with minimizing prediction error for every model."
+  ],
+  "deep_dive": {
+    "heading": "Connection to machine learning",
+    "paragraphs": [
+      "Gaussian errors with constant variance lead to least squares for mean coefficients; Bernoulli negative log-likelihood gives binary cross-entropy.",
+      "Under regularity conditions, MLEs are asymptotically normal; observed information can approximate variance. These conditions may fail at boundaries or under separation.",
+      "Regularized likelihood adds a penalty; evaluate prediction on held-out data rather than selecting models solely by training likelihood."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
