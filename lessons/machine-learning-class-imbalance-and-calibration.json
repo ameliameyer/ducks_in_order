@@ -1,0 +1,48 @@
+{
+  "concept": "Class imbalance occurs when outcome classes have different prevalence. Accuracy can conceal poor minority-class performance. Calibration describes agreement between predicted probabilities and observed frequencies. Class weighting, resampling and threshold adjustment solve different problems; resampling belongs inside training folds.",
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import brier_score_loss,average_precision_score\nX,y=load_breast_cancer(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,stratify=y,random_state=42)\nm=CalibratedClassifierCV(RandomForestClassifier(n_estimators=100,random_state=42),method='sigmoid',cv=3).fit(Xtr,ytr)\np=m.predict_proba(Xte)[:,1]\nprint(brier_score_loss(yte,p),average_precision_score(yte,p))",
+  "breakdown": [
+    "Calibrate using cross-validation within training data.",
+    "Predict probabilities on an untouched test set.",
+    "Brier score is mean squared probability error, lower is better.",
+    "Average precision summarizes precision-recall ranking and depends on prevalence."
+  ],
+  "practice": "In 1,000 cases, 20 are positive. A model flags 50 including 15 true positives. Compute precision and recall. If calibrated p=.2 for 100 comparable cases, what event count is expected?",
+  "answer": "Precision=15/50=.30, recall=15/20=.75. Expected event count is 20, not a guarantee of exactly 20. Consider capacity, costs and calibration curves before choosing thresholds.",
+  "takeaways": [
+    "Calibration is a frequency property over groups of predictions.",
+    "Never oversample before splitting; do not assume class-weighted probabilities are calibrated."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html"
+    }
+  ],
+  "check": {
+    "question": "What does a calibrated probability of .2 mean over comparable predictions?",
+    "options": [
+      "Approximately 20% are positive over many such cases",
+      "Every fifth case must be positive",
+      "Accuracy is exactly 80%",
+      "The model never makes false positives"
+    ],
+    "correct": 0,
+    "explanation": "Calibration is a frequency property over groups of predictions."
+  },
+  "writing_prompt": "Explain imbalance, precision-recall, class weights, calibration and threshold selection.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Never oversample before splitting; do not assume class-weighted probabilities are calibrated."
+  ],
+  "deep_dive": {
+    "heading": "Operational thresholds",
+    "paragraphs": [
+      "With calibrated probabilities and constant false-positive/false-negative costs, a simple threshold is C_FP/(C_FP+C_FN) under those assumptions. Capacity limits and intervention effectiveness can require other rules. Check calibration after population shifts, and select thresholds on validation data."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
