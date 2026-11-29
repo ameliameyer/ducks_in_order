@@ -1,0 +1,54 @@
+{
+  "concept": "A trend is a persistent movement in level; seasonality is a recurring pattern at a known calendar or observation frequency. Weak stationarity means constant mean and variance and autocovariance depending only on lag. Differencing can remove some stochastic trends; seasonal differencing can reduce seasonal unit-root behavior. Not all trends are stochastic, and not every forecast model requires stationary observations.",
+  "example": "import numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.stattools import adfuller\nrng=np.random.default_rng(7)\ny=pd.Series(np.cumsum(rng.normal(size=250)))\nd=y.diff().dropna()\nprint('level ADF p:',adfuller(y)[1])\nprint('difference ADF p:',adfuller(d)[1])",
+  "breakdown": [
+    "The original series is a simulated random walk.",
+    "First differencing approximates the independent innovations used to generate it.",
+    "The augmented Dickey-Fuller test has a unit-root null under its specified regression assumptions.",
+    "A small p-value is evidence against that null, not proof of every stationarity property.",
+    "Inspect plots, rolling summaries and autocorrelation; structural breaks and short samples affect tests."
+  ],
+  "practice": "For monthly values 100,110,121,133.1, calculate first differences and consecutive growth rates. Would log differences be useful? Explain the difference between deterministic trend and random walk.",
+  "answer": "Differences are 10,11,12.1; growth rates are all 10%. For positive values, log differences are approximately .09531, representing constant log growth. A deterministic trend follows a systematic function plus disturbances; a random walk accumulates shocks and may need differencing. Select transformations using model assumptions and validation.",
+  "takeaways": [
+    "ADF tests a unit-root null under its specified model; failure to reject is not proof of nonstationarity.",
+    "Do not repeatedly difference without checking for overdifferencing or interpret one stationarity test as definitive."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://otexts.com/fpp3/stationarity.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html"
+    }
+  ],
+  "check": {
+    "question": "What is the usual null hypothesis of the ADF test?",
+    "options": [
+      "A unit root is present",
+      "The series is perfectly seasonal",
+      "Forecast errors are always zero",
+      "The variance is known"
+    ],
+    "correct": 0,
+    "explanation": "ADF tests a unit-root null under its specified model; failure to reject is not proof of nonstationarity."
+  },
+  "writing_prompt": "Explain trend, seasonality, weak stationarity, autocorrelation, first and seasonal differences, and interpretation of ADF and KPSS tests.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not repeatedly difference without checking for overdifferencing or interpret one stationarity test as definitive."
+  ],
+  "deep_dive": {
+    "heading": "Choosing transformations",
+    "paragraphs": [
+      "A seasonal difference y_t−y_(t−s) compares observations one seasonal cycle apart. ACF patterns can suggest trend, seasonality or residual dependence but are not unique model-identification rules.",
+      "KPSS uses a stationarity null under its chosen specification, complementing ADF. Investigate conflicting results with plots, domain knowledge and structural-break considerations."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
