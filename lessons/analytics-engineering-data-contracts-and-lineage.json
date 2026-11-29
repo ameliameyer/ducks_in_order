@@ -1,0 +1,55 @@
+{
+  "concept": "A data contract specifies expectations between producers and consumers: schema, types, keys, semantic definitions, freshness, quality and change policy. Lineage traces data from source through transformations to downstream outputs. Contracts and lineage support impact analysis but require ownership and operational enforcement.",
+  "example": "# Illustrative dbt model contract; adapter and version support vary.\nversion: 2\nmodels:\n  - name: fct_orders\n    config:\n      contract:\n        enforced: true\n    columns:\n      - name: order_id\n        data_type: bigint\n      - name: net_amount\n        data_type: numeric(12,2)",
+  "breakdown": [
+    "The contract declares the expected output columns and data types.",
+    "The model SQL must produce compatible columns and types.",
+    "Constraints and enforcement depend on materialization and adapter; schema contracts do not automatically test semantic quality.",
+    "ref and source dependencies contribute to the lineage DAG.",
+    "Before changing a field, identify downstream models, dashboards and owners."
+  ],
+  "practice": "A source team plans to rename customer_id to account_id and change its meaning. Describe a safe migration.",
+  "answer": "Treat as a breaking semantic change, not just a rename. Identify consumers through lineage, publish a versioned field or model, document mapping and limitations, dual-run and reconcile, communicate deprecation and remove the old contract only after migration.",
+  "takeaways": [
+    "Lineage makes dependencies and transformation paths visible.",
+    "A schema-compatible field can still change meaning; tests and stakeholder review remain necessary."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "What does lineage primarily answer?",
+    "options": [
+      "Where data originated and which downstream assets depend on it",
+      "Whether every value is correct",
+      "Whether a model is causal",
+      "How much profit a dashboard generates"
+    ],
+    "correct": 0,
+    "explanation": "Lineage makes dependencies and transformation paths visible."
+  },
+  "writing_prompt": "Explain schema versus semantic contracts, lineage, ownership, breaking changes and incident response.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "A schema-compatible field can still change meaning; tests and stakeholder review remain necessary.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Operational governance",
+    "paragraphs": [
+      "Track source freshness, data-test results and contract violations with an owner and severity. When an incident occurs, assess downstream impact, communicate affected time ranges and reconcile after repair.",
+      "Use versioned models or compatibility windows for breaking changes. Restrict lineage metadata that exposes sensitive object names or data."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
