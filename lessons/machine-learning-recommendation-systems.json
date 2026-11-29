@@ -1,0 +1,48 @@
+{
+  "concept": "Recommenders rank items for users. Content-based methods use item attributes and user preferences; collaborative filtering uses interaction patterns; matrix factorization approximates a user-item matrix with latent factors. Implicit feedback such as clicks is not equivalent to explicit dislike when absent.",
+  "example": "import numpy as np\n# Rows are items; columns are binary genre features.\nitems=np.array([[1,0],[1,1],[0,1]])\nuser=np.array([1.,0.])\nscores=items@user/(np.linalg.norm(items,axis=1)*np.linalg.norm(user))\nprint(scores,np.argsort(-scores))",
+  "breakdown": [
+    "Represent items and user preference in a common feature space.",
+    "Cosine similarity normalizes vector lengths.",
+    "Scores are 1, 1/sqrt(2), 0.",
+    "Rank unseen eligible items by score; handle zero-norm vectors explicitly."
+  ],
+  "practice": "A user has two relevant items in a top-five list, and four relevant items total. Calculate precision@5 and recall@5. Explain a temporal evaluation design.",
+  "answer": "Precision@5=2/5=.4; recall@5=2/4=.5. Train from earlier interactions, validate on future interactions with candidates available at the recommendation time; avoid recommending already consumed items unless repeats are useful.",
+  "takeaways": [
+    "Collaborative methods learn from shared interaction patterns.",
+    "Do not treat all unobserved interactions as negative labels; avoid time leakage and popularity bias."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+  ],
+  "check": {
+    "question": "Which is a collaborative-filtering signal?",
+    "options": [
+      "Patterns of user-item interactions",
+      "Only an item's color description",
+      "A random SQL ID treated as magnitude",
+      "Future test labels"
+    ],
+    "correct": 0,
+    "explanation": "Collaborative methods learn from shared interaction patterns."
+  },
+  "writing_prompt": "Explain content-based, collaborative, latent-factor and hybrid systems, cold start and ranking evaluation.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Do not treat all unobserved interactions as negative labels; avoid time leakage and popularity bias."
+  ],
+  "deep_dive": {
+    "heading": "Ranking and deployment",
+    "paragraphs": [
+      "Ranking metrics include precision@K, recall@K, MAP and NDCG, which weights relevance near the top. Offline metrics depend on exposure bias; online experiments measure business impact. Consider candidate generation, reranking, diversity, eligibility and cold-start fallbacks."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
