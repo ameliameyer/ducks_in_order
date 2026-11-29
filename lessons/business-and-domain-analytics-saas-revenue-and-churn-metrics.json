@@ -1,0 +1,48 @@
+{
+  "concept": "SaaS analytics tracks recurring revenue and customer movement. MRR normalizes eligible recurring contract revenue to monthly value; ARR often annualizes current MRR (12×MRR), not guaranteed future revenue. Net revenue retention (NRR)=(opening MRR−churn−contraction+expansion)/opening MRR for the opening cohort; gross retention excludes expansion.",
+  "example": "opening=100000; churn=8000; contraction=2000; expansion=15000; new=12000\nclosing=opening-churn-contraction+expansion+new\nprint(closing,(opening-churn-contraction+expansion)/opening,(opening-churn-contraction)/opening)",
+  "breakdown": [
+    "Opening cohort loses 10,000 MRR and gains 15,000 expansion.",
+    "NRR=105%; GRR=90%.",
+    "New MRR is excluded from retention but included in closing MRR=117,000.",
+    "Track logo churn separately from revenue churn; reconcile movements at account level."
+  ],
+  "practice": "Opening MRR=$50,000; churn=$5,000; contraction=$1,000; expansion=$4,000; new=$10,000. Compute closing MRR, NRR and GRR.",
+  "answer": "Closing=58,000; NRR=48,000/50,000=96%; GRR=44,000/50,000=88%. New revenue can mask declining retention.",
+  "takeaways": [
+    "NRR tracks the same opening customer cohort.",
+    "Mixing one-time fees with recurring revenue or including new customers in NRR."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.sec.gov/edgar/search/"
+    }
+  ],
+  "check": {
+    "question": "Which movement is excluded from NRR of the opening cohort?",
+    "options": [
+      "New-customer MRR",
+      "Expansion",
+      "Churn",
+      "Contraction"
+    ],
+    "correct": 0,
+    "explanation": "NRR tracks the same opening customer cohort."
+  },
+  "writing_prompt": "Explain MRR, ARR, logo churn, GRR, NRR and a revenue movement bridge.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Mixing one-time fees with recurring revenue or including new customers in NRR."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Define contract starts, cancellations, downgrades, reactivations, FX and usage-based revenue policies. Build a customer-month snapshot and test opening-plus-movements equals closing. Distinguish bookings, billings and recognized revenue."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
