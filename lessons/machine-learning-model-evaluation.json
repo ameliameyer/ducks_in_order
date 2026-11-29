@@ -1,0 +1,42 @@
+{
+  "concept": "Evaluation metrics must align with the target and decision. Classification uses precision, recall, specificity, F1, ranking metrics and calibration. Regression uses MAE, RMSE and other loss-aligned metrics. Confusion matrices depend on a threshold; ROC and precision-recall curves summarize thresholds.",
+  "example": "from sklearn.metrics import confusion_matrix,precision_score,recall_score,f1_score\nactual=[1,1,1,0,0,0,0,0]\npred=[1,1,0,1,0,0,0,0]\nprint(confusion_matrix(actual,pred),precision_score(actual,pred),recall_score(actual,pred),f1_score(actual,pred))",
+  "breakdown": [
+    "TN=4, FP=1, FN=1, TP=2.",
+    "Precision and recall both equal 2/3.",
+    "Specificity=4/5=.8 and F1=2/3.",
+    "Accuracy=6/8=.75; compare against prevalence and operational costs."
+  ],
+  "practice": "Fraud classifier: TP=80, FP=120, FN=20, TN=9780. Calculate precision, recall and accuracy; discuss costly investigations.",
+  "answer": "Precision=.4, recall=.8, accuracy=.986. High accuracy hides false alerts. Evaluate precision at investigation capacity, recall and expected costs; calibrate probabilities if used for risk decisions.",
+  "takeaways": [
+    "Precision=TP/(TP+FP).",
+    "Do not select decision thresholds using the final test set."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/model_evaluation.html"
+    }
+  ],
+  "check": {
+    "question": "Which metric answers how many predicted positives are actually positive?",
+    "options": [
+      "Recall",
+      "Specificity",
+      "RMSE",
+      "Precision"
+    ],
+    "correct": 3,
+    "explanation": "Precision=TP/(TP+FP)."
+  },
+  "writing_prompt": "Explain confusion matrices, precision/recall, ROC versus PR, calibration, MAE and RMSE.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Reproduce the example and independently validate the result."
+  ],
+  "common_mistakes": [
+    "Do not select decision thresholds using the final test set."
+  ],
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+}
