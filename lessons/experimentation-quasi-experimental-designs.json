@@ -1,0 +1,46 @@
+{
+  "concept": "Quasi-experimental designs exploit nonrandom variation. Difference-in-differences (DiD) compares changes across groups under parallel untreated trends. Regression discontinuity uses a cutoff; instrumental variables require relevance, exclusion and additional assumptions.",
+  "example": "treated_pre,treated_post=100,130\ncontrol_pre,control_post=90,105\nprint((treated_post-treated_pre)-(control_post-control_pre))",
+  "breakdown": [
+    "Treated change=30.",
+    "Control change=15.",
+    "DiD=15 units.",
+    "Causal interpretation requires credible counterfactual trends and no relevant interference or concurrent shocks."
+  ],
+  "practice": "A region changes from 200 to 240; comparison region from 150 to 180. Calculate DiD and discuss validity.",
+  "answer": "DiD=40−30=10. Inspect pretrends, anticipation, composition, other policy changes and spillovers. One region per arm limits inference.",
+  "takeaways": [
+    "Untreated potential outcome changes must be comparable.",
+    "Parallel-looking pretrends do not prove the counterfactual assumption."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Which assumption supports ordinary DiD?",
+    "options": [
+      "Parallel untreated trends",
+      "Equal post-treatment means",
+      "Equal baselines",
+      "Randomization in every design"
+    ],
+    "correct": 0,
+    "explanation": "Untreated potential outcome changes must be comparable."
+  },
+  "writing_prompt": "Compare DiD, discontinuity and instrumental variables, including identification assumptions.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Parallel-looking pretrends do not prove the counterfactual assumption."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
