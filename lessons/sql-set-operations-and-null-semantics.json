@@ -7,8 +7,8 @@
     "Set output order is unspecified without ORDER BY.",
     "IS NULL explicitly tests missing values."
   ],
-  "practice": "A contains 1,1,2,NULL and B contains 2,3,NULL. Predict all four set operations.",
-  "answer": "UNION: 1,2,3,NULL; UNION ALL: 1,1,2,NULL,2,3,NULL; INTERSECT: 2,NULL; EXCEPT A-B: 1.",
+  "practice": "A contains 1,1,2,NULL and B contains 2,3,NULL. Predict all four set operations.\n\nDebugging challenge: Two datasets contain legitimate repeated transactions. UNION unexpectedly reduces the total. Explain the issue and choose a safer combination.",
+  "answer": "UNION: 1,2,3,NULL; UNION ALL: 1,1,2,NULL,2,3,NULL; INTERSECT: 2,NULL; EXCEPT A-B: 1.\n\nDebugging solution: UNION removes duplicate complete output rows. Use UNION ALL for disjoint or intentionally repeated events; if overlap must be removed, define a stable transaction key and deduplicate with a documented conflict rule.",
   "takeaways": [
     "UNION removes duplicates; UNION ALL retains them. INTERSECT returns distinct common rows and EXCEPT distinct left-only rows. SQL comparisons with NULL are UNKNOWN, while set duplicate comparison treats NULLs as equal in SQL Server."
   ],
@@ -19,15 +19,14 @@
     }
   ],
   "check": {
-    "question": "Which operator retains all duplicates?",
+    "question": "Which operator preserves duplicate rows?",
     "options": [
       "UNION ALL",
       "UNION",
-      "INTERSECT",
-      "EXCEPT"
+      "INTERSECT"
     ],
     "correct": 0,
-    "explanation": "UNION ALL. UNION removes duplicates; UNION ALL retains them. INTERSECT returns distinct common rows and EXCEPT distinct left-only rows. SQL comparisons with NULL are UNKNOWN, while set duplicate comparison treats NULLs as equal in SQL Server."
+    "explanation": "UNION ALL concatenates inputs without duplicate elimination."
   },
   "writing_prompt": "Explain set operators and why NULL equality differs between predicates and deduplication.",
   "objectives": [
@@ -38,5 +37,57 @@
     "Assuming the example applies without checking its input assumptions.",
     "Failing to validate the output against a small known case."
   ],
-  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output.\n\nTwo datasets contain legitimate repeated transactions. UNION unexpectedly reduces the total. Explain the issue and choose a safer combination.",
+  "questions": [
+    {
+      "question": "Which operator preserves duplicate rows?",
+      "options": [
+        "UNION ALL",
+        "UNION",
+        "INTERSECT"
+      ],
+      "correct": 0,
+      "explanation": "UNION ALL concatenates inputs without duplicate elimination."
+    },
+    {
+      "question": "A={1,1,2,NULL}, B={2,3,NULL}. What does INTERSECT return in SQL Server?",
+      "options": [
+        "1 and 2",
+        "2 only",
+        "2 and NULL"
+      ],
+      "correct": 2,
+      "explanation": "Set duplicate comparison treats NULLs as equal for INTERSECT."
+    },
+    {
+      "question": "What does A EXCEPT B return for those same inputs?",
+      "options": [
+        "3",
+        "1",
+        "1 twice"
+      ],
+      "correct": 1,
+      "explanation": "EXCEPT returns distinct left-side rows not present in the right input."
+    },
+    {
+      "question": "How do you filter rows with a missing email?",
+      "options": [
+        "WHERE Email IS NULL",
+        "WHERE Email = NULL",
+        "WHERE Email <> NULL"
+      ],
+      "correct": 0,
+      "explanation": "Use IS NULL because ordinary comparisons with NULL yield UNKNOWN under standard SQL Server semantics."
+    },
+    {
+      "question": "What must corresponding columns in UNION have?",
+      "options": [
+        "Identical column names in every SELECT",
+        "Identical row counts",
+        "Compatible data types and matching column counts"
+      ],
+      "correct": 2,
+      "explanation": "Set operators align columns by ordinal position and require compatible types."
+    }
+  ]
 }
