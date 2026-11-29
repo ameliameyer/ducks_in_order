@@ -1,0 +1,55 @@
+{
+  "concept": "Tableau connects to files and databases using live connections or extracts. Logical relationships describe how tables relate while allowing Tableau to choose context-dependent joins; physical joins combine rows inside a logical table and may change grain. Validate keys and measures rather than treating relationships as automatic protection from every duplication issue.",
+  "example": "Synthetic CSVs:\nCustomers: CustomerID,Region\n1,West\n2,East\nOrders: OrderID,CustomerID,NetAmount\n101,1,30\n102,1,20\n103,2,70\nConnect both tables; relate Customers.CustomerID to Orders.CustomerID in the logical layer.\nWorksheet: Region on Rows, SUM(NetAmount) and COUNTD(OrderID) on Text.",
+  "breakdown": [
+    "Save the two CSVs separately and connect using an authorized Tableau environment.",
+    "The customer table has one row per customer and the orders table one per order.",
+    "Define the relationship on CustomerID with accurate cardinality assumptions.",
+    "Expected totals: West $50, 2 orders; East $70, 1 order.",
+    "Compare against independent totals, including unmatched keys and NULL policy."
+  ],
+  "practice": "Add an OrderLines table with two lines for order 101. Explain why physically joining order header revenue to lines can inflate revenue and propose a design.",
+  "answer": "A header amount repeats per matching line, so summing after the physical join can double-count. Retain header and line grains in suitable separate logical tables or preaggregate/allocate using validated business rules. Check relationships, cardinality and totals; never assume a join is safe merely because it runs.",
+  "takeaways": [
+    "Physical joins may repeat parent measures at child grain.",
+    "Do not declare every relationship one-to-one merely to improve performance."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://help.tableau.com/current/pro/desktop/en-us/relate_tables.htm"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://www.tableau.com/learn/training"
+    }
+  ],
+  "check": {
+    "question": "What is the primary danger of a physical one-to-many join when summing header-level amounts?",
+    "options": [
+      "Duplicating the header amount across matching lines",
+      "Automatically deleting every customer",
+      "Converting currency to dates",
+      "Making all filters unavailable"
+    ],
+    "correct": 0,
+    "explanation": "Physical joins may repeat parent measures at child grain."
+  },
+  "writing_prompt": "Explain live versus extracts, logical relationships versus physical joins, cardinality and fanout.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not declare every relationship one-to-one merely to improve performance.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Hands-on validation",
+    "paragraphs": [
+      "Use official Sample Superstore or the synthetic CSVs. Compare a relationship-based worksheet with a physical join on a controlled fixture and inspect row counts and totals.",
+      "Use extracts where appropriate for approved data and refresh requirements. Tableau Public workbooks and embedded data may be publicly accessible; publish only public or synthetic data."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
