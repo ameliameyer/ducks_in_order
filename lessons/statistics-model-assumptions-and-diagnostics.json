@@ -1,0 +1,43 @@
+{
+  "concept": "Diagnostics assess whether a fitted model is appropriate for its intended use. In ordinary least squares, correct conditional mean specification and exogeneity matter for coefficient interpretation; independence and homoskedasticity support conventional standard errors. Normal errors are used for exact small-sample inference, not required for computing OLS estimates.",
+  "example": "import numpy as np\nimport statsmodels.api as sm\nx=np.arange(1,9); y=np.array([2,4,5,8,10,14,18,23])\nfit=sm.OLS(y,sm.add_constant(x)).fit()\nprint(fit.resid)\nprint(fit.get_robustcov_results(cov_type='HC3').bse)",
+  "breakdown": [
+    "Fit a linear relationship with an intercept.",
+    "Residuals are observations minus fitted values; plot against fitted values to inspect curvature and spread.",
+    "HC3 adjusts standard errors for heteroskedasticity under appropriate conditions.",
+    "Robust standard errors do not repair omitted variables, nonlinear misspecification or dependent errors."
+  ],
+  "practice": "A residual plot shows a U shape and increasing spread. Explain two separate problems and possible remedies.",
+  "answer": "U shape suggests incorrect conditional mean specification; consider justified nonlinear terms and validate out of sample. Increasing spread suggests heteroskedasticity; consider robust SE or an appropriate variance model. Check independence and influential observations separately.",
+  "takeaways": [
+    "Robust covariance estimates address a specific inference problem, not every model defect.",
+    "Using R² as the only diagnostic."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.statsmodels.org/stable/diagnostic.html"
+    }
+  ],
+  "check": {
+    "question": "What can heteroskedasticity-robust standard errors address?",
+    "options": [
+      "Every omitted-variable bias",
+      "Nonconstant error variance in inference under suitable conditions",
+      "All time dependence",
+      "Incorrect data labels"
+    ],
+    "correct": 1,
+    "explanation": "Robust covariance estimates address a specific inference problem, not every model defect."
+  },
+  "writing_prompt": "Explain residual plots, heteroskedasticity, multicollinearity, influence, exogeneity and prediction versus inference.",
+  "objectives": [
+    "Explain Model assumptions and diagnostics in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Using R² as the only diagnostic.",
+    "Treating residual normality as proof of causal identification."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
