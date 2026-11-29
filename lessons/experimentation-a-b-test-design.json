@@ -1,0 +1,59 @@
+{
+  "concept": "An A/B test is a randomized controlled experiment comparing a control and a treatment to estimate the causal effect of a change. Define the eligible population, randomization unit, primary outcome, minimum detectable effect, sample size, duration and guardrails before launch. Analyze users as assigned (intention to treat).",
+  "example": "from statsmodels.stats.proportion import proportions_ztest, confint_proportions_2indep\n# B: 550 conversions / 5000 users; A: 500 / 5000\nz, p = proportions_ztest([550, 500], [5000, 5000])\nci = confint_proportions_2indep(550, 5000, 500, 5000, method='newcomb')\nprint(z, p, ci)\n# Absolute lift = 0.11 - 0.10 = 0.01 (1 percentage point)\n# Relative lift = 0.01 / 0.10 = 10%",
+  "breakdown": [
+    "Randomly assign eligible users, not page views, to avoid treating repeated visits as independent.",
+    "Define conversion as at least one purchase within a fixed observation window per assigned user.",
+    "Control conversion is 10%; treatment conversion is 11%. Absolute lift is 1 percentage point; relative lift is 10%.",
+    "The pooled two-proportion z-test gives z approximately 1.63 and two-sided p approximately 0.103. The 95% interval for the difference is approximately −0.2 to +2.2 percentage points.",
+    "At a predeclared 5% significance level, do not reject equal conversion rates. This is not proof of no effect. Compare the interval with the business minimum worthwhile lift and guardrails."
+  ],
+  "practice": "An experiment assigns 4,000 users to each arm. A has 320 conversions; B has 400. Calculate absolute and relative lift, approximate two-sided z-test and 95% confidence interval. Explain whether to ship if the minimum worthwhile lift is 1 percentage point and latency worsens. What checks are required before interpreting results?",
+  "answer": "A=8%, B=10%; absolute lift=2 percentage points; relative lift=25%. Pooled p=0.09, SE=sqrt(0.09*0.91*(1/4000+1/4000))≈0.00640; z≈3.13, p≈0.0018. Approximate unpooled Wald 95% CI: 0.02±1.96*sqrt(0.08*0.92/4000+0.10*0.90/4000)≈[0.0075,0.0325]. The interval includes effects below the 1-point business threshold; latency guardrail may prevent launch. Check assignment balance, logging, eligibility, observation windows, sample size, predeclared stopping rules and interference.",
+  "takeaways": [
+    "Randomization supports causal inference under valid design and measurement.",
+    "Statistical significance is not business significance.",
+    "Report effect sizes, uncertainty and guardrails, not p-values alone."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels: proportion tests and intervals",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "A test has p=0.12. What can you conclude?",
+    "options": [
+      "There is definitely no effect.",
+      "The data do not reject the null at alpha=0.05.",
+      "The treatment has a 12% chance of being ineffective.",
+      "Ship because the observed lift is positive."
+    ],
+    "correct": 1,
+    "explanation": "Failure to reject does not establish equivalence or quantify the probability of a hypothesis."
+  },
+  "objectives": [
+    "Design a randomized A/B test with an explicit estimand and guardrails.",
+    "Calculate and interpret absolute and relative lift, confidence intervals and significance.",
+    "Make a launch recommendation that accounts for uncertainty and experiment integrity."
+  ],
+  "common_mistakes": [
+    "Peeking and stopping at the first significant result without a valid sequential design.",
+    "Analyzing sessions when randomization occurred at user level.",
+    "Dropping nonconverters or users who did not receive treatment after assignment.",
+    "Ignoring sample ratio mismatch, multiple metrics or novelty effects."
+  ],
+  "deep_dive": {
+    "heading": "Design before analysis",
+    "paragraphs": [
+      "Pre-register a primary metric, assignment unit, minimum detectable effect, alpha, power, sample size, duration and stopping rule. Use a two-sided test unless a one-sided design is justified in advance.",
+      "An A/A test can help validate instrumentation. Check sample ratio mismatch against the planned allocation; investigate unexpected imbalance before making causal claims.",
+      "For clustered assignment, use cluster-aware inference. For repeated looks or multiple variants, use an appropriate sequential or multiple-testing procedure."
+    ]
+  },
+  "study_prompt": "Design an experiment for a new onboarding flow. Write an analysis plan before seeing results, including eligibility, assignment, outcomes, guardrails, power, stopping and launch criteria."
+}
