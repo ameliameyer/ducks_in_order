@@ -1,0 +1,53 @@
+{
+  "concept": "An ordinary view is a named relational query whose results are generally not stored. A stored procedure is an executable database object that can accept parameters, run statements and return result sets. An inline table-valued function can provide reusable parameterized relational results. Choose the interface based on how consumers need to compose and invoke it.",
+  "example": "CREATE VIEW dbo.vCustomerSales AS\nSELECT CustomerID,SUM(Amount) AS TotalSales\nFROM dbo.Orders GROUP BY CustomerID;\nGO\nCREATE PROCEDURE dbo.uspSalesByDate @StartDate date,@EndDate date AS\nBEGIN\n SET NOCOUNT ON;\n SELECT CustomerID,SUM(Amount) AS TotalSales FROM dbo.Orders\n WHERE OrderDate>=@StartDate AND OrderDate<@EndDate\n GROUP BY CustomerID;\nEND;\nGO\nEXEC dbo.uspSalesByDate @StartDate='20260101',@EndDate='20260201';",
+  "breakdown": [
+    "Create a sandbox Orders table with OrderID, CustomerID, OrderDate and Amount; insert several January and February orders.",
+    "The view groups all order rows by customer and exposes a reusable SELECT interface.",
+    "GO separates batches in SSMS; it is not a T-SQL server statement.",
+    "The procedure uses input parameters and a half-open date range for correct timestamp filtering.",
+    "Validate procedure output against a direct query using the same date range."
+  ],
+  "practice": "Write a procedure returning monthly revenue by customer over a supplied date range. Explain why a standard view cannot accept dates as parameters and why calling a procedure is not the same as joining a view.",
+  "answer": "SELECT CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS MonthStart,SUM(Amount) AS Revenue FROM dbo.Orders WHERE OrderDate>=@StartDate AND OrderDate<@EndDate GROUP BY CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1); place inside procedure above. A standard view has no input parameters; a procedure is invoked with EXEC and is not directly composable in FROM like a view.",
+  "takeaways": [
+    "Stored procedures declare parameters; views expose a fixed query.",
+    "Views do not guarantee ordering."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/views/views"
+    }
+  ],
+  "check": {
+    "question": "Which object directly accepts declared input parameters?",
+    "options": [
+      "Ordinary view",
+      "Stored procedure",
+      "Index",
+      "Schema"
+    ],
+    "correct": 1,
+    "explanation": "Stored procedures declare parameters; views expose a fixed query."
+  },
+  "writing_prompt": "Compare views, stored procedures and inline table-valued functions, including security, reuse and performance.",
+  "objectives": [
+    "Explain Views and stored procedures and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Views do not guarantee ordering.",
+    "Do not assume views cache results; indexed views are a special case.",
+    "Avoid concatenating untrusted input into dynamic SQL; use parameterization."
+  ],
+  "deep_dive": {
+    "heading": "Interfaces and report validation",
+    "paragraphs": [
+      "Views can centralize business definitions, but nesting many views can complicate troubleshooting. Inspect actual execution plans instead of assuming materialization.",
+      "Procedures can support stable report interfaces, but parameter-sensitive plans may perform differently for selective and broad date ranges.",
+      "Document expected row grain, inputs, output columns and permissions. Use read-only reporting access and test boundary dates."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
