@@ -1,0 +1,42 @@
+{
+  "concept": "UNION removes duplicates; UNION ALL retains them. INTERSECT returns distinct common rows and EXCEPT distinct left-only rows. SQL comparisons with NULL are UNKNOWN, while set duplicate comparison treats NULLs as equal in SQL Server.",
+  "example": "SELECT CustomerID FROM Orders2025\nEXCEPT\nSELECT CustomerID FROM Orders2026;\nSELECT CustomerID FROM Customers WHERE Email IS NULL;",
+  "breakdown": [
+    "Input columns need compatible types and counts.",
+    "EXCEPT is directional.",
+    "Set output order is unspecified without ORDER BY.",
+    "IS NULL explicitly tests missing values."
+  ],
+  "practice": "A contains 1,1,2,NULL and B contains 2,3,NULL. Predict all four set operations.",
+  "answer": "UNION: 1,2,3,NULL; UNION ALL: 1,1,2,NULL,2,3,NULL; INTERSECT: 2,NULL; EXCEPT A-B: 1.",
+  "takeaways": [
+    "UNION removes duplicates; UNION ALL retains them. INTERSECT returns distinct common rows and EXCEPT distinct left-only rows. SQL comparisons with NULL are UNKNOWN, while set duplicate comparison treats NULLs as equal in SQL Server."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-operators-union-transact-sql"
+    }
+  ],
+  "check": {
+    "question": "Which operator retains all duplicates?",
+    "options": [
+      "UNION ALL",
+      "UNION",
+      "INTERSECT",
+      "EXCEPT"
+    ],
+    "correct": 0,
+    "explanation": "UNION ALL. UNION removes duplicates; UNION ALL retains them. INTERSECT returns distinct common rows and EXCEPT distinct left-only rows. SQL comparisons with NULL are UNKNOWN, while set duplicate comparison treats NULLs as equal in SQL Server."
+  },
+  "writing_prompt": "Explain set operators and why NULL equality differs between predicates and deduplication.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
