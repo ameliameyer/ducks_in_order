@@ -1,0 +1,50 @@
+{
+  "concept": "NLP transforms text into representations for tasks such as classification, retrieval and extraction. Tokenization splits text into units; bag-of-words counts tokens, and TF-IDF downweights terms common across documents. Fit learned vocabulary and weighting on training data only.",
+  "example": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\ntexts=['invoice payment due','payment invoice received','reset password login','cannot login password']\ny=['billing','billing','access','access']\nm=make_pipeline(TfidfVectorizer(),LogisticRegression()).fit(texts,y)\nprint(m.predict(['invoice payment','password reset']))",
+  "breakdown": [
+    "The vectorizer learns a vocabulary and IDF weights from training examples.",
+    "Each document becomes a sparse numeric vector.",
+    "Logistic regression learns a linear decision boundary over features.",
+    "Pipeline inference applies the learned vocabulary consistently.",
+    "Four training examples illustrate mechanics only; collect representative labeled data and validate before deployment."
+  ],
+  "practice": "Design a support-ticket classifier for billing, technical and access requests. Specify splits, metrics and ambiguous cases.",
+  "answer": "Use approved deidentified tickets or synthetic data, define mutually understood labels, split by time or customer where needed, compare majority and TF-IDF baselines, report macro-F1 and per-class recall, inspect ambiguous/multilabel tickets, and allow escalation rather than forced confident routing.",
+  "takeaways": [
+    "Learning vocabulary/IDF from held-out data can contaminate evaluation.",
+    "Do not remove negation or domain-specific tokens blindly; avoid exposing private ticket text."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html"
+    }
+  ],
+  "check": {
+    "question": "Where should a TF-IDF vocabulary be fitted?",
+    "options": [
+      "Training data only",
+      "All data including the test set",
+      "Test labels",
+      "The final confusion matrix"
+    ],
+    "correct": 0,
+    "explanation": "Learning vocabulary/IDF from held-out data can contaminate evaluation."
+  },
+  "writing_prompt": "Explain tokenization, n-grams, TF-IDF, sparse features, text classification and modern embeddings.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not remove negation or domain-specific tokens blindly; avoid exposing private ticket text.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Choosing representations",
+    "paragraphs": [
+      "Bag-of-words discards much word order; n-grams retain short phrases. Contextual language models can represent context but add cost and complexity. Evaluate by task, language, domain, privacy and error consequences rather than assuming one representation always wins."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
