@@ -1,0 +1,49 @@
+{
+  "concept": "A neural network composes affine transformations and nonlinear activation functions. A dense layer computes z=XW+b; a nonlinearity such as ReLU allows stacked layers to represent nonlinear relationships. Training adjusts parameters to reduce a loss, while validation assesses generalization.",
+  "example": "import numpy as np\nx=np.array([2.,-1.]); W=np.array([[1.,2.],[3.,-1.]])\nb=np.array([0.,1.])\nh=np.maximum(0,x@W+b)\nprint(h)",
+  "breakdown": [
+    "Input has two features and W has two output units.",
+    "x@W+b yields [-1,6].",
+    "ReLU replaces negative values with zero, producing [0,6].",
+    "A stack of purely affine layers without nonlinearities remains affine."
+  ],
+  "practice": "For inputs [1,2], weights [3,-1] and bias 0.5, compute the neuron output before and after ReLU.",
+  "answer": "z=3−2+.5=1.5; ReLU(z)=1.5. If z were negative, ReLU would return zero.",
+  "takeaways": [
+    "Without nonlinearities, stacked affine layers collapse to a single affine transformation.",
+    "Do not assume deeper networks outperform simple baselines."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html"
+    }
+  ],
+  "check": {
+    "question": "Why use nonlinear activations?",
+    "options": [
+      "To represent nonlinear functions with stacked layers",
+      "To eliminate all model parameters",
+      "To guarantee generalization",
+      "To prevent training"
+    ],
+    "correct": 0,
+    "explanation": "Without nonlinearities, stacked affine layers collapse to a single affine transformation."
+  },
+  "writing_prompt": "Explain layers, weights, biases, activations, forward passes, losses and overfitting.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not assume deeper networks outperform simple baselines.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Architecture choices",
+    "paragraphs": [
+      "A dense network is useful for fixed-length features; convolutional and attention architectures exploit other structures. Choose output activation and loss together: regression may use an unrestricted output; binary classification often uses logits with a numerically stable binary cross-entropy loss."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
