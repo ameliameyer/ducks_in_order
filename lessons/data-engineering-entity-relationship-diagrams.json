@@ -1,0 +1,50 @@
+{
+  "concept": "An ERD represents entities, attributes, keys and relationships. Cardinality describes how many records may relate; optionality describes whether a relationship is required. Many-to-many relationships normally require an associative entity in relational design.",
+  "example": "Customer (CustomerID PK)\n  1 ---- 0..* Order (OrderID PK, CustomerID FK NOT NULL)\nOrder\n  1 ---- 0..* OrderLine (OrderID PK/FK, LineNo PK, ProductID FK)\nProduct (ProductID PK)\n  1 ---- 0..* OrderLine",
+  "breakdown": [
+    "Each order references exactly one customer in this design.",
+    "A customer may have zero or many orders.",
+    "Each order line references one order and one product.",
+    "The order-line composite key permits multiple occurrences of the same product in an order.",
+    "An ERD showing minimum one line per completed order requires an additional business rule; the illustrated FK alone cannot enforce it."
+  ],
+  "practice": "Draw an ERD for students enrolling in courses with a grade and enrollment date. Explain constraints and repeated enrollments.",
+  "answer": "Student and Course are many-to-many through Enrollment. Enrollment references one student and one course; use an enrollment ID or composite key including term/attempt if repeats are allowed. Store grade and date on Enrollment. Decide optionality and enforce valid references.",
+  "takeaways": [
+    "Grade describes the relationship or attempt, not either entity alone.",
+    "Do not confuse business cardinality with accidental duplicate rows."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    }
+  ],
+  "check": {
+    "question": "Where should the grade for a student's course attempt live?",
+    "options": [
+      "Enrollment associative entity",
+      "Student name field",
+      "Course title field",
+      "A random lookup table"
+    ],
+    "correct": 0,
+    "explanation": "Grade describes the relationship or attempt, not either entity alone."
+  },
+  "writing_prompt": "Explain one-to-one, one-to-many, many-to-many, optionality and associative entities.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not confuse business cardinality with accidental duplicate rows.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Review checklist",
+    "paragraphs": [
+      "Check every entity's grain and key, all foreign keys, mandatory relationships, historical changes and deletion behavior. Use diagrams to communicate design before implementing SQL; validate diagrams against representative data."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
