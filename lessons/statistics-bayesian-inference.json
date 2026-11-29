@@ -1,0 +1,52 @@
+{
+  "concept": "Bayesian inference combines a prior distribution and likelihood to obtain a posterior: p(theta|data) is proportional to p(data|theta)p(theta). Posterior predictive distributions integrate over parameter uncertainty. A credible interval has posterior probability under the assumed model, unlike the repeated-sampling interpretation of a frequentist confidence interval.",
+  "example": "from scipy.stats import beta\n# Prior Beta(2,2); observe 8 successes and 2 failures.\na,b=2+8,2+2\nprint(a/(a+b),beta.ppf([.025,.975],a,b))",
+  "breakdown": [
+    "A Beta prior describes uncertainty about a Bernoulli success probability.",
+    "The binomial likelihood contributes p^8(1-p)^2.",
+    "Conjugacy gives posterior Beta(10,4).",
+    "Posterior mean and next-trial predictive success probability are 10/14≈.7143.",
+    "The equal-tailed 95% credible interval is computed from posterior quantiles."
+  ],
+  "practice": "Start with Beta(1,1), observe 12 successes in 20 independent trials, and compute the posterior and predictive probability. Explain why a stronger prior could alter the result.",
+  "answer": "Posterior Beta(13,9), mean and predictive probability 13/22≈.5909. A stronger prior has greater effective weight relative to the observed sample; perform prior sensitivity analysis.",
+  "takeaways": [
+    "Bayes' rule multiplies prior and likelihood and normalizes by the marginal likelihood.",
+    "Confusing a likelihood with a probability distribution over parameters."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://mc-stan.org/docs/stan-users-guide/"
+    }
+  ],
+  "check": {
+    "question": "Which expression is proportional to the posterior?",
+    "options": [
+      "Prior divided by likelihood",
+      "Likelihood times prior",
+      "Likelihood alone in every case",
+      "Prior minus evidence"
+    ],
+    "correct": 1,
+    "explanation": "Bayes' rule multiplies prior and likelihood and normalizes by the marginal likelihood."
+  },
+  "writing_prompt": "Explain prior, likelihood, posterior, credible intervals and posterior predictive uncertainty; contrast with frequentist inference.",
+  "objectives": [
+    "Explain Bayesian inference mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Confusing a likelihood with a probability distribution over parameters.",
+    "Ignoring prior sensitivity or model misspecification."
+  ],
+  "deep_dive": {
+    "heading": "Beyond conjugate models",
+    "paragraphs": [
+      "Conjugacy is convenient but not necessary; numerical integration, MCMC and variational inference approximate more complex posteriors.",
+      "Posterior predictive checks compare simulated data from the fitted model with observed patterns; they can reveal poor fit.",
+      "For business decisions, combine posterior uncertainty with a loss or utility function rather than selecting solely on posterior means."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
