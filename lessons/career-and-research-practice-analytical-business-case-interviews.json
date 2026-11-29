@@ -1,0 +1,50 @@
+{
+  "concept": "Business case interviews evaluate structured problem solving under ambiguity. Clarify the objective and metric, decompose possible drivers, identify data needs and prioritize analyses. Quantify findings, distinguish association from causation and recommend an action with validation.",
+  "example": "Synthetic case: conversion falls from 5% to 4% at 100,000 visits.\nPrior conversions: 5,000\nCurrent conversions: 4,000\nChange: −1 percentage point, −20% relative, −1,000 conversions\nPotential drivers: channel mix, device errors, product availability, pricing, tracking change",
+  "breakdown": [
+    "Define the denominator and comparable visit population.",
+    "Compute absolute and relative change separately.",
+    "Check instrumentation and metric changes before interpreting business effects.",
+    "Segment by pre-outcome attributes and compare composition versus within-segment rates.",
+    "Prioritize hypotheses by evidence, magnitude and feasibility."
+  ],
+  "practice": "A subscription company has increasing MRR but declining NRR. Structure an interview response with calculations and a decision.",
+  "answer": "Clarify opening-cohort NRR and total MRR definitions. Build a movement bridge separating new, expansion, contraction and churn; increasing new MRR can offset declining existing-cohort revenue. Segment by tenure, plan and acquisition cohort, reconcile contract events, investigate drivers and test targeted retention interventions. Recommend based on incremental contribution and uncertainty, not growth alone.",
+  "takeaways": [
+    "Measurement changes and population shifts can masquerade as business changes.",
+    "Do not jump to a favorite algorithm or assert a cause without evidence."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "What should you check early when a KPI unexpectedly drops?",
+    "options": [
+      "Definition, data quality and comparable populations",
+      "Only the most complex model",
+      "Whether the result matches your intuition",
+      "Dashboard font size"
+    ],
+    "correct": 0,
+    "explanation": "Measurement changes and population shifts can masquerade as business changes."
+  },
+  "writing_prompt": "Walk through a case aloud: clarification, metric tree, hypotheses, data, analysis, recommendation and limitations.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not jump to a favorite algorithm or assert a cause without evidence.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Practice rubric",
+    "paragraphs": [
+      "Score yourself on question clarification, numerical accuracy, prioritization, evidence quality, communication and practical recommendation. Use explicit assumptions when information is missing, calculate a sensitivity range where helpful and identify the next evidence needed."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
