@@ -8,8 +8,8 @@
     "The result is [(2, 40.0)]. For money, use suitable exact representations in production.",
     "Use stable keys and constraints to validate imports and reconcile source totals."
   ],
-  "practice": "Design a nightly orders import that may be rerun after failure. Show an SQLite upsert for ID 2 changing its amount to 45 and explain how to track completed batches.",
-  "answer": "INSERT INTO orders(id,amount) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount; bind (2,45). Use unique source keys, validate incoming rows, stage data, upsert inside a transaction, reconcile counts and amounts, and record the watermark in the same transaction when possible. Repeating identical input should leave the same final state.",
+  "practice": "Design a nightly orders import that may be rerun after failure. Show an SQLite upsert for ID 2 changing its amount to 45 and explain how to track completed batches.\n\nDebugging challenge: A nightly import duplicates orders when rerun. Repair.",
+  "answer": "INSERT INTO orders(id,amount) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount; bind (2,45). Use unique source keys, validate incoming rows, stage data, upsert inside a transaction, reconcile counts and amounts, and record the watermark in the same transaction when possible. Repeating identical input should leave the same final state.\n\nDebugging solution: Enforce a stable unique key, use a parameterized upsert with explicit update policy, transactionally track completion, validate source uniqueness and test replay and rollback.",
   "takeaways": [
     "Idempotency enables safe retries without unintended duplicate effects.",
     "Never interpolate untrusted values into SQL strings."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "What does an idempotent load ensure?",
+    "question": "Why bind SQL parameters?",
     "options": [
-      "The pipeline never fails",
-      "Every run appends all rows",
-      "Retrying the same input preserves the intended final state",
-      "No validation is necessary"
+      "Separate values from SQL syntax",
+      "Bind arbitrary table names",
+      "Guarantee speed"
     ],
-    "correct": 2,
-    "explanation": "Idempotency enables safe retries without unintended duplicate effects."
+    "correct": 0,
+    "explanation": "Bound values reduce injection risk; identifiers require separate validation."
   },
   "writing_prompt": "Explain parameterized SQL, transactions, incremental loads, watermarks, idempotency and reconciliation.",
   "objectives": [
@@ -49,5 +48,57 @@
       "Production connections require driver-specific configuration, secure credentials, least privilege, timeouts and transaction semantics. Test reruns and simulated failures before scheduling."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nA nightly import duplicates orders when rerun. Repair.",
+  "questions": [
+    {
+      "question": "Why bind SQL parameters?",
+      "options": [
+        "Separate values from SQL syntax",
+        "Bind arbitrary table names",
+        "Guarantee speed"
+      ],
+      "correct": 0,
+      "explanation": "Bound values reduce injection risk; identifiers require separate validation."
+    },
+    {
+      "question": "What should identical replay of an idempotent upsert produce?",
+      "options": [
+        "Duplicate rows",
+        "New primary keys",
+        "The same intended final state"
+      ],
+      "correct": 2,
+      "explanation": "Stable keys and deterministic updates enable safe retries."
+    },
+    {
+      "question": "When should a checkpoint advance?",
+      "options": [
+        "Whenever a file exists",
+        "After target changes are safely committed, ideally atomically",
+        "Before loading"
+      ],
+      "correct": 1,
+      "explanation": "Premature checkpoints can lose records."
+    },
+    {
+      "question": "What does the sqlite3 connection context manager do?",
+      "options": [
+        "Commits or rolls back pending transactions; does not close the connection",
+        "Always closes the connection",
+        "Commits despite errors"
+      ],
+      "correct": 0,
+      "explanation": "Use explicit closing separately."
+    },
+    {
+      "question": "What does the example query amount > 30 return?",
+      "options": [
+        "(1,25)",
+        "Both rows",
+        "(2,40)"
+      ],
+      "correct": 2,
+      "explanation": "Only 40 satisfies the predicate."
+    }
+  ]
 }
