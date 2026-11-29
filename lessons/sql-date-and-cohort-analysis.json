@@ -1,5 +1,5 @@
 {
-  "concept": "A cohort groups entities by a shared starting period, such as their first order month. Cohort analysis measures behavior as time passes after that starting point.",
+  "concept": "A cohort groups entities by a shared starting period, such as their first order month. Cohort analysis measures behavior as time passes after that starting point. The first observed order may differ from true acquisition if source history is incomplete. Exclude invalid or missing dates and identifiers according to the documented population.",
   "example": "WITH FirstOrder AS (\n    SELECT CustomerID, MIN(OrderDate) AS FirstOrderDate\n    FROM Orders GROUP BY CustomerID\n)\nSELECT DATEFROMPARTS(YEAR(FirstOrderDate), MONTH(FirstOrderDate), 1) AS CohortMonth,\n       COUNT(*) AS Customers\nFROM FirstOrder\nGROUP BY DATEFROMPARTS(YEAR(FirstOrderDate), MONTH(FirstOrderDate), 1);",
   "breakdown": [
     "MIN finds the first observed order for each customer.",
@@ -7,8 +7,8 @@
     "Grouping on CohortMonth counts customers who started in each month.",
     "A full retention table additionally needs activity months and months-since-cohort."
   ],
-  "practice": "Return each customer and their first-order cohort month without aggregating the customers together.",
-  "answer": "SELECT CustomerID,\n       DATEFROMPARTS(YEAR(MIN(OrderDate)), MONTH(MIN(OrderDate)), 1) AS CohortMonth\nFROM Orders\nGROUP BY CustomerID;",
+  "practice": "Return each customer and their first-order cohort month without aggregating the customers together.\n\nDebugging challenge: A November acquisition report finds MIN(OrderDate) after filtering the source to November. Diagnose and repair it.",
+  "answer": "SELECT CustomerID,\n       DATEFROMPARTS(YEAR(MIN(OrderDate)), MONTH(MIN(OrderDate)), 1) AS CohortMonth\nFROM Orders\nGROUP BY CustomerID;\n\nDebugging solution: Compute first eligible order across all available history first, then filter the resulting first-order dates to November. Document left-censored history and null dates.",
   "takeaways": [
     "Define cohort entry precisely; first observed order may not be first-ever order.",
     "Retention needs a clear activity definition and denominator."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "What defines a customer acquisition cohort?",
+    "question": "Customer A orders January 31 and March 1. What is their first-order cohort month?",
     "options": [
-      "Customers grouped by the period they first became customers.",
-      "Customers sorted by their latest order amount.",
-      "Customers grouped by total lifetime revenue only.",
-      "All customers active in a single arbitrary month."
+      "January 1",
+      "March 1",
+      "February 1"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "The cohort is determined by the earliest eligible observed order."
   },
   "objectives": [
     "Explain the purpose of date and cohort analysis in sql workflows",
@@ -48,7 +47,7 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
+  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nDebugging challenge: A November acquisition report finds MIN(OrderDate) after filtering the source to November. Diagnose and repair it.",
   "deep_dive": {
     "heading": "Building cohorts without look-ahead bias",
     "paragraphs": [
@@ -61,5 +60,57 @@
       "Why can incomplete observation windows distort the latest cohorts?"
     ],
     "code": "WITH FirstOrder AS (\n    SELECT CustomerID, MIN(OrderDate) AS FirstOrderDate\n    FROM Orders GROUP BY CustomerID\n), Activity AS (\n    SELECT DISTINCT o.CustomerID,\n           DATEFROMPARTS(YEAR(f.FirstOrderDate), MONTH(f.FirstOrderDate), 1) AS CohortMonth,\n           DATEDIFF(MONTH, DATEFROMPARTS(YEAR(f.FirstOrderDate), MONTH(f.FirstOrderDate), 1), DATEFROMPARTS(YEAR(o.OrderDate), MONTH(o.OrderDate), 1)) AS MonthNumber\n    FROM Orders AS o JOIN FirstOrder AS f ON o.CustomerID = f.CustomerID\n)\nSELECT CohortMonth, MonthNumber, COUNT(*) AS ActiveCustomers\nFROM Activity GROUP BY CohortMonth, MonthNumber;"
-  }
+  },
+  "questions": [
+    {
+      "question": "Customer A orders January 31 and March 1. What is their first-order cohort month?",
+      "options": [
+        "January 1",
+        "March 1",
+        "February 1"
+      ],
+      "correct": 0,
+      "explanation": "The cohort is determined by the earliest eligible observed order."
+    },
+    {
+      "question": "Why not filter orders to the reporting month before finding MIN(OrderDate)?",
+      "options": [
+        "MIN always ignores date filters",
+        "It guarantees more accurate cohorts",
+        "Earlier purchases can be lost, making returning customers look new"
+      ],
+      "correct": 2,
+      "explanation": "Determine first eligible activity over sufficient history before limiting report cohorts."
+    },
+    {
+      "question": "What is DATEDIFF(MONTH,'2026-01-31','2026-02-01') in SQL Server?",
+      "options": [
+        "30",
+        "1",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "DATEDIFF counts month boundaries crossed, not complete elapsed months."
+    },
+    {
+      "question": "How should a timestamp filter for November be written?",
+      "options": [
+        "OrderDate >= '20261101' AND OrderDate < '20261201'",
+        "OrderDate <= '20261130' with no lower bound",
+        "MONTH(OrderDate)=11 without a year"
+      ],
+      "correct": 0,
+      "explanation": "A half-open interval includes all November timestamps and excludes December."
+    },
+    {
+      "question": "A cohort has not yet reached month three. How should its month-three retention appear?",
+      "options": [
+        "Zero retention",
+        "100% retention",
+        "Unavailable, not zero"
+      ],
+      "correct": 2,
+      "explanation": "Insufficient observation time is different from observed inactivity."
+    }
+  ]
 }
