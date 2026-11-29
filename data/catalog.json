@@ -372,7 +372,7 @@
     "track": "Machine Learning",
     "title": "Interpretability",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-interpretability.json"
   },
   {
@@ -1044,7 +1044,7 @@
     "track": "Machine Learning",
     "title": "Regularization and hyperparameter tuning",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-regularization-and-hyperparameter-tuning.json"
   },
   {
@@ -1052,7 +1052,7 @@
     "track": "Machine Learning",
     "title": "Tree models and ensembles",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-tree-models-and-ensembles.json"
   },
   {
@@ -1060,7 +1060,7 @@
     "track": "Machine Learning",
     "title": "Class imbalance and calibration",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-class-imbalance-and-calibration.json"
   },
   {
@@ -1076,7 +1076,7 @@
     "track": "Machine Learning",
     "title": "Model fairness and robustness",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-model-fairness-and-robustness.json"
   },
   {
@@ -1252,7 +1252,7 @@
     "track": "Machine Learning",
     "title": "Principal component analysis (PCA)",
     "order": 13,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-principal-component-analysis-pca.json"
   },
   {
@@ -1260,7 +1260,7 @@
     "track": "Machine Learning",
     "title": "Hierarchical clustering",
     "order": 14,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-hierarchical-clustering.json"
   },
   {
@@ -1268,7 +1268,7 @@
     "track": "Machine Learning",
     "title": "DBSCAN density-based clustering",
     "order": 15,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-dbscan-density-based-clustering.json"
   },
   {
@@ -1276,7 +1276,7 @@
     "track": "Machine Learning",
     "title": "Anomaly detection",
     "order": 16,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-anomaly-detection.json"
   },
   {
@@ -1284,7 +1284,7 @@
     "track": "Machine Learning",
     "title": "Recommendation systems",
     "order": 17,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-recommendation-systems.json"
   },
   {
@@ -1292,7 +1292,7 @@
     "track": "Machine Learning",
     "title": "Support vector machines",
     "order": 18,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-support-vector-machines.json"
   },
   {
@@ -1300,7 +1300,7 @@
     "track": "Machine Learning",
     "title": "Naive Bayes",
     "order": 19,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-naive-bayes.json"
   },
   {
@@ -1308,7 +1308,7 @@
     "track": "Machine Learning",
     "title": "K-nearest neighbors",
     "order": 20,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-k-nearest-neighbors.json"
   },
   {
@@ -1316,7 +1316,7 @@
     "track": "Machine Learning",
     "title": "Decision trees and random forests",
     "order": 21,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-decision-trees-and-random-forests.json"
   },
   {
@@ -1324,7 +1324,7 @@
     "track": "Machine Learning",
     "title": "Gradient boosting",
     "order": 22,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-gradient-boosting.json"
   },
   {
