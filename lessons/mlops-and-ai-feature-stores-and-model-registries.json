@@ -1,0 +1,50 @@
+{
+  "concept": "A feature store manages reusable feature definitions and retrieval, often distinguishing historical offline data from low-latency online features. A model registry manages model artifacts, versions, metadata and release lifecycle. Point-in-time correctness ensures historical features contain only information available at the prediction timestamp.",
+  "example": "import pandas as pd\nfeatures=pd.DataFrame({'id':[1,1,2],'at':pd.to_datetime(['2026-01-01','2026-02-01','2026-01-01']),'spend':[20,90,30]})\nrequests=pd.DataFrame({'id':[1,2],'at':pd.to_datetime(['2026-01-15','2026-01-15'])})\nprint(pd.merge_asof(requests.sort_values('at'),features.sort_values('at'),on='at',by='id',direction='backward'))",
+  "breakdown": [
+    "Feature records have entity identifiers and availability times.",
+    "Requests specify prediction time.",
+    "Backward as-of matching selects the latest eligible feature per entity.",
+    "Expected spend is 20 for entity 1 and 30 for entity 2; February spend must not leak into January.",
+    "Real systems may distinguish event timestamp from actual ingestion/availability timestamp."
+  ],
+  "practice": "A daily churn feature is computed from purchases in the preceding 30 days. Explain offline/online consistency and what a model registry entry should contain.",
+  "answer": "Use a shared feature definition, as-of cutoffs and availability timestamps; test historical and serving values for equivalent entity/time inputs. Registry entry records artifact/version, training code, data and feature versions, evaluation, intended use, dependencies, approval status and rollback compatibility.",
+  "takeaways": [
+    "Historical training must reproduce information actually available at scoring time.",
+    "Do not assume a feature store automatically prevents leakage; verify availability semantics."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.feast.dev/"
+    }
+  ],
+  "check": {
+    "question": "What is point-in-time correctness?",
+    "options": [
+      "Using only feature information available at the prediction time",
+      "Using the newest feature value for all historical rows",
+      "Dropping all timestamps",
+      "Training only at midnight"
+    ],
+    "correct": 0,
+    "explanation": "Historical training must reproduce information actually available at scoring time."
+  },
+  "writing_prompt": "Explain offline and online stores, feature freshness, point-in-time joins, training-serving skew and model registry metadata.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not assume a feature store automatically prevents leakage; verify availability semantics.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "When infrastructure is warranted",
+    "paragraphs": [
+      "A small batch project may need only versioned SQL, a feature table and artifact metadata. Dedicated stores and registries become useful with shared features, multiple models, low-latency requirements or governance complexity. Evaluate operational overhead and access controls."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
