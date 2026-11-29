@@ -30,15 +30,14 @@
     }
   ],
   "check": {
-    "question": "Which statement best describes a nonrecursive CTE in SQL Server?",
+    "question": "What is the scope of a nonrecursive CTE in SQL Server?",
     "options": [
-      "A named query expression available to the statement immediately following it.",
-      "A table permanently stored in the database.",
-      "A query that always executes faster than a subquery.",
-      "A result that remains available for the entire session."
+      "Immediately following statement",
+      "Entire session",
+      "Every statement in a transaction"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "A CTE is available only to the immediately following consuming statement."
   },
   "objectives": [
     "Explain scope and execution semantics of nonrecursive CTEs",
@@ -50,7 +49,7 @@
     "Trying to reuse a CTE in multiple subsequent statements",
     "Filtering aggregate values with WHERE inside the grouped SELECT"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use ctes, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "study_prompt": "Without looking at the reference solution, explain when you would use ctes, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nDebugging challenge: A query references one CTE in two separate SELECT statements. Explain the failure and propose a redefinition or temporary-table solution.",
   "deep_dive": {
     "heading": "CTE versus temporary table: when the choice matters",
     "paragraphs": [
@@ -63,5 +62,57 @@
       "Why can a CTE not be referenced by a second independent SELECT?",
       "What would you measure before replacing a CTE with a #temp table?"
     ]
-  }
+  },
+  "questions": [
+    {
+      "question": "What is the scope of a nonrecursive CTE in SQL Server?",
+      "options": [
+        "Immediately following statement",
+        "Entire session",
+        "Every statement in a transaction"
+      ],
+      "correct": 0,
+      "explanation": "A CTE is available only to the immediately following consuming statement."
+    },
+    {
+      "question": "Orders contains (A,300),(A,250),(B,500). The CTE filters TotalRevenue > 500. Which customers return?",
+      "options": [
+        "B only, 500",
+        "Both customers",
+        "A only, 550"
+      ],
+      "correct": 2,
+      "explanation": "A totals 550; B equals 500 and fails the strict greater-than filter."
+    },
+    {
+      "question": "How do you define two CTEs in one statement?",
+      "options": [
+        "Use two independent SELECT statements",
+        "Separate definitions with a comma after one WITH",
+        "Repeat WITH for each definition"
+      ],
+      "correct": 1,
+      "explanation": "A single WITH clause can define multiple comma-separated CTEs."
+    },
+    {
+      "question": "Why might WITH fail after a preceding SQL Server statement?",
+      "options": [
+        "The preceding statement may need a terminating semicolon",
+        "CTEs cannot follow SELECT",
+        "CTEs require a temporary database"
+      ],
+      "correct": 0,
+      "explanation": "The previous statement must be terminated; ;WITH is a defensive pattern."
+    },
+    {
+      "question": "Does replacing a derived table with a CTE guarantee faster performance?",
+      "options": [
+        "Yes; every CTE is materialized",
+        "Yes; CTEs automatically create indexes",
+        "No; compare execution plans"
+      ],
+      "correct": 2,
+      "explanation": "The optimizer determines execution; a CTE primarily aids readability."
+    }
+  ]
 }
