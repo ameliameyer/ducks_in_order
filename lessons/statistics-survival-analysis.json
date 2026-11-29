@@ -1,0 +1,53 @@
+{
+  "concept": "Survival analysis models time until an event while accounting for censoring. Right censoring means an event has not been observed by the last follow-up; it does not mean the event will never happen. Kaplan–Meier estimates survival S(t)=P(T>t) as the product of (1−d_i/n_i) at event times. Cox regression models relative hazards under proportional hazards assumptions.",
+  "example": "import numpy as np\n# times 2,3,4,5; events 1,0,1,1\nT=np.array([2,3,4,5]); E=np.array([1,0,1,1])\ns=1.\nfor t in sorted(set(T[E==1])):\n    n=(T>=t).sum(); d=((T==t)&(E==1)).sum()\n    s*=1-d/n\n    print(t,n,d,s)",
+  "breakdown": [
+    "At time 2, four are at risk and one event occurs: S=.75.",
+    "Time 3 is censored: no survival drop, but removes one from later risk sets.",
+    "At time 4, two are at risk and one event occurs: S=.375.",
+    "At time 5, the last at-risk observation has an event: S=0.",
+    "Noninformative censoring and a well-defined time origin are important assumptions."
+  ],
+  "practice": "Five customers are followed: event times 1 and 4, censoring at 2, 5 and 6. Calculate Kaplan–Meier survival immediately after each event and interpret it.",
+  "answer": "At 1: n=5,d=1,S=.8. At 4: n=3,d=1,S=.8×2/3≈.5333. Censoring at 2 removes one from risk set, not from past survival. Estimate applies under appropriate censoring assumptions.",
+  "takeaways": [
+    "Censoring supplies known event-free follow-up until censoring.",
+    "Treating censored cases as permanent non-events."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.statsmodels.org/stable/duration.html"
+    }
+  ],
+  "check": {
+    "question": "How does a right-censored observation affect Kaplan–Meier survival at its censoring time alone?",
+    "options": [
+      "Always reduces survival to zero",
+      "Counts as an event",
+      "Does not directly reduce survival; leaves later risk sets",
+      "Is discarded from all risk sets"
+    ],
+    "correct": 2,
+    "explanation": "Censoring supplies known event-free follow-up until censoring."
+  },
+  "writing_prompt": "Explain censoring, risk sets, survival versus hazard, Kaplan–Meier and proportional hazards.",
+  "objectives": [
+    "Explain Survival analysis mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Treating censored cases as permanent non-events.",
+    "Using future information to predict churn.",
+    "Ignoring competing risks or informative censoring."
+  ],
+  "deep_dive": {
+    "heading": "Business applications",
+    "paragraphs": [
+      "Use survival analysis for subscription churn, equipment failure and time to resolution. Define the cohort entry, event and observation cutoff consistently.",
+      "A hazard is an instantaneous event rate conditional on surviving to that time; a hazard ratio is not a probability ratio.",
+      "For competing events, cause-specific hazards and cumulative incidence answer different questions. Check proportional hazards and report uncertainty."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
