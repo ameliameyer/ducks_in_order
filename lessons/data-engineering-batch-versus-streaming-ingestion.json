@@ -1,0 +1,49 @@
+{
+  "concept": "Batch processes bounded collections periodically; streaming processes ongoing event flows, often with event-time windows and checkpoints. Delivery semantics (at-most-once, at-least-once, exactly-once within stated boundaries) determine duplicate/loss risks. Event time and processing time can differ.",
+  "example": "events=[{'id':1,'value':10},{'id':2,'value':20},{'id':1,'value':10}]\nseen=set(); total=0\nfor e in events:\n    if e['id'] not in seen:\n        total+=e['value']; seen.add(e['id'])\nprint(total)",
+  "breakdown": [
+    "The list simulates repeated event delivery.",
+    "Stable event IDs distinguish exact retries from distinct events.",
+    "Deduplication yields 30 rather than 40.",
+    "An in-memory set is only a teaching fixture; production deduplication needs durable state and retention rules."
+  ],
+  "practice": "A dashboard needs daily sales, while fraud alerts need seconds-level response. Choose ingestion modes and explain late-event handling.",
+  "answer": "Batch is usually sufficient for daily sales; streaming may suit low-latency alerts. Define event-time windows, allowed lateness, correction policies and durable checkpoints; deduplicate by stable IDs and measure end-to-end latency.",
+  "takeaways": [
+    "Event time may differ from ingestion or processing time.",
+    "Do not claim end-to-end exactly-once without verifying source, processor and sink guarantees."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://beam.apache.org/documentation/programming-guide/"
+    }
+  ],
+  "check": {
+    "question": "What is event time?",
+    "options": [
+      "When the underlying event occurred",
+      "When a dashboard was opened",
+      "Always when the pipeline processed the event",
+      "The warehouse creation date"
+    ],
+    "correct": 0,
+    "explanation": "Event time may differ from ingestion or processing time."
+  },
+  "writing_prompt": "Explain batch, micro-batch, streaming, event time, watermarks and delivery guarantees.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not claim end-to-end exactly-once without verifying source, processor and sink guarantees.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Operational considerations",
+    "paragraphs": [
+      "Streaming adds state management, replay, ordering and failure-recovery complexity. A periodic micro-batch can meet many analytics needs more simply. Define how late data revises earlier published aggregates."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
