@@ -1,0 +1,52 @@
+{
+  "concept": "Debugging finds and corrects incorrect behavior. Profiling measures execution costs to identify bottlenecks. A disciplined process reproduces the issue, isolates the smallest failing input, inspects state, fixes the root cause and adds regression tests. Optimize only after verifying results.",
+  "example": "import cProfile\n\ndef sum_squares(n):\n    return sum(i*i for i in range(n))\n\nassert sum_squares(4)==14\ncProfile.run('sum_squares(100000)',sort='cumulative')",
+  "breakdown": [
+    "The small assertion establishes expected behavior (0+1+4+9=14).",
+    "cProfile records call counts and timing.",
+    "Cumulative time includes subcalls; internal time excludes them.",
+    "Profile representative input and compare before/after measurements; exact timings vary by environment."
+  ],
+  "practice": "A pandas pipeline raises KeyError: 'CustomerID' after merging two dataframes. Explain how to identify the root cause and separately investigate why the merge is slow.",
+  "answer": "Reproduce on a minimal dataset, inspect traceback and columns before/after merge (including suffixes, case and whitespace), verify join keys and cardinality, fix naming or schema assumptions, and add regression tests. For speed, profile representative data, measure row expansion and memory, validate cardinality with merge(validate=...), and compare performance only after preserving correct results.",
+  "takeaways": [
+    "Correctness tests and profiling prevent premature optimization and regressions.",
+    "Do not swallow exceptions with a broad except and pass."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://docs.python.org/3/library/profile.html"
+    }
+  ],
+  "check": {
+    "question": "What should precede performance optimization?",
+    "options": [
+      "Verify correctness and measure the bottleneck",
+      "Remove every assertion",
+      "Rewrite all functions",
+      "Suppress exceptions"
+    ],
+    "correct": 0,
+    "explanation": "Correctness tests and profiling prevent premature optimization and regressions."
+  },
+  "writing_prompt": "Explain debugging versus profiling, tracebacks, breakpoints, logging and regression testing.",
+  "objectives": [
+    "Explain Debugging and profiling and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Do not swallow exceptions with a broad except and pass.",
+    "Avoid logging sensitive data.",
+    "Tiny benchmarks may not represent real workloads."
+  ],
+  "deep_dive": {
+    "heading": "A systematic debugging workflow",
+    "paragraphs": [
+      "Read the final exception and trace back to the earliest relevant frame. Check assumptions at function boundaries: types, shapes, key uniqueness and null counts.",
+      "Use pdb or IDE breakpoints to inspect state; use logging with useful context for repeatable pipeline failures.",
+      "For performance, distinguish CPU, I/O, database execution and memory pressure. A faster wrong result is not an optimization."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
