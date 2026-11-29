@@ -7,8 +7,8 @@
     "One unit of x multiplies odds by exp(.7)≈2.014.",
     "Probability change varies with baseline risk; use calibrated probabilities and appropriate thresholds."
   ],
-  "practice": "For β0=−1 and β1=.5, calculate probability at x=2 and the odds ratio per unit. Describe how to assess a fitted classifier.",
-  "answer": "At x=2, score=0 and probability=.5; odds ratio=exp(.5)≈1.649. Use held-out data, discrimination (ROC/PR), calibration, log loss and threshold costs. For inference inspect specification, dependence and separation.",
+  "practice": "For β0=−1 and β1=.5, calculate probability at x=2 and the odds ratio per unit. Describe how to assess a fitted classifier.\n\nDebugging challenge: A stakeholder interprets odds ratio 2 as doubling the probability. Correct using baseline p=.2.",
+  "answer": "At x=2, score=0 and probability=.5; odds ratio=exp(.5)≈1.649. Use held-out data, discrimination (ROC/PR), calibration, log loss and threshold costs. For inference inspect specification, dependence and separation.\n\nDebugging solution: Baseline odds=.25; doubled odds=.5; new probability=.5/1.5=1/3, not .4. The probability change depends on baseline.",
   "takeaways": [
     "A one-unit predictor increase multiplies conditional odds by exp(β).",
     "Interpreting odds ratios as risk ratios."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "An exponentiated logistic coefficient represents what?",
+    "question": "For logit=-1+.5x at x=2, probability?",
     "options": [
-      "A fixed probability increase",
-      "An odds ratio conditional on other predictors",
-      "A correlation",
-      "An R²"
+      "0.5",
+      "0",
+      "1"
     ],
-    "correct": 1,
-    "explanation": "A one-unit predictor increase multiplies conditional odds by exp(β)."
+    "correct": 0,
+    "explanation": "The score is zero, and sigmoid(0)=.5."
   },
   "writing_prompt": "Explain log odds, sigmoid, likelihood, odds ratios, classification thresholds and calibration.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Interpreting odds ratios as risk ratios.",
     "Treating a .5 threshold as universally optimal."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "For logit=-1+.5x at x=2, probability?",
+      "options": [
+        "0.5",
+        "0",
+        "1"
+      ],
+      "correct": 0,
+      "explanation": "The score is zero, and sigmoid(0)=.5."
+    },
+    {
+      "question": "What is exp(.5) in logistic regression?",
+      "options": [
+        "A probability increase of .5",
+        "A risk ratio of 1.65 necessarily",
+        "An odds ratio of about 1.65"
+      ],
+      "correct": 2,
+      "explanation": "Exponentiating a coefficient gives a conditional odds ratio."
+    },
+    {
+      "question": "Which metric directly evaluates probabilistic predictions?",
+      "options": [
+        "Number of features",
+        "Log loss",
+        "Training row count"
+      ],
+      "correct": 1,
+      "explanation": "Log loss penalizes incorrect probability assignments."
+    },
+    {
+      "question": "What does perfect separation cause in unpenalized logistic regression?",
+      "options": [
+        "Finite maximum likelihood estimates may not exist",
+        "Guaranteed calibrated probabilities",
+        "All coefficients become zero"
+      ],
+      "correct": 0,
+      "explanation": "Separating coefficients can diverge."
+    },
+    {
+      "question": "How should a decision threshold be chosen?",
+      "options": [
+        "Using final test labels repeatedly",
+        "Always .5 regardless of costs",
+        "Using validation data and decision costs"
+      ],
+      "correct": 2,
+      "explanation": "Thresholds depend on operating requirements."
+    }
+  ]
 }
