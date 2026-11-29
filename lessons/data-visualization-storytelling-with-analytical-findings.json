@@ -1,0 +1,55 @@
+{
+  "concept": "Analytical storytelling connects evidence to a decision: describe the context, state the finding, quantify magnitude and uncertainty, explain plausible drivers, recommend an action and identify what would change the recommendation. Separate descriptive evidence from causal claims.",
+  "example": "Synthetic example:\nQuestion: Why did monthly revenue decline?\nPrior month: 1,000 orders × $50 AOV = $50,000\nCurrent month: 800 orders × $55 AOV = $44,000\nVolume contribution: (800−1000) × 50 = −$10,000\nAOV contribution: 800 × (55−50) = +$4,000\nNet change: −$6,000 (−12%)",
+  "breakdown": [
+    "Start with the decision and comparable measurement windows.",
+    "Decompose revenue using an exact arithmetic identity with a stated reference order.",
+    "Order volume fell while AOV rose.",
+    "The decomposition accounts for the change but does not prove what caused lower volume.",
+    "Recommend examining traffic, conversion, availability and cohort mix before selecting interventions."
+  ],
+  "practice": "Write a five-sentence executive summary for the revenue example. Include a limitation and a next step.",
+  "answer": "Revenue fell 12% to $44k. The order count declined 20%, while AOV rose 10%, partially offsetting the volume loss. A descriptive bridge attributes −$10k to volume and +$4k to AOV under the chosen reference order. The data do not establish why order volume fell. Review traffic, conversion and stock availability by channel, then test the highest-priority intervention.",
+  "takeaways": [
+    "The descriptive data do not identify a causal effect of the website.",
+    "Do not confuse a plausible driver with a proven cause or bury material limitations."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.storytellingwithdata.com/"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "Which sentence makes an unsupported causal claim?",
+    "options": [
+      "Revenue fell 12%",
+      "Order count decreased",
+      "AOV increased",
+      "The new website definitely caused the revenue decline"
+    ],
+    "correct": 3,
+    "explanation": "The descriptive data do not identify a causal effect of the website."
+  },
+  "writing_prompt": "Write an evidence-based stakeholder narrative covering finding, magnitude, uncertainty, limitation, recommendation and follow-up.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not confuse a plausible driver with a proven cause or bury material limitations.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Audience and decisions",
+    "paragraphs": [
+      "An executive summary should make the decision and evidence visible without requiring the reader to inspect every chart. A technical appendix can retain methodology, queries and validation.",
+      "State competing explanations and confidence honestly. Identify the owner, action and measure of success rather than ending with an unexplained list of charts."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
