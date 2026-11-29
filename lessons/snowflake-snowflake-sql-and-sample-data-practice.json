@@ -1,0 +1,51 @@
+{
+  "concept": "Snowflake SQL supports analytical functions such as QUALIFY, window functions and date operations. QUALIFY filters window-function results after window evaluation. Shared sample data may be available depending on account configuration; use authorized sample data or the synthetic fixture.",
+  "example": "WITH SALES AS (SELECT COLUMN1 AS CUSTOMER_ID,COLUMN2 AS AMOUNT FROM VALUES (1,30),(1,20),(2,70),(3,10))\nSELECT CUSTOMER_ID,SUM(AMOUNT) AS TOTAL,\n DENSE_RANK() OVER (ORDER BY SUM(AMOUNT) DESC) AS RNK\nFROM SALES GROUP BY CUSTOMER_ID\nQUALIFY RNK<=2;",
+  "breakdown": [
+    "VALUES creates a self-contained fixture.",
+    "GROUP BY yields one row per customer.",
+    "DENSE_RANK ranks customer totals without gaps for ties.",
+    "QUALIFY returns customers 2 (70) and 1 (50); use ORDER BY for presentation order."
+  ],
+  "practice": "Modify the query to return exactly one highest-revenue customer even if totals tie, using customer ID as a tie-breaker.",
+  "answer": "Use ROW_NUMBER() OVER (ORDER BY SUM(AMOUNT) DESC,CUSTOMER_ID) AS RNK and QUALIFY RNK=1. Explain why DENSE_RANK may return multiple tied leaders.",
+  "takeaways": [
+    "QUALIFY is evaluated after window functions.",
+    "Do not confuse rank ties with exactly N rows or assume default output order."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/sql-reference/constructs/qualify"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "Which clause filters a window function result directly in Snowflake?",
+    "options": [
+      "QUALIFY",
+      "WHERE before window evaluation",
+      "GROUP BY",
+      "FROM"
+    ],
+    "correct": 0,
+    "explanation": "QUALIFY is evaluated after window functions."
+  },
+  "writing_prompt": "Explain QUALIFY and how to translate it into a CTE for SQL Server.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not confuse rank ties with exactly N rows or assume default output order.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
