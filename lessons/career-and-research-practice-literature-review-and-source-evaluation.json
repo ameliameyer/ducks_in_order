@@ -1,0 +1,50 @@
+{
+  "concept": "A literature review synthesizes existing evidence rather than collecting isolated quotations. Define the question, search terms and inclusion criteria; assess source provenance, methodology, applicability, publication date and conflicts of interest. Primary research, technical documentation and systematic reviews serve different purposes.",
+  "example": "Evidence matrix template:\nQuestion | Source | Design/data | Finding | Limitations | Applicability\nExample: compare churn classifiers | peer-reviewed study | temporal validation | reported ranking metric | single industry | limited transfer\nExample: verify API syntax | official versioned documentation | software reference | parameter behavior | version-specific | directly applicable",
+  "breakdown": [
+    "Separate methodological evidence from product documentation.",
+    "Record study design and actual measured outcomes.",
+    "Identify limitations and population differences before transferring findings.",
+    "Use original sources rather than relying on a secondary summary alone.",
+    "Check publication/version dates and cite the exact evidence used."
+  ],
+  "practice": "You find a vendor blog claiming a model improves accuracy by 30%. Explain how to evaluate the claim.",
+  "answer": "Identify the baseline, metric, absolute versus relative improvement, sample and split design, leakage controls, uncertainty, exclusions and conflict of interest. Look for independent replication and compare applicability to your task. If details are missing, treat the claim as weak evidence rather than repeat it as established fact.",
+  "takeaways": [
+    "Versioned official documentation directly addresses implementation behavior.",
+    "Do not cherry-pick sources or cite papers you have not actually checked."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook"
+    }
+  ],
+  "check": {
+    "question": "Which source is usually best for verifying a library parameter's supported syntax?",
+    "options": [
+      "Official documentation for the relevant version",
+      "An undated social-media claim",
+      "An unrelated benchmark",
+      "A generated answer without verification"
+    ],
+    "correct": 0,
+    "explanation": "Versioned official documentation directly addresses implementation behavior."
+  },
+  "writing_prompt": "Explain search strategy, primary versus secondary sources, evidence quality, applicability, citation and conflicting findings.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not cherry-pick sources or cite papers you have not actually checked.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Review workflow",
+    "paragraphs": [
+      "Maintain a search log and evidence table. Compare studies with consistent definitions where possible; explain heterogeneity rather than averaging incompatible metrics. Distinguish evidence strength from agreement with your preferred conclusion."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
