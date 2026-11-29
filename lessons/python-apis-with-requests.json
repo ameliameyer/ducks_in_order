@@ -8,8 +8,8 @@
     "The World Bank response normally contains pagination metadata and records; validate the shape before unpacking in production.",
     "Keep dates and source metadata and explicitly handle null values."
   ],
-  "practice": "Design a paginated client that fetches every page, handles HTTP 429, and avoids duplicate records after a retry. State what you would test without calling the real API.",
-  "answer": "Read metadata on page 1, loop through its pages with page parameters, and validate each response. Use bounded retries with backoff for suitable transient errors, honoring Retry-After when present. Deduplicate by stable country/indicator/date key; fail visibly if a page is unavailable. Mock successful, malformed, 429 and server-error responses; verify pagination and retry limits.",
+  "practice": "Design a paginated client that fetches every page, handles HTTP 429, and avoids duplicate records after a retry. State what you would test without calling the real API.\n\nDebugging challenge: A client returns partial data after a page fails. Improve the contract.",
+  "answer": "Read metadata on page 1, loop through its pages with page parameters, and validate each response. Use bounded retries with backoff for suitable transient errors, honoring Retry-After when present. Deduplicate by stable country/indicator/date key; fail visibly if a page is unavailable. Mock successful, malformed, 429 and server-error responses; verify pagination and retry limits.\n\nDebugging solution: Use bounded retries, validate page metadata and stable IDs, track expected pages and fail visibly or explicitly mark output incomplete. Mock timeout, malformed payload and rate limit cases.",
   "takeaways": [
     "HTTP status checking is separate from JSON parsing, pagination and authentication.",
     "Never commit tokens or log authorization headers."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "What does raise_for_status() do?",
+    "question": "Why specify a request timeout?",
     "options": [
-      "Validates the response schema",
-      "Raises for HTTP client or server error status codes",
-      "Fetches every page",
-      "Automatically renews credentials"
+      "Avoid waiting indefinitely on stalled I/O",
+      "Guarantee a total workflow deadline",
+      "Make every request succeed"
     ],
-    "correct": 1,
-    "explanation": "HTTP status checking is separate from JSON parsing, pagination and authentication."
+    "correct": 0,
+    "explanation": "Timeouts bound specified network waits; overall deadlines need separate handling."
   },
   "writing_prompt": "Explain HTTP methods, status codes, pagination, authentication, timeouts and rate limits.",
   "objectives": [
@@ -49,5 +48,57 @@
       "Use bounded backoff and cache or checkpoint results when permitted. For secrets use environment variables or a secret manager."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nA client returns partial data after a page fails. Improve the contract.",
+  "questions": [
+    {
+      "question": "Why specify a request timeout?",
+      "options": [
+        "Avoid waiting indefinitely on stalled I/O",
+        "Guarantee a total workflow deadline",
+        "Make every request succeed"
+      ],
+      "correct": 0,
+      "explanation": "Timeouts bound specified network waits; overall deadlines need separate handling."
+    },
+    {
+      "question": "What does raise_for_status do?",
+      "options": [
+        "Validates every JSON field",
+        "Automatically retries all failures",
+        "Raises for HTTP error status codes"
+      ],
+      "correct": 2,
+      "explanation": "HTTP status validation is distinct from payload validation."
+    },
+    {
+      "question": "How should HTTP 429 be handled?",
+      "options": [
+        "Ignore rate limits",
+        "Respect applicable Retry-After and use bounded retries",
+        "Retry continuously with no delay"
+      ],
+      "correct": 1,
+      "explanation": "Rate-limit handling should follow documented policies."
+    },
+    {
+      "question": "Why validate a successful response payload?",
+      "options": [
+        "HTTP success does not establish expected schema",
+        "JSON is always invalid",
+        "200 means all pages are returned"
+      ],
+      "correct": 0,
+      "explanation": "Check required fields and pagination."
+    },
+    {
+      "question": "How do you prevent repeated pages from duplicating records?",
+      "options": [
+        "Discard every second page",
+        "Remove all timestamps",
+        "Deduplicate by validated stable record keys"
+      ],
+      "correct": 2,
+      "explanation": "Stable identities support safe replay and reconciliation."
+    }
+  ]
 }
