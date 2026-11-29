@@ -1,0 +1,51 @@
+{
+  "concept": "Build a small warehouse that separates raw events, cleaned staging records, dimensions and facts. Declare fact grain, test dimension uniqueness, and reconcile metrics. A portable synthetic project is sufficient; actual Snowflake use requires an authorized sandbox and may incur charges.",
+  "example": "CREATE TEMP TABLE DIM_CUSTOMER AS SELECT COLUMN1 AS CUSTOMER_ID,COLUMN2 AS REGION FROM VALUES (1,'West'),(2,'East');\nCREATE TEMP TABLE FACT_ORDER AS SELECT COLUMN1 AS ORDER_ID,COLUMN2 AS CUSTOMER_ID,COLUMN3 AS AMOUNT FROM VALUES (101,1,30),(102,1,20),(103,2,70);\nSELECT D.REGION,SUM(F.AMOUNT) AS REVENUE FROM FACT_ORDER F JOIN DIM_CUSTOMER D ON D.CUSTOMER_ID=F.CUSTOMER_ID GROUP BY D.REGION;",
+  "breakdown": [
+    "Temporary tables are session scoped and require an authorized schema context.",
+    "Fact grain is one order; customer grain is one customer.",
+    "Join is many-to-one when customer keys are unique.",
+    "Revenue West=50, East=70; total=120. Reconcile joined total with raw fact."
+  ],
+  "practice": "Expand the fixture to an order-line fact, a date dimension and a refund policy. List tests and deliverables for a portfolio warehouse.",
+  "answer": "Define one row per order line and a stable line key; use conformed customer/date keys, net revenue rules and refund dates. Test unique keys, referential integrity, accepted values, freshness and totals. Include ER diagram, SQL/dbt, README and query-cost notes.",
+  "takeaways": [
+    "Grain determines keys, measures and valid joins.",
+    "Do not publish private source data or leave sandbox tasks running."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/tables-intro"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What must be specified before creating the fact?",
+    "options": [
+      "Row grain",
+      "Dashboard font",
+      "Warehouse maximum size",
+      "Random colors"
+    ],
+    "correct": 0,
+    "explanation": "Grain determines keys, measures and valid joins."
+  },
+  "writing_prompt": "Explain the architecture, data contracts, tests, incremental strategy and business output of your warehouse.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not publish private source data or leave sandbox tasks running.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
