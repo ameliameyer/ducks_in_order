@@ -1,14 +1,14 @@
 {
   "concept": "Power is the probability that a test rejects a false null hypothesis for a specified effect size and design. It depends on sample size, variability, alpha, and the true effect.",
-  "example": "# Planning scenario:\n# Compare conversion rates in an A/B test.\n# Baseline conversion: 10%\n# Minimum meaningful lift: +2 percentage points (to 12%)\n# Choose alpha = 0.05 and target power = 0.80\n# Use a two-proportion sample-size calculation before launch.",
+  "example": "# Planning scenario:\n# Compare conversion rates in an A/B test.\n# Baseline conversion: 10%\n# Minimum meaningful lift: +2 percentage points (to 12%)\n# Choose alpha = 0.05 and target power = 0.80\n# Use a two-proportion sample-size calculation before launch.\nfrom statsmodels.stats.proportion import proportion_effectsize\nfrom statsmodels.stats.power import NormalIndPower\nfrom math import ceil\nh=abs(proportion_effectsize(.10,.12))\nprint(ceil(NormalIndPower().solve_power(h,alpha=.05,power=.8,ratio=1,alternative='two-sided')))\n# Approximate sample size per arm under independent observations.",
   "breakdown": [
     "Specify the effect size that matters to the business.",
     "A smaller detectable effect generally requires more observations.",
     "Higher variability or stricter alpha generally increases required sample size.",
     "Power is a design property for a specified true effect, not the probability your hypothesis is true."
   ],
-  "practice": "Explain whether detecting a +0.5 percentage-point lift usually needs more or fewer observations than detecting +2 points, all else equal.",
-  "answer": "More observations are generally needed to reliably detect a smaller +0.5 percentage-point effect at the same alpha and power.",
+  "practice": "Explain whether detecting a +0.5 percentage-point lift usually needs more or fewer observations than detecting +2 points, all else equal.\n\nDebugging challenge: A nonsignificant underpowered test is interpreted as proof that a feature has no effect. Correct the conclusion.",
+  "answer": "More observations are generally needed to reliably detect a smaller +0.5 percentage-point effect at the same alpha and power.\n\nDebugging solution: Inspect the confidence interval against meaningful effect thresholds. Low power and nonsignificance do not prove equivalence; use a prespecified equivalence design or collect more evidence under a valid plan.",
   "takeaways": [
     "Plan sample size before analyzing outcomes.",
     "Low power can make meaningful effects hard to detect."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "What is statistical power?",
+    "question": "What is power at a specified alternative?",
     "options": [
-      "The probability of rejecting the null when a specified alternative is true.",
-      "The probability that the null hypothesis is true.",
-      "The observed p-value in a single test.",
-      "The probability that any statistically significant effect is large."
+      "Probability of rejecting the null under that alternative",
+      "Probability the null is true",
+      "Probability of accepting a true null"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Power equals 1−beta for the specified alternative."
   },
   "objectives": [
     "Explain the purpose of statistical power in statistics workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use statistical power, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use statistical power, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "questions": [
+    {
+      "question": "What is power at a specified alternative?",
+      "options": [
+        "Probability of rejecting the null under that alternative",
+        "Probability the null is true",
+        "Probability of accepting a true null"
+      ],
+      "correct": 0,
+      "explanation": "Power equals 1−beta for the specified alternative."
+    },
+    {
+      "question": "At fixed alpha and power, detecting a smaller effect generally requires what?",
+      "options": [
+        "Fewer observations",
+        "Exactly the same sample size",
+        "More observations"
+      ],
+      "correct": 2,
+      "explanation": "Smaller signals need more precision."
+    },
+    {
+      "question": "If beta=.2, what is power?",
+      "options": [
+        ".05",
+        ".8",
+        ".2"
+      ],
+      "correct": 1,
+      "explanation": "Power is one minus Type II error probability."
+    },
+    {
+      "question": "What generally happens to power as outcome variance increases at fixed n and effect?",
+      "options": [
+        "It decreases",
+        "It increases",
+        "It always stays fixed"
+      ],
+      "correct": 0,
+      "explanation": "Higher noise reduces the signal-to-noise ratio."
+    },
+    {
+      "question": "What should a sample-size plan specify?",
+      "options": [
+        "Only the desired p-value",
+        "Only the number of dashboards",
+        "Effect size, baseline/variance, alpha, target power and design"
+      ],
+      "correct": 2,
+      "explanation": "Power calculations depend on the estimand, assumptions and design."
+    }
+  ]
 }
