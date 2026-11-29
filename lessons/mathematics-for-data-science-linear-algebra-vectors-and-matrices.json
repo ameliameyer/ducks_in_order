@@ -1,0 +1,51 @@
+{
+  "concept": "A vector is an ordered collection of numbers; a matrix is a rectangular array. In analytics a design matrix often has observations as rows and features as columns. Dot products measure weighted sums and geometric alignment; the Euclidean norm is the square root of the sum of squared components.",
+  "example": "import numpy as np\nX=np.array([[1,2],[3,4],[5,6]])\nw=np.array([2,-1])\nprint(X.shape,w.shape,X@w,np.linalg.norm(w))",
+  "breakdown": [
+    "X has three observations and two features.",
+    "w has two coefficients.",
+    "Each prediction is a row dot product: [0,2,4].",
+    "The Euclidean norm of w is sqrt(5)."
+  ],
+  "practice": "For a=[3,4] and b=[4,−3], compute dot product, norms and cosine similarity. Explain the result.",
+  "answer": "Dot=12−12=0; norms both 5; cosine similarity=0. Nonzero vectors are orthogonal. Their Euclidean distance is sqrt(50).",
+  "takeaways": [
+    "In the common row-observation convention, columns are features.",
+    "Confusing elementwise multiplication with dot products."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+    }
+  ],
+  "check": {
+    "question": "What does an n×p design matrix usually represent?",
+    "options": [
+      "n observations and p features",
+      "p observations and n features in every convention",
+      "n probabilities that sum to one",
+      "A single scalar"
+    ],
+    "correct": 0,
+    "explanation": "In the common row-observation convention, columns are features."
+  },
+  "writing_prompt": "Explain vectors, matrices, dot products, norms and their roles in regression and similarity.",
+  "objectives": [
+    "Explain Linear algebra: vectors and matrices mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Confusing elementwise multiplication with dot products.",
+    "Ignoring units when measuring distances."
+  ],
+  "deep_dive": {
+    "heading": "Geometry in data science",
+    "paragraphs": [
+      "A dot product can be expressed as ||a||||b||cos(theta). Cosine similarity focuses on direction; Euclidean distance also depends on magnitude.",
+      "Matrix columns can represent features, and rows can be embedded as vectors. Scaling and centering affect geometry and model results.",
+      "A linear combination of features is the foundation of many models; adding an intercept makes it affine."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
