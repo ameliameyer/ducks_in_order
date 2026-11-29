@@ -106,7 +106,7 @@
   {
     "id": "python-visualization-and-eda",
     "track": "Python",
-    "title": "Visualization and EDA",
+    "title": "Exploratory Data Analysis (EDA) and visualization",
     "order": 5,
     "status": "ready",
     "file": "lessons/python-visualization-and-eda.json"
@@ -1068,7 +1068,7 @@
     "track": "Machine Learning",
     "title": "Unsupervised learning and clustering",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-unsupervised-learning-and-clustering.json"
   },
   {
@@ -1238,5 +1238,269 @@
     "order": 8,
     "status": "planned",
     "file": "lessons/mlops-and-ai-model-retraining-strategies.json"
+  },
+  {
+    "id": "machine-learning-k-means-clustering",
+    "title": "K-means clustering",
+    "track": "Machine Learning",
+    "order": 12,
+    "status": "ready",
+    "file": "lessons/machine-learning-k-means-clustering.json"
+  },
+  {
+    "id": "machine-learning-principal-component-analysis-pca",
+    "track": "Machine Learning",
+    "title": "Principal component analysis (PCA)",
+    "order": 13,
+    "status": "planned",
+    "file": "lessons/machine-learning-principal-component-analysis-pca.json"
+  },
+  {
+    "id": "machine-learning-hierarchical-clustering",
+    "track": "Machine Learning",
+    "title": "Hierarchical clustering",
+    "order": 14,
+    "status": "planned",
+    "file": "lessons/machine-learning-hierarchical-clustering.json"
+  },
+  {
+    "id": "machine-learning-dbscan-density-based-clustering",
+    "track": "Machine Learning",
+    "title": "DBSCAN density-based clustering",
+    "order": 15,
+    "status": "planned",
+    "file": "lessons/machine-learning-dbscan-density-based-clustering.json"
+  },
+  {
+    "id": "machine-learning-anomaly-detection",
+    "track": "Machine Learning",
+    "title": "Anomaly detection",
+    "order": 16,
+    "status": "planned",
+    "file": "lessons/machine-learning-anomaly-detection.json"
+  },
+  {
+    "id": "machine-learning-recommendation-systems",
+    "track": "Machine Learning",
+    "title": "Recommendation systems",
+    "order": 17,
+    "status": "planned",
+    "file": "lessons/machine-learning-recommendation-systems.json"
+  },
+  {
+    "id": "machine-learning-support-vector-machines",
+    "track": "Machine Learning",
+    "title": "Support vector machines",
+    "order": 18,
+    "status": "planned",
+    "file": "lessons/machine-learning-support-vector-machines.json"
+  },
+  {
+    "id": "machine-learning-naive-bayes",
+    "track": "Machine Learning",
+    "title": "Naive Bayes",
+    "order": 19,
+    "status": "planned",
+    "file": "lessons/machine-learning-naive-bayes.json"
+  },
+  {
+    "id": "machine-learning-k-nearest-neighbors",
+    "track": "Machine Learning",
+    "title": "K-nearest neighbors",
+    "order": 20,
+    "status": "planned",
+    "file": "lessons/machine-learning-k-nearest-neighbors.json"
+  },
+  {
+    "id": "machine-learning-decision-trees-and-random-forests",
+    "track": "Machine Learning",
+    "title": "Decision trees and random forests",
+    "order": 21,
+    "status": "planned",
+    "file": "lessons/machine-learning-decision-trees-and-random-forests.json"
+  },
+  {
+    "id": "machine-learning-gradient-boosting",
+    "track": "Machine Learning",
+    "title": "Gradient boosting",
+    "order": 22,
+    "status": "planned",
+    "file": "lessons/machine-learning-gradient-boosting.json"
+  },
+  {
+    "id": "statistics-maximum-likelihood-estimation",
+    "track": "Statistics",
+    "title": "Maximum likelihood estimation",
+    "order": 15,
+    "status": "planned",
+    "file": "lessons/statistics-maximum-likelihood-estimation.json"
+  },
+  {
+    "id": "statistics-generalized-linear-models",
+    "track": "Statistics",
+    "title": "Generalized linear models",
+    "order": 16,
+    "status": "planned",
+    "file": "lessons/statistics-generalized-linear-models.json"
+  },
+  {
+    "id": "statistics-survival-analysis",
+    "track": "Statistics",
+    "title": "Survival analysis",
+    "order": 17,
+    "status": "planned",
+    "file": "lessons/statistics-survival-analysis.json"
+  },
+  {
+    "id": "experimentation-a-b-n-testing-and-sample-ratio-mismatch",
+    "track": "Experimentation",
+    "title": "A/B/n testing and sample ratio mismatch",
+    "order": 10,
+    "status": "planned",
+    "file": "lessons/experimentation-a-b-n-testing-and-sample-ratio-mismatch.json"
+  },
+  {
+    "id": "experimentation-experiment-readouts-and-practical-significance",
+    "track": "Experimentation",
+    "title": "Experiment readouts and practical significance",
+    "order": 11,
+    "status": "planned",
+    "file": "lessons/experimentation-experiment-readouts-and-practical-significance.json"
+  },
+  {
+    "id": "deep-learning-and-nlp-retrieval-augmented-generation-rag",
+    "track": "Deep Learning and NLP",
+    "title": "Retrieval-augmented generation (RAG)",
+    "order": 8,
+    "status": "planned",
+    "file": "lessons/deep-learning-and-nlp-retrieval-augmented-generation-rag.json"
+  },
+  {
+    "id": "deep-learning-and-nlp-structured-outputs-and-ai-agents",
+    "track": "Deep Learning and NLP",
+    "title": "Structured outputs and AI agents",
+    "order": 9,
+    "status": "planned",
+    "file": "lessons/deep-learning-and-nlp-structured-outputs-and-ai-agents.json"
+  },
+  {
+    "id": "data-engineering-conceptual-logical-and-physical-data-modeling",
+    "track": "Data Engineering",
+    "title": "Conceptual logical and physical data modeling",
+    "order": 9,
+    "status": "planned",
+    "file": "lessons/data-engineering-conceptual-logical-and-physical-data-modeling.json"
+  },
+  {
+    "id": "data-engineering-entity-relationship-diagrams",
+    "track": "Data Engineering",
+    "title": "Entity relationship diagrams",
+    "order": 10,
+    "status": "planned",
+    "file": "lessons/data-engineering-entity-relationship-diagrams.json"
+  },
+  {
+    "id": "data-engineering-bigquery-and-cloud-storage",
+    "track": "Data Engineering",
+    "title": "BigQuery and cloud storage",
+    "order": 11,
+    "status": "planned",
+    "file": "lessons/data-engineering-bigquery-and-cloud-storage.json"
+  },
+  {
+    "id": "data-engineering-distributed-computing-fundamentals",
+    "track": "Data Engineering",
+    "title": "Distributed computing fundamentals",
+    "order": 12,
+    "status": "planned",
+    "file": "lessons/data-engineering-distributed-computing-fundamentals.json"
+  },
+  {
+    "id": "business-and-domain-analytics-saas-revenue-and-churn-metrics",
+    "track": "Business and Domain Analytics",
+    "title": "SaaS revenue and churn metrics",
+    "order": 1,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-saas-revenue-and-churn-metrics.json"
+  },
+  {
+    "id": "business-and-domain-analytics-financial-analytics-and-unit-economics",
+    "track": "Business and Domain Analytics",
+    "title": "Financial analytics and unit economics",
+    "order": 2,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-financial-analytics-and-unit-economics.json"
+  },
+  {
+    "id": "business-and-domain-analytics-marketing-attribution-and-acquisition",
+    "track": "Business and Domain Analytics",
+    "title": "Marketing attribution and acquisition",
+    "order": 3,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-marketing-attribution-and-acquisition.json"
+  },
+  {
+    "id": "business-and-domain-analytics-healthcare-analytics-and-claims",
+    "track": "Business and Domain Analytics",
+    "title": "Healthcare analytics and claims",
+    "order": 4,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-healthcare-analytics-and-claims.json"
+  },
+  {
+    "id": "business-and-domain-analytics-operations-analytics-and-capacity",
+    "track": "Business and Domain Analytics",
+    "title": "Operations analytics and capacity",
+    "order": 5,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-operations-analytics-and-capacity.json"
+  },
+  {
+    "id": "business-and-domain-analytics-e-commerce-analytics-and-demand",
+    "track": "Business and Domain Analytics",
+    "title": "E-commerce analytics and demand",
+    "order": 6,
+    "status": "planned",
+    "file": "lessons/business-and-domain-analytics-e-commerce-analytics-and-demand.json"
+  },
+  {
+    "id": "decision-science-optimization-and-decision-thresholds",
+    "track": "Decision Science",
+    "title": "Optimization and decision thresholds",
+    "order": 1,
+    "status": "planned",
+    "file": "lessons/decision-science-optimization-and-decision-thresholds.json"
+  },
+  {
+    "id": "decision-science-cost-benefit-and-sensitivity-analysis",
+    "track": "Decision Science",
+    "title": "Cost-benefit and sensitivity analysis",
+    "order": 2,
+    "status": "planned",
+    "file": "lessons/decision-science-cost-benefit-and-sensitivity-analysis.json"
+  },
+  {
+    "id": "career-and-research-practice-sql-and-python-technical-interviews",
+    "track": "Career and Research Practice",
+    "title": "SQL and Python technical interviews",
+    "order": 6,
+    "status": "planned",
+    "file": "lessons/career-and-research-practice-sql-and-python-technical-interviews.json"
+  },
+  {
+    "id": "career-and-research-practice-statistics-and-machine-learning-interviews",
+    "track": "Career and Research Practice",
+    "title": "Statistics and machine learning interviews",
+    "order": 7,
+    "status": "planned",
+    "file": "lessons/career-and-research-practice-statistics-and-machine-learning-interviews.json"
+  },
+  {
+    "id": "career-and-research-practice-analytical-business-case-interviews",
+    "track": "Career and Research Practice",
+    "title": "Analytical business case interviews",
+    "order": 8,
+    "status": "planned",
+    "file": "lessons/career-and-research-practice-analytical-business-case-interviews.json"
   }
 ]
