@@ -1,14 +1,14 @@
 {
-  "concept": "merge combines DataFrames using keys. Missing values require deliberate handling: a missing metric is not always zero.",
-  "example": "import pandas as pd\ncustomers = pd.DataFrame({\"customer\": [1, 2, 3]})\norders = pd.DataFrame({\"customer\": [1, 1, 2], \"amount\": [500, 300, 600]})\nrevenue = orders.groupby(\"customer\", as_index=False)[\"amount\"].sum()\nresult = customers.merge(revenue, on=\"customer\", how=\"left\")\nresult[\"amount\"] = result[\"amount\"].fillna(0)",
+  "concept": "merge combines DataFrames using keys. Missing values require deliberate handling: a missing metric is not always zero. In this synthetic example, every recorded order has a valid amount; zero is appropriate only for customers with no orders. Validate lookup uniqueness and null keys before merging.",
+  "example": "import pandas as pd\ncustomers = pd.DataFrame({\"customer\": [1, 2, 3]})\norders = pd.DataFrame({\"customer\": [1, 1, 2], \"amount\": [500, 300, 600]})\nrevenue = orders.groupby(\"customer\", as_index=False)[\"amount\"].sum()\nresult = customers.merge(revenue, on=\"customer\", how=\"left\", validate=\"one_to_one\")\nresult[\"amount\"] = result[\"amount\"].fillna(0)",
   "breakdown": [
     "Group orders first so revenue has one row per customer.",
     "how=\"left\" keeps all customers.",
     "The unmatched customer gets NaN revenue.",
     "fillna(0) is appropriate only because the business definition treats no orders as zero revenue."
   ],
-  "practice": "Add an order_count column to revenue before merging, then fill missing revenue and count with zero.",
-  "answer": "revenue = orders.groupby(\"customer\", as_index=False).agg(\n    amount=(\"amount\", \"sum\"), order_count=(\"amount\", \"size\"))\nresult = customers.merge(revenue, on=\"customer\", how=\"left\")\nresult[[\"amount\", \"order_count\"]] = result[[\"amount\", \"order_count\"]].fillna(0)",
+  "practice": "Add an order_count column to revenue before merging, then fill missing revenue and count with zero.\n\nDebugging challenge: A lookup has duplicate customer IDs and a merge inflates total revenue. Diagnose and fix.",
+  "answer": "revenue = orders.groupby(\"customer\", as_index=False).agg(\n    amount=(\"amount\", \"sum\"), order_count=(\"amount\", \"size\"))\nresult = customers.merge(revenue, on=\"customer\", how=\"left\", validate=\"one_to_one\")\nresult[[\"amount\", \"order_count\"]] = result[[\"amount\", \"order_count\"]].fillna(0)\n\nDebugging solution: Inspect duplicate and missing keys, establish correct lookup grain, reject unresolved duplicates, merge with validate='many_to_one', inspect indicator and reconcile revenue.",
   "takeaways": [
     "Validate merge cardinality to avoid duplicated metrics.",
     "Missing, unknown, and zero can mean different things."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "Which pandas method is used for database-style joins?",
+    "question": "Which merge preserves all left-side rows?",
     "options": [
-      "merge()",
-      "fillna()",
-      "sort_values()",
-      "describe()"
+      "how='left'",
+      "how='inner'",
+      "how='right' always"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "A left merge retains unmatched left rows."
   },
   "objectives": [
     "Explain the purpose of joins and missing data in python workflows",
@@ -52,7 +51,7 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
+  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nA lookup has duplicate customer IDs and a merge inflates total revenue. Diagnose and fix.",
   "deep_dive": {
     "heading": "Join validation and missingness as evidence",
     "paragraphs": [
@@ -65,5 +64,57 @@
       "What metric would show whether unmatched rows are financially material?"
     ],
     "code": "merged = orders.merge(customers, on='customer_id', how='left', indicator=True, validate='many_to_one')\nprint(merged['_merge'].value_counts(dropna=False))\nprint(merged.loc[merged['_merge'] == 'left_only', 'amount'].sum())"
-  }
+  },
+  "questions": [
+    {
+      "question": "Which merge preserves all left-side rows?",
+      "options": [
+        "how='left'",
+        "how='inner'",
+        "how='right' always"
+      ],
+      "correct": 0,
+      "explanation": "A left merge retains unmatched left rows."
+    },
+    {
+      "question": "What does validate='many_to_one' check?",
+      "options": [
+        "Every left key has a match",
+        "No missing amounts exist",
+        "Right-hand join keys are unique"
+      ],
+      "correct": 2,
+      "explanation": "It checks the cardinality, not referential completeness."
+    },
+    {
+      "question": "Which option exposes unmatched rows?",
+      "options": [
+        "copy=True",
+        "indicator=True",
+        "sort=True"
+      ],
+      "correct": 1,
+      "explanation": "The _merge column identifies left_only, right_only or both as applicable."
+    },
+    {
+      "question": "Why avoid filling every missing amount with zero?",
+      "options": [
+        "Missing measurement and true zero differ",
+        "Zero cannot be numeric",
+        "fillna always deletes rows"
+      ],
+      "correct": 0,
+      "explanation": "Zero imputation can hide unknown amounts."
+    },
+    {
+      "question": "Can pandas merge match null keys to one another?",
+      "options": [
+        "No, it always behaves like SQL NULL equality",
+        "Only with outer joins",
+        "Yes; explicitly validate or handle null keys"
+      ],
+      "correct": 2,
+      "explanation": "pandas can match null keys, unlike ordinary SQL equality."
+    }
+  ]
 }
