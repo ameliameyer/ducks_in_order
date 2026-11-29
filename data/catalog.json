@@ -420,7 +420,7 @@
     "track": "Mathematics for Data Science",
     "title": "Linear algebra: vectors and matrices",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-linear-algebra-vectors-and-matrices.json"
   },
   {
@@ -428,7 +428,7 @@
     "track": "Mathematics for Data Science",
     "title": "Matrix multiplication and transformations",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-matrix-multiplication-and-transformations.json"
   },
   {
@@ -436,7 +436,7 @@
     "track": "Mathematics for Data Science",
     "title": "Eigenvalues and eigenvectors",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-eigenvalues-and-eigenvectors.json"
   },
   {
@@ -444,7 +444,7 @@
     "track": "Mathematics for Data Science",
     "title": "Calculus: derivatives and gradients",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-calculus-derivatives-and-gradients.json"
   },
   {
@@ -452,7 +452,7 @@
     "track": "Mathematics for Data Science",
     "title": "Partial derivatives and chain rule",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-partial-derivatives-and-chain-rule.json"
   },
   {
@@ -460,7 +460,7 @@
     "track": "Mathematics for Data Science",
     "title": "Optimization and gradient descent",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-optimization-and-gradient-descent.json"
   },
   {
@@ -468,7 +468,7 @@
     "track": "Mathematics for Data Science",
     "title": "Discrete mathematics and logic",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mathematics-for-data-science-discrete-mathematics-and-logic.json"
   },
   {
@@ -1028,7 +1028,7 @@
     "track": "Statistics",
     "title": "Missing data mechanisms",
     "order": 13,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-missing-data-mechanisms.json"
   },
   {
@@ -1036,7 +1036,7 @@
     "track": "Statistics",
     "title": "Bayesian inference",
     "order": 14,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-bayesian-inference.json"
   },
   {
@@ -1332,7 +1332,7 @@
     "track": "Statistics",
     "title": "Maximum likelihood estimation",
     "order": 15,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-maximum-likelihood-estimation.json"
   },
   {
@@ -1340,7 +1340,7 @@
     "track": "Statistics",
     "title": "Generalized linear models",
     "order": 16,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-generalized-linear-models.json"
   },
   {
@@ -1348,7 +1348,7 @@
     "track": "Statistics",
     "title": "Survival analysis",
     "order": 17,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/statistics-survival-analysis.json"
   },
   {
