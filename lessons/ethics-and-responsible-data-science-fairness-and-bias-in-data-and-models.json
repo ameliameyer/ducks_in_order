@@ -1,0 +1,50 @@
+{
+  "concept": "Bias can enter through sampling, measurement, labels, historical decisions and deployment feedback. Fairness goals depend on the decision, population and harms. Demographic parity compares selection rates; equal opportunity compares true positive rates; equalized odds compares true and false positive rates. Metrics may conflict and do not replace substantive review.",
+  "example": "import pandas as pd\nx=pd.DataFrame({'group':['A','B'],'tp':[80,30],'fn':[20,20],'fp':[40,10],'tn':[60,40]})\nx['tpr']=x.tp/(x.tp+x.fn)\nx['fpr']=x.fp/(x.fp+x.tn)\nx['selection']=(x.tp+x.fp)/(x.tp+x.fn+x.fp+x.tn)\nprint(x[['group','tpr','fpr','selection']])",
+  "breakdown": [
+    "Group A TPR=.8, FPR=.4, selection=.6.",
+    "Group B TPR=.6, FPR=.2, selection=.4.",
+    "Equal opportunity and equalized odds are not satisfied in this fixture.",
+    "The estimates need uncertainty intervals and context; observed gaps do not alone establish their cause.",
+    "Audit data quality, outcome definitions, coverage and downstream consequences."
+  ],
+  "practice": "A hiring screening model performs well overall but has a lower recall for a subgroup. Design an audit without assuming a particular remedy.",
+  "answer": "Review intended use and applicable rules with qualified stakeholders; examine label validity, representation, missingness, proxy features and selection effects. Compare subgroup sample sizes, recall, precision, FPR and uncertainty. Evaluate alternatives, human review, threshold policies and potential harms; document findings and monitor outcomes. Do not infer suitability from accuracy alone.",
+  "takeaways": [
+    "Equal opportunity concerns true-positive-rate parity.",
+    "Dropping a sensitive column does not eliminate proxy effects; do not mechanically impose a fairness metric without context."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "check": {
+    "question": "What does equal opportunity compare?",
+    "options": [
+      "True positive rates",
+      "Only group sample sizes",
+      "Mean model coefficients",
+      "Training runtime"
+    ],
+    "correct": 0,
+    "explanation": "Equal opportunity concerns true-positive-rate parity."
+  },
+  "writing_prompt": "Explain representation bias, measurement bias, proxy variables, fairness metrics, uncertainty and feedback loops.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Dropping a sensitive column does not eliminate proxy effects; do not mechanically impose a fairness metric without context.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Responsible evaluation",
+    "paragraphs": [
+      "A fair-looking aggregate may hide intersectional or temporal differences. Small groups require privacy protection and careful uncertainty reporting. When base rates differ, calibration and error-rate parity can conflict under common conditions. Document tradeoffs rather than claiming universal fairness."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
