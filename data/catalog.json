@@ -332,7 +332,7 @@
     "track": "Machine Learning",
     "title": "Baselines and train-test splits",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-baselines-and-train-test-splits.json"
   },
   {
@@ -340,7 +340,7 @@
     "track": "Machine Learning",
     "title": "Regression and classification",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-regression-and-classification.json"
   },
   {
@@ -348,7 +348,7 @@
     "track": "Machine Learning",
     "title": "Feature engineering and leakage",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-feature-engineering-and-leakage.json"
   },
   {
@@ -356,7 +356,7 @@
     "track": "Machine Learning",
     "title": "Cross-validation",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-cross-validation.json"
   },
   {
@@ -364,7 +364,7 @@
     "track": "Machine Learning",
     "title": "Model evaluation",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/machine-learning-model-evaluation.json"
   },
   {
