@@ -172,7 +172,7 @@
     "track": "Product Analytics",
     "title": "North-star and guardrail metrics",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-north-star-and-guardrail-metrics.json"
   },
   {
@@ -180,7 +180,7 @@
     "track": "Product Analytics",
     "title": "Funnels and activation",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-funnels-and-activation.json"
   },
   {
@@ -188,7 +188,7 @@
     "track": "Product Analytics",
     "title": "Retention and cohorts",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-retention-and-cohorts.json"
   },
   {
@@ -196,7 +196,7 @@
     "track": "Product Analytics",
     "title": "Segmentation and metric design",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-segmentation-and-metric-design.json"
   },
   {
@@ -204,7 +204,7 @@
     "track": "Product Analytics",
     "title": "Experiment analysis",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-experiment-analysis.json"
   },
   {
@@ -1084,7 +1084,7 @@
     "track": "Product Analytics",
     "title": "Metric trees and north star metrics",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-metric-trees-and-north-star-metrics.json"
   },
   {
@@ -1092,7 +1092,7 @@
     "track": "Product Analytics",
     "title": "Funnel analysis",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-funnel-analysis.json"
   },
   {
@@ -1100,7 +1100,7 @@
     "track": "Product Analytics",
     "title": "Retention and cohort analysis",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-retention-and-cohort-analysis.json"
   },
   {
@@ -1108,7 +1108,7 @@
     "track": "Product Analytics",
     "title": "Segmentation and behavioral analysis",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-segmentation-and-behavioral-analysis.json"
   },
   {
@@ -1116,7 +1116,7 @@
     "track": "Product Analytics",
     "title": "Stakeholder metric definitions",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/product-analytics-stakeholder-metric-definitions.json"
   },
   {
@@ -1420,7 +1420,7 @@
     "track": "Business and Domain Analytics",
     "title": "SaaS revenue and churn metrics",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-saas-revenue-and-churn-metrics.json"
   },
   {
@@ -1428,7 +1428,7 @@
     "track": "Business and Domain Analytics",
     "title": "Financial analytics and unit economics",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-financial-analytics-and-unit-economics.json"
   },
   {
@@ -1436,7 +1436,7 @@
     "track": "Business and Domain Analytics",
     "title": "Marketing attribution and acquisition",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-marketing-attribution-and-acquisition.json"
   },
   {
@@ -1444,7 +1444,7 @@
     "track": "Business and Domain Analytics",
     "title": "Healthcare analytics and claims",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-healthcare-analytics-and-claims.json"
   },
   {
@@ -1452,7 +1452,7 @@
     "track": "Business and Domain Analytics",
     "title": "Operations analytics and capacity",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-operations-analytics-and-capacity.json"
   },
   {
@@ -1460,7 +1460,7 @@
     "track": "Business and Domain Analytics",
     "title": "E-commerce analytics and demand",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/business-and-domain-analytics-e-commerce-analytics-and-demand.json"
   },
   {
