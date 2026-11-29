@@ -1,0 +1,50 @@
+{
+  "concept": "Data drift refers to changes in input distributions; label shift concerns changes in class prevalence under specific assumptions; concept drift refers to changes in the relationship between inputs and outcomes. Distribution changes are diagnostic signals, not automatic proof of degraded model quality. Compare compatible time windows and account for seasonality and sample size.",
+  "example": "import numpy as np\nfrom scipy.stats import ks_2samp\nrng=np.random.default_rng(42)\nreference=rng.normal(0,1,1000)\ncurrent=rng.normal(.5,1,1000)\nstat,p=ks_2samp(reference,current)\nprint('KS distance',stat,'p',p,'mean shift',current.mean()-reference.mean())",
+  "breakdown": [
+    "Generate reference and current samples with different means.",
+    "The two-sample KS statistic measures the maximum empirical CDF difference.",
+    "Its usual p-value relies on assumptions such as independent samples; dependence requires different inference.",
+    "Report effect size and operational relevance alongside significance.",
+    "A drift alert does not establish that prediction error increased."
+  ],
+  "practice": "A model's feature distribution changes during holiday season, but outcome labels are delayed. Design an investigation.",
+  "answer": "Compare to equivalent historical seasonal periods, inspect source changes, missingness, subgroup shifts and score distributions, verify feature contracts, and evaluate matured labels later. Use a documented threshold for temporary fallback or review; do not automatically retrain from a drift p-value alone.",
+  "takeaways": [
+    "Concept drift concerns the predictive relationship, which may change without obvious marginal feature shifts.",
+    "Large samples can make trivial shifts statistically significant; check effect sizes and decision impact."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html"
+    }
+  ],
+  "check": {
+    "question": "What is concept drift?",
+    "options": [
+      "A change in the relationship between predictors and outcomes",
+      "Any increase in file size",
+      "A model version name change",
+      "A guarantee that every feature distribution shifts"
+    ],
+    "correct": 0,
+    "explanation": "Concept drift concerns the predictive relationship, which may change without obvious marginal feature shifts."
+  },
+  "writing_prompt": "Explain covariate drift, label shift, concept drift, reference windows, detection metrics and limitations.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Large samples can make trivial shifts statistically significant; check effect sizes and decision impact.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Monitoring design",
+    "paragraphs": [
+      "Track feature-level distributions, missingness, categorical cardinality and score distributions. Use multivariate checks where justified and avoid alerting on every unadjusted test. Confirm performance with delayed labels, and compare against seasonal baselines and relevant subgroups."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
