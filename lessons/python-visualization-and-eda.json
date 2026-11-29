@@ -1,17 +1,20 @@
 {
-  "concept": "Exploratory data analysis (EDA) checks distributions, missingness, outliers, and relationships before drawing conclusions or fitting models.",
-  "example": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({\"revenue\": [100, 120, 140, 160, 1000]})\nprint(df[\"revenue\"].describe())\nprint(df.isna().sum())\ndf[\"revenue\"].hist(bins=5)\nplt.xlabel(\"Revenue\")\nplt.show()",
+  "concept": "Exploratory data analysis (EDA) is the systematic investigation of data before formal inference or model building. Establish the unit of analysis, inspect types, missingness, duplicates, distributions, outliers and relationships, and document hypotheses and data-quality concerns. Univariate analysis examines one variable; bivariate analysis compares two; multivariate analysis considers several together. EDA identifies patterns, not proof of causality.",
+  "example": "import pandas as pd\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({'customer_id':[1,2,3,4,5,5], 'segment':['A','A','B','B','B','B'], 'revenue':[100,120,140,None,1000,1000]})\nprint(df.shape, df.dtypes)\nprint(df.isna().sum())\nprint(df.duplicated().sum())\n# Assume one row per customer and confirm the exact duplicate is erroneous.\nclean = df.drop_duplicates()\nprint(clean.groupby('segment')['revenue'].agg(['size','count','mean','median']))\nprint(clean['revenue'].describe())\nclean.boxplot(column='revenue', by='segment')\nplt.show()",
   "breakdown": [
-    "describe reports summary statistics, including median and quartiles.",
-    "isna().sum() counts missing values per column.",
-    "The histogram shows the shape of the distribution.",
-    "The 1000 value warrants investigation; it is not automatically an error."
+    "Check the expected row grain and schema before aggregating; duplicates can inflate totals.",
+    "One exact duplicate exists; remove it only after verifying it is not a legitimate repeated transaction.",
+    "Revenue is missing for one customer. Report missingness explicitly: size counts rows, count counts nonmissing revenue.",
+    "Observed revenues are 100, 120, 140 and 1000; mean is 340 and median is 130. The large value pulls the mean upward.",
+    "Segment A has observed mean 110; segment B has observed mean 570, but one missing value and only two observed records. Avoid claiming a reliable segment difference.",
+    "Boxplots visualize spread and possible extremes; inspect source records and business context rather than deleting extremes automatically."
   ],
-  "practice": "Calculate the median and mean revenue and explain which is more affected by the high value.",
-  "answer": "print(df[\"revenue\"].median())  # 140.0\nprint(df[\"revenue\"].mean())    # 304.0\n# The mean is pulled upward by 1000; the median is more robust.",
+  "practice": "Using the example, calculate the missing-revenue fraction after deduplication, mean and median of observed revenue, and segment-level counts. Explain whether you would impute the missing value or remove the outlier. Propose two additional charts and what they would reveal.",
+  "answer": "After verified deduplication there are 5 customers, one missing revenue (20%). Observed mean=340, median=130. A: 2 rows, 2 observed; B: 3 rows, 2 observed. Investigate missingness and the high value before choosing treatment; do not automatically impute or delete. A histogram shows skew; a missingness chart shows coverage by segment. More records are needed for reliable segment comparisons.",
   "takeaways": [
-    "Inspect distributions before relying on averages.",
-    "Do not delete outliers without domain justification."
+    "Validate data grain and quality first.",
+    "Choose summaries appropriate for distributions.",
+    "Document uncertainty and avoid causal claims from descriptive patterns."
   ],
   "resources": [
     {
@@ -48,9 +51,25 @@
     "Apply visualization and eda to a new dataset and validate the result"
   ],
   "common_mistakes": [
-    "Copying the example without checking assumptions or input data",
-    "Ignoring missing values, duplicate rows, or the unit of analysis",
-    "Failing to validate results against a simpler baseline or hand calculation"
+    "Treating all missing values as zero.",
+    "Removing extreme values just because they are unusual.",
+    "Ignoring row grain and selection bias.",
+    "Using the test set to guide model development."
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use visualization and eda, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use visualization and eda, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "writing_prompt": "Explain EDA to a stakeholder: why it precedes modeling, the difference between univariate and multivariate analysis, how you investigate missingness and outliers, and why an observed association does not prove causation.",
+  "writing_rubric": [
+    "Define EDA and distinguish it from confirmatory analysis.",
+    "Describe grain, data types, duplicates, missingness, distributions and relationships.",
+    "Explain why domain context determines whether outliers or missing values are errors.",
+    "Explain how exploratory findings can inform hypotheses without proving them."
+  ],
+  "deep_dive": {
+    "heading": "A repeatable EDA workflow",
+    "paragraphs": [
+      "Start with a data dictionary and intended decision. Validate keys, ranges, dates, units and population coverage. Use robust summaries such as median and IQR for skewed distributions.",
+      "Use histograms and boxplots for numerical variables, frequency tables for categories, scatterplots for numeric relationships, and stratified summaries for group comparisons. Correlation may miss nonlinear relationships and be distorted by confounding.",
+      "For predictive modeling, reserve the test set before data-driven feature selection or preprocessing decisions. Fit imputation and scaling only on training data. Record decisions in a reproducible notebook."
+    ]
+  }
 }
