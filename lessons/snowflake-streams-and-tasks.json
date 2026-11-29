@@ -1,0 +1,51 @@
+{
+  "concept": "A stream records change information relative to an offset on a supported source. A task schedules or triggers SQL execution. Consume changes in committed DML and design deterministic, idempotent processing. Streams can become stale if not consumed within retention constraints.",
+  "example": "-- Authorized sandbox; ORDERS_RAW and ORDERS_CURATED must exist.\nCREATE STREAM DIO_ORDER_CHANGES ON TABLE ORDERS_RAW APPEND_ONLY=TRUE;\nCREATE TASK DIO_LOAD_TASK WAREHOUSE=DIO_LAB_WH SCHEDULE='5 MINUTE'\nWHEN SYSTEM$STREAM_HAS_DATA('DIO_ORDER_CHANGES')\nAS INSERT INTO ORDERS_CURATED (ID,AMOUNT) SELECT ID,AMOUNT FROM DIO_ORDER_CHANGES;\n-- Task starts suspended; review before ALTER TASK ... RESUME.",
+  "breakdown": [
+    "Append-only stream is suitable only for insert-only events.",
+    "The task is scheduled every five minutes and checks for changes.",
+    "Committed consumption advances the stream offset; ordinary SELECT does not.",
+    "This INSERT example assumes unique immutable source events; production replay safety may require MERGE."
+  ],
+  "practice": "An order can be updated and deleted. Why is append-only insufficient? Design an alternative.",
+  "answer": "Use a standard stream and interpret METADATA$ACTION and METADATA$ISUPDATE; handle update pairs and deletes using stable keys. Apply transactional changes, test duplicate events, monitor stream staleness and suspend tasks after practice.",
+  "takeaways": [
+    "Consumption requires committed DML.",
+    "Do not resume scheduled compute without authorization and budget; suspend it after practice."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/streams-intro"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "Does simply selecting a stream advance its offset?",
+    "options": [
+      "No, committed consuming DML does",
+      "Yes, every SELECT",
+      "Only SELECT COUNT(*)",
+      "Only on weekends"
+    ],
+    "correct": 0,
+    "explanation": "Consumption requires committed DML."
+  },
+  "writing_prompt": "Explain streams, offsets, CDC, tasks, replay safety and staleness.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not resume scheduled compute without authorization and budget; suspend it after practice.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
