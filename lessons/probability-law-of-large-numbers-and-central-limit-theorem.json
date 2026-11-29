@@ -1,0 +1,43 @@
+{
+  "concept": "The law of large numbers describes convergence of sample averages toward the expected value under suitable conditions. The central limit theorem describes the distribution of standardized sample means: for independent identically distributed observations with finite nonzero variance, it approaches standard normal as n grows.",
+  "example": "import numpy as np\nrng=np.random.default_rng(42)\nmeans=rng.exponential(scale=2,size=(5000,100)).mean(axis=1)\nprint(means.mean(),means.std())",
+  "breakdown": [
+    "Individual exponential observations are skewed.",
+    "Each simulated mean uses 100 observations.",
+    "The sampling distribution centers near 2.",
+    "Its standard error is 2/sqrt(100)=.2; it becomes approximately normal."
+  ],
+  "practice": "For independent observations with mean 80 and SD 12, find the mean and standard error of averages of 36 observations. What happens at n=144?",
+  "answer": "Mean=80; SE=12/6=2. At n=144, SE=1. Larger n reduces SE at the square-root rate; the underlying individual distribution need not change.",
+  "takeaways": [
+    "The CLT concerns a sampling distribution, not the distribution of original observations.",
+    "Assuming n=30 guarantees normality."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://online.stat.psu.edu/stat414/"
+    }
+  ],
+  "check": {
+    "question": "What becomes approximately normal under the classical CLT?",
+    "options": [
+      "Every original observation",
+      "The standardized sample mean",
+      "The population variance",
+      "The sample size"
+    ],
+    "correct": 1,
+    "explanation": "The CLT concerns a sampling distribution, not the distribution of original observations."
+  },
+  "writing_prompt": "Distinguish LLN, CLT, population SD and standard error, including dependence limitations.",
+  "objectives": [
+    "Explain Law of large numbers and central limit theorem in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Assuming n=30 guarantees normality.",
+    "Ignoring dependence or heavy tails with infinite variance."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
