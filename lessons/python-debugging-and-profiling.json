@@ -7,8 +7,8 @@
     "Cumulative time includes subcalls; internal time excludes them.",
     "Profile representative input and compare before/after measurements; exact timings vary by environment."
   ],
-  "practice": "A pandas pipeline raises KeyError: 'CustomerID' after merging two dataframes. Explain how to identify the root cause and separately investigate why the merge is slow.",
-  "answer": "Reproduce on a minimal dataset, inspect traceback and columns before/after merge (including suffixes, case and whitespace), verify join keys and cardinality, fix naming or schema assumptions, and add regression tests. For speed, profile representative data, measure row expansion and memory, validate cardinality with merge(validate=...), and compare performance only after preserving correct results.",
+  "practice": "A pandas pipeline raises KeyError: 'CustomerID' after merging two dataframes. Explain how to identify the root cause and separately investigate why the merge is slow.\n\nDebugging challenge: A pipeline catches every exception and returns an empty DataFrame. Explain the risk.",
+  "answer": "Reproduce on a minimal dataset, inspect traceback and columns before/after merge (including suffixes, case and whitespace), verify join keys and cardinality, fix naming or schema assumptions, and add regression tests. For speed, profile representative data, measure row expansion and memory, validate cardinality with merge(validate=...), and compare performance only after preserving correct results.\n\nDebugging solution: Distinguish legitimate empty results from failure. Catch expected exceptions with context, propagate unexpected failures, log without sensitive values, and test failure paths.",
   "takeaways": [
     "Correctness tests and profiling prevent premature optimization and regressions.",
     "Do not swallow exceptions with a broad except and pass."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "What should precede performance optimization?",
+    "question": "What precedes optimization?",
     "options": [
-      "Verify correctness and measure the bottleneck",
-      "Remove every assertion",
-      "Rewrite all functions",
-      "Suppress exceptions"
+      "Verify correct behavior",
+      "Remove tests",
+      "Increase memory blindly"
     ],
     "correct": 0,
-    "explanation": "Correctness tests and profiling prevent premature optimization and regressions."
+    "explanation": "Establish a correct baseline before profiling."
   },
   "writing_prompt": "Explain debugging versus profiling, tracebacks, breakpoints, logging and regression testing.",
   "objectives": [
@@ -48,5 +47,57 @@
       "For performance, distinguish CPU, I/O, database execution and memory pressure. A faster wrong result is not an optimization."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nA pipeline catches every exception and returns an empty DataFrame. Explain the risk.",
+  "questions": [
+    {
+      "question": "What precedes optimization?",
+      "options": [
+        "Verify correct behavior",
+        "Remove tests",
+        "Increase memory blindly"
+      ],
+      "correct": 0,
+      "explanation": "Establish a correct baseline before profiling."
+    },
+    {
+      "question": "What is cumulative profiling time?",
+      "options": [
+        "Only time in its own body",
+        "Number of lines",
+        "Time in a function including called functions"
+      ],
+      "correct": 2,
+      "explanation": "Cumulative time includes subcalls."
+    },
+    {
+      "question": "A merge introduces suffixes. What should you inspect?",
+      "options": [
+        "CPU brand",
+        "Resulting column names and intended schema",
+        "Only row count"
+      ],
+      "correct": 1,
+      "explanation": "Inspect actual state and traceback."
+    },
+    {
+      "question": "Why use a minimal failing fixture?",
+      "options": [
+        "Isolate the cause and enable regression testing",
+        "Guarantee production performance",
+        "Replace all integration tests"
+      ],
+      "correct": 0,
+      "explanation": "Small reproducible cases isolate faults."
+    },
+    {
+      "question": "A merge expands from 1,000 to 100,000 rows. What should you check?",
+      "options": [
+        "Plotting library",
+        "Indentation only",
+        "Join cardinality and duplicate keys"
+      ],
+      "correct": 2,
+      "explanation": "Fanout can explain slowness and incorrect totals."
+    }
+  ]
 }
