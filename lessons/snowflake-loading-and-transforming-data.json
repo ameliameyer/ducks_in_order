@@ -1,0 +1,51 @@
+{
+  "concept": "Snowflake loading separates ingestion from transformation. A raw table preserves source records and metadata; staging standardizes types and keys; curated models apply business rules. COPY INTO loads files from stages; MERGE can apply deduplicated changes to a target.",
+  "example": "-- Assume authorized sandbox RAW_ORDERS and ORDERS tables.\nMERGE INTO ORDERS T\nUSING (SELECT ID, TRY_TO_DECIMAL(AMOUNT,12,2) AS AMOUNT, UPDATED_AT FROM RAW_ORDERS QUALIFY ROW_NUMBER() OVER (PARTITION BY ID ORDER BY UPDATED_AT DESC, INGEST_ID DESC)=1) S\nON T.ID=S.ID\nWHEN MATCHED AND S.UPDATED_AT>T.UPDATED_AT THEN UPDATE SET T.AMOUNT=S.AMOUNT,T.UPDATED_AT=S.UPDATED_AT\nWHEN NOT MATCHED THEN INSERT (ID,AMOUNT,UPDATED_AT) VALUES (S.ID,S.AMOUNT,S.UPDATED_AT);",
+  "breakdown": [
+    "Assume validated nonnull IDs, timestamps and a unique ingestion tie-breaker.",
+    "QUALIFY selects one source version per ID.",
+    "TRY_TO_DECIMAL returns NULL for invalid values; quarantine invalid records before the merge in production.",
+    "MERGE updates newer rows or inserts new keys. Equal timestamps need an explicit source conflict policy."
+  ],
+  "practice": "Two source rows for ID 5 have amounts 30 and 40 at timestamps 10:00 and 11:00. Target has 25 at 09:00. Predict the result and rerun behavior.",
+  "answer": "Target becomes 40 at 11:00. Replaying identical validated input does not change it. Validate target uniqueness, malformed amounts, late records and deletes.",
+  "takeaways": [
+    "Multiple matching source records can produce nondeterministic updates or duplicate inserts.",
+    "Do not silently turn invalid numbers into valid missing values; reconcile source and target."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/data-load-overview"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "Why deduplicate the source before MERGE?",
+    "options": [
+      "To ensure deterministic source-to-target matches",
+      "To guarantee no compute cost",
+      "To remove all timestamps",
+      "To eliminate every NULL"
+    ],
+    "correct": 0,
+    "explanation": "Multiple matching source records can produce nondeterministic updates or duplicate inserts."
+  },
+  "writing_prompt": "Explain raw/staging/curated layers, COPY, MERGE, idempotency and quarantine.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not silently turn invalid numbers into valid missing values; reconcile source and target.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
