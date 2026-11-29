@@ -1,0 +1,52 @@
+{
+  "concept": "Partial derivatives vary one input while holding the others fixed. The chain rule propagates derivatives through composed functions. For a scalar loss L(z(w)), dL/dw=(dL/dz)(dz/dw); for multivariate compositions, Jacobians compose. Backpropagation efficiently applies this rule through computational graphs.",
+  "example": "# One linear prediction and squared loss\nx=3.; w=2.; b=1.; y=5.\nz=w*x+b\nloss=(z-y)**2\ndL_dz=2*(z-y)\nprint(loss,dL_dz*x,dL_dz)",
+  "breakdown": [
+    "Prediction z=7; residual z−y=2.",
+    "Loss=4 and dL/dz=4.",
+    "dz/dw=x=3, so dL/dw=12.",
+    "dz/db=1, so dL/db=4.",
+    "Shared intermediate derivatives can be reused when computing multiple parameter gradients."
+  ],
+  "practice": "For z=wx+b, sigmoid p=1/(1+exp(−z)) and squared loss (p−y)^2, derive dL/dw. Evaluate it at w=b=0,x=2,y=1.",
+  "answer": "dL/dw=2(p−y)p(1−p)x. At p=.5, derivative=2(−.5)(.25)(2)=−.5.",
+  "takeaways": [
+    "Derivatives of composed scalar functions multiply along the path.",
+    "Forgetting contributions from multiple paths to the same variable."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://openstax.org/details/books/calculus-volume-3"
+    }
+  ],
+  "check": {
+    "question": "What does the chain rule multiply in a scalar composition?",
+    "options": [
+      "Local derivatives along the dependency path",
+      "All input values",
+      "Only loss values",
+      "Only intercepts"
+    ],
+    "correct": 0,
+    "explanation": "Derivatives of composed scalar functions multiply along the path."
+  },
+  "writing_prompt": "Explain partial derivatives, chain rule, computational graphs and backpropagation.",
+  "objectives": [
+    "Explain Partial derivatives and chain rule mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Forgetting contributions from multiple paths to the same variable.",
+    "Mixing the derivative of a sigmoid with the sigmoid itself."
+  ],
+  "deep_dive": {
+    "heading": "Computational graphs",
+    "paragraphs": [
+      "When a parameter influences loss through multiple paths, sum the derivative contributions from each path.",
+      "Reverse-mode automatic differentiation propagates adjoints from scalar loss toward inputs, reusing intermediate calculations.",
+      "Use central finite differences to check small analytic gradients; automatic differentiation is not finite differencing."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
