@@ -1,0 +1,51 @@
+{
+  "concept": "An API defines how clients communicate with a service. HTTP methods, status codes and JSON payloads are common web API conventions. Reliable clients validate inputs and response schemas, use timeouts, handle pagination and transient failures, and protect credentials. This lesson focuses on interface design and testing rather than only retrieving data.",
+  "example": "import json\n# Synthetic API response; no network needed.\nbody='{\"orders\":[{\"id\":1,\"amount\":20}],\"next_page\":null}'\npayload=json.loads(body)\nif not isinstance(payload,dict) or not isinstance(payload.get('orders'),list):\n    raise ValueError('Invalid response schema')\nfor row in payload['orders']:\n    if type(row.get('id')) is not int: raise ValueError('Invalid ID')\nprint(payload['orders'],payload['next_page'])",
+  "breakdown": [
+    "JSON parses into Python dictionaries/lists.",
+    "Valid JSON is not necessarily a valid API response.",
+    "Check expected fields and types; a null next_page indicates completion under this illustrative contract.",
+    "A real HTTP client should separately check status, content type and timeout behavior.",
+    "Production validation should also reject malformed row structures and check amount and pagination fields."
+  ],
+  "practice": "Design a client for a paginated order API returning 429 on rate limit and 503 during temporary outages. What should be tested?",
+  "answer": "Respect documented retry-after instructions where appropriate and use bounded retries with backoff for eligible transient errors. Set request timeouts; do not retry unsafe writes blindly. Test successful pagination, duplicate pages, malformed JSON, missing fields, 401/403, 429, timeout and exhausted retries using mocks or an approved test endpoint.",
+  "takeaways": [
+    "A successful HTTP status does not validate payload semantics.",
+    "Avoid embedding tokens in source code and assuming retries are safe for every operation."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    }
+  ],
+  "check": {
+    "question": "What does an HTTP 200 response establish?",
+    "options": [
+      "HTTP-level success, not necessarily valid application data",
+      "Guaranteed correct business values",
+      "That every page has been retrieved",
+      "That authentication is never needed"
+    ],
+    "correct": 0,
+    "explanation": "A successful HTTP status does not validate payload semantics."
+  },
+  "writing_prompt": "Explain request methods, status codes, headers, JSON schema, pagination, retries and API versioning.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Avoid embedding tokens in source code and assuming retries are safe for every operation.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Interface contracts",
+    "paragraphs": [
+      "GET is generally intended for retrieval; POST commonly creates or triggers work, and idempotency depends on semantics and implementation. Use an idempotency key for retriable writes if the API supports it.",
+      "Document required fields, null behavior and versioning. Separate network I/O from parsing and transformation so most logic can be tested without live API calls."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
