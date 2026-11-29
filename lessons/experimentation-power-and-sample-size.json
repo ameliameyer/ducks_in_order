@@ -1,0 +1,46 @@
+{
+  "concept": "Power is the probability of rejecting a null under a specified alternative. Sample size depends on effect size, baseline variance, alpha, power and allocation. Minimum detectable effect (MDE) is a planning input.",
+  "example": "from statsmodels.stats.proportion import proportion_effectsize\nfrom statsmodels.stats.power import NormalIndPower\nimport math\nh=abs(proportion_effectsize(.10,.12))\nprint(math.ceil(NormalIndPower().solve_power(h,alpha=.05,power=.8,ratio=1)))",
+  "breakdown": [
+    "Baseline is 10%, target is 12%.",
+    "The effect size uses transformed proportions.",
+    "The approximation yields roughly 3,800–3,900 users per arm.",
+    "Translate enrollment into duration, allowing for follow-up and business cycles."
+  ],
+  "practice": "Compare the sample requirements for a 1-point versus 2-point lift at fixed alpha and power.",
+  "answer": "The smaller effect requires roughly four times the sample size, though exact ratio depends on baseline and method. Use the same calculation with .11 instead of .12.",
+  "takeaways": [
+    "Smaller effects need greater precision.",
+    "Do not interpret nonsignificance as proof of no effect."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Which generally increases required sample size?",
+    "options": [
+      "Larger effect",
+      "Lower power",
+      "Smaller effect",
+      "Higher alpha"
+    ],
+    "correct": 2,
+    "explanation": "Smaller effects need greater precision."
+  },
+  "writing_prompt": "Explain alpha, beta, power, MDE and duration.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not interpret nonsignificance as proof of no effect."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
