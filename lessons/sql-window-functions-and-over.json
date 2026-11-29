@@ -29,15 +29,14 @@
     }
   ],
   "check": {
-    "question": "What is a key distinction between a window function and GROUP BY?",
+    "question": "What distinguishes window functions from GROUP BY?",
     "options": [
-      "A window function can return a calculation while retaining individual rows.",
-      "Window functions always remove duplicate rows.",
-      "GROUP BY can never calculate sums.",
-      "Window functions require a temporary table."
+      "They can preserve individual rows",
+      "They always eliminate duplicates",
+      "They always return one row"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Window calculations can annotate rows rather than collapse them."
   },
   "objectives": [
     "Explain partitioning versus grouping",
@@ -49,7 +48,7 @@
     "Confusing windowed SUM with GROUP BY",
     "Forgetting the default frame can affect running totals"
   ],
-  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
+  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nDebugging challenge: Two orders share a date and show the same cumulative amount. Explain the default frame and add a unique ordering key and explicit ROWS frame.",
   "deep_dive": {
     "heading": "Window frames and why row counts do not collapse",
     "paragraphs": [
@@ -62,5 +61,57 @@
       "Why does a window sum preserve individual orders while GROUP BY does not?"
     ],
     "code": "SELECT CustomerID, OrderID, OrderDate, Amount,\n       SUM(Amount) OVER (PARTITION BY CustomerID) AS CustomerTotal,\n       SUM(Amount) OVER (PARTITION BY CustomerID ORDER BY OrderDate, OrderID ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningTotal\nFROM Orders;"
-  }
+  },
+  "questions": [
+    {
+      "question": "What distinguishes window functions from GROUP BY?",
+      "options": [
+        "They can preserve individual rows",
+        "They always eliminate duplicates",
+        "They always return one row"
+      ],
+      "correct": 0,
+      "explanation": "Window calculations can annotate rows rather than collapse them."
+    },
+    {
+      "question": "Ordered amounts are 10,20,5. What does a running SUM return?",
+      "options": [
+        "35,35,35",
+        "10,20,5",
+        "10,30,35"
+      ],
+      "correct": 2,
+      "explanation": "The cumulative frame includes preceding rows and the current row."
+    },
+    {
+      "question": "What does PARTITION BY CustomerID do?",
+      "options": [
+        "Collapses output to one row per customer",
+        "Restarts the calculation for each customer",
+        "Sorts final output automatically"
+      ],
+      "correct": 1,
+      "explanation": "Each customer's rows form a separate window partition."
+    },
+    {
+      "question": "Why specify ROWS UNBOUNDED PRECEDING through CURRENT ROW?",
+      "options": [
+        "To explicitly accumulate row by row",
+        "To exclude the current row",
+        "To delete tied amounts"
+      ],
+      "correct": 0,
+      "explanation": "An ordered aggregate window can default to RANGE in SQL Server, including tied peers together."
+    },
+    {
+      "question": "Does ORDER BY inside OVER guarantee display order?",
+      "options": [
+        "Yes, always",
+        "Only when SUM is used",
+        "No; add an outer ORDER BY"
+      ],
+      "correct": 2,
+      "explanation": "Window ordering governs the calculation rather than final presentation."
+    }
+  ]
 }
