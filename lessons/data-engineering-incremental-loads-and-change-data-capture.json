@@ -1,0 +1,49 @@
+{
+  "concept": "Incremental ingestion captures new or modified records. Timestamp watermarks require a reliable change timestamp and boundary strategy. Change data capture (CDC) records inserts, updates and deletes from a source change mechanism, often with ordered offsets. Durable checkpoints and replay-safe writes prevent gaps and duplicates.",
+  "example": "events=[(1,'upsert',10,25),(2,'upsert',10,30),(3,'delete',10,None),(4,'upsert',11,40)]\nstate={}; checkpoint=0\nfor offset,op,key,value in events:\n    if offset<=checkpoint: continue\n    if op=='delete': state.pop(key,None)\n    else: state[key]=value\n    checkpoint=offset\nprint(state,checkpoint)",
+  "breakdown": [
+    "Offsets represent source order in this simplified stream.",
+    "Apply upserts and deletes by business key.",
+    "Final state is {11:40}, checkpoint 4.",
+    "In production the target change and checkpoint must be atomic or coordinated for safe replay."
+  ],
+  "practice": "Two updates share the same timestamp. A pipeline reads WHERE updated_at > last_timestamp. Explain the risk and alternatives.",
+  "answer": "A record arriving later with the same timestamp can be skipped. Use a reliable ordered offset, a composite cursor with suitable ordering guarantees, or an overlap window with idempotent deduplication. Handle deletes with CDC or tombstones.",
+  "takeaways": [
+    "CDC tracks changes rather than just new records.",
+    "Never advance the durable checkpoint before the corresponding target effects are safely committed."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://debezium.io/documentation/reference/stable/"
+    }
+  ],
+  "check": {
+    "question": "What does CDC capture that simple append-only ingestion misses?",
+    "options": [
+      "Updates and deletes when supported by the source change feed",
+      "Every business definition automatically",
+      "Dashboard colors",
+      "Model hyperparameters"
+    ],
+    "correct": 0,
+    "explanation": "CDC tracks changes rather than just new records."
+  },
+  "writing_prompt": "Explain high-water marks, CDC offsets, deletes, ordering, replay and reconciliation.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Never advance the durable checkpoint before the corresponding target effects are safely committed.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Recovery",
+    "paragraphs": [
+      "Plan initial snapshots, source log retention, schema changes and restart behavior. Reconcile source and sink periodically. Distributed sources may have per-partition ordering rather than a single global sequence."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
