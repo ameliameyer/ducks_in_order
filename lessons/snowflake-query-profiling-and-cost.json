@@ -1,0 +1,51 @@
+{
+  "concept": "Query Profile shows operators, data flow and execution statistics. Query history gives duration, bytes scanned and other metrics. Cost depends on compute and service usage, not simply rows returned. Diagnose pruning, join explosion, spilling and queueing before changing warehouse size.",
+  "example": "SELECT QUERY_ID, TOTAL_ELAPSED_TIME, BYTES_SCANNED, PARTITIONS_SCANNED, PARTITIONS_TOTAL\nFROM TABLE(INFORMATION_SCHEMA.QUERY_HISTORY(RESULT_LIMIT=>100))\nORDER BY START_TIME DESC;",
+  "breakdown": [
+    "Use an authorized database context and query history scope.",
+    "Elapsed time includes multiple phases; inspect profile for breakdown.",
+    "Compare scanned versus total partitions and bytes.",
+    "Inspect join input/output cardinalities and spill indicators; account for caching."
+  ],
+  "practice": "A join reads 100,000 rows from each input but emits 10 million. What would you investigate before scaling compute?",
+  "answer": "Inspect key uniqueness, join predicate, grain, many-to-many relationships and filter placement. Compare intended cardinality against actual rows. Fix unintended fanout, then benchmark and compare spend.",
+  "takeaways": [
+    "Output cardinality can expose unintended many-to-many matches.",
+    "Do not compare cached and uncached runs as if identical."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/ui-query-profile"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What is a sign of possible join fanout?",
+    "options": [
+      "Unexpectedly large join output relative to inputs",
+      "A short query name",
+      "A small warehouse alone",
+      "A zero-row result alone"
+    ],
+    "correct": 0,
+    "explanation": "Output cardinality can expose unintended many-to-many matches."
+  },
+  "writing_prompt": "Explain query profile operators, pruning, spilling, queueing and fair benchmarking.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not compare cached and uncached runs as if identical.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
