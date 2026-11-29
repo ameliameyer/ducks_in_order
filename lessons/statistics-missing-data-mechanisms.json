@@ -1,0 +1,52 @@
+{
+  "concept": "Missing completely at random (MCAR) means missingness is independent of observed and unobserved data. Missing at random (MAR) means missingness may depend on observed data but not on the missing value after conditioning on observed data. Missing not at random (MNAR) means missingness still depends on unobserved information. These mechanisms concern the process generating missingness, not simply the percentage missing.",
+  "example": "import pandas as pd\ndf=pd.DataFrame({'region':['A','A','B','B'],'income':[40,None,60,None]})\nprint(df.assign(missing=df.income.isna()).groupby('region').missing.mean())",
+  "breakdown": [
+    "Create an indicator of missing income.",
+    "Compare missingness across observed groups; both rates here are 50%.",
+    "Equal observed rates do not establish MCAR or rule out MNAR.",
+    "Use domain knowledge and sensitivity analyses; multiple imputation under appropriate MAR assumptions can reflect uncertainty."
+  ],
+  "practice": "A survey has higher nonresponse among younger respondents, and high earners may also refuse to disclose income even after conditioning on age. Identify plausible mechanisms and an analysis strategy.",
+  "answer": "Age-dependent nonresponse is consistent with MAR if no additional unobserved dependence remains. Income-dependent refusal conditional on age suggests MNAR. Model observed predictors of missingness, consider multiple imputation under MAR, and sensitivity analysis under plausible MNAR scenarios. Report uncertainty and compare complete-case results.",
+  "takeaways": [
+    "The distribution of missing values is unobserved, so MAR versus MNAR usually requires untestable assumptions or external evidence.",
+    "Treating missing values as zeros."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.statsmodels.org/stable/imputation.html"
+    }
+  ],
+  "check": {
+    "question": "Can observed data alone generally distinguish MAR from MNAR?",
+    "options": [
+      "Yes, by counting nulls",
+      "No, additional assumptions or evidence are needed",
+      "Yes, by fitting a regression",
+      "Yes, if sample size exceeds 100"
+    ],
+    "correct": 1,
+    "explanation": "The distribution of missing values is unobserved, so MAR versus MNAR usually requires untestable assumptions or external evidence."
+  },
+  "writing_prompt": "Explain MCAR, MAR and MNAR using a business example, and compare deletion, imputation and sensitivity analysis.",
+  "objectives": [
+    "Explain Missing data mechanisms mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Treating missing values as zeros.",
+    "Imputing before splitting training and test data.",
+    "Assuming a missingness test establishes MAR."
+  ],
+  "deep_dive": {
+    "heading": "Choosing a strategy",
+    "paragraphs": [
+      "Complete-case analysis can reduce precision and introduce bias; its validity depends on the estimand and mechanism.",
+      "Single mean imputation distorts variance and relationships. Multiple imputation pools estimates and uncertainty across plausible completed datasets.",
+      "For prediction, fit imputation within training folds and consider missingness indicators if available at inference. For inference, distinguish the missingness model from the outcome model."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
