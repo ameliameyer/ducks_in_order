@@ -1,0 +1,46 @@
+{
+  "concept": "Testing multiple hypotheses increases false positives. Familywise error rate (FWER) is the probability of any false rejection; false discovery rate (FDR) is the expected false fraction among discoveries. Holm and Bonferroni control FWER, while Benjamini–Hochberg controls FDR under suitable assumptions.",
+  "example": "from statsmodels.stats.multitest import multipletests\np=[.008,.03,.04,.20]\nfor method in ['bonferroni','holm','fdr_bh']:\n    print(method,multipletests(p,method=method)[:2])",
+  "breakdown": [
+    "Define the family before seeing results.",
+    "Bonferroni multiplies each p-value by four, capped at one.",
+    "Holm uses ordered step-down thresholds.",
+    "BH uses ranked thresholds and targets FDR."
+  ],
+  "practice": "For 20 independent true nulls at alpha=.05 calculate probability of at least one false rejection and Bonferroni threshold.",
+  "answer": "1-.95**20≈.642; threshold=.05/20=.0025.",
+  "takeaways": [
+    "BH controls FDR under its assumptions.",
+    "Do not redefine the family after inspecting p-values."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Which targets FDR?",
+    "options": [
+      "Holm",
+      "Bonferroni",
+      "Benjamini–Hochberg",
+      "Unadjusted t-test"
+    ],
+    "correct": 2,
+    "explanation": "BH controls FDR under its assumptions."
+  },
+  "writing_prompt": "Explain FWER, FDR and how to distinguish primary and exploratory metrics.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not redefine the family after inspecting p-values."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
