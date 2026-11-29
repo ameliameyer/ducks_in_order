@@ -1,0 +1,45 @@
+{
+  "concept": "Unsupervised learning searches for structure without labeled target outcomes. Clustering groups similar observations, dimensionality reduction summarizes features, and anomaly detection identifies unusual observations. Results depend on representation, distance metrics and assumptions; they are not automatically objective categories.",
+  "example": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans, DBSCAN\nX = np.array([[1,100],[2,110],[1,105],[9,900],[10,910],[9,890],[20,1500]])\nZ = StandardScaler().fit_transform(X)\nprint(KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(Z))\nprint(DBSCAN(eps=.5, min_samples=2).fit_predict(Z))",
+  "breakdown": [
+    "Rows describe observations without a target column.",
+    "StandardScaler centers and scales features to comparable variance.",
+    "K-means assigns every point to a cluster, while DBSCAN can label low-density points as noise (-1).",
+    "Compare assignments, cluster sizes and the original feature distributions. Inspect whether the groups are actionable rather than assuming one algorithm is correct."
+  ],
+  "practice": "A retailer wants customer segments, but a small set of customers makes unusually large purchases. Compare K-means, DBSCAN and hierarchical clustering. Describe how you would select features and validate the resulting segments.",
+  "answer": "Use meaningful features such as recency, frequency and monetary value; inspect skew and consider log transforms and scaling. K-means gives a fixed partition but extreme points can pull centroids. DBSCAN can identify noise and irregular shapes but depends on density parameters. Hierarchical clustering reveals nested groups but can be expensive. Compare stability, separation, interpretability and downstream business usefulness.",
+  "takeaways": [
+    "No labels does not mean no validation.",
+    "Feature engineering and distance define similarity.",
+    "Choose algorithms according to shape, scale, noise and business purpose."
+  ],
+  "check": {
+    "question": "Which method can explicitly label low-density observations as noise?",
+    "options": [
+      "DBSCAN",
+      "Ordinary least squares",
+      "StandardScaler",
+      "K-means"
+    ],
+    "correct": 0,
+    "explanation": "DBSCAN can assign noise label -1; standard K-means assigns every observation to a cluster."
+  },
+  "writing_prompt": "Explain supervised versus unsupervised learning, compare three clustering algorithms, and describe how to validate clusters without ground-truth labels.",
+  "resources": [
+    {
+      "title": "scikit-learn: Clustering",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html"
+    }
+  ],
+  "common_mistakes": [
+    "Clustering IDs or arbitrary categorical codes as numeric distances.",
+    "Assuming a cluster is a real causal category.",
+    "Ignoring stability across samples."
+  ],
+  "objectives": [
+    "Explain Unsupervised learning and clustering in your own words.",
+    "Apply the method to a small dataset and validate the result."
+  ],
+  "study_prompt": "Apply the concept to a customer analytics problem and justify your assumptions."
+}
