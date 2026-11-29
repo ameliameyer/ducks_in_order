@@ -8,8 +8,8 @@
     "Many-to-one fact-to-dimension joins preserve fact grain if dimension keys are unique.",
     "Type 1 overwrites an attribute; Type 2 preserves history through versioned dimension rows linked at event time."
   ],
-  "practice": "Design a model for a dental lab where cases contain several product lines and invoices may cover multiple cases. Explain how you would model revenue without double-counting and identify three data-quality tests.",
-  "answer": "Use FactCaseProduct at case-product-line grain and FactInvoice at invoice grain, or FactInvoiceLine if valid allocations exist. Conform lab, customer and date dimensions. If invoices span cases, use documented allocation or a bridge; avoid allocating full invoice totals to each case. Aggregate facts separately to comparable dimensions. Test unique dimension keys, valid foreign keys and source-to-model revenue reconciliation.",
+  "practice": "Design a model for a dental lab where cases contain several product lines and invoices may cover multiple cases. Explain how you would model revenue without double-counting and identify three data-quality tests.\n\nDebugging challenge: Case-product rows and invoice rows are joined directly by customer, inflating lab revenue. Design a correction.",
+  "answer": "Use FactCaseProduct at case-product-line grain and FactInvoice at invoice grain, or FactInvoiceLine if valid allocations exist. Conform lab, customer and date dimensions. If invoices span cases, use documented allocation or a bridge; avoid allocating full invoice totals to each case. Aggregate facts separately to comparable dimensions. Test unique dimension keys, valid foreign keys and source-to-model revenue reconciliation.\n\nDebugging solution: Declare both fact grains; aggregate each independently to compatible conformed lab/customer/date dimensions, then join aggregates. If invoice-to-case attribution is required, use a validated bridge or allocation rule. Reconcile total revenue before and after joins and test key uniqueness.",
   "takeaways": [
     "Grain determines valid keys, measures and aggregation.",
     "Joining two fact tables directly can multiply rows."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "What must be defined first for a fact table?",
+    "question": "What should be declared first for a fact table?",
     "options": [
-      "The dashboard layout",
-      "The index name",
-      "The grain of one row",
-      "The number of dimensions"
+      "The row grain",
+      "The chart layout",
+      "The index name"
     ],
-    "correct": 2,
-    "explanation": "Grain determines valid keys, measures and aggregation."
+    "correct": 0,
+    "explanation": "Grain defines the event represented by one row."
   },
   "writing_prompt": "Explain conceptual, logical and physical models, normalized versus dimensional schemas, grain, surrogate keys and slowly changing dimensions.",
   "objectives": [
@@ -49,5 +48,57 @@
       "Draw a star schema before writing joins. Compare source and modeled counts and amounts at declared grain; distinguish genuine many-to-many relationships from accidental duplicates."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nCase-product rows and invoice rows are joined directly by customer, inflating lab revenue. Design a correction.",
+  "questions": [
+    {
+      "question": "What should be declared first for a fact table?",
+      "options": [
+        "The row grain",
+        "The chart layout",
+        "The index name"
+      ],
+      "correct": 0,
+      "explanation": "Grain defines the event represented by one row."
+    },
+    {
+      "question": "One invoice spans three cases. What happens if its full amount is joined to each case and summed?",
+      "options": [
+        "The invoice is automatically allocated",
+        "The sum must stay unchanged",
+        "The invoice amount can be counted three times"
+      ],
+      "correct": 2,
+      "explanation": "Header amounts repeat across matching case rows."
+    },
+    {
+      "question": "What is a conformed dimension?",
+      "options": [
+        "A fact containing no measures",
+        "A consistently defined dimension shared across compatible facts",
+        "Any duplicated column"
+      ],
+      "correct": 1,
+      "explanation": "Conformed dimensions support consistent comparisons across business processes."
+    },
+    {
+      "question": "Which measure is commonly semi-additive over time?",
+      "options": [
+        "Daily inventory balance",
+        "Order-line revenue in one currency",
+        "Units sold across disjoint transactions"
+      ],
+      "correct": 0,
+      "explanation": "Inventory balances should not generally be summed across time."
+    },
+    {
+      "question": "Why use a surrogate key for a Type 2 customer dimension?",
+      "options": [
+        "Eliminate the need for a business key",
+        "Make each customer always have one row",
+        "Identify a particular historical customer version"
+      ],
+      "correct": 2,
+      "explanation": "Version-specific keys allow facts to retain historical attribute context."
+    }
+  ]
 }
