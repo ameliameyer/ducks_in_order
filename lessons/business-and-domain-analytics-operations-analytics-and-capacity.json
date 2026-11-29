@@ -1,0 +1,48 @@
+{
+  "concept": "Operations analytics studies flow, capacity, throughput, queues, cycle time and service levels. Little's Law L=λW links average work in process, throughput rate and average time in a stable system with consistent boundaries. SLA compliance depends on defined clocks, eligible cases and exclusions.",
+  "example": "-- Tickets(TicketID, OpenedAt, ResolvedAt, DueAt)\nSELECT COUNT(*) AS Resolved,\n AVG(1.0*DATEDIFF(MINUTE,OpenedAt,ResolvedAt)) AS AvgMinutes,\n AVG(CASE WHEN ResolvedAt <= DueAt THEN 1.0 ELSE 0.0 END) AS OnTimeRate\nFROM Tickets WHERE ResolvedAt >= '20261101' AND ResolvedAt < '20261201' AND DueAt IS NOT NULL;",
+  "breakdown": [
+    "This resolved-ticket cohort excludes open cases and missing deadlines; disclose those exclusions.",
+    "Calendar minutes are illustrative; business-hours SLA may require a calendar table.",
+    "AVG of 1/0 values gives compliance among eligible resolved tickets.",
+    "Track backlog age and breached open tickets separately to avoid survivor bias."
+  ],
+  "practice": "A stable queue completes 40 cases per day and averages 120 cases in progress. Estimate average flow time. Explain why high utilization can worsen wait time.",
+  "answer": "Little's Law W=120/40=3 days. With variable arrivals and service times, high utilization leaves little spare capacity and can increase queueing delays. Use consistent flow boundaries and stable averages.",
+  "takeaways": [
+    "The identity relates long-run averages in a stable system.",
+    "Ignoring unresolved overdue cases or mixing calendar and business time."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "What is Little's Law?",
+    "options": [
+      "Work in process=throughput×flow time",
+      "Throughput=capacity+revenue",
+      "SLA=all tickets resolved",
+      "Wait time=profit/orders"
+    ],
+    "correct": 0,
+    "explanation": "The identity relates long-run averages in a stable system."
+  },
+  "writing_prompt": "Explain throughput, cycle time, WIP, utilization, backlog, SLA and capacity planning.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Ignoring unresolved overdue cases or mixing calendar and business time."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Analyze arrival and service distributions, peak intervals and bottlenecks. Percentiles often reveal tail delays missed by averages. Evaluate staffing scenarios with simulation and preserve quality guardrails."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
