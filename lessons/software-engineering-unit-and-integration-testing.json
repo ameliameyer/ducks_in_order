@@ -1,0 +1,51 @@
+{
+  "concept": "Unit tests verify small behaviors in isolation; integration tests verify interactions between components such as an application and a database. End-to-end tests exercise a complete workflow. Regression tests prevent known bugs from returning. Tests should be deterministic and check behavior rather than implementation details unnecessarily.",
+  "example": "# revenue.py\ndef net_revenue(gross,refunds):\n    if gross<0 or refunds<0: raise ValueError('Amounts must be nonnegative')\n    return gross-refunds\n\n# test_revenue.py (separate file)\nimport pytest\nfrom revenue import net_revenue\n@pytest.mark.parametrize('gross,refunds,expected',[(100,20,80),(0,0,0),(10,15,-5)])\ndef test_net(gross,refunds,expected):\n    assert net_revenue(gross,refunds)==expected\ndef test_invalid():\n    with pytest.raises(ValueError): net_revenue(100,-5)",
+  "breakdown": [
+    "The function has a clear input/output contract.",
+    "Parametrization checks ordinary, zero and negative-net cases.",
+    "Negative net revenue is allowed in this toy business rule; negative inputs are rejected.",
+    "pytest.raises asserts the intended exception.",
+    "Run python -m pytest in the project environment."
+  ],
+  "practice": "Write test cases for a function joining order lines to a customer dimension. Which belong in an integration test?",
+  "answer": "Test empty input, valid many-to-one match, missing dimension key policy, duplicate dimension keys and unchanged revenue totals. Unit-test validation and aggregation functions; integration-test actual SQL constraints, transactions, adapter behavior and end-to-end counts in a disposable database.",
+  "takeaways": [
+    "Integration tests verify behavior across component boundaries.",
+    "Do not mock away the very database behavior an integration test should validate."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.pytest.org/en/stable/"
+    }
+  ],
+  "check": {
+    "question": "What distinguishes an integration test from an isolated unit test?",
+    "options": [
+      "It exercises interactions between real or representative components",
+      "It never uses assertions",
+      "It must test every production record",
+      "It cannot fail"
+    ],
+    "correct": 0,
+    "explanation": "Integration tests verify behavior across component boundaries."
+  },
+  "writing_prompt": "Explain unit, integration, regression and end-to-end testing, fixtures, mocks and coverage limitations.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not mock away the very database behavior an integration test should validate.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Analytics-specific tests",
+    "paragraphs": [
+      "Use small fixtures with known outputs and edge cases: duplicate keys, missing values, boundary timestamps, late arrivals and zero denominators. Test business semantics alongside schema.",
+      "Coverage measures executed code, not whether assertions are meaningful. Keep integration databases isolated and clean up safely; never run destructive tests against production."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
