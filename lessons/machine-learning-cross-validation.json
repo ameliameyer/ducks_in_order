@@ -1,0 +1,42 @@
+{
+  "concept": "Cross-validation repeatedly fits on training folds and evaluates on held-out folds. Stratification preserves class proportions, group splits separate related rows, and time-series splits preserve chronology. Nested CV separates model selection from evaluation.",
+  "example": "from sklearn.datasets import load_iris\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold,cross_val_score\nX,y=load_iris(return_X_y=True)\np=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000))\ncv=StratifiedKFold(n_splits=5,shuffle=True,random_state=42)\ns=cross_val_score(p,X,y,cv=cv,scoring='accuracy')\nprint(s,s.mean(),s.std())",
+  "breakdown": [
+    "Five folds each hold out about one fifth.",
+    "Stratification retains class proportions approximately.",
+    "Preprocessing is refitted on each training fold.",
+    "Fold SD describes variation; folds are not independent samples for a naive confidence interval."
+  ],
+  "practice": "Choose CV for forecasting monthly demand and explain why ordinary shuffled K-fold is inappropriate.",
+  "answer": "Use rolling or expanding chronological windows, train on earlier months, validate on later ones. Add a gap for overlapping features or labels. Shuffling can let future observations influence predictions.",
+  "takeaways": [
+    "GroupKFold prevents a group from crossing training and validation in a fold.",
+    "Do not tune on outer test folds."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/cross_validation.html"
+    }
+  ],
+  "check": {
+    "question": "Which splitter keeps one customer's records in the same fold?",
+    "options": [
+      "StandardScaler",
+      "GroupKFold",
+      "Random row split",
+      "Ordinary KFold"
+    ],
+    "correct": 1,
+    "explanation": "GroupKFold prevents a group from crossing training and validation in a fold."
+  },
+  "writing_prompt": "Explain K-fold, stratification, grouped and temporal validation, nested CV.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Reproduce the example and independently validate the result."
+  ],
+  "common_mistakes": [
+    "Do not tune on outer test folds."
+  ],
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+}
