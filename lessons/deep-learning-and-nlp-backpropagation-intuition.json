@@ -1,0 +1,50 @@
+{
+  "concept": "Backpropagation applies the chain rule in reverse through a computational graph to compute loss gradients efficiently. Gradient descent uses those gradients to update parameters. Automatic differentiation computes derivatives of the implemented operations, not a numerical approximation by default.",
+  "example": "# y_hat = w*x+b, loss=(y_hat-y)**2\nx,y,w,b=2.,5.,1.,0.\ny_hat=w*x+b\nloss=(y_hat-y)**2\ng=2*(y_hat-y)\ndw=g*x; db=g\nprint(loss,dw,db)\nw-=.1*dw; b-=.1*db\nprint(w,b,(w*x+b-y)**2)",
+  "breakdown": [
+    "Prediction is 2 and squared loss is 9.",
+    "Derivative with respect to prediction is -6.",
+    "Chain rule gives dw=-12 and db=-6.",
+    "With learning rate .1, parameters become 2.2 and .6; the new prediction is 5 and loss is approximately zero for this single example.",
+    "A single-example fit says nothing about generalization."
+  ],
+  "practice": "For x=3,y=4,w=1,b=0, derive gradients and take one step at learning rate .01.",
+  "answer": "Prediction=3; loss=1; dw=−6, db=−2. Updated w=1.06,b=.02; prediction=3.2; loss=.64.",
+  "takeaways": [
+    "Backpropagation computes derivatives; an optimizer chooses how to use them.",
+    "Do not confuse gradient computation with parameter updates."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+    }
+  ],
+  "check": {
+    "question": "What does backpropagation calculate?",
+    "options": [
+      "Gradients of the loss through the computational graph",
+      "An independent test score",
+      "A causal effect",
+      "An optimal learning rate automatically"
+    ],
+    "correct": 0,
+    "explanation": "Backpropagation computes derivatives; an optimizer chooses how to use them."
+  },
+  "writing_prompt": "Explain chain rule, forward pass, gradient accumulation, backpropagation and optimizer updates.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not confuse gradient computation with parameter updates.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Gradient diagnostics",
+    "paragraphs": [
+      "Check tensor shapes and gradient magnitudes, verify a tiny known example, and use finite differences for selected parameters if needed. Saturating activations and deep compositions can produce vanishing or exploding gradients; normalization, initialization and architecture choices can help."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
