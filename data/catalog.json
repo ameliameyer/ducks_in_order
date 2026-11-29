@@ -604,7 +604,7 @@
     "track": "Data Visualization",
     "title": "Chart selection and visual perception",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-chart-selection-and-visual-perception.json"
   },
   {
@@ -612,7 +612,7 @@
     "track": "Data Visualization",
     "title": "Dashboard layout and accessibility",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-dashboard-layout-and-accessibility.json"
   },
   {
@@ -628,7 +628,7 @@
     "track": "Data Visualization",
     "title": "Power BI and DAX foundations",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-power-bi-and-dax-foundations.json"
   },
   {
@@ -636,7 +636,7 @@
     "track": "Data Visualization",
     "title": "Storytelling with analytical findings",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-storytelling-with-analytical-findings.json"
   },
   {
@@ -644,7 +644,7 @@
     "track": "Data Visualization",
     "title": "Dashboard performance and usability",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-dashboard-performance-and-usability.json"
   },
   {
@@ -1508,7 +1508,7 @@
     "track": "Data Visualization",
     "title": "Tableau data connections and relationships",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-tableau-data-connections-and-relationships.json"
   },
   {
@@ -1516,7 +1516,7 @@
     "track": "Data Visualization",
     "title": "Tableau dashboard design and actions",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-tableau-dashboard-design-and-actions.json"
   },
   {
@@ -1524,7 +1524,7 @@
     "track": "Data Visualization",
     "title": "Tableau LOD expressions and table calculations",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-tableau-lod-expressions-and-table-calculations.json"
   },
   {
@@ -1532,7 +1532,7 @@
     "track": "Data Visualization",
     "title": "Tableau publishing and performance",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-tableau-publishing-and-performance.json"
   },
   {
