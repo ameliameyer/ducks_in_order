@@ -1,0 +1,54 @@
+{
+  "concept": "Forecast errors compare observed values with forecasts at a specific horizon. MAE averages absolute errors; RMSE gives more weight to large errors; MAPE is undefined for zero actuals and unstable near zero; MASE scales absolute error by an in-sample naive baseline. Prediction intervals describe uncertainty about future observations, not just uncertainty in their expected value.",
+  "example": "import numpy as np\ny=np.array([100,120,80,100]); pred=np.array([90,130,100,100])\ne=y-pred\nprint('MAE',np.mean(abs(e)))\nprint('RMSE',np.sqrt(np.mean(e**2)))\nprint('bias actual-minus-prediction',np.mean(e))\nlo=np.array([80,110,85,90]); hi=np.array([110,140,115,110])\nprint('interval coverage',np.mean((y>=lo)&(y<=hi)))",
+  "breakdown": [
+    "Errors are 10,−10,−20,0.",
+    "MAE=10; RMSE=sqrt(150)≈12.247.",
+    "Mean actual-minus-prediction error=−5, indicating average overprediction under this convention.",
+    "Three of four observations fall inside the supplied intervals: empirical coverage=75%.",
+    "Four cases are insufficient to establish reliable calibration; evaluate coverage and width over many forecast origins and horizons."
+  ],
+  "practice": "Actual demand is [0,10,20] and forecast is [2,8,25]. Compute MAE and RMSE and explain why MAPE fails. If missing demand costs more than excess inventory, how should evaluation change?",
+  "answer": "Absolute errors 2,2,5; MAE=3; RMSE=sqrt(33/3)=sqrt(11)≈3.317. MAPE divides by actual zero, so use an appropriate alternative. Use asymmetric business loss or quantile loss aligned with understock/overstock costs; report uncertainty, coverage and performance by horizon.",
+  "takeaways": [
+    "MAPE divides individual absolute errors by actual magnitudes.",
+    "Do not report confidence intervals for the conditional mean as though they were prediction intervals for future observations."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://otexts.com/fpp3/accuracy.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://otexts.com/fpp3/prediction-intervals.html"
+    }
+  ],
+  "check": {
+    "question": "Which metric becomes undefined when an actual value is zero under its ordinary formula?",
+    "options": [
+      "MAPE",
+      "MAE",
+      "RMSE",
+      "Mean signed error"
+    ],
+    "correct": 0,
+    "explanation": "MAPE divides individual absolute errors by actual magnitudes."
+  },
+  "writing_prompt": "Explain MAE, RMSE, MAPE, MASE, bias, forecast intervals, empirical coverage and business-aligned loss.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not report confidence intervals for the conditional mean as though they were prediction intervals for future observations."
+  ],
+  "deep_dive": {
+    "heading": "Uncertainty in decisions",
+    "paragraphs": [
+      "Prediction intervals usually widen with forecast horizon, though model structure matters. Evaluate coverage together with interval width; arbitrarily wide intervals can cover well without being useful.",
+      "For inventory decisions, forecast quantiles may be more appropriate than a mean prediction. Calibrate uncertainty on chronologically held-out data and monitor changes in coverage after deployment."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
