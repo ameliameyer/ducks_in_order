@@ -1,0 +1,48 @@
+{
+  "concept": "Marketing analytics measures acquisition, conversion and incremental value. CAC is defined acquisition spend divided by newly acquired customers; ROAS is attributed revenue divided by ad spend and does not measure profit. Attribution distributes credit among observed touches, while incrementality asks what would not have happened without marketing.",
+  "example": "import pandas as pd\nd=pd.DataFrame({'channel':['search','social'],'spend':[1000,2000],'customers':[20,25],'revenue':[3000,4000]})\nd['cac']=d.spend/d.customers\nd['roas']=d.revenue/d.spend\nprint(d)",
+  "breakdown": [
+    "Search CAC=$50 and ROAS=3.",
+    "Social CAC=$80 and ROAS=2.",
+    "Attributed revenue may count conversions that would occur anyway.",
+    "Compare contribution, retention, audience and marginal acquisition costs, not only average ROAS."
+  ],
+  "practice": "Spend=$6,000, 100 attributed new customers and $18,000 attributed revenue. A randomized holdout estimates only 40 incremental customers. Compute attributed CAC, ROAS and incremental CAC.",
+  "answer": "Attributed CAC=$60; ROAS=3; incremental CAC=$150 if all spend is incremental and 40 is the estimated increment. Include uncertainty and downstream contribution before reallocating spend.",
+  "takeaways": [
+    "A valid holdout estimates the counterfactual outcome.",
+    "Counting the same conversion across channels without deduplication."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://support.google.com/analytics/"
+    }
+  ],
+  "check": {
+    "question": "What measures incrementality most directly under a valid design?",
+    "options": [
+      "Randomized treatment-control contrast",
+      "Last-click attribution alone",
+      "Raw impressions",
+      "Total website traffic"
+    ],
+    "correct": 0,
+    "explanation": "A valid holdout estimates the counterfactual outcome."
+  },
+  "writing_prompt": "Explain CAC, ROAS, attribution windows, last-touch versus multi-touch and incremental lift.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Counting the same conversion across channels without deduplication."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Use cohort-based acquisition costs and consistent conversion windows. Account for organic baseline, offline conversions and privacy-limited identifiers. Geo or user-level experiments can estimate lift when appropriate."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
