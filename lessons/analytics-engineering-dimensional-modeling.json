@@ -1,0 +1,55 @@
+{
+  "concept": "Dimensional modeling organizes business measurements into fact tables and descriptive attributes into dimensions. Declare the grain before selecting keys or measures. Conformed dimensions let different business processes share consistent definitions. A star schema is optimized for analytical consumption rather than transactional updates.",
+  "example": "-- Fixture: one row per order line, two lines on order 101.\nWITH FACT AS (\n SELECT 101 AS OrderID, 1 AS LineID, 10 AS CustomerKey, 30 AS NetAmount\n UNION ALL SELECT 101,2,10,20\n UNION ALL SELECT 102,1,20,70\n), DIM_CUSTOMER AS (\n SELECT 10 AS CustomerKey,'West' AS Region\n UNION ALL SELECT 20,'East'\n)\nSELECT D.Region,SUM(F.NetAmount) AS Revenue,COUNT(DISTINCT F.OrderID) AS Orders\nFROM FACT F JOIN DIM_CUSTOMER D ON F.CustomerKey=D.CustomerKey\nGROUP BY D.Region;",
+  "breakdown": [
+    "The composite order-line key identifies a fact row.",
+    "Each dimension key must match at most one dimension row.",
+    "West has revenue 50 and one order; East has revenue 70 and one order.",
+    "An order-level metric cannot generally be summed over order-line rows without considering grain.",
+    "Conformed dimensions align customer and date meanings across sales, support and other marts."
+  ],
+  "practice": "Design an order-line fact and a daily inventory snapshot fact. Explain how to compare sales and inventory without multiplying rows, and identify additive versus semi-additive measures.",
+  "answer": "Aggregate order-line sales to product-day grain; aggregate inventory independently to the same grain, then join on conformed product/date dimensions. Revenue can be additive across dates; inventory balances generally cannot be summed across dates. Test keys, referential integrity and reconciliation.",
+  "takeaways": [
+    "Grain governs valid keys, joins and measures.",
+    "Joining two detail fact tables on nonunique keys can cause fanout."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "What is the first modeling decision for a fact table?",
+    "options": [
+      "Its row grain",
+      "Its dashboard color",
+      "Its number of users",
+      "Its file name"
+    ],
+    "correct": 0,
+    "explanation": "Grain governs valid keys, joins and measures."
+  },
+  "writing_prompt": "Explain facts, dimensions, grain, conformed dimensions, additive measures and drill-across.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "Joining two detail fact tables on nonunique keys can cause fanout.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Modeling workflow",
+    "paragraphs": [
+      "Document the business process, grain, dimensions and facts in that order. Transaction facts, periodic snapshots and accumulating snapshots answer different questions.",
+      "For multi-currency revenue, normalize with documented exchange-rate dates before summing. For ratios, retain numerator and denominator and recompute at the requested grain."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
