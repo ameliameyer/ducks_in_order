@@ -1,0 +1,42 @@
+{
+  "concept": "NumPy broadcasting aligns shapes from the right: each dimension must match or be 1. Vectorization avoids many Python loops; axis determines which dimension is reduced.",
+  "example": "import numpy as np\nx = np.array([[1.,2.,3.],[4.,5.,6.]])\nprint(x.mean(axis=0))\nprint(x-x.mean(axis=0))",
+  "breakdown": [
+    "Shape is (2,3).",
+    "axis=0 reduces rows to column means [2.5,3.5,4.5].",
+    "The mean shape (3,) broadcasts across rows.",
+    "Centered rows contain -1.5 and +1.5 respectively."
+  ],
+  "practice": "Center columns of [[2,4],[6,8],[10,12]], then explain row centering.",
+  "answer": "Column means [6,8]; centered [[-4,-4],[0,0],[4,4]]. For row centering subtract x.mean(axis=1,keepdims=True).",
+  "takeaways": [
+    "NumPy broadcasting aligns shapes from the right: each dimension must match or be 1. Vectorization avoids many Python loops; axis determines which dimension is reduced."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html"
+    }
+  ],
+  "check": {
+    "question": "Can shapes (3,2) and (3,) broadcast for subtraction?",
+    "options": [
+      "No, trailing dimensions conflict",
+      "Yes, both contain 3",
+      "Yes, because one is a vector",
+      "Only if floats"
+    ],
+    "correct": 0,
+    "explanation": "No, trailing dimensions conflict. NumPy broadcasting aligns shapes from the right: each dimension must match or be 1. Vectorization avoids many Python loops; axis determines which dimension is reduced."
+  },
+  "writing_prompt": "Explain shape, axis, dtype and broadcasting, with an example of incompatible shapes.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
