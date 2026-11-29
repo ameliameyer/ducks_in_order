@@ -1,0 +1,50 @@
+{
+  "concept": "A useful analytical question identifies a decision-maker, decision, target population, unit of analysis, outcome, time horizon and available evidence. Distinguish descriptive, diagnostic, predictive, causal and prescriptive questions because each requires different data and validation.",
+  "example": "Vague: Why is support slow?\nDecision: Which queue should receive additional staffing next month?\nPopulation: eligible tickets received in the last 12 complete weeks\nUnit: ticket, with queue assignment history\nOutcomes: business-hour response time, SLA breaches, unresolved backlog\nAnalysis: descriptive queue comparisons plus workload and capacity scenarios",
+  "breakdown": [
+    "Translate a vague concern into a decision.",
+    "Specify the eligible population and measurement window.",
+    "Define ticket grain and queue attribution.",
+    "Include unresolved tickets to avoid survivor bias.",
+    "Descriptive differences motivate investigation but do not establish staffing effects."
+  ],
+  "practice": "A stakeholder says customers are leaving because prices increased. Frame descriptive, predictive and causal questions and identify needed data.",
+  "answer": "Descriptive: how did churn change around pricing dates by comparable cohorts? Predictive: which eligible accounts are likely to churn next month using as-of features? Causal: what would churn have been under the previous pricing policy, requiring credible randomized or quasi-experimental identification. Obtain account history, pricing exposure, eligibility, churn definitions and relevant pre-treatment factors.",
+  "takeaways": [
+    "Methods should follow the question and evidence.",
+    "Do not promise causal answers when the available design supports only association."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "check": {
+    "question": "What should be established before selecting an algorithm?",
+    "options": [
+      "The decision, question and available evidence",
+      "The most complicated model",
+      "The final chart palette",
+      "The desired finding"
+    ],
+    "correct": 0,
+    "explanation": "Methods should follow the question and evidence."
+  },
+  "writing_prompt": "Explain how to transform a vague request into a measurable question and distinguish analytical question types.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not promise causal answers when the available design supports only association.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Scoping agreement",
+    "paragraphs": [
+      "Write a brief specifying stakeholders, decision deadline, metrics, data sources, exclusions, baseline, assumptions and deliverables. Agree what would constitute actionable evidence and what remains outside scope. Revise the question if the necessary evidence is unavailable."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
