@@ -1,0 +1,43 @@
+{
+  "concept": "Bootstrap resamples observations with replacement to approximate an estimator's sampling distribution. Permutation tests rearrange labels under an exchangeable null to obtain a reference distribution. They answer different questions: estimation uncertainty versus hypothesis testing.",
+  "example": "import numpy as np\nrng=np.random.default_rng(42)\na=np.array([8,9,10,11]); b=np.array([11,12,13,14])\nboot=rng.choice(a,(10000,len(a)),replace=True).mean(axis=1)\nprint(np.quantile(boot,[.025,.975]))\nx=np.r_[a,b]; obs=b.mean()-a.mean()\nstats=[]\nfor _ in range(10000):\n    z=rng.permutation(x); stats.append(z[4:].mean()-z[:4].mean())\nprint((1+np.sum(np.abs(stats)>=abs(obs)))/(len(stats)+1))",
+  "breakdown": [
+    "Bootstrap draws preserve sample size and can repeat observations.",
+    "The percentile interval estimates mean uncertainty; tiny samples make coverage unreliable.",
+    "Permutation preserves pooled values while reassigning labels under exchangeability.",
+    "The two-sided p-value compares absolute differences; the plus-one correction avoids zero Monte Carlo p-values."
+  ],
+  "practice": "Describe how to bootstrap a median for repeated purchases from the same customers and how to test a randomized customer-level intervention.",
+  "answer": "Resample whole customers with replacement and retain their purchase records, using an estimand appropriate to customer or transaction weighting. Permute treatment assignments at customer level consistent with actual randomization, respecting strata or clusters.",
+  "takeaways": [
+    "Bootstrap approximates sampling variability by replacement sampling.",
+    "Resampling rows independently when observations are clustered."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+    }
+  ],
+  "check": {
+    "question": "Which method normally resamples observations with replacement?",
+    "options": [
+      "Permutation test",
+      "Bootstrap",
+      "Ordinary train/test split",
+      "ANOVA"
+    ],
+    "correct": 1,
+    "explanation": "Bootstrap approximates sampling variability by replacement sampling."
+  },
+  "writing_prompt": "Explain bootstrap versus permutation, exchangeability, confidence intervals and cluster-aware resampling.",
+  "objectives": [
+    "Explain Bootstrap and permutation tests in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Resampling rows independently when observations are clustered.",
+    "Permuting labels when the null does not justify exchangeability."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
