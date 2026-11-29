@@ -1,0 +1,49 @@
+{
+  "concept": "Orchestration coordinates pipeline dependencies, execution, retries, backfills and monitoring. A DAG represents tasks and acyclic dependencies. Scheduling defines when runs start; orchestration determines which tasks may run and how failures propagate.",
+  "example": "from graphlib import TopologicalSorter\ndag={'extract':set(),'validate':{'extract'},'transform':{'validate'},'publish':{'transform'}}\nprint(list(TopologicalSorter(dag).static_order()))",
+  "breakdown": [
+    "Each mapping value lists prerequisites.",
+    "Extract precedes validation; validation precedes transformation.",
+    "Publish runs after transformation.",
+    "A topological order is not itself a production scheduler; it illustrates dependency resolution."
+  ],
+  "practice": "A daily pipeline loads orders and customers independently, then builds a revenue mart. Draw dependencies and define failure/retry behavior.",
+  "answer": "extract_orders -> validate_orders; extract_customers -> validate_customers; both validated branches -> build_mart -> reconcile -> publish. Retry transient failures with limits; do not publish if required validation fails. Ensure idempotent reruns and alert the owner.",
+  "takeaways": [
+    "A DAG permits a valid dependency execution order.",
+    "Do not use clock time alone as proof an upstream dataset is ready."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html"
+    }
+  ],
+  "check": {
+    "question": "Why model dependencies as a DAG?",
+    "options": [
+      "To enforce prerequisites without circular dependencies",
+      "To guarantee no failures",
+      "To eliminate timestamps",
+      "To replace all monitoring"
+    ],
+    "correct": 0,
+    "explanation": "A DAG permits a valid dependency execution order."
+  },
+  "writing_prompt": "Explain DAGs, schedules, retries, backfills, data intervals and idempotency.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not use clock time alone as proof an upstream dataset is ready.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Scheduling details",
+    "paragraphs": [
+      "Distinguish execution time from the data interval being processed. Use parameterized dates for backfills, bounded retries, task timeouts and failure notifications. Avoid overlapping runs when they could corrupt shared targets."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
