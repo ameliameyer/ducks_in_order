@@ -1,0 +1,43 @@
+{
+  "concept": "Logistic regression models log odds of a binary outcome as a linear predictor: log(p/(1−p))=β0+β1x. The sigmoid maps any real score to a probability. Coefficients describe conditional log-odds changes, and exp(β) is an odds ratio, not a probability ratio.",
+  "example": "import numpy as np\nfrom scipy.special import expit\nb0=-2; b1=.7\nfor x in [0,1,2]: print(x,expit(b0+b1*x))\nprint(np.exp(b1))",
+  "breakdown": [
+    "At x=0, log odds are −2 and p≈.119.",
+    "At x=1, p≈.214; at x=2, p≈.354.",
+    "One unit of x multiplies odds by exp(.7)≈2.014.",
+    "Probability change varies with baseline risk; use calibrated probabilities and appropriate thresholds."
+  ],
+  "practice": "For β0=−1 and β1=.5, calculate probability at x=2 and the odds ratio per unit. Describe how to assess a fitted classifier.",
+  "answer": "At x=2, score=0 and probability=.5; odds ratio=exp(.5)≈1.649. Use held-out data, discrimination (ROC/PR), calibration, log loss and threshold costs. For inference inspect specification, dependence and separation.",
+  "takeaways": [
+    "A one-unit predictor increase multiplies conditional odds by exp(β).",
+    "Interpreting odds ratios as risk ratios."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://online.stat.psu.edu/stat504/"
+    }
+  ],
+  "check": {
+    "question": "An exponentiated logistic coefficient represents what?",
+    "options": [
+      "A fixed probability increase",
+      "An odds ratio conditional on other predictors",
+      "A correlation",
+      "An R²"
+    ],
+    "correct": 1,
+    "explanation": "A one-unit predictor increase multiplies conditional odds by exp(β)."
+  },
+  "writing_prompt": "Explain log odds, sigmoid, likelihood, odds ratios, classification thresholds and calibration.",
+  "objectives": [
+    "Explain Logistic regression in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Interpreting odds ratios as risk ratios.",
+    "Treating a .5 threshold as universally optimal."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
