@@ -1,0 +1,50 @@
+{
+  "concept": "Scaled dot-product attention computes softmax(QKᵀ/√d_k)V, combining value vectors using query-key compatibility. Multi-head attention learns several projections in parallel; transformer blocks also use feed-forward layers, residual paths and normalization. Position information is required to distinguish token order; causal masking prevents looking ahead in autoregressive generation.",
+  "example": "import numpy as np\nQ=np.array([[1.,0.]])\nK=np.array([[1.,0.],[0.,1.]])\nV=np.array([[2.,0.],[0.,4.]])\ns=Q@K.T/np.sqrt(2)\na=np.exp(s-s.max(axis=-1,keepdims=True)); a/=a.sum(axis=-1,keepdims=True)\nprint(a,a@V)",
+  "breakdown": [
+    "Query-key dot products are 1 and 0.",
+    "Scale by sqrt(2) to temper score magnitude.",
+    "Stable row-wise softmax gives weights about .670 and .330.",
+    "Weighted values are approximately [1.34,1.32].",
+    "Real transformers learn Q/K/V projections and use masks, multiple heads and positional information."
+  ],
+  "practice": "For attention scores [0,0,0], calculate softmax weights. If the last position is masked with negative infinity, what changes?",
+  "answer": "Without mask each weight is 1/3. With last position excluded, weights are [1/2,1/2,0]. At least one valid position must remain; handle fully masked rows carefully.",
+  "takeaways": [
+    "Autoregressive training must not expose future target tokens.",
+    "Do not equate attention weights with a definitive causal explanation of model decisions."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://arxiv.org/abs/1706.03762"
+    }
+  ],
+  "check": {
+    "question": "What is the role of the causal mask?",
+    "options": [
+      "Prevent attention to future tokens",
+      "Remove all positional information",
+      "Make attention weights always equal",
+      "Replace training labels"
+    ],
+    "correct": 0,
+    "explanation": "Autoregressive training must not expose future target tokens."
+  },
+  "writing_prompt": "Explain queries, keys, values, scaling, softmax, multi-head attention, positional information and causal masks.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not equate attention weights with a definitive causal explanation of model decisions.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Transformer architectures",
+    "paragraphs": [
+      "Encoder-only models commonly produce contextual representations; decoder-only models commonly generate autoregressively; encoder-decoder models handle conditional sequence generation. Standard full attention has quadratic score-matrix size in sequence length, though optimized implementations and alternate architectures vary."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
