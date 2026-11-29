@@ -5,7 +5,7 @@ const PROGRESS_KEY='ducks-in-order-progress-v4';
 function getProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY)||'{}')}catch{return {}}}
 function setProgress(id,changes){const all=getProgress();all[id]={...(all[id]||{}),...changes,updated:new Date().toISOString()};try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all))}catch(e){alert('Browser storage is unavailable. Your progress may not be saved.')}}
 function progressButtons(parent,id){const bar=elt('div','v4-progress');const state=elt('p','small-muted');const refresh=()=>{const p=getProgress()[id]||{};state.textContent='Status: '+(p.completed?'Completed':'Not completed')+' · Mastery: '+(p.score===undefined?'Unassessed':p.score+'/4')};const complete=elt('button','btn','Mark lesson complete');complete.onclick=()=>{setProgress(id,{completed:true});refresh()};const undo=elt('button','btn','Mark incomplete');undo.onclick=()=>{setProgress(id,{completed:false});refresh()};const label=elt('label','','Mastery (self-assessed): ');const select=elt('select');['Unassessed','0 — Unfamiliar','1 — Explain','2 — Guided','3 — Independent','4 — Transfer'].forEach((t,i)=>{const o=elt('option','',t);o.value=i-1;select.append(o)});const current=getProgress()[id]||{};select.value=current.score===undefined?-1:current.score;select.onchange=()=>{const score=Number(select.value);if(score===-1){const all=getProgress();if(all[id]){delete all[id].score;try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(all))}catch{}}}else setProgress(id,{score});refresh()};label.append(select);bar.append(complete,document.createTextNode(' '),undo,label,state);refresh();parent.append(bar)}
-function enhanceLesson(root,x,d){const reading=block(root,'6. Further learning — recommended resources');reading.append(elt('p','small-muted','Written references, hands-on labs, and optional videos where they help you learn a platform.'));const ul=elt('ul');(d.resources||[]).forEach(item=>{const li=elt('li'),a=elt('a','',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)});reading.append(ul);const quiz=block(root,'7. Knowledge check');const q=d.check;if(q){quiz.append(elt('p','',q.question));const choices=elt('div','v4-choices');let chosen=-1;const feedback=elt('p','v4-feedback');q.options.forEach((option,i)=>{const lab=elt('label','v4-choice'),input=elt('input');input.type='radio';input.name='quiz-'+x.id;input.onchange=()=>{chosen=i;feedback.textContent=''};lab.append(input,document.createTextNode(' '+option));choices.append(lab)});const check=elt('button','btn','Check answer');check.onclick=()=>{if(chosen<0){feedback.textContent='Choose an answer first.';return}const correct=chosen===q.correct;feedback.textContent=(correct?'Correct. ':'Not quite. The correct answer is: '+q.options[q.correct]+'. ')+q.explanation;setProgress(x.id,{lastQuizCorrect:correct,quizAttempted:true})};quiz.append(choices,check,feedback)}const progress=block(root,'8. Your progress');progressButtons(progress,x.id)}
+function enhanceLesson(root,x,d){const reading=block(root,'6. Further learning — recommended resources');reading.append(elt('p','small-muted','Written references, hands-on labs, and optional videos where they help you learn a platform.'));const ul=elt('ul');(d.resources||[]).forEach(item=>{const li=elt('li'),a=elt('a','',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);ul.append(li)});reading.append(ul);renderKnowledgeQuiz(root,x,d,'7. Knowledge check');const progress=block(root,'8. Your progress');progressButtons(progress,x.id)}
 function enhancePractice(r,x,d,area){const saved=getProgress()[x.id]||{};area.value=saved.draft||'';const save=elt('button','btn','Save draft in this browser');const status=elt('span','small-muted','');save.onclick=()=>{setProgress(x.id,{draft:area.value});status.textContent=' Draft saved locally.'};r.append(save,status);const progress=block(r,'Practice mastery');progressButtons(progress,x.id)}
 async function renderProgressSummary(){const root=document.querySelector('#mastery-list');if(!root)return;const all=getProgress(),entries=Object.values(all);const complete=entries.filter(x=>x.completed).length;const scored=entries.filter(x=>x.score!==undefined);const summary=elt('section','panel v4-summary');summary.append(elt('h3','','Your lesson progress'),elt('p','',complete+' lessons completed · '+scored.length+' lessons self-assessed'));const exportBtn=elt('button','btn','Export progress JSON');exportBtn.onclick=()=>{const blob=new Blob([JSON.stringify(all,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ducks-in-order-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};const importInput=elt('input');importInput.type='file';importInput.accept='application/json';importInput.onchange=async()=>{const file=importInput.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('Invalid file');if(!confirm('Replace current local progress with this backup?'))return;localStorage.setItem(PROGRESS_KEY,JSON.stringify(parsed));location.reload()}catch{alert('Could not import progress JSON.')}};summary.append(exportBtn,elt('p','small-muted','Import a previously exported progress backup:'),importInput,elt('p','small-muted','Progress is stored in this browser only. Clearing browser storage removes it unless exported. Quiz checks are not code execution or independent grading.'));root.before(summary)}
 
@@ -43,6 +43,51 @@ function writtenPractice(r,x,d){
  save.onclick=()=>{setProgress(x.id,{writtenExplanation:a.value});status.textContent='Explanation saved locally.'};
  const details=elt('details');details.append(elt('summary','','Reveal reference points and self-review checklist'),elt('p','',d.concept));list(details,d.writing_rubric||['Accurately define the concept and its purpose.','Explain the mechanism or reasoning, not just the syntax.','Give a concrete example and describe the expected result.','Discuss assumptions, limitations or common mistakes.']);list(details,d.takeaways||[]);
  s.append(a,save,status,details,elt('p','small-muted','Written explanations are self-reviewed, not automatically graded.'));
- const q=d.check;if(!q)return;
- const b=block(r,'Knowledge quiz');b.append(elt('p','',q.question));let chosen=-1;const feedback=elt('p','v4-feedback');q.options.forEach((o,i)=>{const label=elt('label','v4-choice'),input=elt('input');input.type='radio';input.name='practice-quiz-'+x.id;input.onchange=()=>{chosen=i;feedback.textContent=''};label.append(input,document.createTextNode(' '+o));b.append(label)});const check=elt('button','btn','Check answer');check.onclick=()=>{if(chosen<0){feedback.textContent='Choose an answer first.';return}const correct=chosen===q.correct;feedback.textContent=(correct?'Correct. ':'Not quite. Correct answer: '+q.options[q.correct]+'. ')+q.explanation;setProgress(x.id,{lastQuizCorrect:correct,quizAttempted:true})};b.append(check,feedback);
+ renderKnowledgeQuiz(r,x,d,'Knowledge quiz');
+}
+
+function quizQuestions(d){
+  const bank=Array.isArray(d.questions)&&d.questions.length?d.questions:[d.check];
+  return bank.filter(q=>q&&typeof q.question==='string'&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length);
+}
+function shuffledChoices(options){
+  const choices=options.map((text,index)=>({text,index}));
+  for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+  return choices;
+}
+function renderKnowledgeQuiz(root,x,d,title){
+  const questions=quizQuestions(d);
+  if(!questions.length)return;
+  const section=block(root,title), summary=elt('p','small-muted'), body=elt('div'), status=elt('p','v4-feedback');
+  status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
+  const submit=elt('button','btn','Grade quiz'), retry=elt('button','btn','New attempt');
+  submit.type=retry.type='button';retry.hidden=true;
+  let answers=[],feedback=[],inputs=[],graded=false;
+  const previous=()=>{const p=getProgress()[x.id]||{};summary.textContent=questions.length+' question'+(questions.length===1?'':'s')+'. Complete all questions before grading. '+(p.quizTotal===questions.length&&Number.isFinite(p.quizBestScore)?'Best: '+p.quizBestScore+'/'+p.quizTotal+' · Attempts: '+(p.quizAttempts||0):'')};
+  function reset(){
+    body.replaceChildren();answers=questions.map(()=>-1);feedback=[];inputs=[];graded=false;submit.disabled=false;retry.hidden=true;status.textContent='';previous();
+    questions.forEach((q,i)=>{
+      const field=elt('fieldset','lesson-block');field.append(elt('legend','', (i+1)+'. '+q.question));
+      const choices=elt('div','v4-choices');
+      shuffledChoices(q.options).forEach(option=>{
+        const label=elt('label','v4-choice'),input=elt('input');
+        input.type='radio';input.name='knowledge-'+x.id+'-'+i;input.value=String(option.index);
+        input.onchange=()=>{answers[i]=option.index;status.textContent=''};
+        label.append(input,document.createTextNode(' '+option.text));choices.append(label);inputs.push(input);
+      });
+      const f=elt('p','v4-feedback');feedback.push(f);field.append(choices,f);body.append(field);
+    });
+  }
+  submit.onclick=()=>{
+    if(graded)return;
+    const missing=answers.findIndex(a=>a<0);
+    if(missing>=0){status.textContent='Please answer question '+(missing+1)+' before grading.';return}
+    graded=true;let score=0;
+    questions.forEach((q,i)=>{const correct=answers[i]===q.correct;if(correct)score++;feedback[i].textContent=(correct?'Correct. ':'Correct answer: '+q.options[q.correct]+'. ')+(q.explanation||'')});
+    inputs.forEach(input=>input.disabled=true);submit.disabled=true;retry.hidden=false;
+    const old=getProgress()[x.id]||{}, same=old.quizTotal===questions.length;
+    setProgress(x.id,{quizAttempted:true,lastQuizCorrect:score===questions.length,quizScore:score,quizTotal:questions.length,quizBestScore:Math.max(score,same?(old.quizBestScore||0):0),quizAttempts:(same?(old.quizAttempts||0):0)+1});
+    status.textContent='Score: '+score+'/'+questions.length+' ('+Math.round(100*score/questions.length)+'%). Review the explanations before trying again.';previous();
+  };
+  retry.onclick=reset;section.append(summary,body,submit,document.createTextNode(' '),retry,status);reset();
 }
