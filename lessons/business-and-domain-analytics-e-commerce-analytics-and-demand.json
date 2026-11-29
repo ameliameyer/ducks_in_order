@@ -1,0 +1,48 @@
+{
+  "concept": "E-commerce analytics connects traffic, conversion, order value, returns, inventory and demand. Conversion must have a specified unit (session or visitor). Average order value (AOV)=eligible revenue/orders. Observed sales may understate demand during stockouts; promotions and seasonality affect forecasting.",
+  "example": "sessions=10000; orders=300; net_revenue=15000; gross_revenue=18000\nprint(orders/sessions,net_revenue/orders,(gross_revenue-net_revenue)/gross_revenue)",
+  "breakdown": [
+    "The first ratio is orders per session (3%); it equals session conversion only if each converted session has exactly one order.",
+    "Net AOV=$50.",
+    "Gross-to-net reduction is 16.7%; it is not necessarily a return rate because discounts and adjustments may contribute.",
+    "Use a consistent order/session linkage and returns policy."
+  ],
+  "practice": "500 orders produce $25,000 gross sales, $2,500 refunds and $15,000 cost of goods sold (assume no recovery or further adjustments). Calculate net revenue and illustrative gross profit. Explain stockout bias.",
+  "answer": "Net revenue=$22,500; illustrative gross profit=$7,500. If products stock out, realized sales censor latent demand. Include availability, stockout flags and lost-sales assumptions rather than treating low sales as low demand.",
+  "takeaways": [
+    "Availability constrains observed transactions.",
+    "Forecasting sales without checking availability or promotion calendars."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://archive.ics.uci.edu/dataset/352/online+retail"
+    }
+  ],
+  "check": {
+    "question": "Why can sales be a biased proxy for demand?",
+    "options": [
+      "Stockouts prevent some desired purchases",
+      "Revenue is always zero",
+      "Demand never varies",
+      "Orders are always duplicates"
+    ],
+    "correct": 0,
+    "explanation": "Availability constrains observed transactions."
+  },
+  "writing_prompt": "Explain conversion, AOV, returns, inventory turns, stockouts and demand forecasting.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Forecasting sales without checking availability or promotion calendars."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Inventory turnover commonly uses COGS divided by average inventory at cost. Distinguish basket-level and item-level grain. Evaluate forecasts chronologically against seasonal baselines and quantify understock versus overstock costs."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
