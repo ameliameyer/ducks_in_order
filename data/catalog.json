@@ -252,7 +252,7 @@
     "track": "Analytics Engineering",
     "title": "Dimensional modeling",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-dimensional-modeling.json"
   },
   {
@@ -260,7 +260,7 @@
     "track": "Analytics Engineering",
     "title": "dbt models and refs",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-dbt-models-and-refs.json"
   },
   {
@@ -268,7 +268,7 @@
     "track": "Analytics Engineering",
     "title": "Tests and documentation",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-tests-and-documentation.json"
   },
   {
@@ -276,7 +276,7 @@
     "track": "Analytics Engineering",
     "title": "Incremental models",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-incremental-models.json"
   },
   {
@@ -284,7 +284,7 @@
     "track": "Analytics Engineering",
     "title": "Git and CI",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-git-and-ci.json"
   },
   {
@@ -1156,7 +1156,7 @@
     "track": "Analytics Engineering",
     "title": "dbt tests and documentation",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-dbt-tests-and-documentation.json"
   },
   {
@@ -1164,7 +1164,7 @@
     "track": "Analytics Engineering",
     "title": "Semantic layers and metric definitions",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-semantic-layers-and-metric-definitions.json"
   },
   {
@@ -1172,7 +1172,7 @@
     "track": "Analytics Engineering",
     "title": "Slowly changing dimensions",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-slowly-changing-dimensions.json"
   },
   {
@@ -1180,7 +1180,7 @@
     "track": "Analytics Engineering",
     "title": "Data contracts and lineage",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/analytics-engineering-data-contracts-and-lineage.json"
   },
   {
