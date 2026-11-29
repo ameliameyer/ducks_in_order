@@ -1,0 +1,49 @@
+{
+  "concept": "A cohort matrix compares retention across entry months at equal age. Use an eligible entry population, distinct active units, relative period index and observation cutoff. This implementation lesson builds monthly retention from event data and preserves the distinction between zero and not-yet-observed.",
+  "example": "import pandas as pd\nusers=pd.DataFrame({'id':[1,2,3],'signup':['2026-01-01','2026-01-15','2026-02-01']})\nevents=pd.DataFrame({'id':[1,1,2,3],'active':['2026-01-05','2026-02-03','2026-01-20','2026-02-10']})\nusers['cohort']=pd.to_datetime(users.signup).dt.to_period('M')\nevents['month']=pd.to_datetime(events.active).dt.to_period('M')\nx=events.merge(users,on='id',validate='many_to_one')\nx=x[pd.to_datetime(x.active)>=pd.to_datetime(x.signup)].copy()\nx['age']=x.month.astype('int64')-x.cohort.astype('int64')\nprint(x.groupby(['cohort','age']).id.nunique().div(users.groupby('cohort').id.nunique(),level='cohort'))",
+  "breakdown": [
+    "Convert entry and activity to consistent monthly periods.",
+    "Merge with validated user grain and exclude pre-entry events.",
+    "Subtract period ordinals to calculate cohort age.",
+    "January cohort month 0=100%, month 1=50%; February month 0=100%.",
+    "For a heatmap, build the complete cohort-age grid up to a defined cutoff; keep immature cells blank."
+  ],
+  "practice": "A January cohort of 100 users has 40 active in February; February cohort of 80 has 40 active in March. Compare age-one retention and explain what extra information is needed.",
+  "answer": "January age-one=40%, February=50%. Compare acquisition mix, complete observation windows and uncertainty; improvement is descriptive, not causal.",
+  "takeaways": [
+    "A future observation window has not yet been measured.",
+    "Dropping inactive users from the denominator."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://pandas.pydata.org/docs/user_guide/timeseries.html"
+    }
+  ],
+  "check": {
+    "question": "What should an immature cohort-age cell display?",
+    "options": [
+      "Unavailable or blank",
+      "Automatically zero",
+      "100%",
+      "Overall average"
+    ],
+    "correct": 0,
+    "explanation": "A future observation window has not yet been measured."
+  },
+  "writing_prompt": "Explain cohort matrix construction, relative month, maturity, reactivation and comparison pitfalls.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Dropping inactive users from the denominator."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Build a month spine and test boundary dates. Use confidence intervals for cohort rates when appropriate and compare like-for-like populations. Separate retention from engagement intensity."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
