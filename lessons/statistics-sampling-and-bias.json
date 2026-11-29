@@ -7,8 +7,8 @@
     "Customers without tickets have zero inclusion probability here.",
     "A large sample of ticket-openers still cannot automatically represent all customers."
   ],
-  "practice": "Describe a better sampling strategy for estimating satisfaction across all active customers and one likely nonresponse bias.",
-  "answer": "Randomly sample from the full active-customer roster, not only support tickets.\nInvite selected customers with consistent outreach.\nCompare response rates by customer size or activity; dissatisfied customers may respond at different rates.",
+  "practice": "Describe a better sampling strategy for estimating satisfaction across all active customers and one likely nonresponse bias.\n\nDebugging challenge: A voluntary survey of 10,000 users claims to represent all customers. Identify two threats and a better design.",
+  "answer": "Randomly sample from the full active-customer roster, not only support tickets.\nInvite selected customers with consistent outreach.\nCompare response rates by customer size or activity; dissatisfied customers may respond at different rates.\n\nDebugging solution: Self-selection and coverage bias may persist despite large n. Sample randomly from the full eligible roster, track nonresponse and consider appropriate adjustment and sensitivity analysis.",
   "takeaways": [
     "Representativeness depends on selection and response mechanisms.",
     "Document who is missing from the data."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "What is selection bias?",
+    "question": "What is the target population in a survey of all active customers?",
     "options": [
-      "A systematic distortion caused by how observations enter the sample.",
-      "Random variability that vanishes in every small sample.",
-      "The use of a larger sample than planned.",
-      "A model coefficient that equals zero."
+      "All eligible active customers",
+      "Only ticket openers",
+      "Only respondents"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "The target population is the group about which inference is desired."
   },
   "objectives": [
     "Explain the purpose of sampling and bias in statistics workflows",
@@ -48,5 +47,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use sampling and bias, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use sampling and bias, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "questions": [
+    {
+      "question": "What is the target population in a survey of all active customers?",
+      "options": [
+        "All eligible active customers",
+        "Only ticket openers",
+        "Only respondents"
+      ],
+      "correct": 0,
+      "explanation": "The target population is the group about which inference is desired."
+    },
+    {
+      "question": "Does increasing a biased convenience sample remove selection bias?",
+      "options": [
+        "Yes, always",
+        "Only above 100 observations",
+        "Not necessarily"
+      ],
+      "correct": 2,
+      "explanation": "Larger samples reduce some random error, not systematic selection bias."
+    },
+    {
+      "question": "What is nonresponse bias?",
+      "options": [
+        "The sample size is odd",
+        "Respondents differ systematically from nonrespondents in relevant ways",
+        "Every respondent answers twice"
+      ],
+      "correct": 1,
+      "explanation": "Nonresponse can distort estimates when response relates to the outcome."
+    },
+    {
+      "question": "Why use stratified random sampling?",
+      "options": [
+        "Ensure representation across specified strata and potentially improve precision",
+        "Guarantee identical outcomes across strata",
+        "Eliminate all measurement error"
+      ],
+      "correct": 0,
+      "explanation": "Sample within defined strata and account for inclusion probabilities."
+    },
+    {
+      "question": "If small accounts are oversampled, how estimate the overall customer mean?",
+      "options": [
+        "Always average stratum means equally",
+        "Discard all small accounts",
+        "Use appropriate design weights"
+      ],
+      "correct": 2,
+      "explanation": "Weights should reflect target population composition and sampling design."
+    }
+  ]
 }
