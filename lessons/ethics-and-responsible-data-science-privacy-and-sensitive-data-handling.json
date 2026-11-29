@@ -1,0 +1,50 @@
+{
+  "concept": "Privacy engineering minimizes collection, access, retention and disclosure of personal information. Direct identifiers and combinations of quasi-identifiers can enable reidentification. Pseudonymization replaces identifiers but does not necessarily anonymize records; a hash of a predictable identifier can be reversible by guessing. Use approved environments, purpose limitation and least privilege.",
+  "example": "import pandas as pd\n# Completely synthetic data\nx=pd.DataFrame({'region':['A','A','A','B','B'],'amount':[10,20,30,40,50]})\ng=x.groupby('region').amount.agg(['size','sum'])\nprint(g[g['size']>=3])",
+  "breakdown": [
+    "Start from synthetic records rather than private customer data.",
+    "Aggregate by region and count contributing rows.",
+    "A toy suppression rule hides groups smaller than three; only region A appears, with total 60.",
+    "Small-cell suppression alone does not establish anonymity: differencing releases and auxiliary information can reveal records.",
+    "Real policies must account for applicable requirements, permissions and disclosure risk."
+  ],
+  "practice": "A portfolio dataset contains names, exact birth dates, ZIP codes and transactions. Explain how to create a safe public alternative.",
+  "answer": "Do not publish the original data without explicit authorization and a privacy review. Prefer a licensed public or independently synthetic dataset. Remove unnecessary identifiers and assess combinations, outliers, rare groups, metadata and repeated releases. Document source, license, transformations and residual risk. Never assume removing names makes records anonymous.",
+  "takeaways": [
+    "Pseudonymous records may still be linked to individuals.",
+    "Do not upload employer or patient data to public repositories or unapproved AI services."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.nist.gov/privacy-framework"
+    }
+  ],
+  "check": {
+    "question": "Which statement about pseudonymization is correct?",
+    "options": [
+      "It can reduce exposure but does not necessarily make records anonymous",
+      "It guarantees zero reidentification risk",
+      "It permits unrestricted publication",
+      "It requires no access controls"
+    ],
+    "correct": 0,
+    "explanation": "Pseudonymous records may still be linked to individuals."
+  },
+  "writing_prompt": "Explain minimization, direct and indirect identifiers, pseudonymization, anonymization, access controls and retention.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not upload employer or patient data to public repositories or unapproved AI services.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Privacy-aware analysis",
+    "paragraphs": [
+      "Identify purpose and authorized audience before acquiring data. Use synthetic fixtures for development, restrict production access, avoid sensitive logs and temporary files, and document disposal. Differential privacy is a formal approach to bounding disclosure under specific mechanisms and privacy budgets, not simply adding arbitrary noise."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
