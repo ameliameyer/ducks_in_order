@@ -1,0 +1,49 @@
+{
+  "concept": "An embedding maps an object to a numeric vector, typically learned to capture useful relationships for a particular task. Similarity can use dot products, cosine similarity or distance, depending on model training and normalization. A vector is a representation, not a guaranteed semantic truth.",
+  "example": "import numpy as np\nq=np.array([1.,0.]); docs=np.array([[1.,0.],[1.,1.],[0.,1.]])\nscores=docs@q/(np.linalg.norm(docs,axis=1)*np.linalg.norm(q))\nprint(scores,np.argsort(-scores))",
+  "breakdown": [
+    "The vectors are synthetic illustrations, not actual text embeddings.",
+    "Cosine similarity divides the dot product by both norms.",
+    "Scores are 1, approximately .707, and 0.",
+    "Ranking retrieves the most aligned vector first; handle zero norms and ties explicitly."
+  ],
+  "practice": "Compare cosine similarity and Euclidean distance for query [1,0] and candidates [10,0] and [1,1].",
+  "answer": "Cosine: 1 versus 1/sqrt(2), so the first ranks higher. Euclidean distances: 9 versus 1, so the second is nearer. Select the metric expected by the embedding model and validate retrieval quality.",
+  "takeaways": [
+    "Cosine normalizes magnitudes and measures angular alignment.",
+    "Do not compare vectors from incompatible embedding models or assume similarity implies factual relevance."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.sbert.net/"
+    }
+  ],
+  "check": {
+    "question": "What does cosine similarity primarily compare?",
+    "options": [
+      "Vector direction",
+      "Raw vector magnitude alone",
+      "Document word count only",
+      "Causal relevance"
+    ],
+    "correct": 0,
+    "explanation": "Cosine normalizes magnitudes and measures angular alignment."
+  },
+  "writing_prompt": "Explain embeddings, dimensionality, cosine/dot-product similarity, normalization, semantic retrieval and evaluation.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not compare vectors from incompatible embedding models or assume similarity implies factual relevance.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Vector search",
+    "paragraphs": [
+      "Exact nearest-neighbor search compares against every candidate; approximate indexes trade some recall for speed. Evaluate recall@K, latency and retrieval failures with representative queries. Store embedding-model version and reindex when compatibility changes."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
