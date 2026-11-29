@@ -7,8 +7,8 @@
     "Within-group SS=6, df=6; MSwithin=1.",
     "F=12/1=12; p=.008. Follow up with adjusted comparisons if appropriate."
   ],
-  "practice": "For three groups with between SS=40, within SS=60, and total n=18, calculate F. Explain how to compare pairs while controlling familywise error.",
-  "answer": "dfbetween=2, dfwithin=15; F=(40/2)/(60/15)=5. For all pairwise comparisons use Tukey HSD under appropriate assumptions or Holm-adjusted pairwise tests. Consider Welch ANOVA for unequal variances.",
+  "practice": "For three groups with between SS=40, within SS=60, and total n=18, calculate F. Explain how to compare pairs while controlling familywise error.\n\nDebugging challenge: Three departments have markedly unequal variances and sample sizes. Plan the analysis.",
+  "answer": "dfbetween=2, dfwithin=15; F=(40/2)/(60/15)=5. For all pairwise comparisons use Tukey HSD under appropriate assumptions or Holm-adjusted pairwise tests. Consider Welch ANOVA for unequal variances.\n\nDebugging solution: Check independence, distribution and outliers; consider Welch ANOVA and appropriate heteroskedastic pairwise comparisons with multiplicity adjustment. Report effects and intervals.",
   "takeaways": [
     "The omnibus null is that all means are equal; rejection does not identify pairs.",
     "Running unadjusted pairwise tests after examining outcomes."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "What does a significant omnibus ANOVA establish?",
+    "question": "What does classical one-way ANOVA test?",
     "options": [
-      "Every group differs from every other",
-      "At least one mean differs under the model assumptions",
-      "The largest group causes the difference",
-      "Variances are equal"
+      "Equality of all group means",
+      "Equality of all individual observations",
+      "Which specific pair differs"
     ],
-    "correct": 1,
-    "explanation": "The omnibus null is that all means are equal; rejection does not identify pairs."
+    "correct": 0,
+    "explanation": "The omnibus null states all population means are equal."
   },
   "writing_prompt": "Explain the F ratio, assumptions, omnibus versus post-hoc tests and multiple-testing control.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Running unadjusted pairwise tests after examining outcomes.",
     "Interpreting significance as practical importance."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "What does classical one-way ANOVA test?",
+      "options": [
+        "Equality of all group means",
+        "Equality of all individual observations",
+        "Which specific pair differs"
+      ],
+      "correct": 0,
+      "explanation": "The omnibus null states all population means are equal."
+    },
+    {
+      "question": "Between SS=40, within SS=60, three groups, n=18. F?",
+      "options": [
+        "2",
+        "10",
+        "5"
+      ],
+      "correct": 2,
+      "explanation": "(40/2)/(60/15)=5."
+    },
+    {
+      "question": "What does a significant omnibus test establish?",
+      "options": [
+        "The largest mean is causal",
+        "Evidence that not all means are equal",
+        "Every pair differs"
+      ],
+      "correct": 1,
+      "explanation": "Pairwise conclusions need further analysis."
+    },
+    {
+      "question": "Which method can control familywise error for pairwise tests?",
+      "options": [
+        "Holm adjustment",
+        "Unadjusted repeated tests",
+        "Choosing the smallest p-value"
+      ],
+      "correct": 0,
+      "explanation": "Holm controls FWER with valid individual p-values."
+    },
+    {
+      "question": "What is an alternative when group variances differ?",
+      "options": [
+        "Ignoring unequal variances",
+        "Always using pooled t-tests",
+        "Welch ANOVA"
+      ],
+      "correct": 2,
+      "explanation": "Welch methods accommodate unequal variances under suitable assumptions."
+    }
+  ]
 }
