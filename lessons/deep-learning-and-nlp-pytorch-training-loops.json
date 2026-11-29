@@ -1,0 +1,50 @@
+{
+  "concept": "A PyTorch training loop performs forward computation, loss evaluation, gradient reset, backward differentiation and optimizer update. Training and evaluation modes differ for layers such as dropout and batch normalization. Validation uses held-out data and no gradient updates.",
+  "example": "import torch\nfrom torch import nn\ntorch.manual_seed(42)\nx=torch.arange(0,10,dtype=torch.float32).reshape(-1,1)/10\ny=2*x+1\nmodel=nn.Linear(1,1)\nopt=torch.optim.SGD(model.parameters(),lr=.1)\nloss_fn=nn.MSELoss()\nfor epoch in range(200):\n    model.train(); opt.zero_grad()\n    loss=loss_fn(model(x),y)\n    loss.backward(); opt.step()\nmodel.eval()\nwith torch.no_grad(): print(model(torch.tensor([[1.0]])))",
+  "breakdown": [
+    "Construct feature and target tensors with matching shapes.",
+    "Reset accumulated gradients before each optimization step.",
+    "backward computes parameter gradients; step updates parameters.",
+    "eval changes training-dependent layer behavior; no_grad disables gradient recording.",
+    "The example approximates y=2x+1 and extrapolates to x=1; use a separate validation set for real performance claims."
+  ],
+  "practice": "Adapt the loop to minibatches and explain how to select an epoch count without using the test set.",
+  "answer": "Use TensorDataset and DataLoader with shuffled training batches; reset gradients, forward, backward and step per batch. Evaluate held-out validation data after epochs with eval/no_grad, save the best validation checkpoint, and evaluate the final test only after selection.",
+  "takeaways": [
+    "Clearing gradients prevents unintended accumulation across updates.",
+    "Do not evaluate dropout or batch-normalization models in training mode or confuse no_grad with eval."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"
+    }
+  ],
+  "check": {
+    "question": "Why call optimizer.zero_grad()?",
+    "options": [
+      "PyTorch accumulates gradients by default",
+      "It resets trained weights to zero",
+      "It deletes validation data",
+      "It selects the loss automatically"
+    ],
+    "correct": 0,
+    "explanation": "Clearing gradients prevents unintended accumulation across updates."
+  },
+  "writing_prompt": "Explain tensors, modules, loss, optimizer, backward, train/eval modes, batching and checkpoints.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not evaluate dropout or batch-normalization models in training mode or confuse no_grad with eval.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Training workflow",
+    "paragraphs": [
+      "For multiclass classification CrossEntropyLoss expects unnormalized logits and integer class targets in its standard usage. Track training and validation curves, record seeds and versions, and compare a simple baseline. Exact reproducibility can vary by hardware and operations."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
