@@ -1,0 +1,50 @@
+{
+  "concept": "BigQuery is a managed analytical warehouse; Cloud Storage holds objects such as CSV, JSON and Parquet files. Load jobs can populate native tables, or external tables can query supported external data. Partitioning and clustering can reduce scanned data; cost depends on billing model and resources.",
+  "example": "-- BigQuery Standard SQL; public sample, availability may vary.\nSELECT name,SUM(number) AS births\nFROM `bigquery-public-data.usa_names.usa_1910_current`\nWHERE year=2020 AND state='CA'\nGROUP BY name ORDER BY births DESC LIMIT 10;",
+  "breakdown": [
+    "Use an authorized project with billing safeguards or eligible sandbox features.",
+    "The public dataset contains aggregated name counts by state, year and other fields.",
+    "Filter year and state before aggregation; physical pruning depends on table layout.",
+    "LIMIT restricts output rows but does not necessarily reduce bytes scanned.",
+    "Review estimated bytes and set maximum bytes billed where supported before execution."
+  ],
+  "practice": "Design a pipeline loading daily Parquet orders from Cloud Storage into a partitioned native BigQuery table. Identify cost and security controls.",
+  "answer": "Use approved bucket and dataset locations, a restricted service identity, schema validation and idempotent load jobs; partition by a justified date column, cluster by common filters if useful, reconcile totals, configure query limits/budget alerts and lifecycle policies. Budget alerts are not hard spending caps.",
+  "takeaways": [
+    "Output limits are not necessarily scan limits.",
+    "Never upload employer data or assume public datasets mean free query compute."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://cloud.google.com/bigquery/docs/introduction"
+    }
+  ],
+  "check": {
+    "question": "Does LIMIT 10 guarantee a cheap BigQuery query?",
+    "options": [
+      "No, scanned bytes can remain large",
+      "Yes, always",
+      "Only for CSV",
+      "Only on Sundays"
+    ],
+    "correct": 0,
+    "explanation": "Output limits are not necessarily scan limits."
+  },
+  "writing_prompt": "Explain object storage, native/external tables, partitioning, clustering and query cost.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Never upload employer data or assume public datasets mean free query compute.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Practical learning",
+    "paragraphs": [
+      "Use BigQuery documentation and public datasets or synthetic local fixtures. Check current sandbox eligibility, regional compatibility and quotas. Prefer Parquet for typed columnar exchange where appropriate."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
