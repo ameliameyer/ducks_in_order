@@ -9,8 +9,8 @@
     "Segment A has observed mean 110; segment B has observed mean 570, but one missing value and only two observed records. Avoid claiming a reliable segment difference.",
     "Boxplots visualize spread and possible extremes; inspect source records and business context rather than deleting extremes automatically."
   ],
-  "practice": "Using the example, calculate the missing-revenue fraction after deduplication, mean and median of observed revenue, and segment-level counts. Explain whether you would impute the missing value or remove the outlier. Propose two additional charts and what they would reveal.",
-  "answer": "After verified deduplication there are 5 customers, one missing revenue (20%). Observed mean=340, median=130. A: 2 rows, 2 observed; B: 3 rows, 2 observed. Investigate missingness and the high value before choosing treatment; do not automatically impute or delete. A histogram shows skew; a missingness chart shows coverage by segment. More records are needed for reliable segment comparisons.",
+  "practice": "Using the example, calculate the missing-revenue fraction after deduplication, mean and median of observed revenue, and segment-level counts. Explain whether you would impute the missing value or remove the outlier. Propose two additional charts and what they would reveal.\n\nDebugging challenge: A duplicate customer ID has different transaction amounts. Should drop_duplicates on customer_id be used?",
+  "answer": "After verified deduplication there are 5 customers, one missing revenue (20%). Observed mean=340, median=130. A: 2 rows, 2 observed; B: 3 rows, 2 observed. Investigate missingness and the high value before choosing treatment; do not automatically impute or delete. A histogram shows skew; a missingness chart shows coverage by segment. More records are needed for reliable segment comparisons.\n\nDebugging solution: First determine grain. Multiple transactions may be legitimate; aggregate at customer grain if needed. Conflicting customer snapshots need a documented version rule. Do not discard valid records.",
   "takeaways": [
     "Validate data grain and quality first.",
     "Choose summaries appropriate for distributions.",
@@ -35,15 +35,14 @@
     }
   ],
   "check": {
-    "question": "What is a primary goal of exploratory data analysis?",
+    "question": "After verified deduplication, observed revenues are 100,120,140,1000. What is the median?",
     "options": [
-      "Understand distributions, relationships, and potential data issues.",
-      "Prove causal relationships from any chart.",
-      "Guarantee future model accuracy.",
-      "Replace all data quality checks."
+      "130",
+      "340",
+      "140"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "The middle two values average to 130."
   },
   "objectives": [
     "Explain the purpose of visualization and eda in python workflows",
@@ -56,7 +55,7 @@
     "Ignoring row grain and selection bias.",
     "Using the test set to guide model development."
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use visualization and eda, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "study_prompt": "Without looking at the reference solution, explain when you would use visualization and eda, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nA duplicate customer ID has different transaction amounts. Should drop_duplicates on customer_id be used?",
   "writing_prompt": "Explain EDA to a stakeholder: why it precedes modeling, the difference between univariate and multivariate analysis, how you investigate missingness and outliers, and why an observed association does not prove causation.",
   "writing_rubric": [
     "Define EDA and distinguish it from confirmatory analysis.",
@@ -71,5 +70,57 @@
       "Use histograms and boxplots for numerical variables, frequency tables for categories, scatterplots for numeric relationships, and stratified summaries for group comparisons. Correlation may miss nonlinear relationships and be distorted by confounding.",
       "For predictive modeling, reserve the test set before data-driven feature selection or preprocessing decisions. Fit imputation and scaling only on training data. Record decisions in a reproducible notebook."
     ]
-  }
+  },
+  "questions": [
+    {
+      "question": "After verified deduplication, observed revenues are 100,120,140,1000. What is the median?",
+      "options": [
+        "130",
+        "340",
+        "140"
+      ],
+      "correct": 0,
+      "explanation": "The middle two values average to 130."
+    },
+    {
+      "question": "What is the mean of those four values?",
+      "options": [
+        "130",
+        "250",
+        "340"
+      ],
+      "correct": 2,
+      "explanation": "1360/4=340."
+    },
+    {
+      "question": "Five customers include one missing revenue. Missing fraction?",
+      "options": [
+        "0%",
+        "20%",
+        "25%"
+      ],
+      "correct": 1,
+      "explanation": "Use all five customers as denominator."
+    },
+    {
+      "question": "Does an extreme value automatically justify removal?",
+      "options": [
+        "No; verify meaning and source",
+        "Yes, always",
+        "Only when a boxplot is used"
+      ],
+      "correct": 0,
+      "explanation": "Outliers may be valid business observations."
+    },
+    {
+      "question": "Which chart helps inspect a numerical distribution?",
+      "options": [
+        "Pie chart of arbitrary identifiers",
+        "Single text label",
+        "Histogram"
+      ],
+      "correct": 2,
+      "explanation": "A histogram bins numeric observations to show shape."
+    }
+  ]
 }
