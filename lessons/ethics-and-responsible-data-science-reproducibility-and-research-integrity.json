@@ -1,0 +1,50 @@
+{
+  "concept": "Reproducibility means another analyst can obtain consistent results using documented data, code and procedures. Replication tests a finding with new data or independent study. Research integrity requires transparent hypotheses, complete reporting, traceable changes and separation of exploratory findings from confirmatory claims.",
+  "example": "import hashlib,json\nrecords=[{'id':1,'value':20},{'id':2,'value':30}]\nencoded=json.dumps(records,sort_keys=True,separators=(',',':')).encode()\nprint({'input_sha256':hashlib.sha256(encoded).hexdigest(),'n':len(records),'total':sum(r['value'] for r in records)})",
+  "breakdown": [
+    "Serialize a synthetic fixture consistently to identify its content.",
+    "The checksum identifies these bytes, not the truth of the records.",
+    "Record row count and total (2 and 50) as basic reconciliation checks.",
+    "Reproducibility also requires source versions, transformations, environment and analysis decisions.",
+    "A changed input or code revision must be traceable."
+  ],
+  "practice": "You explored 30 subgroup comparisons and found one significant association. Explain how to report it and design a follow-up.",
+  "answer": "Report the full exploration scope and multiplicity, label the result exploratory, avoid presenting a post-hoc hypothesis as prespecified, report effect size and uncertainty, and test the finding on independent data or a prespecified follow-up with appropriate multiplicity control. Preserve code and provenance.",
+  "takeaways": [
+    "Replication assesses consistency beyond the original analysis inputs.",
+    "Do not omit unfavorable results or silently change definitions after observing outcomes."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.cos.io/initiatives/prereg"
+    }
+  ],
+  "check": {
+    "question": "What distinguishes replication from computational reproducibility?",
+    "options": [
+      "Replication investigates the finding using independent data or study",
+      "Replication only changes a chart title",
+      "Reproducibility guarantees generalization",
+      "Neither requires documentation"
+    ],
+    "correct": 0,
+    "explanation": "Replication assesses consistency beyond the original analysis inputs."
+  },
+  "writing_prompt": "Explain reproducibility, replication, preregistration, selective reporting, p-hacking and transparent analysis.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Do not omit unfavorable results or silently change definitions after observing outcomes.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Integrity checklist",
+    "paragraphs": [
+      "Preserve an analysis plan where appropriate, version inputs and code, document deviations, report negative results and make claims proportional to evidence. Share only authorized materials; private data can sometimes be represented by synthetic fixtures and controlled-access reproducibility instructions."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
