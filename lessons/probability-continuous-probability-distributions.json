@@ -1,0 +1,43 @@
+{
+  "concept": "A continuous variable is described by a probability density; interval probabilities are integrals of the density. The CDF gives P(X≤x). Normal models symmetric variation, exponential models waiting times under a homogeneous Poisson process, and uniform models equal density over a bounded interval.",
+  "example": "from scipy.stats import norm, expon\nprint(norm.cdf(110,loc=100,scale=10))\nprint(expon.sf(5,scale=2))",
+  "breakdown": [
+    "110 is one standard deviation above the normal mean.",
+    "The normal cumulative probability is approximately .8413.",
+    "Exponential scale 2 means mean waiting time 2 and rate .5.",
+    "The probability of waiting over 5 is exp(−2.5)≈.0821."
+  ],
+  "practice": "For normal delivery times with mean 30 and SD 5, calculate P(25<X<35). Explain why the probability of exactly 30 is zero.",
+  "answer": "Standardize to −1 and +1. Φ(1)−Φ(−1)≈.6827. A single point has zero interval width under a continuous density.",
+  "takeaways": [
+    "A density integrates to one over its support.",
+    "Treating density height as point probability."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.scipy.org/doc/scipy/tutorial/stats.html"
+    }
+  ],
+  "check": {
+    "question": "What is the area under a valid probability density?",
+    "options": [
+      "Its mean",
+      "Its variance",
+      "1",
+      "Its maximum height"
+    ],
+    "correct": 2,
+    "explanation": "A density integrates to one over its support."
+  },
+  "writing_prompt": "Explain PDF, CDF, quantiles and how to select a continuous distribution.",
+  "objectives": [
+    "Explain Continuous probability distributions in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Treating density height as point probability.",
+    "Confusing exponential rate with scale."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
