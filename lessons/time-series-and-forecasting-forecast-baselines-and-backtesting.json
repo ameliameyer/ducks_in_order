@@ -1,0 +1,54 @@
+{
+  "concept": "Forecast evaluation must respect chronological availability. Naive forecasts use the last observation; seasonal naive forecasts use the corresponding earlier seasonal observation; drift extrapolates average historical change. Rolling-origin backtesting repeatedly trains on available history and evaluates future horizons, avoiding random splits and future leakage.",
+  "example": "import numpy as np\ny=np.array([10,12,14,13,16,18,17,20],dtype=float)\nerrors=[]\nfor origin in range(4,len(y)):\n    train=y[:origin]\n    pred=train[-1]\n    errors.append(abs(y[origin]-pred))\nprint(errors,np.mean(errors))",
+  "breakdown": [
+    "At each origin only earlier observations are available.",
+    "The one-step naive predictions are 13,16,18,17 for actual values 16,18,17,20.",
+    "Absolute errors are 3,2,1,3; MAE is 2.25.",
+    "Use the same origins and horizons when comparing models.",
+    "Any preprocessing, feature engineering and tuning must respect the same time cutoffs."
+  ],
+  "practice": "Monthly demand repeats a 12-month pattern. Design a backtest for forecasting the next three months and define a seasonal naive baseline.",
+  "answer": "Use expanding or rolling history with successive forecast origins after at least one complete seasonal cycle, preferably several. Forecast each of the next three months using its value 12 months earlier. Score each horizon separately and jointly; preserve a final chronological test period. Include only exogenous values available at forecast time.",
+  "takeaways": [
+    "Training on future observations can create unrealistic performance estimates.",
+    "Do not choose hyperparameters using the final test period or use realized future covariates unavailable at prediction time."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://otexts.com/fpp3/accuracy.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    }
+  ],
+  "check": {
+    "question": "Why is shuffled K-fold generally inappropriate for forecasting future demand?",
+    "options": [
+      "It can train on observations later than the validation period",
+      "It always increases training time",
+      "It eliminates all seasonal effects",
+      "It requires no target values"
+    ],
+    "correct": 0,
+    "explanation": "Training on future observations can create unrealistic performance estimates."
+  },
+  "writing_prompt": "Explain naive, seasonal naive and drift baselines, rolling-origin validation, forecast horizons and feature availability.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not choose hyperparameters using the final test period or use realized future covariates unavailable at prediction time."
+  ],
+  "deep_dive": {
+    "heading": "Backtesting design",
+    "paragraphs": [
+      "Set origin frequency and horizon to match operational decisions. If outcomes are reported late, use a gap or explicit availability timestamps. Multi-step forecasts may require recursive, direct or multi-output strategies.",
+      "A more complex model must outperform useful baselines on comparable windows and justify maintenance cost. Report performance variation across horizons, seasons and demand regimes."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
