@@ -1,0 +1,54 @@
+{
+  "concept": "Choose a chart based on the analytical question and data type: bars for category comparisons, lines for ordered time trends, scatterplots for numerical relationships, histograms for distributions, and boxplots for distribution summaries. Position along a common scale generally supports more precise comparisons than angle or area. Chart design should make the relevant comparison easy, without distorting it.",
+  "example": "import matplotlib.pyplot as plt\nregions=['West','East','South']\nrevenue=[120,80,100]\nfig,ax=plt.subplots()\nax.bar(regions,revenue)\nax.set_ylim(bottom=0)\nax.set_ylabel('Net revenue ($ thousands)')\nax.set_title('West leads regional revenue')\nfig.tight_layout()\nplt.show()",
+  "breakdown": [
+    "The categories are unordered, so a bar chart supports direct comparison.",
+    "Bar lengths encode magnitude; a zero baseline avoids exaggerating differences.",
+    "The axis states units and the title identifies the main finding.",
+    "West exceeds East by $40k, or 50% relative to East; revenue alone does not establish profitability."
+  ],
+  "practice": "Select charts for monthly demand, customer lifetime spend distribution, price versus units sold, and conversion by channel. Explain when a log scale might help and why it must be labeled.",
+  "answer": "Line for monthly demand; histogram or boxplot for lifetime spend; scatterplot for price versus units; bar chart with clearly defined denominator and intervals where appropriate for channel conversion. A log scale can reveal multiplicative differences for positive values; label it clearly and explain ratios. Do not use a truncated bar axis to exaggerate differences.",
+  "takeaways": [
+    "A scatterplot shows paired numeric observations and can reveal association, nonlinearity and outliers.",
+    "Do not infer causation from scatterplots or hide material axis transformations."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.data-to-viz.com/"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://matplotlib.org/stable/tutorials/index.html"
+    }
+  ],
+  "check": {
+    "question": "Which chart best displays the relationship between two continuous numeric variables?",
+    "options": [
+      "Scatterplot",
+      "Pie chart",
+      "Single KPI card",
+      "Stacked categorical bar only"
+    ],
+    "correct": 0,
+    "explanation": "A scatterplot shows paired numeric observations and can reveal association, nonlinearity and outliers."
+  },
+  "writing_prompt": "Explain chart selection, visual encodings, axes, zero baselines, uncertainty and how misleading charts arise.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Do not infer causation from scatterplots or hide material axis transformations.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Visual perception and uncertainty",
+    "paragraphs": [
+      "Use consistent scales for comparable small multiples. Avoid unnecessary 3D effects, dual axes that manufacture apparent correlations, and rainbow scales for ordered values.",
+      "For estimates, show uncertainty intervals where appropriate and explain their meaning. Report group sample sizes and missing data; distinguish observed values from estimates."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
