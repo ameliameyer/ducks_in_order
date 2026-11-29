@@ -1,0 +1,48 @@
+{
+  "concept": "Regularization penalizes complexity to improve generalization. Ridge adds λ times the sum of squared coefficients; lasso adds λ times the sum of absolute coefficients, often producing exact zeros. Hyperparameters govern fitting and must be selected using validation data, not the final test set. Scale features when penalty magnitude depends on units.",
+  "example": "from sklearn.datasets import load_diabetes\nfrom sklearn.linear_model import Ridge\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import GridSearchCV,train_test_split\nX,y=load_diabetes(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\ng=GridSearchCV(make_pipeline(StandardScaler(),Ridge()),{'ridge__alpha':[.01,1,10,100]},cv=5,scoring='neg_mean_absolute_error')\ng.fit(Xtr,ytr)\nprint(g.best_params_,-g.best_score_)\nprint(-g.score(Xte,yte))",
+  "breakdown": [
+    "The pipeline scales within each fold.",
+    "Grid search tries four penalty strengths using five folds.",
+    "Negative MAE is maximized, so the sign is reversed for reporting.",
+    "The chosen estimator refits on training data; the final test measures its performance once."
+  ],
+  "practice": "For coefficients [3,-2], calculate L1 and squared L2 penalties with λ=.5. Explain why the largest penalty is not automatically best.",
+  "answer": "L1=.5(3+2)=2.5; L2=.5(9+4)=6.5. A large penalty may underfit; choose using validation and an appropriate baseline. Library objective conventions differ.",
+  "takeaways": [
+    "The L1 penalty has a kink at zero, encouraging sparsity.",
+    "Do not repeatedly tune on test results or scale before cross-validation."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/grid_search.html"
+    }
+  ],
+  "check": {
+    "question": "Which penalty can encourage exact zero coefficients?",
+    "options": [
+      "L1",
+      "L2 only",
+      "No penalty",
+      "Test-set loss"
+    ],
+    "correct": 0,
+    "explanation": "The L1 penalty has a kink at zero, encouraging sparsity."
+  },
+  "writing_prompt": "Explain bias-variance tradeoff, L1/L2, hyperparameters versus parameters, grid/random search and nested validation.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Do not repeatedly tune on test results or scale before cross-validation."
+  ],
+  "deep_dive": {
+    "heading": "Bias and variance",
+    "paragraphs": [
+      "Strong regularization trades flexibility for stability; weak regularization may overfit. In highly correlated features lasso can select unstable subsets. Random search is useful for large spaces. Report the search space, metric, validation scheme and final test performance."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
