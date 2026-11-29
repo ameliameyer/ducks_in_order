@@ -1,0 +1,53 @@
+{
+  "concept": "A transaction groups changes into an atomic unit. ACID describes atomicity, consistency (preserving declared invariants), isolation and durability. Isolation determines which concurrent changes are visible. SQL Server READ COMMITTED prevents dirty reads but can allow nonrepeatable reads and phantoms. SNAPSHOT uses row versions if enabled; SERIALIZABLE prevents qualifying range changes but can increase blocking.",
+  "example": "SET XACT_ABORT ON;\nBEGIN TRY\n BEGIN TRAN;\n UPDATE Accounts SET Balance=Balance-100 WHERE AccountID=1 AND Balance>=100;\n IF @@ROWCOUNT<>1 THROW 50001,'Debit failed',1;\n UPDATE Accounts SET Balance=Balance+100 WHERE AccountID=2;\n IF @@ROWCOUNT<>1 THROW 50002,'Credit failed',1;\n COMMIT;\nEND TRY\nBEGIN CATCH\n IF XACT_STATE()<>0 ROLLBACK;\n THROW;\nEND CATCH;",
+  "breakdown": [
+    "Use a disposable sandbox with Accounts(AccountID primary key, Balance decimal) and two test records.",
+    "The conditional debit checks available funds while updating; a separate preliminary read alone would risk races.",
+    "Both updates must succeed; the row-count checks detect missing accounts or failed conditions.",
+    "COMMIT makes both changes durable; CATCH rolls back an active transaction and rethrows the error.",
+    "Test failure by using an absent destination account; confirm the original balance remains unchanged."
+  ],
+  "practice": "Create a sandbox with account 1 balance 500 and account 2 balance 200. Predict balances after successful transfer and after a failed destination update. Explain which isolation strategy you would consider for a report running multiple SELECT statements that must share one consistent snapshot.",
+  "answer": "Success: 400 and 300, total remains 700. Failure: rollback restores 500 and 200. Consider SNAPSHOT isolation within one explicit transaction if enabled; READ_COMMITTED_SNAPSHOT gives statement-level snapshots, not necessarily one consistent view across statements. Assess version storage, workload and permissions.",
+  "takeaways": [
+    "Atomicity governs all-or-nothing changes; isolation is a separate property.",
+    "NOLOCK can produce dirty, missing or duplicate observations."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    }
+  ],
+  "check": {
+    "question": "Which guarantee ensures that both updates persist or neither persists?",
+    "options": [
+      "Atomicity",
+      "Durability alone",
+      "A dirty read",
+      "Read uncommitted"
+    ],
+    "correct": 0,
+    "explanation": "Atomicity governs all-or-nothing changes; isolation is a separate property."
+  },
+  "writing_prompt": "Explain ACID, dirty reads, nonrepeatable reads, phantoms, snapshot isolation and why NOLOCK is risky for reports.",
+  "objectives": [
+    "Explain Transactions and isolation levels and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "NOLOCK can produce dirty, missing or duplicate observations.",
+    "Do not leave a transaction open while waiting for user input.",
+    "Deadlocks can still occur; handle retries carefully and preserve idempotency."
+  ],
+  "deep_dive": {
+    "heading": "Concurrency and reporting",
+    "paragraphs": [
+      "A dirty read observes uncommitted changes; a nonrepeatable read sees a different version of the same row on reread; a phantom is a change to the set matching a predicate.",
+      "Use two sandbox SSMS sessions to observe blocking: begin a transaction and update a row in one session; try reading it from the other under the configured isolation level. Roll back the first session promptly.",
+      "Never change production database isolation settings for practice. Database constraints, transaction design and concurrency tests are complementary."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
