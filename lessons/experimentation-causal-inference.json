@@ -1,0 +1,46 @@
+{
+  "concept": "Causal inference estimates outcomes under alternative interventions. Potential outcomes Y(1) and Y(0) define the average treatment effect E[Y(1)-Y(0)]. Observational estimates require identification assumptions such as consistency, positivity and conditional exchangeability.",
+  "example": "import pandas as pd\nd=pd.DataFrame({'t':[0,0,0,1,1,1],'y':[2,4,6,4,6,8]})\nm=d.groupby('t').y.mean()\nprint(m[1]-m[0])",
+  "breakdown": [
+    "Control mean is 4.",
+    "Treatment mean is 6.",
+    "Difference is 2.",
+    "Random assignment supports causal interpretation; sample size and measurement affect uncertainty."
+  ],
+  "practice": "Premium feature users retain better. Describe a confounder and propose a study.",
+  "answer": "Prior engagement may cause both use and retention. Randomize an offer and analyze intention to treat. Observational adjustment requires sufficient pre-treatment confounders and overlap.",
+  "takeaways": [
+    "A common cause creates a backdoor path.",
+    "Do not adjust for all variables indiscriminately."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "What is a confounder?",
+    "options": [
+      "Common cause of treatment and outcome",
+      "Any post-treatment variable",
+      "Outcome itself",
+      "Randomized assignment"
+    ],
+    "correct": 0,
+    "explanation": "A common cause creates a backdoor path."
+  },
+  "writing_prompt": "Explain potential outcomes, confounders, mediators, colliders and causal identification.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not adjust for all variables indiscriminately."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
