@@ -1,0 +1,48 @@
+{
+  "concept": "Financial analytics distinguishes revenue, gross profit (revenue minus cost of goods sold), contribution margin (revenue minus defined variable costs), operating profit and cash flow. Unit economics examines incremental value per customer, order or other unit. Margins require consistent cost definitions and accounting periods.",
+  "example": "revenue=50000; cogs=30000; other_variable=5000; fixed=12000; orders=1000\ngross=revenue-cogs; contribution=gross-other_variable\nprint(gross/revenue,contribution/orders,contribution-fixed)",
+  "breakdown": [
+    "Gross profit=20,000 and gross margin=40%.",
+    "Contribution=15,000 or $15/order.",
+    "Illustrative operating profit after fixed costs=3,000.",
+    "Cash flow may differ due to collection timing, working capital and noncash expenses."
+  ],
+  "practice": "Price=$60, variable cost=$42, monthly fixed cost=$9,000. Calculate contribution margin per unit, margin percentage and break-even units.",
+  "answer": "Contribution=$18/unit; rate=30%; break-even=9000/18=500 units, assuming constant price/cost and no capacity discontinuities.",
+  "takeaways": [
+    "Each unit contributes toward fixed costs until they are covered.",
+    "Treating revenue as profit or averaging margins without weighting."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.sec.gov/edgar/search/"
+    }
+  ],
+  "check": {
+    "question": "Which is the correct break-even volume under constant unit contribution?",
+    "options": [
+      "Fixed cost divided by contribution per unit",
+      "Revenue divided by fixed cost",
+      "Price times variable cost",
+      "Gross margin percentage alone"
+    ],
+    "correct": 0,
+    "explanation": "Each unit contributes toward fixed costs until they are covered."
+  },
+  "writing_prompt": "Explain gross margin, contribution, operating profit, cash flow, break-even and CAC/LTV assumptions.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Treating revenue as profit or averaging margins without weighting."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "CAC payback depends on acquisition cost and recurring contribution. LTV requires retention and margin assumptions; simple formulas can fail under changing churn or heterogeneous cohorts. Use sensitivity analyses and reconcile with finance definitions."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
