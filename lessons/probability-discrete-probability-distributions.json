@@ -1,0 +1,43 @@
+{
+  "concept": "Discrete variables take countable values with probability mass summing to one. Bernoulli models a single binary outcome, binomial counts successes in independent equal-probability trials, and Poisson models event counts under a constant-rate independent-increment process.",
+  "example": "from scipy.stats import binom, poisson\nprint(binom.pmf(2,5,.2))\nprint(binom.sf(1,5,.2))\nprint(poisson.pmf(0,3))",
+  "breakdown": [
+    "Exactly two successes: choose(5,2) × .2² × .8³ = .2048.",
+    "At least two is 1−P(X≤1)=.26272.",
+    "A Poisson rate of 3 gives zero-event probability exp(−3)≈.0498.",
+    "Binomial mean=np and variance=np(1−p); Poisson mean and variance both equal λ."
+  ],
+  "practice": "A batch contains 10 independent items each with 0.1 defect probability. Compute expected defects and probability of no defects. Explain when binomial assumptions fail.",
+  "answer": "Mean=1; P(0)=.9^10≈.3487. Dependence between defects or changing defect probabilities invalidates the ordinary binomial assumptions.",
+  "takeaways": [
+    "Binomial requires fixed n and common independent Bernoulli trials.",
+    "Confusing P(X=k) with P(X≥k)."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.scipy.org/doc/scipy/tutorial/stats.html"
+    }
+  ],
+  "check": {
+    "question": "Which distribution models the number of successes in fixed independent trials with constant success probability?",
+    "options": [
+      "Poisson",
+      "Binomial",
+      "Normal",
+      "Exponential"
+    ],
+    "correct": 1,
+    "explanation": "Binomial requires fixed n and common independent Bernoulli trials."
+  },
+  "writing_prompt": "Explain Bernoulli, binomial and Poisson models and their assumptions.",
+  "objectives": [
+    "Explain Discrete probability distributions in mathematical and practical terms.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Confusing P(X=k) with P(X≥k).",
+    "Using Poisson for overdispersed counts without checking fit."
+  ],
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+}
