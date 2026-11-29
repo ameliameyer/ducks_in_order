@@ -1,20 +1,181 @@
 [
   {
-    "title": "SQL \u00b7 Revenue and retention audit",
+    "title": "SQL · Revenue and retention audit",
     "scenario": "Cases(CaseID, CustomerID, CreatedDate) has one row per case. CaseItems(CaseID, LineAmount) has multiple rows per case. Invoices(CaseID, InvoiceDate) may have multiple rows per case. Return monthly case counts and total item revenue by customer, without multiplying revenue due to invoices. Then explain how you would validate the output.",
     "task": "Write a SQL Server query, state the result grain, and list at least three tests.",
     "solution": "WITH CaseRevenue AS (\n    SELECT CaseID, SUM(LineAmount) AS Revenue\n    FROM CaseItems GROUP BY CaseID\n)\nSELECT c.CustomerID, DATEFROMPARTS(YEAR(c.CreatedDate), MONTH(c.CreatedDate), 1) AS CaseMonth,\n       COUNT(*) AS CaseCount, SUM(COALESCE(r.Revenue, 0)) AS TotalRevenue\nFROM Cases AS c\nLEFT JOIN CaseRevenue AS r ON r.CaseID = c.CaseID\nGROUP BY c.CustomerID, DATEFROMPARTS(YEAR(c.CreatedDate), MONTH(c.CreatedDate), 1);\n\nInvoices is intentionally excluded because it is not needed for the requested metrics. Validate uniqueness of Cases.CaseID; compare total CaseItems revenue to the joined result; inspect missing CaseItems; check a hand-calculated customer/month."
   },
   {
-    "title": "Python \u00b7 Data quality investigation",
+    "title": "Python · Data quality investigation",
     "scenario": "You have orders(order_id, customer_id, amount) and customers(customer_id, region). Some orders have no matching customer and the customers file may contain duplicate IDs. Produce regional revenue, identify unmatched order revenue, and fail loudly on invalid lookup keys.",
     "task": "Write pandas code and describe your handling of unknown regions.",
     "solution": "assert customers[\"customer_id\"].is_unique, \"Duplicate customer lookup keys\"\nmerged = orders.merge(customers, on=\"customer_id\", how=\"left\", validate=\"many_to_one\", indicator=True)\nunmatched_revenue = merged.loc[merged[\"_merge\"] == \"left_only\", \"amount\"].sum()\nregional = merged.groupby(\"region\", dropna=False, as_index=False).agg(revenue=(\"amount\", \"sum\"))\nprint(regional, unmatched_revenue)\n\nKeep missing region visible rather than silently assigning it to a known region. Check that regional revenue sums to the original total, including unknown region."
   },
   {
-    "title": "Statistics \u00b7 Evaluate an intervention",
+    "title": "Statistics · Evaluate an intervention",
     "scenario": "A support team introduced a new ticket triage workflow. Average resolution time decreased from 30 hours to 24 hours. The before period includes 120 tickets; the after period includes 150. You do not have standard deviations or information about ticket mix. Can you conclude the workflow caused the improvement? Design a stronger evaluation.",
     "task": "Describe at least four missing pieces of evidence, a possible design, and how you would communicate uncertainty.",
     "solution": "No causal conclusion follows from two averages. Need variation/distribution, ticket complexity and mix, time trends, seasonality, staffing, repeat tickets, and measurement consistency. Prefer randomized rollout if feasible; otherwise a controlled interrupted time series or difference-in-differences with assumptions checked. Define unit, primary metric, guardrails, and confidence intervals. The observed change is 6 hours (20%) descriptively, not proven attributable to the intervention."
+  },
+  {
+    "id": "sql-proficiency-v1",
+    "title": "SQL · Cumulative proficiency assessment",
+    "scenario": "Use the shared synthetic orders and support dataset in SQL Server. Work independently before revealing solutions. This is a self-scored assessment, not a certification.",
+    "task": "Complete all seven sections. Suggested practice conditions: 90–120 minutes, no AI or reference guides on the first attempt. Execute your queries in a disposable authorized SQL Server sandbox.",
+    "dataset": "-- SQL Server / SSMS: run in one session, in an authorized sandbox.\n-- Temporary tables only. These names are reserved for this exercise.\nDROP TABLE IF EXISTS #DIO_Tickets;\nDROP TABLE IF EXISTS #DIO_Lines;\nDROP TABLE IF EXISTS #DIO_Orders;\nDROP TABLE IF EXISTS #DIO_Customers;\nCREATE TABLE #DIO_Customers(CustomerID INT PRIMARY KEY, Region VARCHAR(10) NOT NULL);\nCREATE TABLE #DIO_Orders(OrderID INT PRIMARY KEY, CustomerID INT NOT NULL, OrderDate DATETIME2 NOT NULL, Status VARCHAR(12) NOT NULL);\nCREATE TABLE #DIO_Lines(OrderID INT NOT NULL, LineNo INT NOT NULL, Amount DECIMAL(12,2) NOT NULL, PRIMARY KEY(OrderID,LineNo));\nCREATE TABLE #DIO_Tickets(TicketID INT PRIMARY KEY, CustomerID INT NOT NULL, ResolvedAt DATETIME2 NULL);\nINSERT INTO #DIO_Customers VALUES (1,'West'),(2,'East'),(3,'West'),(4,'East');\nINSERT INTO #DIO_Orders VALUES\n(101,1,'2026-10-10','Paid'),(102,1,'2026-11-01','Paid'),(103,1,'2026-11-30T23:59:59','Paid'),\n(104,2,'2026-11-15','Paid'),(105,2,'2026-12-01','Paid'),(106,3,'2026-11-20','Pending');\nINSERT INTO #DIO_Lines VALUES (101,1,20),(102,1,30),(102,2,20),(103,1,50),(104,1,70),(105,1,90),(106,1,40);\nINSERT INTO #DIO_Tickets VALUES (1,1,'2026-11-02'),(2,1,NULL),(3,1,'2026-11-20'),(4,2,NULL);",
+    "sections": [
+      {
+        "title": "Fundamentals",
+        "points": 15,
+        "task": "Return every customer with November 2026 paid order count and paid line revenue, including zero-order customers. Use a half-open date filter. Also return customers with no November paid orders.",
+        "solution": "WITH R AS (\n SELECT O.CustomerID,COUNT(DISTINCT O.OrderID) AS Orders,SUM(L.Amount) AS Revenue\n FROM #DIO_Orders O LEFT JOIN #DIO_Lines L ON L.OrderID=O.OrderID\n WHERE O.Status='Paid' AND O.OrderDate>='20261101' AND O.OrderDate<'20261201'\n GROUP BY O.CustomerID\n)\nSELECT C.CustomerID,COALESCE(R.Orders,0) AS Orders,COALESCE(R.Revenue,0) AS Revenue\nFROM #DIO_Customers C LEFT JOIN R ON C.CustomerID=R.CustomerID\nORDER BY C.CustomerID;\nSELECT C.CustomerID FROM #DIO_Customers C WHERE NOT EXISTS (\n SELECT 1 FROM #DIO_Orders O WHERE O.CustomerID=C.CustomerID AND O.Status='Paid'\n AND O.OrderDate>='20261101' AND O.OrderDate<'20261201');\nExpected (ID, orders, revenue): (1,2,100),(2,1,70),(3,0,0),(4,0,0). No paid orders: 3,4.\nAssume missing line totals mean zero only for this controlled fixture; flag missing lines in production.",
+        "rubric": [
+          [
+            "Correct eligible order/date filters",
+            4
+          ],
+          [
+            "Preserves customer grain and zero-order customers",
+            4
+          ],
+          [
+            "Correct counts and revenue",
+            4
+          ],
+          [
+            "Correct anti-join and NULL reasoning",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Advanced SQL",
+        "points": 25,
+        "task": "For all paid orders across history, calculate order revenue, customer running revenue in timestamp/OrderID order, previous observed order revenue, and the latest two paid orders per customer in a separate output. Specify tie policy.",
+        "solution": "WITH R AS (\n SELECT O.OrderID,O.CustomerID,O.OrderDate,SUM(L.Amount) AS Revenue\n FROM #DIO_Orders O JOIN #DIO_Lines L ON L.OrderID=O.OrderID\n WHERE O.Status='Paid' GROUP BY O.OrderID,O.CustomerID,O.OrderDate\n)\nSELECT *,SUM(Revenue) OVER(PARTITION BY CustomerID ORDER BY OrderDate,OrderID ROWS UNBOUNDED PRECEDING) AS RunningRevenue,\n LAG(Revenue) OVER(PARTITION BY CustomerID ORDER BY OrderDate,OrderID) AS PriorRevenue\nFROM R ORDER BY CustomerID,OrderDate,OrderID;\nWITH Ranked AS (\n SELECT O.OrderID,O.CustomerID,O.OrderDate,ROW_NUMBER() OVER(PARTITION BY O.CustomerID ORDER BY O.OrderDate DESC,O.OrderID DESC) AS RN\n FROM #DIO_Orders O WHERE O.Status='Paid'\n)\nSELECT * FROM Ranked WHERE RN<=2 ORDER BY CustomerID,RN;\nCustomer 1 running: 20,70,120; prior: NULL,20,50. Customer 2 running: 70,160; prior: NULL,70. Latest IDs: 103,102 and 105,104. Unique OrderID resolves timestamp ties. Inner join assumes every paid order has valid lines in this fixture.",
+        "rubric": [
+          [
+            "Correct order-level aggregation",
+            6
+          ],
+          [
+            "Partitioned running total with deterministic ROWS frame",
+            7
+          ],
+          [
+            "Correct LAG and interpretation",
+            5
+          ],
+          [
+            "Top-two query and tie policy",
+            7
+          ]
+        ]
+      },
+      {
+        "title": "Business analytics",
+        "points": 20,
+        "task": "Using paid orders only, identify first observed purchase month and month-one exact-period retention for October and November cohorts. Treat December as fully observed in this synthetic exercise. Include cohort size and retained count; explain left-censoring.",
+        "solution": "WITH Paid AS (\n SELECT DISTINCT CustomerID,DATEFROMPARTS(YEAR(OrderDate),MONTH(OrderDate),1) AS ActivityMonth\n FROM #DIO_Orders WHERE Status='Paid'\n), Cohorts AS (\n SELECT CustomerID,MIN(ActivityMonth) AS CohortMonth FROM Paid GROUP BY CustomerID\n)\nSELECT C.CohortMonth,COUNT(*) AS CohortSize,COUNT(P.CustomerID) AS Retained,\n 1.0*COUNT(P.CustomerID)/NULLIF(COUNT(*),0) AS Retention\nFROM Cohorts C LEFT JOIN Paid P ON P.CustomerID=C.CustomerID AND P.ActivityMonth=DATEADD(MONTH,1,C.CohortMonth)\nWHERE C.CohortMonth IN ('20261001','20261101')\nGROUP BY C.CohortMonth;\nOctober: 1,1,100%; November: 1,1,100%. These tiny synthetic cohorts are not evidence of business performance. First observed purchase may not be true acquisition if earlier history is missing.",
+        "rubric": [
+          [
+            "First paid month over full available history",
+            5
+          ],
+          [
+            "Unique customer-month activity",
+            5
+          ],
+          [
+            "Correct cohort denominator and retention",
+            7
+          ],
+          [
+            "Observation window and limitations",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Debugging",
+        "points": 15,
+        "task": "An analyst joins November paid orders and their lines to tickets by CustomerID, then sums line amount. Predict the erroneous customer 1 revenue and explain why SUM(DISTINCT Amount) also fails. Write a corrected revenue-and-ticket query.",
+        "solution": "Customer 1 has three qualifying lines (30,20,50) and three tickets, so raw SUM is 300 rather than 100. SUM(DISTINCT Amount) happens to give 100 for these individual lines, but it is not generally safe: two legitimate equal-valued lines would be collapsed. At order grain, the two $50 orders demonstrate the error directly.\nWITH R AS (\n SELECT O.CustomerID,SUM(L.Amount) AS Revenue FROM #DIO_Orders O JOIN #DIO_Lines L ON L.OrderID=O.OrderID\n WHERE O.Status='Paid' AND O.OrderDate>='20261101' AND O.OrderDate<'20261201' GROUP BY O.CustomerID\n), T AS (\n SELECT CustomerID,COUNT(*) AS Tickets FROM #DIO_Tickets GROUP BY CustomerID\n)\nSELECT C.CustomerID,COALESCE(R.Revenue,0) AS Revenue,COALESCE(T.Tickets,0) AS Tickets\nFROM #DIO_Customers C LEFT JOIN R ON R.CustomerID=C.CustomerID LEFT JOIN T ON T.CustomerID=C.CustomerID;\nTicket totals cover all supplied ticket records (no created timestamp is provided). Expected (1,100,3),(2,70,1),(3,0,0),(4,0,0).",
+        "rubric": [
+          [
+            "Predicts fanout and inflated total",
+            5
+          ],
+          [
+            "Explains DISTINCT limitation without claiming fixture line total is wrong",
+            4
+          ],
+          [
+            "Correct independent aggregation and joins",
+            6
+          ]
+        ]
+      },
+      {
+        "title": "Performance",
+        "points": 10,
+        "task": "Rewrite YEAR(OrderDate)=2026 AND MONTH(OrderDate)=11 as a range. Propose an index for a large permanent equivalent table used for CustomerID equality and OrderDate range. Describe how to validate without creating production indexes.",
+        "solution": "WHERE OrderDate >= '20261101' AND OrderDate < '20261201'. Consider (CustomerID, OrderDate) with INCLUDE columns selected according to workload; evaluate whether Status belongs in key, INCLUDE or a justified filtered index. Compare equivalent results, actual execution plans, estimated/actual rows, logical reads and representative parameters in an authorized sandbox. A seek is not guaranteed or inherently superior.",
+        "rubric": [
+          [
+            "Correct half-open predicate",
+            3
+          ],
+          [
+            "Reasoned index design",
+            3
+          ],
+          [
+            "Correctness and performance validation",
+            4
+          ]
+        ]
+      },
+      {
+        "title": "Database architecture",
+        "points": 10,
+        "task": "Describe the grains and keys of all four tables. Propose a dimensional model and explain how to obtain a consistent multi-statement report while source changes occur. What should happen when a two-step write fails?",
+        "solution": "Customers: one per CustomerID. Orders: one per OrderID. Lines: one per (OrderID,LineNo). Tickets: one per TicketID. Use order-line fact and ticket fact with conformed customer/date dimensions, aggregate separately at compatible grain. Consider explicit SNAPSHOT transaction if enabled for multi-statement consistency; RCSI is ordinarily statement-level. For atomic multi-step writes, use explicit transaction, error checks and rollback on failure; test only in disposable environments.",
+        "rubric": [
+          [
+            "Accurate grains and keys",
+            4
+          ],
+          [
+            "Dimensional design and fanout prevention",
+            3
+          ],
+          [
+            "Isolation and atomic failure handling",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Communication",
+        "points": 5,
+        "task": "Write a concise stakeholder summary of November paid revenue, customers with no paid orders, and the limits of interpreting the fixture as a real business dataset. Explain two reconciliation tests.",
+        "solution": "November paid revenue is $170 across three paid orders from two customers; customers 3 and 4 had no November paid orders. The data are synthetic and tiny, so no causal or generalizable business claim follows. Reconcile the qualifying line total to the customer aggregate and verify distinct eligible order IDs against the source. Check boundary dates, missing lines and customer keys.",
+        "rubric": [
+          [
+            "Accurate numerical summary",
+            2
+          ],
+          [
+            "Clear limitations",
+            1
+          ],
+          [
+            "Two concrete reconciliation tests",
+            2
+          ]
+        ]
+      }
+    ]
   }
 ]
