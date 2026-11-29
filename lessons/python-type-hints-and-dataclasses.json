@@ -8,8 +8,8 @@
     "The function annotation describes a list of Orders and a float result.",
     "The output is 37.5. For monetary production calculations consider Decimal rather than binary floats."
   ],
-  "practice": "Define a Customer dataclass with integer customer_id and optional region. Write a typed function counting customers with missing region. Explain whether Customer('bad') is rejected automatically.",
-  "answer": "from dataclasses import dataclass\n@dataclass\nclass Customer:\n    customer_id: int\n    region: str | None = None\n\ndef missing_region(customers: list[Customer]) -> int:\n    return sum(c.region is None for c in customers)\n# Customer('bad') is not rejected solely by the annotation. Add explicit validation or a validation library.",
+  "practice": "Define a Customer dataclass with integer customer_id and optional region. Write a typed function counting customers with missing region. Explain whether Customer('bad') is rejected automatically.\n\nDebugging challenge: Order('bad',25.0) is accepted despite an integer annotation. Fix.",
+  "answer": "from dataclasses import dataclass\n@dataclass\nclass Customer:\n    customer_id: int\n    region: str | None = None\n\ndef missing_region(customers: list[Customer]) -> int:\n    return sum(c.region is None for c in customers)\n# Customer('bad') is not rejected solely by the annotation. Add explicit validation or a validation library.\n\nDebugging solution: Add __post_init__ checking type(self.order_id) is int and other business constraints; raise ValueError or TypeError as appropriate. Test invalid types and valid inputs.",
   "takeaways": [
     "Static typing aids analysis, but runtime input validation must be explicit.",
     "Use field(default_factory=list) for per-instance mutable defaults."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "What do annotations alone guarantee about runtime arguments?",
+    "question": "Do ordinary type hints enforce runtime types?",
     "options": [
-      "Every argument is validated",
-      "Dataclasses reject all wrong types",
-      "Only lists are validated",
-      "No automatic type enforcement"
+      "No",
+      "Yes, always",
+      "Only for dataclasses"
     ],
-    "correct": 3,
-    "explanation": "Static typing aids analysis, but runtime input validation must be explicit."
+    "correct": 0,
+    "explanation": "Annotations primarily support tooling and documentation."
   },
   "writing_prompt": "Explain type hints, dataclass benefits, optional fields, mutable defaults and runtime validation.",
   "objectives": [
@@ -49,5 +48,57 @@
       "For a realistic order record, reject missing IDs, invalid currency codes and nonfinite amounts before aggregation."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nOrder('bad',25.0) is accepted despite an integer annotation. Fix.",
+  "questions": [
+    {
+      "question": "Do ordinary type hints enforce runtime types?",
+      "options": [
+        "No",
+        "Yes, always",
+        "Only for dataclasses"
+      ],
+      "correct": 0,
+      "explanation": "Annotations primarily support tooling and documentation."
+    },
+    {
+      "question": "What does @dataclass normally generate?",
+      "options": [
+        "A database table",
+        "Automatic validation of all fields",
+        "Methods such as __init__ and __repr__"
+      ],
+      "correct": 2,
+      "explanation": "Dataclasses reduce record-class boilerplate."
+    },
+    {
+      "question": "What does frozen=True provide?",
+      "options": [
+        "Automatic type enforcement",
+        "Prevents ordinary reassignment of fields",
+        "Deep immutability of every nested object"
+      ],
+      "correct": 1,
+      "explanation": "Frozen dataclasses are not necessarily deeply immutable."
+    },
+    {
+      "question": "What does str | None mean?",
+      "options": [
+        "Either a string or None",
+        "An empty string only",
+        "A required integer"
+      ],
+      "correct": 0,
+      "explanation": "Union annotation permits either type; runtime validation remains separate."
+    },
+    {
+      "question": "Where can a dataclass validate initialization values?",
+      "options": [
+        "__repr__ only",
+        "A comment",
+        "__post_init__"
+      ],
+      "correct": 2,
+      "explanation": "Post-initialization can explicitly reject invalid inputs."
+    }
+  ]
 }
