@@ -1,0 +1,50 @@
+{
+  "concept": "Distributed computing partitions work across machines. Data-parallel operations process partitions independently; joins and group-by operations often shuffle data across workers. Skew, network transfer, serialization and coordination can dominate runtime. Spark represents distributed computations using lazy transformations and actions.",
+  "example": "# Local PySpark teaching example (requires compatible Spark/Java setup)\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql import functions as F\nspark=SparkSession.builder.master('local[2]').appName('DIO').getOrCreate()\ndf=spark.createDataFrame([(1,20),(1,30),(2,40)],['customer_id','amount'])\nresult=df.groupBy('customer_id').agg(F.sum('amount').alias('revenue'))\nresult.explain()\nresult.show()\nspark.stop()",
+  "breakdown": [
+    "The local session illustrates partitioned computation without a cloud cluster.",
+    "groupBy defines a lazy transformation.",
+    "An aggregation may require a shuffle to bring equal keys together.",
+    "show triggers execution; expected customer revenues are 50 and 40.",
+    "explain reveals the physical plan; actual operators depend on Spark version and settings."
+  ],
+  "practice": "One customer owns half the rows in a huge dataset. Explain why a distributed group-by can be slow and how to investigate.",
+  "answer": "A hot key may concentrate work in one partition. Inspect partition sizes, task durations and shuffle metrics. Consider preaggregation, appropriate repartitioning or a correct salting strategy for associative aggregations. Validate exact totals.",
+  "takeaways": [
+    "Shuffles move data to satisfy grouping or join requirements.",
+    "Do not collect a large distributed dataset to the driver merely for convenience."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+    }
+  ],
+  "check": {
+    "question": "What is a shuffle?",
+    "options": [
+      "Redistributing records across partitions/workers",
+      "Deleting every duplicate",
+      "A local variable assignment",
+      "A guarantee of faster computation"
+    ],
+    "correct": 0,
+    "explanation": "Shuffles move data to satisfy grouping or join requirements."
+  },
+  "writing_prompt": "Explain partitions, workers, lazy execution, shuffles, skew and fault tolerance.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not collect a large distributed dataset to the driver merely for convenience.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "When to distribute",
+    "paragraphs": [
+      "Start with a single-machine solution when data and latency permit; distributed overhead is not free. Column pruning, predicate pushdown and sensible file sizes can matter more than increasing workers. Use representative workloads to benchmark."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
