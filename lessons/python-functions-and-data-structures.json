@@ -7,8 +7,8 @@
     "get(customer, 0) returns zero for an unseen customer.",
     "return makes the result available to the caller; print only displays it."
   ],
-  "practice": "Write a function count_by_customer(rows) that returns the number of orders for each customer.",
-  "answer": "def count_by_customer(rows):\n    counts = {}\n    for row in rows:\n        key = row[\"customer\"]\n        counts[key] = counts.get(key, 0) + 1\n    return counts",
+  "practice": "Write a function count_by_customer(rows) that returns the number of orders for each customer.\n\nDebugging challenge: A function uses totals[customer] += amount on an empty dictionary. Diagnose and fix.",
+  "answer": "def count_by_customer(rows):\n    counts = {}\n    for row in rows:\n        key = row[\"customer\"]\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n\nDebugging solution: Initialize with totals[customer]=totals.get(customer,0)+amount or use defaultdict. Test empty input, repeated customers and missing required fields.",
   "takeaways": [
     "Prefer returning data over printing inside reusable functions.",
     "Test empty inputs and missing keys explicitly."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "What does a Python function return when execution reaches RETURN value?",
+    "question": "What does return do?",
     "options": [
-      "The specified value is passed back to the caller.",
-      "The value is automatically printed to the console.",
-      "The function is permanently stored in memory.",
-      "The function restarts with the same arguments."
+      "Passes a value to the caller",
+      "Always prints a value",
+      "Repeats the function"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Returning and printing are separate operations."
   },
   "objectives": [
     "Explain the purpose of functions and data structures in python workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use functions and data structures, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use functions and data structures, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nA function uses totals[customer] += amount on an empty dictionary. Diagnose and fix.",
+  "questions": [
+    {
+      "question": "What does return do?",
+      "options": [
+        "Passes a value to the caller",
+        "Always prints a value",
+        "Repeats the function"
+      ],
+      "correct": 0,
+      "explanation": "Returning and printing are separate operations."
+    },
+    {
+      "question": "For rows with customer IDs 1,1,2, what does count_by_customer return?",
+      "options": [
+        "{1: 1, 2: 1}",
+        "[1,1,2]",
+        "{1: 2, 2: 1}"
+      ],
+      "correct": 2,
+      "explanation": "Each key accumulates one count per row."
+    },
+    {
+      "question": "What does totals.get(key,0) provide for an absent key?",
+      "options": [
+        "KeyError",
+        "0",
+        "None"
+      ],
+      "correct": 1,
+      "explanation": "The supplied default avoids a missing-key exception."
+    },
+    {
+      "question": "Which structure supports typical constant-time membership checks for hashable keys?",
+      "options": [
+        "set",
+        "list",
+        "tuple"
+      ],
+      "correct": 0,
+      "explanation": "Hash sets typically provide amortized constant-time membership."
+    },
+    {
+      "question": "Why avoid a mutable default argument such as rows=[]?",
+      "options": [
+        "Lists cannot be arguments",
+        "Python always copies it",
+        "The same list can be shared across calls"
+      ],
+      "correct": 2,
+      "explanation": "Default arguments are evaluated at function definition time."
+    }
+  ]
 }
