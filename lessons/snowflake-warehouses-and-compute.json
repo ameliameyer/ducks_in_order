@@ -1,0 +1,54 @@
+{
+  "concept": "Snowflake separates persistent storage from virtual warehouse compute. A warehouse supplies compute for queries and loading; databases and schemas organize objects. Warehouse sizing, auto-suspend, auto-resume and query design affect cost and performance. Access depends on roles and grants.",
+  "example": "-- Run only in a sandbox with permissions and a budget.\n-- Use an existing small warehouse if available.\nCREATE WAREHOUSE IF NOT EXISTS DIO_LAB_WH\n  WAREHOUSE_SIZE = 'XSMALL'\n  AUTO_SUSPEND = 60\n  AUTO_RESUME = TRUE\n  INITIALLY_SUSPENDED = TRUE;\nUSE WAREHOUSE DIO_LAB_WH;\nSELECT CURRENT_WAREHOUSE(), CURRENT_ROLE();\nSELECT COUNT(*) FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.CUSTOMER;\nALTER WAREHOUSE DIO_LAB_WH SUSPEND;\n-- Drop only the warehouse you created when finished.",
+  "breakdown": [
+    "Create a small warehouse only if authorized; creation and compute may incur charges.",
+    "Auto-suspend stops idle compute after the configured period; auto-resume starts it when needed.",
+    "USE WAREHOUSE selects compute for the session; it does not select a database.",
+    "The sample data query needs access to the shared sample database. If unavailable, use an authorized sandbox table.",
+    "Suspend the lab warehouse when finished and inspect usage with an authorized role."
+  ],
+  "practice": "Using a sandbox warehouse or official hands-on workshop, query a sample customer table by market segment. Compare the conceptual purpose of scaling up versus scaling out, and explain how you would limit spend.",
+  "answer": "SELECT C_MKTSEGMENT, COUNT(*) AS CUSTOMERS FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.CUSTOMER GROUP BY C_MKTSEGMENT; Scaling up increases compute per cluster; multi-cluster scaling out addresses concurrency where supported. Use small warehouses, auto-suspend, resource monitors where applicable, query history and account budgets. Verify permissions and sample-data availability.",
+  "takeaways": [
+    "Storage and compute are distinct.",
+    "Warehouse choices affect spend.",
+    "Use least privilege and monitor usage."
+  ],
+  "writing_prompt": "Explain how Snowflake separates storage and compute, the hierarchy of databases and schemas, and the tradeoffs of warehouse sizing and auto-suspend.",
+  "resources": [
+    {
+      "title": "Snowflake documentation: warehouses",
+      "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview"
+    },
+    {
+      "title": "Snowflake hands-on workshops",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What is a Snowflake virtual warehouse primarily responsible for?",
+    "options": [
+      "Compute for queries and other supported operations",
+      "Permanent storage of table files",
+      "Defining user identity",
+      "Replacing database schemas"
+    ],
+    "correct": 0,
+    "explanation": "Virtual warehouses provide compute independently of persistent storage."
+  },
+  "common_mistakes": [
+    "Leaving unnecessary compute running.",
+    "Assuming sample data is enabled in every account.",
+    "Using privileged roles for routine analysis."
+  ],
+  "objectives": [
+    "Explain the core concepts in your own words.",
+    "Complete the hands-on exercise and independently validate the result."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and document your assumptions and validation."
+}
