@@ -7,8 +7,8 @@
     "The mean shape (3,) broadcasts across rows.",
     "Centered rows contain -1.5 and +1.5 respectively."
   ],
-  "practice": "Center columns of [[2,4],[6,8],[10,12]], then explain row centering.",
-  "answer": "Column means [6,8]; centered [[-4,-4],[0,0],[4,4]]. For row centering subtract x.mean(axis=1,keepdims=True).",
+  "practice": "Center columns of [[2,4],[6,8],[10,12]], then explain row centering.\n\nDebugging challenge: Subtracting x.mean(axis=1) from a (3,2) array raises a broadcasting error. Repair.",
+  "answer": "Column means [6,8]; centered [[-4,-4],[0,0],[4,4]]. For row centering subtract x.mean(axis=1,keepdims=True).\n\nDebugging solution: Use x-x.mean(axis=1,keepdims=True), giving a (3,1) mean array. Verify row means are approximately zero.",
   "takeaways": [
     "NumPy broadcasting aligns shapes from the right: each dimension must match or be 1. Vectorization avoids many Python loops; axis determines which dimension is reduced."
   ],
@@ -19,15 +19,14 @@
     }
   ],
   "check": {
-    "question": "Can shapes (3,2) and (3,) broadcast for subtraction?",
+    "question": "Which shapes broadcast together?",
     "options": [
-      "No, trailing dimensions conflict",
-      "Yes, both contain 3",
-      "Yes, because one is a vector",
-      "Only if floats"
+      "(3,2) and (2,)",
+      "(3,2) and (3,)",
+      "(3,2) and (4,2)"
     ],
     "correct": 0,
-    "explanation": "No, trailing dimensions conflict. NumPy broadcasting aligns shapes from the right: each dimension must match or be 1. Vectorization avoids many Python loops; axis determines which dimension is reduced."
+    "explanation": "Dimensions align from the right and must match or equal one."
   },
   "writing_prompt": "Explain shape, axis, dtype and broadcasting, with an example of incompatible shapes.",
   "objectives": [
@@ -38,5 +37,57 @@
     "Assuming the example applies without checking its input assumptions.",
     "Failing to validate the output against a small known case."
   ],
-  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output.\n\nSubtracting x.mean(axis=1) from a (3,2) array raises a broadcasting error. Repair.",
+  "questions": [
+    {
+      "question": "Which shapes broadcast together?",
+      "options": [
+        "(3,2) and (2,)",
+        "(3,2) and (3,)",
+        "(3,2) and (4,2)"
+      ],
+      "correct": 0,
+      "explanation": "Dimensions align from the right and must match or equal one."
+    },
+    {
+      "question": "For shape (3,2), mean(axis=0) returns what shape?",
+      "options": [
+        "(3,)",
+        "(3,2)",
+        "(2,)"
+      ],
+      "correct": 2,
+      "explanation": "Reducing axis zero averages across rows."
+    },
+    {
+      "question": "Why use keepdims=True for row means before subtraction?",
+      "options": [
+        "Remove every NaN",
+        "Preserve shape (n,1) for row-wise broadcasting",
+        "Convert numbers to strings"
+      ],
+      "correct": 1,
+      "explanation": "A singleton trailing dimension broadcasts across columns."
+    },
+    {
+      "question": "Does np.mean ignore NaN by default?",
+      "options": [
+        "No; use a justified missing-value strategy such as nanmean",
+        "Yes, always",
+        "Only for integers"
+      ],
+      "correct": 0,
+      "explanation": "Ordinary mean propagates NaN in affected reductions."
+    },
+    {
+      "question": "What are column means of [[2,4],[6,8],[10,12]]?",
+      "options": [
+        "[3,7,11]",
+        "[18,24]",
+        "[6,8]"
+      ],
+      "correct": 2,
+      "explanation": "Each column is averaged independently."
+    }
+  ]
 }
