@@ -1,0 +1,55 @@
+{
+  "concept": "Power BI uses a semantic model with relationships and DAX calculations. A calculated column is evaluated for each row at processing time in typical Import models; a measure is evaluated in the current filter context. CALCULATE evaluates an expression in modified filter context. A star schema with appropriate relationship direction simplifies reasoning.",
+  "example": "-- DAX measures (create individually in Power BI)\nNet Revenue = SUM(FactOrders[NetAmount])\nOrders = DISTINCTCOUNT(FactOrders[OrderID])\nAOV = DIVIDE([Net Revenue], [Orders])\nRevenue All Regions = CALCULATE([Net Revenue], REMOVEFILTERS(DimCustomer[Region]))\nRegion Revenue Share = DIVIDE([Net Revenue], [Revenue All Regions])",
+  "breakdown": [
+    "Build a one-to-many relationship from a unique customer dimension to the fact.",
+    "SUM aggregates order amounts in the current filter context; assume eligible net amounts and consistent currency.",
+    "DISTINCTCOUNT counts distinct order IDs; ensure keys are nonblank.",
+    "DIVIDE handles zero or blank denominators by returning BLANK by default.",
+    "REMOVEFILTERS removes the region-column filter, not necessarily other filters; the share retains the remaining context."
+  ],
+  "practice": "West has orders 101 ($30), 102 ($20), East has 103 ($70). Calculate total revenue, AOV, West share and West AOV. Explain why a measure responds to a region slicer.",
+  "answer": "Total $120, three orders, AOV $40. West $50, share 50/120=41.67%, West AOV $25. A slicer filters dimension rows and propagates through the relationship to the fact. Measures are evaluated in that filter context.",
+  "takeaways": [
+    "CALCULATE evaluates an expression under modified filter context.",
+    "Avoid bidirectional or many-to-many relationships without a justified design; do not average precomputed ratios."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://learn.microsoft.com/en-us/dax/dax-overview"
+    },
+    {
+      "title": "Additional platform learning resource",
+      "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+    }
+  ],
+  "check": {
+    "question": "Which DAX construct modifies filter context?",
+    "options": [
+      "CALCULATE",
+      "A static text label",
+      "A CSV import",
+      "A calculated column name alone"
+    ],
+    "correct": 0,
+    "explanation": "CALCULATE evaluates an expression under modified filter context."
+  },
+  "writing_prompt": "Explain row context versus filter context, measures versus calculated columns, relationships, CALCULATE and DIVIDE.",
+  "objectives": [
+    "Explain the visualization or BI technique and its tradeoffs.",
+    "Complete the independent exercise and verify the metric or design against expected results."
+  ],
+  "common_mistakes": [
+    "Avoid bidirectional or many-to-many relationships without a justified design; do not average precomputed ratios.",
+    "Use only approved public or synthetic data in publicly shared dashboards."
+  ],
+  "deep_dive": {
+    "heading": "Practice in Power BI",
+    "paragraphs": [
+      "Use a synthetic CSV or an official sample. Build dimension and fact tables, create measures individually, then place a slicer and table visual on a report. Compare DAX results to independent SQL or hand calculations.",
+      "Power BI Desktop requires a supported Windows environment; service capabilities and sharing depend on licensing and organizational policy. For time intelligence, use a suitable date table and explicit date relationships."
+    ]
+  },
+  "study_prompt": "Apply the technique to a portfolio dashboard. Define the audience, decision, source grain, expected results, validation and limitations."
+}
