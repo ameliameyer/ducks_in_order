@@ -1,0 +1,50 @@
+{
+  "concept": "A warehouse integrates historical data for analytical consumption. Typical layers are ingestion/raw, staging, curated facts and dimensions, and serving. A lake stores diverse files; a lakehouse adds table-management capabilities to object storage. Architecture should follow latency, cost, governance and workload requirements.",
+  "example": "-- RawOrders: validated one row per source order version.\nCREATE VIEW StgOrders AS\nSELECT OrderID, CustomerID, CAST(NetAmount AS DECIMAL(12,2)) AS NetAmount, OrderDate FROM RawOrders;\n-- Build a curated fact after deterministic deduplication.\n-- Serve a monthly revenue mart from the curated fact.",
+  "breakdown": [
+    "Raw preserves source fidelity and ingestion metadata.",
+    "Staging standardizes types and keys.",
+    "Curated models implement grain and business logic.",
+    "Serving marts expose governed metrics.",
+    "This illustrative view assumes source amounts are valid; quarantine invalid rows separately."
+  ],
+  "practice": "Design layers for daily orders, customer snapshots and support events, including retention and access boundaries.",
+  "answer": "Land immutable or versioned sources with batch metadata; validate and standardize separately; build order and support facts with conformed customer/date dimensions; publish marts with restricted access. Define freshness, retention, lineage, backfills and cost controls.",
+  "takeaways": [
+    "Raw storage enables traceability and replay.",
+    "Do not expose ungoverned raw sensitive fields to broad BI audiences."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+    }
+  ],
+  "check": {
+    "question": "Which layer is best suited to retain source fidelity?",
+    "options": [
+      "Raw ingestion",
+      "Dashboard presentation",
+      "A final KPI only",
+      "A chart export"
+    ],
+    "correct": 0,
+    "explanation": "Raw storage enables traceability and replay."
+  },
+  "writing_prompt": "Explain warehouse, lake, lakehouse, raw/staging/curated/serving layers and workload tradeoffs.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not expose ungoverned raw sensitive fields to broad BI audiences.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Architecture decisions",
+    "paragraphs": [
+      "Choose managed storage and compute based on access, scale and recovery requirements. Separate operational databases from heavy analytical workloads where appropriate. Define source-to-target reconciliation at each boundary."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
