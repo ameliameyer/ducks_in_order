@@ -1,0 +1,50 @@
+{
+  "concept": "Deployment makes a model available for an operational task. Monitoring observes input quality, service reliability, prediction behavior, eventual outcome quality and business impact. Version code, model and feature contracts together; define rollback and incident response before release.",
+  "example": "# Synthetic prediction service contract; no network needed.\ndef predict_order_risk(record):\n    age=record['days_since_order']\n    if type(age) not in (int,float) or not 0<=age<=3650:\n        raise ValueError('Invalid days_since_order')\n    return {'model_version':'demo-v1','score':min(age/100,1.0)}\nprint(predict_order_risk({'days_since_order':30}))",
+  "breakdown": [
+    "Validate the input schema and plausible range before scoring.",
+    "The score is a toy rule, not a calibrated probability.",
+    "Return a model version for traceability.",
+    "In production measure request errors, latency, feature validity and score distributions without logging unnecessary personal data.",
+    "Outcome labels may arrive later; monitor predictive quality once they mature."
+  ],
+  "practice": "A deployed churn model receives null activity features after a source change. Describe monitoring, immediate response and recovery.",
+  "answer": "Alert on feature completeness and schema violations, prevent invalid scoring or use a documented fallback, identify affected requests and source change, pause or roll back to a compatible version if necessary, repair and validate features, reconcile affected outputs and notify owners. Test recovery before resuming.",
+  "takeaways": [
+    "Operational reliability includes data, service and outcome dimensions.",
+    "Do not treat a successful HTTP response as evidence of a valid or useful prediction."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "check": {
+    "question": "What should be monitored besides predictive accuracy?",
+    "options": [
+      "Input quality, service latency/errors, drift and business outcomes",
+      "Only the model file name",
+      "Only training epoch count",
+      "Nothing until annual retraining"
+    ],
+    "correct": 0,
+    "explanation": "Operational reliability includes data, service and outcome dimensions."
+  },
+  "writing_prompt": "Explain deployment, versioning, monitoring, canary/shadow releases, fallback and rollback.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not treat a successful HTTP response as evidence of a valid or useful prediction.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Release checklist",
+    "paragraphs": [
+      "Use approved staging environments, representative acceptance tests, model cards, least privilege and resource limits. Shadow evaluation may compare outputs without acting on them; a canary limits exposure under a predefined policy. Monitor subgroup performance and maintain a documented rollback path."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
