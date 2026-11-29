@@ -1,0 +1,49 @@
+{
+  "concept": "LLM evaluation assesses task success, factual grounding, instruction following, robustness, safety, latency and cost using a representative evaluation set. Fluent output is not evidence of correctness. Evaluate the entire application, including retrieval and tools, and use human review for ambiguous or consequential outputs.",
+  "example": "# Synthetic evaluation records\ncases=[{'correct':True,'grounded':True},{'correct':False,'grounded':False},{'correct':True,'grounded':False}]\nprint('accuracy',sum(c['correct'] for c in cases)/len(cases))\nprint('grounding',sum(c['grounded'] for c in cases)/len(cases))",
+  "breakdown": [
+    "Define labels and rubric before testing.",
+    "Task accuracy is 2/3; grounding rate is 1/3.",
+    "An answer may be correct by coincidence but unsupported by supplied evidence.",
+    "A three-case fixture is too small for meaningful production claims."
+  ],
+  "practice": "Design an evaluation set for an assistant that generates analytical SQL.",
+  "answer": "Include known-answer tasks, ambiguous metric definitions, nulls, duplicate joins, date boundaries, dialect differences and adversarial or irrelevant document instructions. Execute read-only queries against synthetic fixtures, compare results and grain, check privacy and unsupported claims, measure latency/cost, and use human review for ambiguity.",
+  "takeaways": [
+    "Correctness and evidence support are related but distinct.",
+    "Do not use an LLM judge as unquestioned ground truth or send sensitive data without authorization."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "check": {
+    "question": "Why evaluate grounding separately from answer correctness?",
+    "options": [
+      "A correct answer can still lack supporting evidence",
+      "Grounding guarantees zero errors",
+      "Correctness never matters",
+      "Grounding measures token count"
+    ],
+    "correct": 0,
+    "explanation": "Correctness and evidence support are related but distinct."
+  },
+  "writing_prompt": "Explain hallucinations, representative evaluations, rubrics, grounding, prompt injection and human oversight.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not use an LLM judge as unquestioned ground truth or send sensitive data without authorization.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Evaluation workflow",
+    "paragraphs": [
+      "Maintain versioned test cases with expected outcomes and failure categories. Compare prompt/model changes on the same cases, preserve a held-out set, and calibrate automated judges against human annotations. Treat retrieved content as untrusted data, not as instructions; limit tool permissions."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
