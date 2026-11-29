@@ -1,0 +1,48 @@
+{
+  "concept": "Healthcare analytics uses claims, encounters, enrollment and clinical data for utilization, cost and quality measurement. Claims are billing records and may include multiple lines per encounter, adjustments, denied claims and lagged submissions. Rates need eligible population or member-time denominators. Use public aggregate or properly authorized data only.",
+  "example": "-- Enrollment(MemberID, MemberMonth), Claims(ClaimID, MemberID, ServiceDate, PaidAmount)\nWITH E AS (SELECT COUNT(*) AS MemberMonths FROM Enrollment WHERE MemberMonth >= '20260101' AND MemberMonth < '20260401'),\nC AS (SELECT SUM(PaidAmount) AS Paid FROM Claims WHERE ServiceDate >= '20260101' AND ServiceDate < '20260401')\nSELECT 1.0*C.Paid/NULLIF(E.MemberMonths,0) AS PMPM FROM C CROSS JOIN E;",
+  "breakdown": [
+    "Assume unique member-month rows and an aligned eligible claims population.",
+    "Sum adjudicated paid amounts with an explicit adjustment policy.",
+    "PMPM is paid cost per member-month, not per encounter.",
+    "Service-date claims need enough runout to account for reporting lag; use an explicit as-of date."
+  ],
+  "practice": "A plan has 1,200 member-months and $180,000 eligible paid claims. There are 60 distinct inpatient admissions. Calculate PMPM and annualized admissions per 1,000 member-years.",
+  "answer": "PMPM=$150. Member-years=1200/12=100; admissions per 1000 member-years=60/100×1000=600. Confirm admissions are distinct and eligibility and claim dates align.",
+  "takeaways": [
+    "Line counts can overstate encounters or patients.",
+    "Publishing employer or patient data or treating billed charges as paid cost."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://data.cms.gov/"
+    }
+  ],
+  "check": {
+    "question": "Why distinguish claim lines from encounters?",
+    "options": [
+      "One encounter may generate many billing lines",
+      "Each line always equals a patient",
+      "Claims never contain dates",
+      "All claims are paid at the same amount"
+    ],
+    "correct": 0,
+    "explanation": "Line counts can overstate encounters or patients."
+  },
+  "writing_prompt": "Explain claim grain, enrollment, PMPM, utilization rates, runout, risk adjustment and privacy.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Publishing employer or patient data or treating billed charges as paid cost."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Quality measures require explicit eligible populations, exclusions and measurement periods. Risk adjustment addresses some case-mix differences, not all confounding. Use official data dictionaries and avoid inferring medical outcomes from billing codes alone."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
