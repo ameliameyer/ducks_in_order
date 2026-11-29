@@ -8,8 +8,8 @@
     "agg assigns names to summed revenue and row counts.",
     "as_index=False leaves customer as a regular column."
   ],
-  "practice": "Modify the code to keep only orders with amount > 400 and calculate average amount per customer.",
-  "answer": "result = (orders.loc[orders[\"amount\"] > 400]\n          .groupby(\"customer\", as_index=False)\n          .agg(avg_amount=(\"amount\", \"mean\")))",
+  "practice": "Modify the code to keep only orders with amount > 400 and calculate average amount per customer.\n\nDebugging challenge: A report uses count on amount to count orders, but amounts may be missing. Fix it.",
+  "answer": "result = (orders.loc[orders[\"amount\"] > 400]\n          .groupby(\"customer\", as_index=False)\n          .agg(avg_amount=(\"amount\", \"mean\")))\n\nDebugging solution: Use size when each row is an order, or nunique on a validated order ID when grain differs. Report missing amounts separately.",
   "takeaways": [
     "Filter order changes results: before grouping filters rows; after grouping filters groups.",
     "Check grain after every groupby."
@@ -33,15 +33,14 @@
     }
   ],
   "check": {
-    "question": "What does pandas groupby generally help calculate?",
+    "question": "What does groupby aggregate at?",
     "options": [
-      "Aggregations for subsets of rows sharing grouping keys.",
-      "A guaranteed SQL index on a DataFrame.",
-      "A new file for every input row.",
-      "A permanent database table."
+      "The grouping-key grain",
+      "Always the original row grain",
+      "One row per input column"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "Aggregation collapses rows into groups."
   },
   "objectives": [
     "Filter rows with boolean masks",
@@ -53,7 +52,7 @@
     "Treating missing values as zeros without justification",
     "Forgetting groupby keys and index behavior"
   ],
-  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
+  "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nA report uses count on amount to count orders, but amounts may be missing. Fix it.",
   "deep_dive": {
     "heading": "Avoiding silent grain and missing-value errors",
     "paragraphs": [
@@ -66,5 +65,57 @@
       "What does the missing customer group tell you about data quality?"
     ],
     "code": "import pandas as pd\norders = pd.DataFrame({'customer':[1,1,2,None], 'amount':[700,400,300,50]})\nspend = orders.groupby('customer', dropna=False, as_index=False).agg(total=('amount','sum'), orders=('amount','size'))\nprint(spend.loc[spend['total'] > 1000])"
-  }
+  },
+  "questions": [
+    {
+      "question": "What does groupby aggregate at?",
+      "options": [
+        "The grouping-key grain",
+        "Always the original row grain",
+        "One row per input column"
+      ],
+      "correct": 0,
+      "explanation": "Aggregation collapses rows into groups."
+    },
+    {
+      "question": "Amounts 500,300 for customer 1 and 600 for customer 2: what is customer 1 mean?",
+      "options": [
+        "800",
+        "300",
+        "400"
+      ],
+      "correct": 2,
+      "explanation": "Mean is (500+300)/2."
+    },
+    {
+      "question": "How does size differ from count on an amount column?",
+      "options": [
+        "count includes missing values only",
+        "size includes rows with missing amount; count excludes missing values",
+        "They always differ by one"
+      ],
+      "correct": 1,
+      "explanation": "size counts rows; count counts nonmissing values."
+    },
+    {
+      "question": "How do you combine two pandas Boolean masks?",
+      "options": [
+        "(mask1) & (mask2)",
+        "mask1 and mask2",
+        "mask1 + mask2 always"
+      ],
+      "correct": 0,
+      "explanation": "Use elementwise operators and parentheses."
+    },
+    {
+      "question": "How can you retain missing grouping keys?",
+      "options": [
+        "dropna=True",
+        "sort_values()",
+        "groupby(..., dropna=False)"
+      ],
+      "correct": 2,
+      "explanation": "The dropna parameter controls grouping of missing keys."
+    }
+  ]
 }
