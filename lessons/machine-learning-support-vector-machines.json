@@ -1,0 +1,48 @@
+{
+  "concept": "An SVM classifier seeks a separating hyperplane with a large margin. Soft-margin SVM balances margin size against hinge-loss violations using C. Kernel SVM computes similarities implicitly in a transformed feature space; the RBF kernel depends on squared distance and gamma. Scaling is important.",
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\nfrom sklearn.metrics import balanced_accuracy_score\nX,y=load_breast_cancer(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,stratify=y,random_state=42)\nm=make_pipeline(StandardScaler(),SVC(C=1,kernel='rbf',gamma='scale')).fit(Xtr,ytr)\nprint(balanced_accuracy_score(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Scale training features in the pipeline.",
+    "C controls the cost of margin violations relative to regularization.",
+    "RBF gamma controls how quickly similarity decays with distance.",
+    "Evaluate on held-out data; tune C and gamma using training CV."
+  ],
+  "practice": "For a labeled point y=+1 with decision score f(x)=.4, calculate hinge loss max(0,1−yf(x)). What about f(x)=1.5?",
+  "answer": "At .4 loss=.6 even though classification is correct, because margin is insufficient. At 1.5 loss=0.",
+  "takeaways": [
+    "RBF similarity is exp(−gamma||x−z||²).",
+    "Kernel SVMs can be costly on large datasets; decision scores are not inherently calibrated probabilities."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/svm.html"
+    }
+  ],
+  "check": {
+    "question": "What happens to RBF similarity as distance increases at fixed positive gamma?",
+    "options": [
+      "It decreases",
+      "It increases without bound",
+      "It always equals 1",
+      "It becomes a class label"
+    ],
+    "correct": 0,
+    "explanation": "RBF similarity is exp(−gamma||x−z||²)."
+  },
+  "writing_prompt": "Explain margins, support vectors, hinge loss, C, kernels and feature scaling.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Kernel SVMs can be costly on large datasets; decision scores are not inherently calibrated probabilities."
+  ],
+  "deep_dive": {
+    "heading": "Geometry and choice",
+    "paragraphs": [
+      "For a linear SVM, the margin width scales inversely with ||w||. Support vectors determine the fitted boundary. Large C penalizes violations more strongly and can overfit; large gamma can produce highly local boundaries. Compare linear models on high-dimensional sparse data."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
