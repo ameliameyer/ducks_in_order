@@ -1,0 +1,49 @@
+{
+  "concept": "Governance defines responsibilities and rules for data access, quality, privacy, retention and usage. Lineage traces source-to-output dependencies. A catalog inventories assets, owners and classifications; audit records capture relevant access and change events.",
+  "example": "# Simplified reverse-lineage impact analysis\nedges={'raw_orders':['stg_orders'],'stg_orders':['fact_orders'],'fact_orders':['revenue_dashboard','churn_features']}\ndef downstream(node,seen=None):\n    seen=set() if seen is None else seen\n    for child in edges.get(node,[]):\n        if child not in seen:\n            seen.add(child); downstream(child,seen)\n    return seen\nprint(sorted(downstream('raw_orders')))",
+  "breakdown": [
+    "Edges point from upstream source to consumers.",
+    "Traversal visits each downstream asset once.",
+    "A raw-order issue can affect both reporting and model features.",
+    "Lineage shows potential impact; actual affected rows and time ranges need investigation."
+  ],
+  "practice": "An upstream order amount definition changes unexpectedly. Describe incident response.",
+  "answer": "Identify impacted assets and owners, determine affected time range and scope, pause or flag unreliable outputs, coordinate a corrected definition, rebuild affected data and reconcile results. Communicate impact and prevention steps.",
+  "takeaways": [
+    "Lineage traces dependencies for impact assessment.",
+    "Do not publish sensitive metadata or retain private data indefinitely without justification."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://openlineage.io/docs/"
+    }
+  ],
+  "check": {
+    "question": "What does lineage support during an incident?",
+    "options": [
+      "Finding potentially affected downstream assets",
+      "Proving every value is accurate",
+      "Removing need for access controls",
+      "Guaranteeing causal inference"
+    ],
+    "correct": 0,
+    "explanation": "Lineage traces dependencies for impact assessment."
+  },
+  "writing_prompt": "Explain governance, stewardship, classification, retention, lineage and incident response.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not publish sensitive metadata or retain private data indefinitely without justification.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Governance in practice",
+    "paragraphs": [
+      "Use least privilege, approved environments, documented retention, metric ownership and access reviews. Distinguish lineage captured from code from observed runtime lineage; neither automatically covers every manual export."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
