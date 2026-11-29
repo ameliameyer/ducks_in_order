@@ -1,5 +1,5 @@
 {
-  "concept": "Linear regression estimates an outcome as a linear combination of predictors. Coefficients describe conditional associations; they do not automatically establish causality.",
+  "concept": "Linear regression estimates an outcome as a linear combination of predictors. Coefficients describe conditional associations; they do not automatically establish causality. Ordinary least squares minimizes squared residuals. For inference, assess specification, independence and appropriate variance assumptions; for prediction, assess held-out error.",
   "example": "# Model: Revenue = 200 + 15 × ActiveCustomers\n# For 10 active customers:\n# Predicted Revenue = 200 + 15(10) = 350",
   "breakdown": [
     "200 is the intercept, the prediction when ActiveCustomers is zero.",
@@ -7,8 +7,8 @@
     "Prediction at 10 gives 350.",
     "Assess residuals, fit, extrapolation, and omitted confounders before trusting interpretation."
   ],
-  "practice": "Under the same model, predict revenue for 12 active customers and explain why the coefficient may not be causal.",
-  "answer": "200 + 15(12) = 380.\nThe association could reflect confounders such as customer size or seasonality; regression alone does not establish causation.",
+  "practice": "Under the same model, predict revenue for 12 active customers and explain why the coefficient may not be causal.\n\nDebugging challenge: A fitted model extrapolates far beyond its training predictor range. Explain the risk.",
+  "answer": "200 + 15(12) = 380.\nThe association could reflect confounders such as customer size or seasonality; regression alone does not establish causation.\n\nDebugging solution: The linear relationship may not hold outside observed support. Flag extrapolation, inspect training ranges and domain constraints, collect representative data and validate predictions.",
   "takeaways": [
     "Interpret coefficients conditionally and in units.",
     "Avoid extrapolating far beyond observed predictor values."
@@ -36,15 +36,14 @@
     }
   ],
   "check": {
-    "question": "In ordinary least squares regression, what is minimized?",
+    "question": "For y=200+15x, predict at x=12.",
     "options": [
-      "The sum of squared residuals between observed and fitted values.",
-      "The sum of raw predictor values.",
-      "The number of predictors in every model.",
-      "The largest observed outcome value."
+      "380",
+      "215",
+      "180"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "200+15×12=380."
   },
   "objectives": [
     "Interpret slope and intercept in context",
@@ -69,5 +68,57 @@
       "Why does a high R² not prove the predictors cause the outcome?"
     ],
     "code": "import statsmodels.formula.api as smf\nmodel = smf.ols('days_to_ship ~ case_complexity + units', data=training_cases).fit()\nprint(model.summary())\n# Evaluate predictions on a held-out, later time period."
-  }
+  },
+  "questions": [
+    {
+      "question": "For y=200+15x, predict at x=12.",
+      "options": [
+        "380",
+        "215",
+        "180"
+      ],
+      "correct": 0,
+      "explanation": "200+15×12=380."
+    },
+    {
+      "question": "What does the slope mean in this model?",
+      "options": [
+        "Every intervention on x causes a 15-unit change",
+        "The residual variance is 15",
+        "Predicted outcome changes by 15 per unit increase in x"
+      ],
+      "correct": 2,
+      "explanation": "The fitted slope describes association, not necessarily causality."
+    },
+    {
+      "question": "If observed y=400 and predicted y=380, what is residual y−yhat?",
+      "options": [
+        "780",
+        "20",
+        "−20"
+      ],
+      "correct": 1,
+      "explanation": "Residual is observed minus predicted."
+    },
+    {
+      "question": "What does ordinary least squares minimize?",
+      "options": [
+        "Sum of squared residuals",
+        "Sum of signed residuals",
+        "Maximum predictor value"
+      ],
+      "correct": 0,
+      "explanation": "OLS minimizes squared prediction errors on fitting data."
+    },
+    {
+      "question": "Does high R² establish causal validity?",
+      "options": [
+        "Yes",
+        "Only above .9",
+        "No"
+      ],
+      "correct": 2,
+      "explanation": "Fit does not identify causal effects or guarantee out-of-sample performance."
+    }
+  ]
 }
