@@ -1,0 +1,54 @@
+{
+  "concept": "Decision science chooses actions to optimize an objective subject to constraints and uncertainty. A predictive model estimates outcomes or probabilities; an optimization model chooses actions. With calibrated event probabilities, constant false-positive cost C_FP and false-negative cost C_FN, and zero incremental costs for correct decisions, the binary expected-loss threshold is C_FP/(C_FP+C_FN). More complex actions require explicit payoffs and constraints.",
+  "example": "import numpy as np\np=np.array([.05,.10,.20,.45,.80])\nc_fp,c_fn=10,90\nthreshold=c_fp/(c_fp+c_fn)\nprint(threshold,p>=threshold)\n# Capacity-limited: investigate at most two cases with largest positive expected savings.\nsavings=p*c_fn-(1-p)*c_fp\nprint(np.argsort(-savings)[:2])",
+  "breakdown": [
+    "The illustrative costs imply a probability threshold of .10.",
+    "At .10 the two actions have equal expected loss; the chosen >= convention breaks ties toward action.",
+    "Expected savings compares the loss of inaction with the loss of action under the stated assumptions.",
+    "With capacity of two, rank positive expected savings and select the top two; if fewer are positive, do not fill capacity automatically.",
+    "This simplified cost matrix assumes action avoids the false-negative loss when the event occurs; intervention effectiveness may be less than perfect."
+  ],
+  "practice": "A churn intervention costs $15 per targeted customer and yields $100 contribution only if churn is prevented. A customer has churn risk .4 and treatment prevents churn in 50% of otherwise-churning customers. Compute expected net value and determine the risk threshold under these assumptions.",
+  "answer": "Expected benefit=.4×.5×100=$20; net value=$5. Break-even risk=15/(.5×100)=.30. This requires credible incremental treatment effectiveness and calibrated risk; targeting high-risk customers alone may not maximize incremental benefit.",
+  "takeaways": [
+    "A forecast or risk score is an input to a decision, not the decision itself.",
+    "Do not derive an intervention's effectiveness from predictive risk alone or choose thresholds using the final test set."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html"
+    },
+    {
+      "title": "Additional technical reference",
+      "url": "https://scikit-learn.org/stable/modules/classification_threshold.html"
+    }
+  ],
+  "check": {
+    "question": "What distinguishes prediction from optimization?",
+    "options": [
+      "Prediction estimates outcomes; optimization selects actions under an objective and constraints",
+      "They are always identical",
+      "Optimization removes uncertainty",
+      "Prediction always establishes causality"
+    ],
+    "correct": 0,
+    "explanation": "A forecast or risk score is an input to a decision, not the decision itself."
+  },
+  "writing_prompt": "Explain objective functions, decision variables, constraints, expected loss, thresholds, calibration and capacity limits.",
+  "objectives": [
+    "Explain the mathematical or business principles, assumptions and limitations.",
+    "Reproduce the example, complete independent practice and validate the decision or forecast."
+  ],
+  "common_mistakes": [
+    "Do not derive an intervention's effectiveness from predictive risk alone or choose thresholds using the final test set."
+  ],
+  "deep_dive": {
+    "heading": "Constrained optimization",
+    "paragraphs": [
+      "Linear programming maximizes or minimizes a linear objective subject to linear constraints. Integer programming adds discrete decisions such as staffing counts. Verify feasibility, units and constraint direction.",
+      "When costs or effectiveness vary by individual, rank expected incremental utility rather than raw risk. Evaluate decisions on appropriate validation data and assess subgroup impacts and operational feasibility."
+    ]
+  },
+  "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
+}
