@@ -380,7 +380,7 @@
     "track": "MLOps and AI",
     "title": "Reproducible pipelines",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-reproducible-pipelines.json"
   },
   {
@@ -388,7 +388,7 @@
     "track": "MLOps and AI",
     "title": "Experiment tracking",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-experiment-tracking.json"
   },
   {
@@ -396,7 +396,7 @@
     "track": "MLOps and AI",
     "title": "Deployment and monitoring",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-deployment-and-monitoring.json"
   },
   {
@@ -404,7 +404,7 @@
     "track": "MLOps and AI",
     "title": "Data drift",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-data-drift.json"
   },
   {
@@ -412,7 +412,7 @@
     "track": "MLOps and AI",
     "title": "AI-assisted analytics verification",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-ai-assisted-analytics-verification.json"
   },
   {
@@ -1220,7 +1220,7 @@
     "track": "MLOps and AI",
     "title": "Feature stores and model registries",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-feature-stores-and-model-registries.json"
   },
   {
@@ -1228,7 +1228,7 @@
     "track": "MLOps and AI",
     "title": "Online versus batch inference",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-online-versus-batch-inference.json"
   },
   {
@@ -1236,7 +1236,7 @@
     "track": "MLOps and AI",
     "title": "Model retraining strategies",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/mlops-and-ai-model-retraining-strategies.json"
   },
   {
