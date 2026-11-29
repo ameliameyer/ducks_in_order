@@ -1,0 +1,42 @@
+{
+  "concept": "Supervised learning estimates relationships between features and a target. A baseline is a simple reference predictor. Training data fits parameters, validation data selects models, and an untouched test set estimates generalization. Use group or chronological splits when observations are dependent or time ordered.",
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.metrics import balanced_accuracy_score\nX,y=load_breast_cancer(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,test_size=.25,stratify=y,random_state=42)\nm=DummyClassifier(strategy='most_frequent').fit(Xtr,ytr)\nprint(balanced_accuracy_score(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Stratification approximately preserves class proportions.",
+    "The dummy classifier learns the majority class from training data.",
+    "Balanced accuracy averages per-class recall; the constant classifier scores .5 if both classes appear.",
+    "Use validation within the training data to select a model before final test evaluation."
+  ],
+  "practice": "You predict next-month churn from monthly records with repeated customer IDs. Propose splits for future months and for entirely new customers.",
+  "answer": "For future months use chronological splits respecting feature availability and label windows; add a gap if necessary. For new customers use group-disjoint splits. Compare to a training churn-rate or business-rule baseline.",
+  "takeaways": [
+    "Selection against test scores compromises independent evaluation.",
+    "Do not fit preprocessing on all data before splitting."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/cross_validation.html"
+    }
+  ],
+  "check": {
+    "question": "Why preserve an untouched test set?",
+    "options": [
+      "Avoid optimistic estimates from model selection on test data",
+      "Guarantee accuracy",
+      "Remove missing values",
+      "Force balanced classes"
+    ],
+    "correct": 0,
+    "explanation": "Selection against test scores compromises independent evaluation."
+  },
+  "writing_prompt": "Explain baselines, training/validation/test roles, group and time splits.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Reproduce the example and independently validate the result."
+  ],
+  "common_mistakes": [
+    "Do not fit preprocessing on all data before splitting."
+  ],
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+}
