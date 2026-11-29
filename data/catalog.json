@@ -540,7 +540,7 @@
     "track": "Data Engineering",
     "title": "Relational database design and normalization",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-relational-database-design-and-normalization.json"
   },
   {
@@ -548,7 +548,7 @@
     "track": "Data Engineering",
     "title": "Data warehouse architecture",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-data-warehouse-architecture.json"
   },
   {
@@ -556,7 +556,7 @@
     "track": "Data Engineering",
     "title": "ETL versus ELT",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-etl-versus-elt.json"
   },
   {
@@ -564,7 +564,7 @@
     "track": "Data Engineering",
     "title": "Batch versus streaming ingestion",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-batch-versus-streaming-ingestion.json"
   },
   {
@@ -572,7 +572,7 @@
     "track": "Data Engineering",
     "title": "Data quality contracts and validation",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-data-quality-contracts-and-validation.json"
   },
   {
@@ -580,7 +580,7 @@
     "track": "Data Engineering",
     "title": "Orchestration and scheduling",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-orchestration-and-scheduling.json"
   },
   {
@@ -588,7 +588,7 @@
     "track": "Data Engineering",
     "title": "Incremental loads and change data capture",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-incremental-loads-and-change-data-capture.json"
   },
   {
@@ -596,7 +596,7 @@
     "track": "Data Engineering",
     "title": "Data governance and lineage",
     "order": 8,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-data-governance-and-lineage.json"
   },
   {
@@ -1388,7 +1388,7 @@
     "track": "Data Engineering",
     "title": "Conceptual logical and physical data modeling",
     "order": 9,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-conceptual-logical-and-physical-data-modeling.json"
   },
   {
@@ -1396,7 +1396,7 @@
     "track": "Data Engineering",
     "title": "Entity relationship diagrams",
     "order": 10,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-entity-relationship-diagrams.json"
   },
   {
@@ -1404,7 +1404,7 @@
     "track": "Data Engineering",
     "title": "BigQuery and cloud storage",
     "order": 11,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-bigquery-and-cloud-storage.json"
   },
   {
@@ -1412,7 +1412,7 @@
     "track": "Data Engineering",
     "title": "Distributed computing fundamentals",
     "order": 12,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-engineering-distributed-computing-fundamentals.json"
   },
   {
