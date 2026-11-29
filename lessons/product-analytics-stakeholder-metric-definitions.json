@@ -1,0 +1,48 @@
+{
+  "concept": "A metric contract is a shared specification of the business meaning and implementation of a KPI. It states numerator, denominator, grain, source, time zone, exclusions, aggregation rules, owner and freshness. Conflicting definitions are governance problems, not simply SQL bugs.",
+  "example": "-- Orders(OrderID, CustomerID, OrderDate, Status, NetAmount)\nSELECT COUNT(DISTINCT CustomerID) AS PayingCustomers,\n SUM(NetAmount) AS NetRevenue\nFROM Orders WHERE Status='Paid'\n AND OrderDate >= '20261101' AND OrderDate < '20261201';",
+  "breakdown": [
+    "Assume unique order rows and a net amount definition agreed with finance.",
+    "Paying customers are distinct IDs among eligible paid orders.",
+    "A null customer ID is excluded by COUNT(DISTINCT); define whether that is acceptable.",
+    "Clarify refund timing, currency, payment date versus order date and reconciliation."
+  ],
+  "practice": "Finance reports revenue by invoice date while Product reports paid orders by order date. Draft a reconciliation approach.",
+  "answer": "Document both definitions and purposes; reconcile order-to-invoice mappings, recognition timing, refunds, taxes, currency and grain. Agree a canonical metric for shared decisions or explicitly label alternatives. Test known records and obtain owner signoff.",
+  "takeaways": [
+    "Reproducibility requires semantic and technical definitions.",
+    "Silently redefining historical metrics when requirements change."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://docs.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Which belongs in a metric contract?",
+    "options": [
+      "Numerator, denominator, grain, source and exclusions",
+      "Only the display name",
+      "Only dashboard colors",
+      "Only a query runtime"
+    ],
+    "correct": 0,
+    "explanation": "Reproducibility requires semantic and technical definitions."
+  },
+  "writing_prompt": "Write a metric contract for active customers, including edge cases and stakeholder signoff.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Silently redefining historical metrics when requirements change."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Version metric definitions, record effective dates and communicate changes. Add reconciliation tests for totals and row grain; distinguish business owner from implementation owner."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
