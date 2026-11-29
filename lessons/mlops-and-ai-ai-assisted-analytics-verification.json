@@ -1,0 +1,50 @@
+{
+  "concept": "AI-assisted analytics can accelerate query drafting, debugging and explanation, but responsibility for metric definitions, valid joins, source facts and interpretation remains with the analyst. Treat generated code and claims as unverified until independently tested. Use restricted, approved data and execution environments.",
+  "example": "import sqlite3\nwith sqlite3.connect(':memory:') as c:\n    c.executescript('CREATE TABLE orders(id INT,amount INT); INSERT INTO orders VALUES(1,30),(2,20); CREATE TABLE lines(order_id INT); INSERT INTO lines VALUES(1),(1),(2);')\n    correct=c.execute('SELECT SUM(amount) FROM orders').fetchone()[0]\n    generated=c.execute('SELECT SUM(o.amount) FROM orders o JOIN lines l ON o.id=l.order_id').fetchone()[0]\n    print(correct,generated)\n    assert correct==50 and generated==80",
+  "breakdown": [
+    "Create a synthetic fixture with two orders and three lines.",
+    "The correct header-level revenue is 50.",
+    "A plausible but incorrect generated join repeats order 1 and returns 80.",
+    "The fixture exposes a grain/fanout defect without private data.",
+    "Validate business semantics, not just syntactic execution."
+  ],
+  "practice": "An AI assistant generates a SQL report that returns plausible totals but uses a filter on invoice date instead of service date. Explain your verification workflow.",
+  "answer": "Clarify metric definition and intended date grain; inspect source schema and filter boundaries; test known records spanning the two dates; compare against independent totals and previous reports; verify NULL and duplicate handling; document limitations and obtain stakeholder confirmation before publication.",
+  "takeaways": [
+    "Execution and plausibility do not prove semantic correctness.",
+    "Never send unapproved employer data to an AI service or execute generated writes without authorization."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "check": {
+    "question": "Which validation is strongest for an AI-generated aggregate query?",
+    "options": [
+      "Known-answer fixtures and independent reconciliation at the intended grain",
+      "The model says it is correct",
+      "The SQL executes without errors",
+      "The dashboard looks professional"
+    ],
+    "correct": 0,
+    "explanation": "Execution and plausibility do not prove semantic correctness."
+  },
+  "writing_prompt": "Explain an AI-assisted workflow that preserves independent reasoning, query validation, source verification, privacy and accountable decisions.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Never send unapproved employer data to an AI service or execute generated writes without authorization.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Three practice modes",
+    "paragraphs": [
+      "First solve a problem independently to build recall. Next consult official documentation when needed. Finally use AI to critique, suggest alternatives and identify tests; explain every accepted change yourself. Validate citations and exact numeric claims against primary evidence."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
