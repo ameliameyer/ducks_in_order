@@ -1,0 +1,48 @@
+{
+  "concept": "Gradient boosting builds an additive model stage by stage. Each new weak learner approximates the negative gradient of the loss with respect to current predictions (residuals for squared error). The learning rate shrinks updates. Shallow trees, number of rounds, sampling and early stopping control complexity.",
+  "example": "from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.metrics import mean_absolute_error\nX,y=load_diabetes(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\nm=GradientBoostingRegressor(n_estimators=100,learning_rate=.05,max_depth=2,random_state=42).fit(Xtr,ytr)\nprint(mean_absolute_error(yte,m.predict(Xte)))",
+  "breakdown": [
+    "Initialize predictions with a constant appropriate to squared loss.",
+    "Fit successive trees to residual-like negative gradients.",
+    "Multiply each tree update by learning rate .05.",
+    "Evaluate the ensemble on held-out data; tune rounds and complexity within training data."
+  ],
+  "practice": "Current predictions [3,3,3] and targets [2,4,6]. A weak learner predicts residuals [-1,1,3]. Compute updated predictions with learning rate .1.",
+  "answer": "Updated predictions [2.9,3.1,3.3]. Initial squared errors [1,1,9]; updated [0.81,.81,7.29]. A small step improves this illustrative fit but does not prove generalization.",
+  "takeaways": [
+    "Boosting is sequential, unlike bagging-based forests.",
+    "Do not tune early stopping against the final test set; excessive rounds can overfit."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+    }
+  ],
+  "check": {
+    "question": "How does boosting differ from random forests?",
+    "options": [
+      "New learners sequentially improve a shared objective",
+      "Trees are always trained independently",
+      "Boosting cannot fit regression",
+      "Boosting has no hyperparameters"
+    ],
+    "correct": 0,
+    "explanation": "Boosting is sequential, unlike bagging-based forests."
+  },
+  "writing_prompt": "Explain additive models, negative gradients, learning rate, early stopping and differences among gradient boosting implementations.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Do not tune early stopping against the final test set; excessive rounds can overfit."
+  ],
+  "deep_dive": {
+    "heading": "Modern boosting",
+    "paragraphs": [
+      "XGBoost, LightGBM and CatBoost implement variants of gradient-boosted trees with different optimization and categorical-feature handling. Compare them against simple baselines on consistent validation. Report configuration, runtime, calibration and subgroup errors, not only the best aggregate score."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
