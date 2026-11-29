@@ -1,6 +1,6 @@
 {
   "concept": "A transaction groups changes into an atomic unit. ACID describes atomicity, consistency (preserving declared invariants), isolation and durability. Isolation determines which concurrent changes are visible. SQL Server READ COMMITTED prevents dirty reads but can allow nonrepeatable reads and phantoms. SNAPSHOT uses row versions if enabled; SERIALIZABLE prevents qualifying range changes but can increase blocking.",
-  "example": "SET XACT_ABORT ON;\nBEGIN TRY\n BEGIN TRAN;\n UPDATE Accounts SET Balance=Balance-100 WHERE AccountID=1 AND Balance>=100;\n IF @@ROWCOUNT<>1 THROW 50001,'Debit failed',1;\n UPDATE Accounts SET Balance=Balance+100 WHERE AccountID=2;\n IF @@ROWCOUNT<>1 THROW 50002,'Credit failed',1;\n COMMIT;\nEND TRY\nBEGIN CATCH\n IF XACT_STATE()<>0 ROLLBACK;\n THROW;\nEND CATCH;",
+  "example": "-- Authorized disposable development database only; never run against production.\nSET XACT_ABORT ON;\nBEGIN TRY\n BEGIN TRAN;\n UPDATE Accounts SET Balance=Balance-100 WHERE AccountID=1 AND Balance>=100;\n IF @@ROWCOUNT<>1 THROW 50001,'Debit failed',1;\n UPDATE Accounts SET Balance=Balance+100 WHERE AccountID=2;\n IF @@ROWCOUNT<>1 THROW 50002,'Credit failed',1;\n COMMIT;\nEND TRY\nBEGIN CATCH\n IF XACT_STATE()<>0 ROLLBACK;\n THROW;\nEND CATCH;",
   "breakdown": [
     "Use a disposable sandbox with Accounts(AccountID primary key, Balance decimal) and two test records.",
     "The conditional debit checks available funds while updating; a separate preliminary read alone would risk races.",
@@ -8,8 +8,8 @@
     "COMMIT makes both changes durable; CATCH rolls back an active transaction and rethrows the error.",
     "Test failure by using an absent destination account; confirm the original balance remains unchanged."
   ],
-  "practice": "Create a sandbox with account 1 balance 500 and account 2 balance 200. Predict balances after successful transfer and after a failed destination update. Explain which isolation strategy you would consider for a report running multiple SELECT statements that must share one consistent snapshot.",
-  "answer": "Success: 400 and 300, total remains 700. Failure: rollback restores 500 and 200. Consider SNAPSHOT isolation within one explicit transaction if enabled; READ_COMMITTED_SNAPSHOT gives statement-level snapshots, not necessarily one consistent view across statements. Assess version storage, workload and permissions.",
+  "practice": "Create a sandbox with account 1 balance 500 and account 2 balance 200. Predict balances after successful transfer and after a failed destination update. Explain which isolation strategy you would consider for a report running multiple SELECT statements that must share one consistent snapshot.\n\nDebugging challenge: A transfer script debits an account but silently ignores a failed credit. Repair the design and describe a test.",
+  "answer": "Success: 400 and 300, total remains 700. Failure: rollback restores 500 and 200. Consider SNAPSHOT isolation within one explicit transaction if enabled; READ_COMMITTED_SNAPSHOT gives statement-level snapshots, not necessarily one consistent view across statements. Assess version storage, workload and permissions.\n\nDebugging solution: Use an explicit transaction with TRY/CATCH, XACT_ABORT ON, row-count checks, rollback on failure, and rethrow. Test both success and a missing destination in a disposable sandbox; reconcile balances and total. Never test against real accounts.",
   "takeaways": [
     "Atomicity governs all-or-nothing changes; isolation is a separate property.",
     "NOLOCK can produce dirty, missing or duplicate observations."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "Which guarantee ensures that both updates persist or neither persists?",
+    "question": "What ensures both transfer updates persist or neither persists?",
     "options": [
       "Atomicity",
       "Durability alone",
-      "A dirty read",
       "Read uncommitted"
     ],
     "correct": 0,
-    "explanation": "Atomicity governs all-or-nothing changes; isolation is a separate property."
+    "explanation": "Atomicity governs all-or-nothing changes."
   },
   "writing_prompt": "Explain ACID, dirty reads, nonrepeatable reads, phantoms, snapshot isolation and why NOLOCK is risky for reports.",
   "objectives": [
@@ -49,5 +48,57 @@
       "Never change production database isolation settings for practice. Database constraints, transaction design and concurrency tests are complementary."
     ]
   },
-  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks.\n\nA transfer script debits an account but silently ignores a failed credit. Repair the design and describe a test.",
+  "questions": [
+    {
+      "question": "What ensures both transfer updates persist or neither persists?",
+      "options": [
+        "Atomicity",
+        "Durability alone",
+        "Read uncommitted"
+      ],
+      "correct": 0,
+      "explanation": "Atomicity governs all-or-nothing changes."
+    },
+    {
+      "question": "What anomaly does SQL Server READ COMMITTED prevent?",
+      "options": [
+        "Every phantom",
+        "Every nonrepeatable read",
+        "Dirty reads"
+      ],
+      "correct": 2,
+      "explanation": "READ COMMITTED excludes uncommitted data but does not necessarily guarantee a transaction-wide snapshot."
+    },
+    {
+      "question": "Which isolation approach can give multiple SELECT statements one consistent versioned view, if enabled?",
+      "options": [
+        "Separate READ COMMITTED statements",
+        "SNAPSHOT in an explicit transaction",
+        "READ UNCOMMITTED"
+      ],
+      "correct": 1,
+      "explanation": "SNAPSHOT uses a transaction-level versioned view; RCSI ordinarily gives statement-level snapshots."
+    },
+    {
+      "question": "What should happen if a destination update fails in the transfer example?",
+      "options": [
+        "Rollback the transaction",
+        "Commit the debit only",
+        "Ignore the error"
+      ],
+      "correct": 0,
+      "explanation": "Rollback preserves the all-or-nothing invariant."
+    },
+    {
+      "question": "What is a possible tradeoff of SERIALIZABLE?",
+      "options": [
+        "Guaranteed faster queries",
+        "No need for transactions",
+        "Increased blocking or contention"
+      ],
+      "correct": 2,
+      "explanation": "Preventing qualifying range changes can require stronger locking."
+    }
+  ]
 }
