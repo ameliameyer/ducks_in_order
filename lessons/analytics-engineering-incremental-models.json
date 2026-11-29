@@ -1,0 +1,55 @@
+{
+  "concept": "Incremental models update a target with new or changed source records rather than rebuilding all history. Correctness requires a stable grain, change detection, deduplication and a policy for late arrivals and deletes. The dbt incremental strategy and supported syntax depend on the adapter.",
+  "example": "-- Example for dbt with Snowflake; validated nonnull order_id and updated_at.\n{{ config(materialized='incremental',unique_key='order_id',incremental_strategy='merge') }}\nSELECT order_id, customer_id, net_amount, updated_at\nFROM {{ ref('stg_orders') }}\n{% if is_incremental() %}\nWHERE updated_at >= (SELECT COALESCE(DATEADD(DAY,-2,MAX(updated_at)),'1900-01-01'::TIMESTAMP_NTZ) FROM {{ this }})\n{% endif %}\nQUALIFY ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC, ingestion_id DESC)=1",
+  "breakdown": [
+    "The first run processes all source rows.",
+    "Later runs reread a two-day lookback relative to target maximum updated_at.",
+    "QUALIFY deduplicates source versions with a deterministic tie-breaker; assume ingestion_id is available and unique within ties.",
+    "MERGE uses order_id to update or insert matching rows; unique_key is a configuration, not a uniqueness guarantee.",
+    "This pattern assumes updates within the lookback and no unhandled source deletes; older changes need backfills or CDC."
+  ],
+  "practice": "An order created six months ago is corrected today. Will the model detect it if updated_at reflects today's change? What if the source row is physically deleted?",
+  "answer": "A fresh updated_at within the lookback is selected and merged. Physical deletion leaves no source row to merge; use tombstones, CDC, or an explicit reconciliation/delete strategy. Test late events and full-refresh equivalence.",
+  "takeaways": [
+    "A stable key allows matching the same business record across runs.",
+    "An incremental merge can overwrite with an older record if source ordering and target freshness are not protected; verify assumptions and adapter behavior."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.getdbt.com/docs/build/incremental-models"
+    },
+    {
+      "title": "dbt learning resources",
+      "url": "https://learn.getdbt.com/"
+    }
+  ],
+  "check": {
+    "question": "Why configure a stable unique_key?",
+    "options": [
+      "Identify corresponding target records during merges",
+      "Guarantee all data is correct",
+      "Disable warehouse costs",
+      "Make timestamps unnecessary"
+    ],
+    "correct": 0,
+    "explanation": "A stable key allows matching the same business record across runs."
+  },
+  "writing_prompt": "Explain incremental loads, merge, watermarks, lookback windows, backfills and idempotency.",
+  "objectives": [
+    "Explain the method, its assumptions and tradeoffs.",
+    "Reproduce the example and verify output against independent expectations."
+  ],
+  "common_mistakes": [
+    "An incremental merge can overwrite with an older record if source ordering and target freshness are not protected; verify assumptions and adapter behavior.",
+    "Use authorized development environments and synthetic data for practice."
+  ],
+  "deep_dive": {
+    "heading": "Failure and recovery",
+    "paragraphs": [
+      "Test first run, unchanged rerun, late update, duplicate input, source delete and historical backfill. Compare results to a full rebuild on a fixture.",
+      "A lookback handles bounded lateness only. For stronger guarantees, ingest a reliable change sequence and checkpoint atomically with the target commit; maintain operational monitoring."
+    ]
+  },
+  "study_prompt": "Extend the order warehouse project with this technique. Record grain, assumptions, expected output, tests and deployment or operational considerations."
+}
