@@ -764,7 +764,7 @@
     "track": "Time Series and Forecasting",
     "title": "Time series decomposition",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/time-series-and-forecasting-time-series-decomposition.json"
   },
   {
@@ -772,7 +772,7 @@
     "track": "Time Series and Forecasting",
     "title": "Trend seasonality and stationarity",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/time-series-and-forecasting-trend-seasonality-and-stationarity.json"
   },
   {
@@ -780,7 +780,7 @@
     "track": "Time Series and Forecasting",
     "title": "Forecast baselines and backtesting",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/time-series-and-forecasting-forecast-baselines-and-backtesting.json"
   },
   {
@@ -788,7 +788,7 @@
     "track": "Time Series and Forecasting",
     "title": "ARIMA and exponential smoothing",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/time-series-and-forecasting-arima-and-exponential-smoothing.json"
   },
   {
@@ -796,7 +796,7 @@
     "track": "Time Series and Forecasting",
     "title": "Forecast accuracy and uncertainty",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/time-series-and-forecasting-forecast-accuracy-and-uncertainty.json"
   },
   {
@@ -1468,7 +1468,7 @@
     "track": "Decision Science",
     "title": "Optimization and decision thresholds",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/decision-science-optimization-and-decision-thresholds.json"
   },
   {
@@ -1476,7 +1476,7 @@
     "track": "Decision Science",
     "title": "Cost-benefit and sensitivity analysis",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/decision-science-cost-benefit-and-sensitivity-analysis.json"
   },
   {
