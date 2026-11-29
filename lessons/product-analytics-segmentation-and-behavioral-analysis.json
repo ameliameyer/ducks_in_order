@@ -1,0 +1,48 @@
+{
+  "concept": "Behavioral segmentation groups users using observable activity such as recency, frequency and monetary value (RFM). Choose a scoring date, measurement window and meaningful units. Rule-based segments are interpretable; clustering can discover patterns but needs validation and actionable definitions.",
+  "example": "import pandas as pd\norders=pd.DataFrame({'id':[1,1,2,3],'date':['2026-10-01','2026-11-20','2026-09-01','2026-11-15'],'amount':[20,40,100,15]})\norders.date=pd.to_datetime(orders.date)\ncutoff=pd.Timestamp('2026-12-01')\nx=orders[orders.date<cutoff].groupby('id').agg(last=('date','max'),frequency=('date','size'),monetary=('amount','sum'))\nx['recency']=(cutoff-x['last']).dt.days\nprint(x)",
+  "breakdown": [
+    "Filter events before the as-of timestamp.",
+    "Aggregate one row per customer; frequency assumes each row is an order.",
+    "Recency is elapsed days since last purchase.",
+    "Customer 1: recency 11, frequency 2, monetary 60; customer 2: 91,1,100; customer 3:16,1,15."
+  ],
+  "practice": "Design an at-risk segment using recency and frequency. Explain how you would validate whether outreach helps it.",
+  "answer": "Define thresholds using historical purchase cycles and pre-outreach features, e.g. high prior frequency but unusually long inactivity. Verify stability and coverage. Randomize outreach within the eligible segment and measure incremental retention or revenue with cost guardrails.",
+  "takeaways": [
+    "As-of timestamps support reproducible, deployment-valid features.",
+    "Treating segment membership as a permanent identity."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://pandas.pydata.org/docs/user_guide/groupby.html"
+    }
+  ],
+  "check": {
+    "question": "Why use an explicit scoring date?",
+    "options": [
+      "Prevent future behavior from entering segment definitions",
+      "Ensure all users buy the same amount",
+      "Remove all missing data",
+      "Guarantee causality"
+    ],
+    "correct": 0,
+    "explanation": "As-of timestamps support reproducible, deployment-valid features."
+  },
+  "writing_prompt": "Explain RFM, behavioral segments, as-of timing, clustering alternatives and intervention validation.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Treating segment membership as a permanent identity."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Compare segment sizes, stability, outcomes and actionability. Include nonbuyers with documented missing-recency handling when relevant. Do not assume high spend implies high profit."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
