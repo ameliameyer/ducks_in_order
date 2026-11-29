@@ -1,0 +1,46 @@
+{
+  "concept": "A/B/n experiments compare multiple variants with a control. Predeclare allocation, contrasts, power and multiplicity. SRM detects unexpected assignment counts, not conversion lift.",
+  "example": "from scipy.stats import chisquare\nfrom statsmodels.stats.multitest import multipletests\nprint(chisquare([3400,3300,3300],f_exp=[10000/3]*3))\nprint(multipletests([.02,.04],alpha=.05,method='holm')[:2])",
+  "breakdown": [
+    "Expected counts are about 3333 per arm.",
+    "Chi-square=2, df=2, p≈.368.",
+    "Holm first compares .02 to .025.",
+    "Then .04 to .05; both reject."
+  ],
+  "practice": "Planned allocation 50/25/25; observed 5000/2000/3000. Calculate SRM statistic.",
+  "answer": "Expected 5000/2500/2500. Chi-square=0+100+100=200, df=2. Investigate assignment and logging before analyzing outcomes.",
+  "takeaways": [
+    "SRM is an integrity diagnostic.",
+    "Do not discard observations to force balance."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "What does SRM measure?",
+    "options": [
+      "Unexpected assignment imbalance",
+      "Conversion lift",
+      "Winner probability",
+      "Individual treatment effect"
+    ],
+    "correct": 0,
+    "explanation": "SRM is an integrity diagnostic."
+  },
+  "writing_prompt": "Explain multi-arm contrasts, allocation, Holm correction and SRM.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "Do not discard observations to force balance."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
