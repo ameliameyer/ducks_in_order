@@ -1,0 +1,48 @@
+{
+  "concept": "Interpretability asks how a model uses inputs to make predictions. Global explanations summarize behavior across observations; local explanations describe a particular prediction. Permutation importance measures the drop in a chosen validation score when a feature is shuffled. Partial dependence describes average model predictions as a feature varies; neither establishes causality.",
+  "example": "from sklearn.datasets import load_diabetes\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.inspection import permutation_importance\nX,y=load_diabetes(return_X_y=True,as_frame=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\nm=RandomForestRegressor(n_estimators=100,random_state=42).fit(Xtr,ytr)\np=permutation_importance(m,Xte,yte,n_repeats=10,random_state=42,scoring='neg_mean_absolute_error')\nprint(sorted(zip(X.columns,p.importances_mean),key=lambda z:z[1],reverse=True))",
+  "breakdown": [
+    "Fit only on training rows.",
+    "Score held-out predictions with negative MAE.",
+    "Shuffle one feature repeatedly and measure baseline minus shuffled score; positive importance means performance deteriorates.",
+    "Correlated features can substitute for each other and mask importance. Negative estimates are possible."
+  ],
+  "practice": "Two highly correlated predictors have low individual permutation importance, but removing both worsens performance. Explain why and propose additional checks.",
+  "answer": "Each predictor may substitute for the other. Joint permutation or group ablation can assess their combined contribution. Inspect held-out performance, correlation, local explanations and domain validity; do not equate importance with causal influence.",
+  "takeaways": [
+    "It measures a fitted model's reliance under a perturbation, not causal impact.",
+    "Avoid explaining a poorly validated model; correlated features and unrealistic perturbations can mislead."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/permutation_importance.html"
+    }
+  ],
+  "check": {
+    "question": "What does permutation importance measure?",
+    "options": [
+      "Change in validation score after shuffling a feature",
+      "Causal effect of intervening on a feature",
+      "The feature's mean",
+      "The feature's regression coefficient"
+    ],
+    "correct": 0,
+    "explanation": "It measures a fitted model's reliance under a perturbation, not causal impact."
+  },
+  "writing_prompt": "Compare global and local explanations, permutation importance, partial dependence and SHAP-style attributions. Explain correlation and causality limitations.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Avoid explaining a poorly validated model; correlated features and unrealistic perturbations can mislead."
+  ],
+  "deep_dive": {
+    "heading": "Explaining models responsibly",
+    "paragraphs": [
+      "A local attribution decomposes a prediction relative to a reference or background under method-specific assumptions. Different backgrounds may change attributions. Partial dependence can average predictions at unrealistic feature combinations. Use conditional methods, domain review and actual error analysis where appropriate."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
