@@ -1,0 +1,51 @@
+{
+  "concept": "Maintainable code separates concerns, names inputs and outputs clearly, and keeps configuration outside business logic. Small functions with explicit contracts are easier to test and reuse. A project can separate ingestion, validation, transformation, serving and tests without overengineering.",
+  "example": "# src/analytics/metrics.py\nfrom collections.abc import Iterable\n\ndef average_order_value(amounts: Iterable[float]) -> float | None:\n    \"\"\"Return mean amount per eligible order, or None if empty.\"\"\"\n    values=list(amounts)\n    return sum(values)/len(values) if values else None\n\n# Example: average_order_value([20,40]) == 30.0",
+  "breakdown": [
+    "The function takes one amount per eligible order, a crucial grain assumption.",
+    "Type hints describe expected inputs and nullable output; they do not enforce runtime validity.",
+    "The empty case has an explicit policy rather than dividing by zero.",
+    "The function is independent of SQL, files and dashboards, so it is easy to test.",
+    "Production financial calculations may need Decimal and explicit currency handling."
+  ],
+  "practice": "Design a small repository for an analytics pipeline and describe its README. Identify functions that should be pure versus performing I/O.",
+  "answer": "Example: src/analytics/extract.py, validate.py, transform.py, load.py, metrics.py; tests/; config example; pyproject.toml; README.md. Keep metric calculations and row transformations pure where practical; isolate API/database access and file writes. README describes setup, source grain, run commands, tests, limitations and expected outputs.",
+  "takeaways": [
+    "Separation of concerns makes behavior easier to verify.",
+    "Do not create abstractions solely to make a small project appear sophisticated."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://docs.python.org/3/tutorial/modules.html"
+    }
+  ],
+  "check": {
+    "question": "Why separate business calculations from database connection code?",
+    "options": [
+      "Simplify testing and reuse while isolating side effects",
+      "Ensure all SQL is unnecessary",
+      "Eliminate documentation",
+      "Guarantee no bugs"
+    ],
+    "correct": 0,
+    "explanation": "Separation of concerns makes behavior easier to verify."
+  },
+  "writing_prompt": "Explain modules, functions, interfaces, docstrings, type hints, configuration and separation of concerns.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not create abstractions solely to make a small project appear sophisticated.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Portfolio repository standard",
+    "paragraphs": [
+      "Use clear names and a predictable entry point, dependency manifest, example data and run instructions. Document design choices, assumptions and known limits rather than repeating obvious syntax.",
+      "Avoid hidden notebook state by restarting and rerunning notebooks. Move shared, testable logic into modules when appropriate; preserve exploratory notebooks as documented analyses."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
