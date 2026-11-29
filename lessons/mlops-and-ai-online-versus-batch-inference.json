@@ -1,0 +1,50 @@
+{
+  "concept": "Batch inference scores groups of records periodically or on demand; online inference produces predictions for individual requests with latency requirements. Choose based on decision freshness, availability, throughput, cost and operational complexity. Both require compatible features and a versioned model.",
+  "example": "# Synthetic batch scoring fixture.\nimport pandas as pd\norders=pd.DataFrame({'id':[1,2,3],'days_waiting':[1,5,12]})\norders['score']=(orders.days_waiting/10).clip(0,1)\norders['model_version']='demo-v1'\nprint(orders.sort_values('score',ascending=False))",
+  "breakdown": [
+    "One row represents an order at a defined scoring cutoff.",
+    "The score is a demonstration rule, not a trained probability.",
+    "Batch results retain stable keys and model version.",
+    "Scores can feed a prioritized daily work queue; store scoring timestamp and feature snapshot in production.",
+    "An online endpoint would validate a single request and obtain sufficiently fresh features."
+  ],
+  "practice": "Choose inference patterns for monthly customer retention outreach and a real-time transaction fraud decision. Describe failure handling.",
+  "answer": "Batch often suits monthly outreach; generate a versioned, idempotent score table and reconcile eligible counts. Online may suit fraud decisions if latency and features justify it; enforce timeouts, schema validation, monitoring and an approved fallback. Confirm whether near-real-time microbatching could meet requirements more simply.",
+  "takeaways": [
+    "Online inference supports immediate request-time decisions at added service complexity.",
+    "Do not deploy a real-time endpoint merely because it sounds more advanced."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://scikit-learn.org/stable/computing/computational_performance.html"
+    }
+  ],
+  "check": {
+    "question": "Which requirement most strongly favors online inference?",
+    "options": [
+      "A decision must use fresh request-specific inputs within a short response time",
+      "A monthly report tolerates yesterday's data",
+      "A dataset must be archived once",
+      "No action depends on the prediction"
+    ],
+    "correct": 0,
+    "explanation": "Online inference supports immediate request-time decisions at added service complexity."
+  },
+  "writing_prompt": "Compare online, batch and microbatch scoring, latency, throughput, freshness, costs and fallbacks.",
+  "objectives": [
+    "Explain the operational method, assumptions and tradeoffs.",
+    "Reproduce the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Do not deploy a real-time endpoint merely because it sounds more advanced.",
+    "Use authorized environments and approved synthetic or public datasets."
+  ],
+  "deep_dive": {
+    "heading": "Serving contracts",
+    "paragraphs": [
+      "Define entity keys, feature availability, model version, prediction time, output schema and expected latency. Batch processing needs duplicate prevention, cutoff consistency and backfill policy. Online serving needs concurrency limits, timeouts, health checks and safe degradation."
+    ]
+  },
+  "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
+}
