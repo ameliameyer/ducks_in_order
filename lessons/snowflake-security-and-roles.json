@@ -1,0 +1,51 @@
+{
+  "concept": "Snowflake role-based access control grants privileges to roles, then grants roles to users or other roles. Object privileges depend on object hierarchy. Least privilege separates consumption from administration and ingestion; ownership and grant options need special care.",
+  "example": "-- Administrator-authorized sandbox example only.\nCREATE ROLE IF NOT EXISTS DIO_READER;\nGRANT USAGE ON DATABASE DIO_LAB TO ROLE DIO_READER;\nGRANT USAGE ON SCHEMA DIO_LAB.PUBLIC TO ROLE DIO_READER;\nGRANT SELECT ON TABLE DIO_LAB.PUBLIC.ORDERS TO ROLE DIO_READER;\nGRANT USAGE ON WAREHOUSE DIO_LAB_WH TO ROLE DIO_READER;",
+  "breakdown": [
+    "Create a narrowly scoped role only if authorized.",
+    "Database and schema USAGE permit namespace access.",
+    "SELECT permits table reading, not modification.",
+    "Warehouse USAGE permits compute access; user assignment is separately authorized."
+  ],
+  "practice": "Design separate reader and loader roles for a sandbox. Which privileges should not be granted to the reader?",
+  "answer": "Reader: namespace/warehouse USAGE and SELECT only on required objects. Loader: narrowly scoped writes and stage access as needed. Avoid ownership, broad write, account administration and unnecessary grants for the reader.",
+  "takeaways": [
+    "SELECT grants read access on the table, alongside required context privileges.",
+    "Never practice account-level grants in production or expose private data."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/security-access-control-overview"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "Which privilege permits reading a table?",
+    "options": [
+      "SELECT",
+      "OWNERSHIP is always required",
+      "CREATE ROLE",
+      "MODIFY warehouse"
+    ],
+    "correct": 0,
+    "explanation": "SELECT grants read access on the table, alongside required context privileges."
+  },
+  "writing_prompt": "Explain role hierarchy, ownership, usage, SELECT and least privilege.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Never practice account-level grants in production or expose private data.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
