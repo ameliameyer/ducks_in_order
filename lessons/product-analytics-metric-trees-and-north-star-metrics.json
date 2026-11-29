@@ -1,0 +1,48 @@
+{
+  "concept": "A metric tree decomposes an outcome into mathematical drivers or clearly labeled hypothesized drivers. Revenue can equal active buyers × orders per buyer × revenue per order for a consistent population and window. A tree supports diagnosis; it does not prove which intervention causes improvement.",
+  "example": "buyers=2000; orders_per_buyer=1.5; revenue_per_order=40\nprint(buyers*orders_per_buyer*revenue_per_order)\nprint(2200*1.4*40)",
+  "breakdown": [
+    "Baseline orders=3,000 and revenue=120,000.",
+    "New orders=3,080 and revenue=123,200.",
+    "Buyer count increased but frequency fell; the net change is about 2.67%.",
+    "Exact decompositions require consistent definitions and handle interaction terms explicitly."
+  ],
+  "practice": "Revenue changes from 1000 buyers × 2 orders × $30 to 1200 × 1.8 × $32. Compute both totals and growth; propose a diagnostic.",
+  "answer": "Old=60,000; new=69,120; growth=15.2%. Inspect acquisition, cohort frequency and price/product mix. A mathematical decomposition is descriptive, not causal.",
+  "takeaways": [
+    "Multiplying count by its corresponding average reconstructs the total.",
+    "Mixing periods or populations across components."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://amplitude.com/"
+    }
+  ],
+  "check": {
+    "question": "Which metric tree is an exact identity under consistent definitions?",
+    "options": [
+      "Revenue=orders×average revenue per order",
+      "Revenue=traffic+conversion rate",
+      "Profit=users×page views",
+      "Retention=signups+churn rate"
+    ],
+    "correct": 0,
+    "explanation": "Multiplying count by its corresponding average reconstructs the total."
+  },
+  "writing_prompt": "Explain exact metric identities versus hypothesized drivers and how to prioritize an investigation.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Mixing periods or populations across components."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "For additive decomposition, choose a reference order or symmetric attribution and explain interactions. Include input metrics that teams can influence and guardrails for unintended tradeoffs."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
