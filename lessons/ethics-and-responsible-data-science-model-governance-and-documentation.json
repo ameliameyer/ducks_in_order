@@ -1,0 +1,50 @@
+{
+  "concept": "Model governance establishes accountable ownership and controls throughout development, approval, deployment, monitoring and retirement. A model card documents intended use, excluded uses, training data, evaluation, limitations and ethical considerations. Documentation supports decisions but must be backed by actual validation and operational controls.",
+  "example": "Model card (synthetic example)\nName: daily order-delay risk v1\nIntended use: prioritize human review of open orders\nNot intended: automatic customer penalties\nInputs: features available at daily scoring cutoff\nEvaluation: chronological holdout; compare baseline, recall and alert precision\nMonitoring: missing features, latency, matured outcomes\nOwner: designated operations/model owner\nFallback: existing manual priority queue",
+  "breakdown": [
+    "Define the decision and human role.",
+    "Record exclusions to prevent inappropriate reuse.",
+    "Use evaluation aligned to actual deployment timing.",
+    "Identify monitoring, ownership and fallback responsibilities.",
+    "Record version, approval and dependencies in the real model record."
+  ],
+  "practice": "A model is proposed for a different department than the one it was validated for. What governance checks are needed?",
+  "answer": "Review intended use, population, data availability, consent/permissions, new decision risks and performance assumptions. Revalidate on representative data, assess subgroup outcomes and operational impact, obtain appropriate approval, define monitoring and fallback, and update the versioned documentation. Do not assume prior approval transfers automatically.",
+  "takeaways": [
+    "A model card communicates scope, evidence and limitations.",
+    "Documentation does not replace testing or approval; do not silently broaden intended use."
+  ],
+  "resources": [
+    {
+      "title": "Written learning reference",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    }
+  ],
+  "check": {
+    "question": "Which item belongs in a model card?",
+    "options": [
+      "Intended use and known limitations",
+      "Only the model filename",
+      "Only the highest training score",
+      "Only a screenshot"
+    ],
+    "correct": 0,
+    "explanation": "A model card communicates scope, evidence and limitations."
+  },
+  "writing_prompt": "Explain model cards, approval gates, accountable ownership, monitoring, change control and retirement.",
+  "objectives": [
+    "Explain the principles, assumptions and practical tradeoffs.",
+    "Complete the example and independent exercise, then justify the conclusion."
+  ],
+  "common_mistakes": [
+    "Documentation does not replace testing or approval; do not silently broaden intended use.",
+    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+  ],
+  "deep_dive": {
+    "heading": "Lifecycle controls",
+    "paragraphs": [
+      "Maintain links between code, model artifact, feature contracts, training data versions and evaluation. Define thresholds for review, incident escalation and rollback. Record decisions and approvals; preserve appropriate audit evidence without retaining unnecessary sensitive records."
+    ]
+  },
+  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+}
