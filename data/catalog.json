@@ -212,7 +212,7 @@
     "track": "Snowflake",
     "title": "Warehouses and compute",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/snowflake-warehouses-and-compute.json"
   },
   {
@@ -620,7 +620,7 @@
     "track": "Data Visualization",
     "title": "Tableau calculations and parameters",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/data-visualization-tableau-calculations-and-parameters.json"
   },
   {
@@ -868,7 +868,7 @@
     "track": "Career and Research Practice",
     "title": "Portfolio project design",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/career-and-research-practice-portfolio-project-design.json"
   },
   {
@@ -1502,5 +1502,61 @@
     "order": 8,
     "status": "planned",
     "file": "lessons/career-and-research-practice-analytical-business-case-interviews.json"
+  },
+  {
+    "id": "data-visualization-tableau-data-connections-and-relationships",
+    "track": "Data Visualization",
+    "title": "Tableau data connections and relationships",
+    "order": 7,
+    "status": "planned",
+    "file": "lessons/data-visualization-tableau-data-connections-and-relationships.json"
+  },
+  {
+    "id": "data-visualization-tableau-dashboard-design-and-actions",
+    "track": "Data Visualization",
+    "title": "Tableau dashboard design and actions",
+    "order": 8,
+    "status": "planned",
+    "file": "lessons/data-visualization-tableau-dashboard-design-and-actions.json"
+  },
+  {
+    "id": "data-visualization-tableau-lod-expressions-and-table-calculations",
+    "track": "Data Visualization",
+    "title": "Tableau LOD expressions and table calculations",
+    "order": 9,
+    "status": "planned",
+    "file": "lessons/data-visualization-tableau-lod-expressions-and-table-calculations.json"
+  },
+  {
+    "id": "data-visualization-tableau-publishing-and-performance",
+    "track": "Data Visualization",
+    "title": "Tableau publishing and performance",
+    "order": 10,
+    "status": "planned",
+    "file": "lessons/data-visualization-tableau-publishing-and-performance.json"
+  },
+  {
+    "id": "snowflake-snowflake-sql-and-sample-data-practice",
+    "track": "Snowflake",
+    "title": "Snowflake SQL and sample data practice",
+    "order": 10,
+    "status": "planned",
+    "file": "lessons/snowflake-snowflake-sql-and-sample-data-practice.json"
+  },
+  {
+    "id": "snowflake-snowflake-stages-and-copy-into",
+    "track": "Snowflake",
+    "title": "Snowflake stages and COPY INTO",
+    "order": 11,
+    "status": "planned",
+    "file": "lessons/snowflake-snowflake-stages-and-copy-into.json"
+  },
+  {
+    "id": "snowflake-snowflake-dimensional-warehouse-project",
+    "track": "Snowflake",
+    "title": "Snowflake dimensional warehouse project",
+    "order": 12,
+    "status": "planned",
+    "file": "lessons/snowflake-snowflake-dimensional-warehouse-project.json"
   }
 ]
