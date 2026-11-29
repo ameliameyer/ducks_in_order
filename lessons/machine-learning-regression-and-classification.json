@@ -1,0 +1,42 @@
+{
+  "concept": "Regression predicts numeric outcomes; classification predicts categorical labels or probabilities. Linear regression commonly minimizes squared error; logistic regression models class probabilities. Choose the task, loss and evaluation metric based on the actual decision.",
+  "example": "import numpy as np\nfrom sklearn.linear_model import LinearRegression,LogisticRegression\nX=np.array([[0],[1],[2],[3]])\nr=LinearRegression().fit(X,[2,4,6,8])\nc=LogisticRegression().fit(X,[0,0,1,1])\nprint(r.predict([[4]]),c.predict_proba([[2]]))",
+  "breakdown": [
+    "Each row has one feature.",
+    "Linear regression learns intercept 2 and slope 2; prediction at x=4 is 10.",
+    "Logistic regression returns probabilities in [0,1] and uses regularization by default in scikit-learn.",
+    "These tiny examples illustrate mechanics, not generalization."
+  ],
+  "practice": "Define regression and classification targets for delivery operations, and choose evaluation metrics.",
+  "answer": "Regression: delivery minutes, evaluate MAE/RMSE. Classification: late delivery under a defined SLA, evaluate precision/recall, calibration and costs. Probabilities support risk-based prioritization.",
+  "takeaways": [
+    "Duration is a numeric target.",
+    "Do not confuse logistic probabilities with unbounded linear predictions."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/supervised_learning.html"
+    }
+  ],
+  "check": {
+    "question": "Which task predicts delivery duration in minutes?",
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "Dimensionality reduction"
+    ],
+    "correct": 1,
+    "explanation": "Duration is a numeric target."
+  },
+  "writing_prompt": "Explain regression, classification, losses and threshold-based decisions.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Reproduce the example and independently validate the result."
+  ],
+  "common_mistakes": [
+    "Do not confuse logistic probabilities with unbounded linear predictions."
+  ],
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+}
