@@ -1,0 +1,53 @@
+{
+  "concept": "Type annotations communicate expected types and enable static analysis; ordinary Python does not enforce them at runtime. Dataclasses generate methods such as __init__ and __repr__ for structured records. Use explicit validation for external inputs. Modern union syntax such as str | None requires Python 3.10 or newer.",
+  "example": "from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Order:\n    order_id: int\n    amount: float\n\ndef total(orders: list[Order]) -> float:\n    return sum((o.amount for o in orders), 0.0)\nprint(total([Order(1,25.0),Order(2,12.5)]))",
+  "breakdown": [
+    "Order defines two named fields with annotated types.",
+    "The decorator creates initialization and representation methods.",
+    "frozen=True prevents normal attribute reassignment but not deep mutation of nested objects.",
+    "The function annotation describes a list of Orders and a float result.",
+    "The output is 37.5. For monetary production calculations consider Decimal rather than binary floats."
+  ],
+  "practice": "Define a Customer dataclass with integer customer_id and optional region. Write a typed function counting customers with missing region. Explain whether Customer('bad') is rejected automatically.",
+  "answer": "from dataclasses import dataclass\n@dataclass\nclass Customer:\n    customer_id: int\n    region: str | None = None\n\ndef missing_region(customers: list[Customer]) -> int:\n    return sum(c.region is None for c in customers)\n# Customer('bad') is not rejected solely by the annotation. Add explicit validation or a validation library.",
+  "takeaways": [
+    "Static typing aids analysis, but runtime input validation must be explicit.",
+    "Use field(default_factory=list) for per-instance mutable defaults."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://docs.python.org/3/library/dataclasses.html"
+    }
+  ],
+  "check": {
+    "question": "What do annotations alone guarantee about runtime arguments?",
+    "options": [
+      "Every argument is validated",
+      "Dataclasses reject all wrong types",
+      "Only lists are validated",
+      "No automatic type enforcement"
+    ],
+    "correct": 3,
+    "explanation": "Static typing aids analysis, but runtime input validation must be explicit."
+  },
+  "writing_prompt": "Explain type hints, dataclass benefits, optional fields, mutable defaults and runtime validation.",
+  "objectives": [
+    "Explain Type hints and dataclasses and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Use field(default_factory=list) for per-instance mutable defaults.",
+    "A frozen dataclass is not necessarily deeply immutable.",
+    "Do not confuse a successful type check with valid business data."
+  ],
+  "deep_dive": {
+    "heading": "Maintainable analytics code",
+    "paragraphs": [
+      "Prefer named records to positional tuples when fields have distinct meanings. Typed function interfaces clarify assumptions for colleagues.",
+      "Use a static checker in development and tests for business invariants. Boundary inputs from files and APIs still need validation.",
+      "For a realistic order record, reject missing IDs, invalid currency codes and nonfinite amounts before aggregation."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
