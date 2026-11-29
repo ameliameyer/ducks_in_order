@@ -1,0 +1,50 @@
+{
+  "concept": "A portfolio project demonstrates independent problem framing, technical execution, validation and communication. Start from a decision and define the data requirements before choosing a model. A small reproducible project with explicit limitations is stronger than a large unexplained notebook.",
+  "example": "Project: forecast weekly taxi trips for staffing.\nDecision: allocate next week's staffing capacity.\nData: NYC TLC trips; aggregate pickup timestamps by week.\nBaseline: last week's count or seasonal naive forecast.\nValidation: rolling-origin backtests, MAE, uncertainty.\nDeliverables: reproducible SQL/Python, dashboard, README, executive memo.",
+  "breakdown": [
+    "Identify the stakeholder and decision.",
+    "Verify dates, coverage, grain, license and availability.",
+    "Establish baseline and success metrics before modeling.",
+    "Choose a time-respecting validation design.",
+    "Document results, assumptions, limitations and operational recommendation."
+  ],
+  "practice": "Design a project in a domain you want to work in. State the business question, stakeholder, dataset source, unit of analysis, target metric, baseline, validation method, risks and deliverables.",
+  "answer": "Example: improve subscription retention. Use a licensed dataset with customer-level signup and cancellation dates; define churn in a fixed horizon and features available before prediction. Compare against a simple baseline, use chronological validation where appropriate, report precision/recall and intervention costs, and document limitations. If data lack cancellation dates, change the question or dataset.",
+  "takeaways": [
+    "Start with a decision, not an algorithm.",
+    "Verify dataset suitability and rights.",
+    "Make work reproducible and honest about limitations."
+  ],
+  "writing_prompt": "Explain what makes a portfolio project credible and how you would distinguish a descriptive analysis from a predictive or causal project.",
+  "resources": [
+    {
+      "title": "Ducks In Order: portfolio guide and dataset library",
+      "url": "projects.html#project-guide"
+    },
+    {
+      "title": "UCI Machine Learning Repository",
+      "url": "https://archive.ics.uci.edu/"
+    }
+  ],
+  "check": {
+    "question": "What should you establish before choosing a model?",
+    "options": [
+      "The decision, data requirements and evaluation criteria",
+      "The most complex algorithm available",
+      "The final chart color palette",
+      "The desired result"
+    ],
+    "correct": 0,
+    "explanation": "The business question and evaluation criteria determine what method is appropriate."
+  },
+  "common_mistakes": [
+    "Selecting data without checking provenance or licensing.",
+    "Reporting only the best model without a baseline.",
+    "Publishing private data or claiming causality without identification."
+  ],
+  "objectives": [
+    "Explain the core concepts in your own words.",
+    "Complete the hands-on exercise and independently validate the result."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and document your assumptions and validation."
+}
