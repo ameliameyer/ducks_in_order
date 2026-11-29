@@ -652,7 +652,7 @@
     "track": "Software Engineering",
     "title": "Git and collaborative version control",
     "order": 1,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-git-and-collaborative-version-control.json"
   },
   {
@@ -660,7 +660,7 @@
     "track": "Software Engineering",
     "title": "Command line and environments",
     "order": 2,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-command-line-and-environments.json"
   },
   {
@@ -668,7 +668,7 @@
     "track": "Software Engineering",
     "title": "Debugging and logging",
     "order": 3,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-debugging-and-logging.json"
   },
   {
@@ -676,7 +676,7 @@
     "track": "Software Engineering",
     "title": "Unit and integration testing",
     "order": 4,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-unit-and-integration-testing.json"
   },
   {
@@ -684,7 +684,7 @@
     "track": "Software Engineering",
     "title": "APIs and JSON",
     "order": 5,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-apis-and-json.json"
   },
   {
@@ -692,7 +692,7 @@
     "track": "Software Engineering",
     "title": "Code organization and documentation",
     "order": 6,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-code-organization-and-documentation.json"
   },
   {
@@ -700,7 +700,7 @@
     "track": "Software Engineering",
     "title": "CI/CD fundamentals",
     "order": 7,
-    "status": "planned",
+    "status": "ready",
     "file": "lessons/software-engineering-ci-cd-fundamentals.json"
   },
   {
