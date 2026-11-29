@@ -1,0 +1,42 @@
+{
+  "concept": "Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema.",
+  "example": "import json\nfrom pathlib import Path\np=Path('orders.json')\nwith p.open('w',encoding='utf-8') as f:\n    json.dump([{'id':1,'amount':25}],f)\nwith p.open(encoding='utf-8') as f:\n    rows=json.load(f)\nprint(sum(r['amount'] for r in rows))",
+  "breakdown": [
+    "Opening with w creates or replaces a file.",
+    "json.dump serializes to the file.",
+    "json.load parses the file.",
+    "The result is 25; real inputs need type and key checks."
+  ],
+  "practice": "Describe a function rejecting malformed JSON and rows missing numeric amounts.",
+  "answer": "Catch FileNotFoundError and JSONDecodeError with context; require a list of dictionaries and numeric amounts, rejecting booleans. Do not silently treat errors as empty data.",
+  "takeaways": [
+    "Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema."
+  ],
+  "resources": [
+    {
+      "title": "Official documentation",
+      "url": "https://docs.python.org/3/library/json.html"
+    }
+  ],
+  "check": {
+    "question": "Which function reads JSON from an open file?",
+    "options": [
+      "json.load",
+      "json.loads",
+      "json.dump",
+      "json.dumps"
+    ],
+    "correct": 0,
+    "explanation": "json.load. Context managers close files even on errors. JSON maps objects and arrays to dictionaries and lists. Validate structure before processing; a valid JSON document can still violate your expected schema."
+  },
+  "writing_prompt": "Explain context managers, JSON serialization, schema validation and error handling.",
+  "objectives": [
+    "Explain the mechanism and its limitations.",
+    "Reproduce the example and solve the exercise independently."
+  ],
+  "common_mistakes": [
+    "Assuming the example applies without checking its input assumptions.",
+    "Failing to validate the output against a small known case."
+  ],
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+}
