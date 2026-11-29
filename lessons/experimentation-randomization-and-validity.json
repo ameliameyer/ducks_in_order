@@ -1,0 +1,46 @@
+{
+  "concept": "Internal validity concerns the causal contrast for the studied population; external validity concerns generalization. Audit assignment, eligibility, exposure, logging and attrition. Sample ratio mismatch (SRM) detects unexpected allocation counts under the actual assignment design.",
+  "example": "from scipy.stats import chisquare\nprint(chisquare([5200,4800],f_exp=[5000,5000]))",
+  "breakdown": [
+    "Equal-probability independent assignment expects 5,000 per arm.",
+    "Chi-square statistic is 16 with one degree of freedom.",
+    "p≈.000063 indicates strong evidence of mismatch.",
+    "Investigate before interpreting treatment outcomes; fixed-balanced assignment would require exactly equal counts."
+  ],
+  "practice": "Treatment page fails to load on some devices. Why is filtering to successful loads risky?",
+  "answer": "Successful loading is post-assignment and treatment-dependent. Filtering may bias the comparison. Audit assignment and device logs, recover outcome measurement if possible, and rerun if validity is compromised.",
+  "takeaways": [
+    "SRM can indicate broken instrumentation or selection.",
+    "A nonsignificant SRM test does not establish validity."
+  ],
+  "resources": [
+    {
+      "title": "Penn State: Design of Experiments",
+      "url": "https://online.stat.psu.edu/stat503/"
+    },
+    {
+      "title": "statsmodels statistics documentation",
+      "url": "https://www.statsmodels.org/stable/stats.html"
+    }
+  ],
+  "check": {
+    "question": "What should a serious SRM trigger?",
+    "options": [
+      "Investigation before outcome interpretation",
+      "Randomly delete control users",
+      "Ignore if significant",
+      "Change allocation retroactively"
+    ],
+    "correct": 0,
+    "explanation": "SRM can indicate broken instrumentation or selection."
+  },
+  "writing_prompt": "Explain internal/external validity, A/A tests, attrition and SRM.",
+  "objectives": [
+    "Explain the method and assumptions.",
+    "Solve the exercise independently and interpret the result."
+  ],
+  "common_mistakes": [
+    "A nonsignificant SRM test does not establish validity."
+  ],
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+}
