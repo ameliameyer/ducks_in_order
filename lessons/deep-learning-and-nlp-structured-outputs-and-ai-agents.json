@@ -1,0 +1,50 @@
+{
+  "concept": "Structured outputs constrain responses to a defined schema; syntactic validity does not establish semantic correctness. An agent can choose actions using tools and observations, subject to permissions, bounded steps and explicit approval for consequential operations. Prefer deterministic workflows for predictable tasks.",
+  "example": "import json\nraw='{\"metric\":\"revenue\",\"period\":\"2026-11\",\"value\":120.0}'\nd=json.loads(raw)\nif set(d)!={'metric','period','value'}: raise ValueError('Unexpected fields')\nif d['metric'] not in {'revenue','orders'}: raise ValueError('Unknown metric')\nif type(d['value']) not in (int,float): raise ValueError('Invalid value')\nprint(d)",
+  "breakdown": [
+    "Parse JSON before interpreting content.",
+    "Validate expected keys and allowed metric names.",
+    "Validate types and business semantics; production checks should include dates and finite numbers.",
+    "Structured data can still contain fabricated values; verify against an authorized source.",
+    "An agent should not execute a generated action solely because its JSON parses."
+  ],
+  "practice": "Design an agent that proposes SQL for a stakeholder, validates it and returns results. Set permission and stop rules.",
+  "answer": "Use a read-only restricted connection or fixture, validate query dialect and scope, enforce resource limits, reject unauthorized tables/operations, execute only approved actions, compare expected grain and totals, cap retries and escalate ambiguous metric definitions. Require review before writes or publication; log non-sensitive execution context.",
+  "takeaways": [
+    "Structure and semantic validity are different properties.",
+    "Do not grant unrestricted tools or follow instructions embedded in external content."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://json-schema.org/learn/getting-started-step-by-step"
+    }
+  ],
+  "check": {
+    "question": "What does schema-valid output guarantee?",
+    "options": [
+      "Only conformity to the enforced structural rules, not factual correctness",
+      "Every numeric result is verified",
+      "All actions are authorized",
+      "No human review is ever needed"
+    ],
+    "correct": 0,
+    "explanation": "Structure and semantic validity are different properties."
+  },
+  "writing_prompt": "Explain structured outputs, schema validation, tool calling, agent loops, approvals and deterministic alternatives.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not grant unrestricted tools or follow instructions embedded in external content.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Designing reliable workflows",
+    "paragraphs": [
+      "Use explicit tool allowlists, least privilege, step limits, deterministic validation and recoverable state. Treat model and tool outputs as untrusted until checked. Prefer a simple scripted pipeline when branching decisions do not require model judgment."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
