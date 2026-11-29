@@ -1,0 +1,48 @@
+{
+  "concept": "Anomaly detection flags observations that differ from expected patterns. Methods include robust statistical rules, isolation forests and density-based approaches. An unusual observation is not automatically erroneous or fraudulent. Choose a threshold using labeled validation, operational capacity or a documented false-alert policy.",
+  "example": "import numpy as np\nfrom sklearn.ensemble import IsolationForest\nX=np.array([[0],[.1],[-.1],[.2],[-.2],[10.]])\nm=IsolationForest(contamination=1/6,random_state=42).fit(X)\nprint(m.predict(X),m.decision_function(X))",
+  "breakdown": [
+    "Fit a small illustrative dataset containing one extreme point.",
+    "Isolation forest recursively partitions features; unusual points tend to isolate in shorter paths.",
+    "In scikit-learn predict returns -1 for outliers and 1 for inliers.",
+    "Decision function values below zero indicate outliers at the fitted threshold; contamination sets an assumed training outlier proportion, not a known truth."
+  ],
+  "practice": "Values are [9,10,10,11,100]. Compute median and median absolute deviation (MAD), and the modified z-score for 100 using .6745*(x−median)/MAD.",
+  "answer": "Median=10; deviations [1,0,0,1,90], MAD=1; score=.6745×90=60.705. Investigate the extreme; do not delete automatically. Handle MAD=0 separately.",
+  "takeaways": [
+    "Anomaly scores identify candidates, not confirmed causes.",
+    "Avoid future-derived features and evaluating alerts only on reviewed positives."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/outlier_detection.html"
+    }
+  ],
+  "check": {
+    "question": "What should happen after an anomaly is flagged?",
+    "options": [
+      "Investigate using domain context and validation",
+      "Automatically delete it",
+      "Declare fraud with certainty",
+      "Retrain on the test set"
+    ],
+    "correct": 0,
+    "explanation": "Anomaly scores identify candidates, not confirmed causes."
+  },
+  "writing_prompt": "Compare statistical outlier rules, isolation forests, novelty detection and alert thresholds.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Avoid future-derived features and evaluating alerts only on reviewed positives."
+  ],
+  "deep_dive": {
+    "heading": "Operational anomaly systems",
+    "paragraphs": [
+      "Separate detecting anomalies in historical contaminated data from novelty detection on future data. For time series, account for seasonality and changing baselines. Track precision at alert capacity, review outcomes and drift; verify that false positives do not overwhelm investigators."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
