@@ -1,0 +1,48 @@
+{
+  "concept": "Naive Bayes applies Bayes' rule assuming conditional independence of features given the class. It predicts the class maximizing prior times product of feature likelihoods. Gaussian NB models continuous features, multinomial NB commonly models nonnegative counts, and Bernoulli NB models binary features. Log probabilities prevent underflow.",
+  "example": "from sklearn.naive_bayes import MultinomialNB\nimport numpy as np\n# Two word counts per message; class 1 is spam.\nX=np.array([[3,0],[2,1],[0,3],[1,2]])\ny=np.array([1,1,0,0])\nm=MultinomialNB(alpha=1).fit(X,y)\nprint(m.predict([[2,0]]),m.predict_proba([[2,0]]))",
+  "breakdown": [
+    "Each class has two examples, so priors are equal.",
+    "For class 1 counts are (5,1), with smoothing (6,2)/8.",
+    "Class 0 counts are (1,5), with smoothing (2,6)/8.",
+    "Two occurrences of the first word yield likelihood ratio (.75/.25)^2=9; posterior for class 1=.9 in this example."
+  ],
+  "practice": "Class A prior=.4 and P(word|A)=.6; B prior=.6 and P(word|B)=.2. With one word occurrence compute posterior P(A|word).",
+  "answer": "Unnormalized weights .24 and .12. Normalize: .24/.36=2/3. Multiple features would use conditional likelihoods under the model.",
+  "takeaways": [
+    "The factorization is conditional on class membership.",
+    "Correlated features can double-count evidence and cause overconfident probabilities."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/naive_bayes.html"
+    }
+  ],
+  "check": {
+    "question": "What independence assumption does Naive Bayes make?",
+    "options": [
+      "Features are independent conditional on the class",
+      "All classes are equally frequent",
+      "Features are unconditionally independent",
+      "Labels are independent of features"
+    ],
+    "correct": 0,
+    "explanation": "The factorization is conditional on class membership."
+  },
+  "writing_prompt": "Explain priors, likelihoods, conditional independence, Laplace smoothing and model choice.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Correlated features can double-count evidence and cause overconfident probabilities."
+  ],
+  "deep_dive": {
+    "heading": "Practical considerations",
+    "paragraphs": [
+      "Naive Bayes is fast and often a strong text baseline even when its independence assumption is imperfect. Smoothing prevents zero likelihoods for unseen terms. Fit vocabulary and preprocessing on training data; evaluate calibration if probabilities drive actions."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
