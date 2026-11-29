@@ -1,0 +1,53 @@
+{
+  "concept": "A data pipeline extracts, validates, transforms and loads data reproducibly. Connections should use bound parameters, explicit transaction boundaries and secure configuration. Idempotency means retrying a batch does not unintentionally duplicate its effects. SQLite offers a local disposable environment to practice these principles before using SQL Server or Snowflake.",
+  "example": "import sqlite3\nfrom contextlib import closing\nwith closing(sqlite3.connect(':memory:')) as conn:\n    with conn:\n        conn.execute('CREATE TABLE orders (id INTEGER PRIMARY KEY, amount REAL)')\n        conn.executemany('INSERT INTO orders VALUES (?,?)',[(1,25),(2,40)])\n    rows=conn.execute('SELECT id,amount FROM orders WHERE amount>?',(30,)).fetchall()\n    print(rows)",
+  "breakdown": [
+    "SQLite in-memory storage requires no credentials and disappears when closed.",
+    "Question-mark placeholders bind values safely; driver-specific placeholder styles differ.",
+    "The transaction context commits successful changes or rolls back on exceptions; closing handles connection cleanup.",
+    "The result is [(2, 40.0)]. For money, use suitable exact representations in production.",
+    "Use stable keys and constraints to validate imports and reconcile source totals."
+  ],
+  "practice": "Design a nightly orders import that may be rerun after failure. Show an SQLite upsert for ID 2 changing its amount to 45 and explain how to track completed batches.",
+  "answer": "INSERT INTO orders(id,amount) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET amount=excluded.amount; bind (2,45). Use unique source keys, validate incoming rows, stage data, upsert inside a transaction, reconcile counts and amounts, and record the watermark in the same transaction when possible. Repeating identical input should leave the same final state.",
+  "takeaways": [
+    "Idempotency enables safe retries without unintended duplicate effects.",
+    "Never interpolate untrusted values into SQL strings."
+  ],
+  "resources": [
+    {
+      "title": "Official technical documentation",
+      "url": "https://docs.python.org/3/library/sqlite3.html"
+    }
+  ],
+  "check": {
+    "question": "What does an idempotent load ensure?",
+    "options": [
+      "The pipeline never fails",
+      "Every run appends all rows",
+      "Retrying the same input preserves the intended final state",
+      "No validation is necessary"
+    ],
+    "correct": 2,
+    "explanation": "Idempotency enables safe retries without unintended duplicate effects."
+  },
+  "writing_prompt": "Explain parameterized SQL, transactions, incremental loads, watermarks, idempotency and reconciliation.",
+  "objectives": [
+    "Explain SQL connections and data pipelines and its tradeoffs.",
+    "Reproduce the example, solve the exercise independently and validate the result."
+  ],
+  "common_mistakes": [
+    "Never interpolate untrusted values into SQL strings.",
+    "Do not advance a watermark before the target write succeeds.",
+    "Account for late arrivals, changed source records and partial failures."
+  ],
+  "deep_dive": {
+    "heading": "From local examples to production",
+    "paragraphs": [
+      "Separate extract, transform, validate and load functions with explicit schemas. Record batch ID, counts, duration and errors.",
+      "Choose a change-detection strategy: source modification timestamps, change data capture or snapshot comparison. Use stable identifiers and account for deletes and late arrivals.",
+      "Production connections require driver-specific configuration, secure credentials, least privilege, timeouts and transaction semantics. Test reruns and simulated failures before scheduling."
+    ]
+  },
+  "study_prompt": "Apply this technique to a different business problem. Explain expected results, assumptions, failure modes and validation checks."
+}
