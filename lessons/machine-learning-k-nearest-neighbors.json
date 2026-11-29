@@ -1,0 +1,48 @@
+{
+  "concept": "KNN predicts using nearby training observations. Classification votes among K neighbors; regression averages their targets, optionally weighting by distance. It is a nonparametric, instance-based method: training is largely storage, prediction requires neighbor search. Scaling, metric and K shape the result.",
+  "example": "import numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nX=np.array([[0.],[1.],[2.],[8.],[9.]])\ny=np.array([0,0,1,1,1])\nm=KNeighborsClassifier(n_neighbors=3).fit(X,y)\nprint(m.kneighbors([[1.1]]),m.predict([[1.1]]))",
+  "breakdown": [
+    "Distances from 1.1 to 1,2,0 are .1,.9,1.1.",
+    "Those neighbors have labels 0,1,0.",
+    "Majority vote predicts 0.",
+    "Larger K smooths predictions; small K can be sensitive to noise."
+  ],
+  "practice": "For training points 0,2,4 with regression targets 10,20,50, predict at x=1 with K=2 and uniform weights. Explain what feature scaling does in two dimensions.",
+  "answer": "Nearest 0 and 2; average=15. Scaling can prevent a feature with larger numeric units from dominating Euclidean distance. Fit scaling within training folds.",
+  "takeaways": [
+    "Averaging more neighbors reduces local sensitivity but can increase bias.",
+    "Beware high-dimensional distances and expensive prediction on large training sets."
+  ],
+  "resources": [
+    {
+      "title": "scikit-learn official user guide",
+      "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+    }
+  ],
+  "check": {
+    "question": "What commonly happens as K becomes very large?",
+    "options": [
+      "Predictions become smoother and may underfit",
+      "Variance necessarily increases",
+      "Training labels disappear",
+      "Distances become irrelevant in all cases"
+    ],
+    "correct": 0,
+    "explanation": "Averaging more neighbors reduces local sensitivity but can increase bias."
+  },
+  "writing_prompt": "Explain distance metrics, voting, K, scaling and the curse of dimensionality.",
+  "objectives": [
+    "Explain the algorithm or method mathematically and identify its assumptions.",
+    "Reproduce the example, solve the independent exercise and justify model selection."
+  ],
+  "common_mistakes": [
+    "Beware high-dimensional distances and expensive prediction on large training sets."
+  ],
+  "deep_dive": {
+    "heading": "Model selection",
+    "paragraphs": [
+      "Use validation to choose K, distance metric and weights. KNN can model nonlinear local relationships but extrapolates poorly and is sensitive to irrelevant features. For classification, ties and class imbalance require explicit handling; probability estimates are neighbor fractions, not guaranteed calibrated."
+    ]
+  },
+  "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."
+}
