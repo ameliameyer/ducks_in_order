@@ -7,8 +7,8 @@
     "The p-value describes data extremeness under H0, not the probability H0 is true.",
     "A small p-value does not establish practical business importance."
   ],
-  "practice": "If a two-sided test yields p=0.08 and alpha=0.05, state the decision and whether that proves the null hypothesis.",
-  "answer": "Do not reject H0 at alpha=0.05 because 0.08 > 0.05.\nThis does not prove H0; evidence is insufficient to reject it under this test.",
+  "practice": "If a two-sided test yields p=0.08 and alpha=0.05, state the decision and whether that proves the null hypothesis.\n\nDebugging challenge: An analyst switches from a two-sided test to a one-sided test after observing the direction. Explain the problem.",
+  "answer": "Do not reject H0 at alpha=0.05 because 0.08 > 0.05.\nThis does not prove H0; evidence is insufficient to reject it under this test.\n\nDebugging solution: Post-hoc choice changes the testing procedure and can inflate false positives. Prespecify direction when scientifically justified; otherwise report the two-sided result and interval.",
   "takeaways": [
     "Statistical significance and effect size are different.",
     "Failing to reject is not proving no effect."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "What does a p-value quantify under the null hypothesis?",
+    "question": "With p=.08 and alpha=.05, what is the decision?",
     "options": [
-      "The probability of a result at least as extreme as observed, given the null and model assumptions.",
-      "The probability the null hypothesis is true.",
-      "The probability the alternative hypothesis is true.",
-      "The practical importance of the observed effect."
+      "Fail to reject H0",
+      "Prove H0",
+      "Reject H0"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "The p-value exceeds the prespecified significance level."
   },
   "objectives": [
     "Define null and alternative hypotheses",
@@ -60,5 +59,57 @@
       "What would you pre-register for an experiment on invoice reminders?",
       "Why is checking p-values daily and stopping at the first significant result problematic?"
     ]
-  }
+  },
+  "questions": [
+    {
+      "question": "With p=.08 and alpha=.05, what is the decision?",
+      "options": [
+        "Fail to reject H0",
+        "Prove H0",
+        "Reject H0"
+      ],
+      "correct": 0,
+      "explanation": "The p-value exceeds the prespecified significance level."
+    },
+    {
+      "question": "What does a p-value condition on?",
+      "options": [
+        "The probability that H0 is true",
+        "The observed effect being causal",
+        "The null model and test assumptions"
+      ],
+      "correct": 2,
+      "explanation": "It is a tail probability of a test statistic under the null model."
+    },
+    {
+      "question": "What is a Type I error?",
+      "options": [
+        "Estimate a positive effect",
+        "Reject a true null",
+        "Fail to reject a false null"
+      ],
+      "correct": 1,
+      "explanation": "Alpha controls the Type I error rate under the design."
+    },
+    {
+      "question": "Does statistical significance guarantee practical value?",
+      "options": [
+        "No",
+        "Yes",
+        "Only with large n"
+      ],
+      "correct": 0,
+      "explanation": "Magnitude, uncertainty and costs determine practical value."
+    },
+    {
+      "question": "For z=2, what is the approximate two-sided normal p-value?",
+      "options": [
+        "0.0228",
+        "0.95",
+        "0.0455"
+      ],
+      "correct": 2,
+      "explanation": "Both normal tails are included."
+    }
+  ]
 }
