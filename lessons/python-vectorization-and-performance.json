@@ -7,8 +7,8 @@
     "The result becomes a new column without an explicit Python loop.",
     "Benchmark on realistic data; vectorization is not automatically best for every operation."
   ],
-  "practice": "Create a tax_amount column equal to 8% of net_amount and a final_amount column including tax.",
-  "answer": "df[\"tax_amount\"] = df[\"net_amount\"] * 0.08\ndf[\"final_amount\"] = df[\"net_amount\"] + df[\"tax_amount\"]",
+  "practice": "Create a tax_amount column equal to 8% of net_amount and a final_amount column including tax.\n\nDebugging challenge: Two Series with different indexes produce unexpected NaNs when added. Explain and repair.",
+  "answer": "df[\"tax_amount\"] = df[\"net_amount\"] * 0.08\ndf[\"final_amount\"] = df[\"net_amount\"] + df[\"tax_amount\"]\n\nDebugging solution: Inspect labels and intended alignment. Reindex to a common key or explicitly use positional arrays only if row correspondence is validated. Test missing and reordered labels.",
   "takeaways": [
     "Prefer column operations for straightforward numerical transformations.",
     "Measure performance before optimizing."
@@ -32,15 +32,14 @@
     }
   ],
   "check": {
-    "question": "Why can vectorized array operations outperform Python row-by-row loops?",
+    "question": "Net amount for 100 with discount .1?",
     "options": [
-      "They often execute optimized array operations outside the Python loop.",
-      "They always reduce memory usage to zero.",
-      "They automatically remove missing values.",
-      "They guarantee correct results without validation."
+      "90",
+      "99.9",
+      "110"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "100*(1-.1)=90."
   },
   "objectives": [
     "Explain the purpose of vectorization and performance in python workflows",
@@ -52,5 +51,57 @@
     "Ignoring missing values, duplicate rows, or the unit of analysis",
     "Failing to validate results against a simpler baseline or hand calculation"
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use vectorization and performance, reproduce the example on a different dataset, and identify one situation where the method could mislead."
+  "study_prompt": "Without looking at the reference solution, explain when you would use vectorization and performance, reproduce the example on a different dataset, and identify one situation where the method could mislead.\n\nTwo Series with different indexes produce unexpected NaNs when added. Explain and repair.",
+  "questions": [
+    {
+      "question": "Net amount for 100 with discount .1?",
+      "options": [
+        "90",
+        "99.9",
+        "110"
+      ],
+      "correct": 0,
+      "explanation": "100*(1-.1)=90."
+    },
+    {
+      "question": "Why can vectorized numeric operations be faster?",
+      "options": [
+        "They always use no memory",
+        "They guarantee correct results",
+        "Optimized array operations reduce Python-loop overhead"
+      ],
+      "correct": 2,
+      "explanation": "Numeric array kernels often avoid per-element Python calls."
+    },
+    {
+      "question": "How do pandas Series align in arithmetic?",
+      "options": [
+        "By column names only",
+        "By index labels",
+        "Always by physical row position"
+      ],
+      "correct": 1,
+      "explanation": "Mismatched labels can introduce missing results."
+    },
+    {
+      "question": "Is DataFrame.apply(axis=1) necessarily vectorized?",
+      "options": [
+        "No; it can invoke Python once per row",
+        "Yes, always",
+        "It never runs Python functions"
+      ],
+      "correct": 0,
+      "explanation": "Row-wise apply often retains Python overhead."
+    },
+    {
+      "question": "What must be checked before accepting a speedup?",
+      "options": [
+        "Only code length",
+        "Only one tiny timing",
+        "Equivalent results, missing-value behavior and representative timing"
+      ],
+      "correct": 2,
+      "explanation": "Optimization must preserve semantics and consider realistic workloads."
+    }
+  ]
 }
