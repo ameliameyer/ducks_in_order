@@ -7,8 +7,8 @@
     "1.96 is the approximate normal critical value for 95% two-sided coverage.",
     "The method assumes the normal approximation is suitable; small samples may need a t-based interval."
   ],
-  "practice": "A sample mean is 120 and standard error is 5. Compute an approximate 95% normal confidence interval and explain it correctly.",
-  "answer": "120 ± 1.96(5) = 120 ± 9.8 = [110.2, 129.8].\nAcross repeated samples, approximately 95% of intervals built by this procedure would contain the fixed population mean, if assumptions hold.",
+  "practice": "A sample mean is 120 and standard error is 5. Compute an approximate 95% normal confidence interval and explain it correctly.\n\nDebugging challenge: A report says 95% of individual customer purchases are between the confidence limits for the mean. Correct it.",
+  "answer": "120 ± 1.96(5) = 120 ± 9.8 = [110.2, 129.8].\nAcross repeated samples, approximately 95% of intervals built by this procedure would contain the fixed population mean, if assumptions hold.\n\nDebugging solution: A mean confidence interval targets the population mean, not individual purchases. Use a suitable prediction interval or distribution summary for individual outcomes.",
   "takeaways": [
     "Confidence level describes the procedure’s long-run coverage.",
     "Narrow intervals do not guarantee unbiased sampling."
@@ -28,15 +28,14 @@
     }
   ],
   "check": {
-    "question": "What is the correct frequentist interpretation of a 95% confidence procedure?",
+    "question": "Mean 120, SE 5: approximate 95% normal interval?",
     "options": [
-      "Across repeated samples, about 95% of intervals constructed this way cover the fixed parameter.",
-      "There is a 95% probability the fixed parameter moves within this realized interval.",
-      "95% of individual observations must lie in the interval.",
-      "The sample estimate is correct 95% of the time."
+      "[110.2,129.8]",
+      "[115,125]",
+      "[100,140]"
     ],
     "correct": 0,
-    "explanation": "Review the lesson overview and breakdown, then apply this distinction to the worked example."
+    "explanation": "120±1.96×5."
   },
   "objectives": [
     "Explain the purpose of confidence intervals in statistics workflows",
@@ -61,5 +60,57 @@
       "How would repeated measures from the same customer change the analysis?"
     ],
     "code": "import scipy.stats as stats\nimport numpy as np\nx = np.array([8, 10, 11, 9, 12, 10], dtype=float)\nn = len(x)\nmean = x.mean()\nsem = stats.sem(x)\nci = stats.t.interval(0.95, df=n-1, loc=mean, scale=sem)\nprint(mean, ci)"
-  }
+  },
+  "questions": [
+    {
+      "question": "Mean 120, SE 5: approximate 95% normal interval?",
+      "options": [
+        "[110.2,129.8]",
+        "[115,125]",
+        "[100,140]"
+      ],
+      "correct": 0,
+      "explanation": "120±1.96×5."
+    },
+    {
+      "question": "What does 95% frequentist coverage mean?",
+      "options": [
+        "95% of observations lie in this interval",
+        "The fixed parameter has 95% probability of lying in this realized interval",
+        "About 95% of intervals from repeated sampling cover the fixed parameter under assumptions"
+      ],
+      "correct": 2,
+      "explanation": "Coverage describes the interval-producing procedure."
+    },
+    {
+      "question": "If SE doubles, what happens to normal interval width at fixed confidence?",
+      "options": [
+        "It stays constant",
+        "It doubles",
+        "It halves"
+      ],
+      "correct": 1,
+      "explanation": "Width equals 2×critical value×SE."
+    },
+    {
+      "question": "When is a t interval for a mean commonly appropriate?",
+      "options": [
+        "Independent normal observations with unknown population variance, or suitable large-sample approximation",
+        "Whenever data are categorical",
+        "Only when population variance is known"
+      ],
+      "correct": 0,
+      "explanation": "Student's t accounts for estimated variance under its assumptions."
+    },
+    {
+      "question": "Can a narrow interval exclude systematic measurement bias?",
+      "options": [
+        "Yes, always",
+        "Only at 99% confidence",
+        "No"
+      ],
+      "correct": 2,
+      "explanation": "Precision does not guarantee validity."
+    }
+  ]
 }
