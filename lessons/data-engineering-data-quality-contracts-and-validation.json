@@ -1,0 +1,50 @@
+{
+  "concept": "A data quality contract describes expected schema, required fields, keys, allowed ranges, freshness and semantic invariants. Validation catches malformed and inconsistent records before they affect downstream decisions. Contracts should specify ownership and failure handling.",
+  "example": "def validate(rows):\n    seen=set(); errors=[]\n    for i,row in enumerate(rows):\n        key=row.get('order_id'); amount=row.get('amount')\n        if key is None or key in seen: errors.append((i,'invalid key'))\n        if type(amount) not in (int,float) or not __import__('math').isfinite(amount): errors.append((i,'invalid amount'))\n        seen.add(key)\n    return errors\nprint(validate([{'order_id':1,'amount':20},{'order_id':1,'amount':None}]))",
+  "breakdown": [
+    "Check required keys and uniqueness.",
+    "Reject missing or nonnumeric amounts, including booleans.",
+    "Check finite values, not merely numeric types.",
+    "The second row violates both key and amount requirements.",
+    "Production validators should handle malformed record structures and use exact money types where appropriate."
+  ],
+  "practice": "Define a contract for order-line data and propose blocking versus warning checks.",
+  "answer": "Block invalid line keys, missing required fields, incompatible schema and unexplained reconciliation failures. Warn on unexpected but valid volume changes according to agreed thresholds. Specify currency, status, grain, source cutoff, owner and remediation.",
+  "takeaways": [
+    "Presence and uniqueness are separate invariants.",
+    "Do not treat every unusual value as invalid or publish unreviewed rejected rows."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://docs.greatexpectations.io/"
+    }
+  ],
+  "check": {
+    "question": "Which check validates that an order identifier is present and occurs once?",
+    "options": [
+      "Both not-null and uniqueness",
+      "Freshness alone",
+      "A histogram only",
+      "File-size validation only"
+    ],
+    "correct": 0,
+    "explanation": "Presence and uniqueness are separate invariants."
+  },
+  "writing_prompt": "Explain structural, semantic, freshness and distribution checks; define failure policies.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not treat every unusual value as invalid or publish unreviewed rejected rows.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Contract lifecycle",
+    "paragraphs": [
+      "Version breaking changes and coordinate with consumers. Measure rejection rates and document corrections. Test contracts against both valid examples and deliberately malformed cases."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
