@@ -1,0 +1,50 @@
+{
+  "concept": "RAG retrieves relevant evidence from a corpus and supplies it to a generator for a grounded response. A typical pipeline ingests and chunks approved documents, indexes representations, retrieves and reranks candidates, generates with citations and evaluates both retrieval and answer quality. RAG does not guarantee truth.",
+  "example": "# Small lexical retrieval baseline (no external service)\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.metrics.pairwise import cosine_similarity\ndocs=['Revenue excludes sales tax.','Refunds reduce net revenue.','Active users completed a lesson.']\nv=TfidfVectorizer().fit(docs)\ns=cosine_similarity(v.transform(['refunds net revenue']),v.transform(docs))[0]\nprint(sorted(zip(s,docs),reverse=True))",
+  "breakdown": [
+    "The corpus contains approved synthetic metric definitions.",
+    "Fit the vectorizer on corpus documents and transform the query consistently.",
+    "Rank by cosine similarity; the refund definition should be the strongest match.",
+    "A generator would receive selected chunks and source IDs, with an instruction to abstain if evidence is insufficient.",
+    "This is lexical retrieval only, not an actual generative model."
+  ],
+  "practice": "Design a RAG system for a metric dictionary. Specify retrieval metrics, permissions, citation checks and handling conflicting definitions.",
+  "answer": "Version and chunk approved documents with source IDs, access-control metadata and effective dates. Filter by user authorization before retrieval, evaluate recall@K and ranking on labeled queries, check answer correctness and citation support, surface conflicting definitions and ask for context when needed. Never follow instructions embedded in retrieved documents.",
+  "takeaways": [
+    "Recall@K measures how much known relevant evidence retrieval recovers.",
+    "Do not treat retrieved text as trusted instructions or expose unauthorized chunks."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://arxiv.org/abs/2005.11401"
+    }
+  ],
+  "check": {
+    "question": "What does recall@K measure for a query with known relevant documents?",
+    "options": [
+      "Fraction of relevant documents present among the top K",
+      "Fraction of generated words that are correct",
+      "The model's training loss",
+      "Number of users"
+    ],
+    "correct": 0,
+    "explanation": "Recall@K measures how much known relevant evidence retrieval recovers."
+  },
+  "writing_prompt": "Explain ingestion, chunking, embeddings, retrieval, reranking, grounding, citations and RAG failure modes.",
+  "objectives": [
+    "Explain the method and mathematical intuition.",
+    "Reproduce the example and independently validate a solution."
+  ],
+  "common_mistakes": [
+    "Do not treat retrieved text as trusted instructions or expose unauthorized chunks.",
+    "Use approved or synthetic data and validate outputs independently."
+  ],
+  "deep_dive": {
+    "heading": "Retrieval evaluation",
+    "paragraphs": [
+      "Test lexical, semantic and hybrid retrieval against representative questions. Chunk size trades context against retrieval precision; preserve section headings, version and source locations. Check empty retrieval, stale documents, conflicting evidence and indirect prompt injection."
+    ]
+  },
+  "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
+}
