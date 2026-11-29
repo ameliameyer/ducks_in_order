@@ -1,0 +1,53 @@
+{
+  "concept": "Gradient descent iteratively updates parameters w←w−η∇L(w). The learning rate η controls step size. Batch uses all training observations, stochastic uses individual observations, and mini-batch uses subsets. Convex objectives can have global convergence guarantees under suitable conditions; nonconvex objectives may have local minima or saddle points.",
+  "example": "w=0.; lr=.1\nfor step in range(10):\n    loss=(w-3)**2\n    w-=lr*2*(w-3)\n    print(step,w,loss)",
+  "breakdown": [
+    "The objective has minimum at w=3.",
+    "First gradient is −6, so the first update gives w=.6.",
+    "Second update gives 1.08.",
+    "Error relative to optimum is multiplied by .8 each step.",
+    "Track loss at a consistent point in each iteration and stop using a justified criterion."
+  ],
+  "practice": "For L(w)=(w−4)^2 and start w=0, calculate two updates at η=.25. What happens at η=1?",
+  "answer": "Gradient=2(w−4). Updates: w1=2,w2=3. At η=1, w alternates 0 and 8, so loss stays 16 and does not converge.",
+  "takeaways": [
+    "A smaller step can restore stability; investigate scaling and objective behavior too.",
+    "Confusing training convergence with generalization."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://scikit-learn.org/stable/modules/sgd.html"
+    }
+  ],
+  "check": {
+    "question": "Which change can help if loss diverges because steps are too large?",
+    "options": [
+      "Decrease the learning rate",
+      "Always increase the learning rate",
+      "Remove validation",
+      "Change labels arbitrarily"
+    ],
+    "correct": 0,
+    "explanation": "A smaller step can restore stability; investigate scaling and objective behavior too."
+  },
+  "writing_prompt": "Explain batch, stochastic and mini-batch gradient descent, learning rates, convergence and validation.",
+  "objectives": [
+    "Explain Optimization and gradient descent mathematically and practically.",
+    "Reproduce the worked example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Confusing training convergence with generalization.",
+    "Ignoring feature scaling or gradient magnitude.",
+    "Selecting hyperparameters using the test set."
+  ],
+  "deep_dive": {
+    "heading": "Optimization tradeoffs",
+    "paragraphs": [
+      "For the quadratic L=(w−a)^2, error evolves as (1−2η) times its previous value; convergence requires |1−2η|<1, or 0<η<1.",
+      "Momentum and adaptive methods modify updates; they do not eliminate the need for appropriate learning rates or diagnostics.",
+      "Monitor training and validation curves separately. Early stopping may help regularize models, but preserve an untouched evaluation set."
+    ]
+  },
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+}
