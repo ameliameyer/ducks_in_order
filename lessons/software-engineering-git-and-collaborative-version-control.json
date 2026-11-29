@@ -1,0 +1,51 @@
+{
+  "concept": "Git is a distributed version control system that records snapshots of project files. Branches are movable references to commits; commits describe coherent changes. Pull requests enable review before integration. Use small commits, descriptive messages and explicit conflict resolution; Git is not a secret store.",
+  "example": "git switch -c feature/revenue-validation\n# Edit and test the relevant files.\ngit status\ngit diff\ngit add tests/test_revenue.py\ngit diff --staged\ngit commit -m \"Test revenue reconciliation\"\ngit push -u origin feature/revenue-validation\n# Open a pull request and review CI results.",
+  "breakdown": [
+    "Create a feature branch from the agreed base.",
+    "Inspect working and staged changes before committing.",
+    "git add stages a particular file; a commit records the staged snapshot.",
+    "Push publishes the branch to the configured remote, assuming authorized access.",
+    "A pull request proposes integration; GitHub review is separate from Git itself."
+  ],
+  "practice": "Two branches edit the same revenue calculation. Describe a safe conflict resolution workflow without discarding a teammate's changes.",
+  "answer": "Fetch current upstream changes; update your branch using the team's merge or rebase policy. Inspect conflicting lines and intended semantics, resolve manually, remove markers, stage the resolution and complete the merge/rebase. Run regression tests and review the final diff before pushing. Avoid force-pushing shared branches.",
+  "takeaways": [
+    "Staging selects the content that will enter the next commit.",
+    "Never commit credentials, private records or large raw datasets. A .gitignore entry does not remove already tracked secrets."
+  ],
+  "resources": [
+    {
+      "title": "Official written technical reference",
+      "url": "https://git-scm.com/book/en/v2"
+    }
+  ],
+  "check": {
+    "question": "What does git add do?",
+    "options": [
+      "Stages changes for a future commit",
+      "Immediately deploys production code",
+      "Deletes the remote branch",
+      "Automatically resolves all merge conflicts"
+    ],
+    "correct": 0,
+    "explanation": "Staging selects the content that will enter the next commit."
+  },
+  "writing_prompt": "Explain working tree, staging area, commits, branches, merge versus rebase, pull requests and conflict resolution.",
+  "objectives": [
+    "Explain the engineering practice, assumptions and tradeoffs.",
+    "Work through the example and validate an independent solution."
+  ],
+  "common_mistakes": [
+    "Never commit credentials, private records or large raw datasets. A .gitignore entry does not remove already tracked secrets.",
+    "Use synthetic data and authorized development environments for exercises."
+  ],
+  "deep_dive": {
+    "heading": "Recovering safely",
+    "paragraphs": [
+      "git log and git show help inspect history; git revert creates a new commit undoing a prior commit and is often appropriate on shared branches. Avoid destructive reset or clean commands without checking uncommitted work.",
+      "Keep a project README and reproducible dependency declarations in version control. Use review and regression tests to verify that a conflict resolution preserves intended behavior."
+    ]
+  },
+  "study_prompt": "Apply this practice to a portfolio analytics pipeline. Document the expected behavior, failure modes, verification and reproducible run instructions."
+}
