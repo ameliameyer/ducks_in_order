@@ -7,8 +7,8 @@
     "An index on OrderDate may support a range seek.",
     "Compare actual rows, estimates, logical reads and identical results."
   ],
-  "practice": "Rewrite CAST(InvoiceDate AS date)='2026-11-01' as a range and describe how to validate performance.",
-  "answer": "WHERE InvoiceDate >= '20261101' AND InvoiceDate < '20261102'. Compare actual plans, logical reads and result equality; some casts can already be optimized.",
+  "practice": "Rewrite CAST(InvoiceDate AS date)='2026-11-01' as a range and describe how to validate performance.\n\nDebugging challenge: A report filters WHERE CONVERT(VARCHAR(10),InvoiceDate,120)='2026-11-01'. Rewrite and evaluate it.",
+  "answer": "WHERE InvoiceDate >= '20261101' AND InvoiceDate < '20261102'. Compare actual plans, logical reads and result equality; some casts can already be optimized.\n\nDebugging solution: Use WHERE InvoiceDate >= '20261101' AND InvoiceDate < '20261102' for a compatible date/time column. Check timezone and datatype assumptions, compare row sets and actual plans/logical reads. Do not assume a seek is guaranteed.",
   "takeaways": [
     "SARGability means a predicate can support efficient index access when appropriate. Half-open ranges avoid transforming date columns and handle timestamps correctly. Actual plans and logical reads establish whether an optimization helps; scans may be optimal."
   ],
@@ -19,15 +19,14 @@
     }
   ],
   "check": {
-    "question": "Why is a half-open range useful for timestamps?",
+    "question": "Which predicate directly expresses the full 2026 date range?",
     "options": [
-      "It includes every time on the day without including the next day",
-      "It guarantees a seek",
-      "It removes indexes",
-      "It converts dates to strings"
+      "OrderDate >= '20260101' AND OrderDate < '20270101'",
+      "OrderDate = '2026'",
+      "OrderDate <= '20261231' alone"
     ],
     "correct": 0,
-    "explanation": "It includes every time on the day without including the next day. SARGability means a predicate can support efficient index access when appropriate. Half-open ranges avoid transforming date columns and handle timestamps correctly. Actual plans and logical reads establish whether an optimization helps; scans may be optimal."
+    "explanation": "The half-open interval includes all timestamps in 2026 and excludes January 1, 2027."
   },
   "writing_prompt": "Explain SARGability, index tradeoffs and evidence-based tuning.",
   "objectives": [
@@ -38,5 +37,57 @@
     "Assuming the example applies without checking its input assumptions.",
     "Failing to validate the output against a small known case."
   ],
-  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output."
+  "study_prompt": "Adapt the example to a different dataset and explain how you would verify its output.\n\nA report filters WHERE CONVERT(VARCHAR(10),InvoiceDate,120)='2026-11-01'. Rewrite and evaluate it.",
+  "questions": [
+    {
+      "question": "Which predicate directly expresses the full 2026 date range?",
+      "options": [
+        "OrderDate >= '20260101' AND OrderDate < '20270101'",
+        "OrderDate = '2026'",
+        "OrderDate <= '20261231' alone"
+      ],
+      "correct": 0,
+      "explanation": "The half-open interval includes all timestamps in 2026 and excludes January 1, 2027."
+    },
+    {
+      "question": "Does a SARGable predicate guarantee an index seek?",
+      "options": [
+        "Yes, always",
+        "Only when no index exists",
+        "No; the optimizer chooses based on costs and estimates"
+      ],
+      "correct": 2,
+      "explanation": "A scan may be cheaper for broad ranges or other workload conditions."
+    },
+    {
+      "question": "Why can applying YEAR to a date column hinder access?",
+      "options": [
+        "It drops the index",
+        "The engine may need to evaluate the expression instead of using a direct key range",
+        "It changes stored dates permanently"
+      ],
+      "correct": 1,
+      "explanation": "An equivalent range often exposes the desired search bounds more directly."
+    },
+    {
+      "question": "What should you verify before accepting an optimization?",
+      "options": [
+        "Equivalent results, representative actual plans and logical reads",
+        "Only shorter query text",
+        "Only existence of a seek"
+      ],
+      "correct": 0,
+      "explanation": "Correctness comes first; measure the actual workload."
+    },
+    {
+      "question": "Which comparison can introduce a problematic implicit conversion?",
+      "options": [
+        "Comparing like-typed date values",
+        "Comparing an integer key to an integer parameter",
+        "Comparing an indexed VARCHAR key to an INT parameter"
+      ],
+      "correct": 2,
+      "explanation": "Type precedence may cause conversion of the indexed column; inspect the actual plan and validate types."
+    }
+  ]
 }
