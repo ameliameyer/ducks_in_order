@@ -1,0 +1,51 @@
+{
+  "concept": "Snowflake automatically stores table data in micro-partitions with metadata such as value ranges. Pruning skips partitions that cannot match a predicate. Clustering and data locality affect pruning; clustering maintenance may cost credits. Unlike traditional SQL Server, standard Snowflake tables do not use conventional user-created B-tree indexes.",
+  "example": "SELECT COUNT(*) FROM ORDERS\nWHERE ORDER_DATE >= '2026-11-01'::DATE AND ORDER_DATE < '2026-12-01'::DATE;\n-- Inspect partitions scanned/total in Query Profile.",
+  "breakdown": [
+    "Use a selective date range matching the workload.",
+    "Partition metadata may exclude unrelated date ranges.",
+    "Compare bytes and partitions scanned for representative queries.",
+    "Clustering keys may help very large poorly clustered tables but require cost-benefit analysis."
+  ],
+  "practice": "A table has 10,000 partitions and a selective query scans 9,500. Give plausible causes and next steps.",
+  "answer": "Rows may be poorly clustered by the filter, the predicate may be insufficiently selective, or the query may require most data. Inspect profile and data locality, benchmark representative filters, and assess clustering cost versus savings.",
+  "takeaways": [
+    "Metadata lets the engine avoid unnecessary scanning.",
+    "Do not assume every filter prunes or every table needs clustering."
+  ],
+  "resources": [
+    {
+      "title": "Snowflake official documentation",
+      "url": "https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions"
+    },
+    {
+      "title": "Snowflake hands-on training",
+      "url": "https://learn.snowflake.com/"
+    },
+    {
+      "title": "Snowflake quickstarts",
+      "url": "https://quickstarts.snowflake.com/"
+    }
+  ],
+  "check": {
+    "question": "What is pruning?",
+    "options": [
+      "Skipping partitions that cannot match a query",
+      "Deleting source rows",
+      "Creating a traditional index",
+      "Suspending all warehouses"
+    ],
+    "correct": 0,
+    "explanation": "Metadata lets the engine avoid unnecessary scanning."
+  },
+  "writing_prompt": "Explain micro-partitions, pruning, clustering depth and maintenance tradeoffs.",
+  "objectives": [
+    "Explain the Snowflake feature and its operational tradeoffs.",
+    "Complete the sandbox exercise and verify expected results."
+  ],
+  "common_mistakes": [
+    "Do not assume every filter prunes or every table needs clustering.",
+    "Run only in an authorized sandbox; compute and other services may incur costs."
+  ],
+  "study_prompt": "Adapt the example to an approved synthetic dataset. Document privileges, expected output, data validation and cleanup steps."
+}
