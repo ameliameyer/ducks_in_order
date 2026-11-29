@@ -1,0 +1,48 @@
+{
+  "concept": "Retention measures continued activity among an initial cohort. A cohort groups units by a shared starting event or characteristic. Exact-period retention counts activity in a specified period; rolling retention counts activity in that period or later. Define meaningful activity and distinguish user retention from subscription retention.",
+  "example": "-- Activity(UserID, WeekIndex), CohortUsers(UserID)\nSELECT A.WeekIndex, COUNT(DISTINCT A.UserID) AS ReturningUsers,\n 1.0*COUNT(DISTINCT A.UserID)/NULLIF((SELECT COUNT(*) FROM CohortUsers),0) AS Retention\nFROM Activity A JOIN CohortUsers C ON C.UserID=A.UserID\nGROUP BY A.WeekIndex ORDER BY A.WeekIndex;",
+  "breakdown": [
+    "CohortUsers has unique eligible IDs.",
+    "WeekIndex is relative to cohort entry, not calendar week.",
+    "Deduplicate activity by user within each week.",
+    "Generate missing week rows as zero only for fully observed periods; immature periods remain unavailable."
+  ],
+  "practice": "A cohort of 200 users has 100 active in week 1, 60 in week 2 and 50 in week 3. Calculate exact retention and explain why week 3 users need not be a subset of week 2.",
+  "answer": "Retention=50%,30%,25%. Exact-period retention allows users to return after an inactive week. Continuous retention would impose a different definition.",
+  "takeaways": [
+    "Users can return after an inactive period.",
+    "Including cohorts without sufficient observation time."
+  ],
+  "resources": [
+    {
+      "title": "Further reading and technical reference",
+      "url": "https://www.statsmodels.org/stable/duration.html"
+    }
+  ],
+  "check": {
+    "question": "Can exact-period retention increase between weeks?",
+    "options": [
+      "Yes, users can reactivate",
+      "No, it is always monotonic",
+      "Only if cohort size changes",
+      "Only with a SQL error"
+    ],
+    "correct": 0,
+    "explanation": "Users can return after an inactive period."
+  },
+  "writing_prompt": "Explain cohort entry, exact versus rolling retention, reactivation and censoring.",
+  "objectives": [
+    "Define the metric or analytical method with its population and grain.",
+    "Calculate a worked example and explain the business decision and limitations."
+  ],
+  "common_mistakes": [
+    "Including cohorts without sufficient observation time."
+  ],
+  "deep_dive": {
+    "heading": "Practical implementation and interpretation",
+    "paragraphs": [
+      "Cohort retention differs from DAU/MAU stickiness. Separate acquisition mix from age effects and examine meaningful behavior rather than logins alone. For time-to-churn consider survival analysis."
+    ]
+  },
+  "study_prompt": "Choose a licensed or synthetic dataset for a realistic business problem. Write the metric definition, calculate it independently, reconcile the output and produce a short stakeholder recommendation."
+}
