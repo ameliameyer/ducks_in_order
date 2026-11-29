@@ -1,0 +1,49 @@
+{
+  "concept": "Conceptual models describe business entities and relationships; logical models add attributes, candidate keys and cardinality independent of a specific engine; physical models implement types, constraints, indexes or partitioning choices for a platform.",
+  "example": "-- Physical example (SQL Server style)\nCREATE TABLE dbo.Customer (\n CustomerID INT NOT NULL PRIMARY KEY,\n CustomerName NVARCHAR(100) NOT NULL\n);\nCREATE TABLE dbo.CustomerOrder (\n OrderID BIGINT NOT NULL PRIMARY KEY,\n CustomerID INT NOT NULL REFERENCES dbo.Customer(CustomerID),\n OrderedAt DATETIME2 NOT NULL\n);\nCREATE INDEX IX_CustomerOrder_Customer ON dbo.CustomerOrder(CustomerID);",
+  "breakdown": [
+    "Conceptual: customers place orders.",
+    "Logical: each order has one customer, stable keys and order timestamp.",
+    "Physical: INT/BIGINT, NVARCHAR, DATETIME2, constraints and index.",
+    "The index supports some customer-based queries but adds storage and write overhead."
+  ],
+  "practice": "Model employees assigned to multiple projects. Describe all three modeling levels.",
+  "answer": "Conceptual: Employee works on Project. Logical: Employee, Project and Assignment associative entity with role and effective dates; identify whether repeated assignments need their own key. Physical: implement keys, foreign keys, data types, uniqueness and indexes appropriate to workload.",
+  "takeaways": [
+    "Physical design maps logical concepts to implementation choices.",
+    "Do not let current file layouts substitute for a logical business model."
+  ],
+  "resources": [
+    {
+      "title": "Written technical reference",
+      "url": "https://learn.microsoft.com/en-us/sql/relational-databases/tables/tables"
+    }
+  ],
+  "check": {
+    "question": "Which level selects concrete database column types?",
+    "options": [
+      "Physical",
+      "Conceptual only",
+      "Business process map only",
+      "Metric tree"
+    ],
+    "correct": 0,
+    "explanation": "Physical design maps logical concepts to implementation choices."
+  },
+  "writing_prompt": "Explain the three levels, cardinality, candidate keys, constraints and workload-driven physical design.",
+  "objectives": [
+    "Explain the architecture or technique and its tradeoffs.",
+    "Work through the example and validate a realistic independent solution."
+  ],
+  "common_mistakes": [
+    "Do not let current file layouts substitute for a logical business model.",
+    "Use only authorized environments and approved or synthetic data."
+  ],
+  "deep_dive": {
+    "heading": "Design workflow",
+    "paragraphs": [
+      "Validate conceptual terminology with stakeholders; verify logical dependencies and edge cases; implement and benchmark physical choices. Maintain the model and migration history as requirements evolve."
+    ]
+  },
+  "study_prompt": "Apply the concept to an order or support analytics pipeline. Specify grain, assumptions, expected results, failure handling and validation."
+}
