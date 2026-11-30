@@ -7,8 +7,8 @@
     "Covariance is (2+0+2)/3=4/3.",
     "Correlation equals 1 because y=2x."
   ],
-  "practice": "For X=[1,2,3], Y=[3,2,1], calculate population covariance and correlation. What happens to variance if X is multiplied by 10?",
-  "answer": "Covariance = −2/3; correlation = −1; variance is multiplied by 100. Adding a constant does not change variance.",
+  "practice": "For X=[1,2,3], Y=[3,2,1], calculate population covariance and correlation. What happens to variance if X is multiplied by 10?\n\nDebugging challenge: A risk model adds variances of two correlated revenue streams. Repair.",
+  "answer": "Covariance = −2/3; correlation = −1; variance is multiplied by 100. Adding a constant does not change variance.\n\nDebugging solution: Include twice their covariance in variance of the sum; estimate dependence and stress-test assumptions.",
   "takeaways": [
     "Cov(aX,bY)=ab Cov(X,Y).",
     "Confusing population and sample denominators."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "What happens to covariance when both variables are multiplied by 2?",
+    "question": "What happens to Var(X) after adding 10?",
     "options": [
-      "Multiplies by 4",
-      "Multiplies by 2",
       "Unchanged",
-      "Always becomes 0"
+      "Increases by 10",
+      "Increases by 100"
     ],
     "correct": 0,
-    "explanation": "Cov(aX,bY)=ab Cov(X,Y)."
+    "explanation": "Centering cancels constant shifts."
   },
   "writing_prompt": "Explain variance, covariance, correlation and why correlation is not causation.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Confusing population and sample denominators.",
     "Assuming zero correlation implies independence."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "What happens to Var(X) after adding 10?",
+      "options": [
+        "Unchanged",
+        "Increases by 10",
+        "Increases by 100"
+      ],
+      "correct": 0,
+      "explanation": "Centering cancels constant shifts."
+    },
+    {
+      "question": "What happens to Var(X) after multiplying X by 10?",
+      "options": [
+        "Multiplied by 10",
+        "Unchanged",
+        "Multiplied by 100"
+      ],
+      "correct": 2,
+      "explanation": "Variance scales quadratically."
+    },
+    {
+      "question": "What is Var(X+Y)?",
+      "options": [
+        "Cov(X,Y) alone",
+        "Var(X)+Var(Y)+2Cov(X,Y)",
+        "Var(X)+Var(Y) always"
+      ],
+      "correct": 1,
+      "explanation": "The cross term captures dependence."
+    },
+    {
+      "question": "Does zero covariance imply independence in general?",
+      "options": [
+        "No",
+        "Yes",
+        "Only for discrete variables"
+      ],
+      "correct": 0,
+      "explanation": "Nonlinear dependence can have zero covariance."
+    },
+    {
+      "question": "If Y=−2X+3 and X has positive finite variance, correlation?",
+      "options": [
+        "−2",
+        "0",
+        "−1"
+      ],
+      "correct": 2,
+      "explanation": "A negative exact affine relationship has correlation −1."
+    }
+  ]
 }
