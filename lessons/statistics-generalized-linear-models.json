@@ -8,8 +8,8 @@
     "Inspect residuals and dispersion; overdispersion can invalidate conventional Poisson standard errors.",
     "For differing observation durations, include log exposure as an offset rather than modeling raw counts as comparable rates."
   ],
-  "practice": "A count model has intercept log(2) and slope log(1.5). Compute expected count at x=2. If exposure doubles, what happens when log exposure is an offset?",
-  "answer": "μ=2×1.5²=4.5. Doubling exposure doubles expected count to 9 at the same rate. Check count assumptions, exposure and overdispersion.",
+  "practice": "A count model has intercept log(2) and slope log(1.5). Compute expected count at x=2. If exposure doubles, what happens when log exposure is an offset?\n\nDebugging challenge: A model compares monthly incident counts across sites with different operating hours without exposure. Improve.",
+  "answer": "μ=2×1.5²=4.5. Doubling exposure doubles expected count to 9 at the same rate. Check count assumptions, exposure and overdispersion.\n\nDebugging solution: Use log operating hours as an offset when modeling rates is justified, check positive exposure, assess overdispersion and validate predictions. Interpret coefficients as conditional rate ratios.",
   "takeaways": [
     "The log link ensures a positive conditional mean and multiplicative effects.",
     "Using ordinary linear regression for sparse counts without checking fit."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "Which link is standard for a Poisson GLM?",
+    "question": "Which link is standard for Poisson regression?",
     "options": [
-      "Identity only",
       "Log",
-      "Logit",
-      "Square root only"
+      "Identity necessarily",
+      "Logit"
     ],
-    "correct": 1,
-    "explanation": "The log link ensures a positive conditional mean and multiplicative effects."
+    "correct": 0,
+    "explanation": "The log link ensures positive conditional means."
   },
   "writing_prompt": "Explain distribution family, linear predictor, link, offset and when to choose logistic, Poisson or Gaussian regression.",
   "objectives": [
@@ -49,5 +48,57 @@
       "A link is not the same as transforming the observed target; it transforms the conditional mean."
     ]
   },
-  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
+  "questions": [
+    {
+      "question": "Which link is standard for Poisson regression?",
+      "options": [
+        "Log",
+        "Identity necessarily",
+        "Logit"
+      ],
+      "correct": 0,
+      "explanation": "The log link ensures positive conditional means."
+    },
+    {
+      "question": "For intercept log(2), slope log(1.5), x=2, expected count?",
+      "options": [
+        "5",
+        "3",
+        "4.5"
+      ],
+      "correct": 2,
+      "explanation": "Exponentiate the linear predictor: 2×1.5²."
+    },
+    {
+      "question": "What happens to expected count when exposure doubles with a log exposure offset?",
+      "options": [
+        "It increases by log(2) counts",
+        "It doubles at fixed rate",
+        "It stays constant"
+      ],
+      "correct": 1,
+      "explanation": "The offset enters the linear predictor with coefficient one."
+    },
+    {
+      "question": "What is exp(β) in a log-link count model?",
+      "options": [
+        "Conditional mean ratio per unit increase",
+        "An additive count change",
+        "A probability difference"
+      ],
+      "correct": 0,
+      "explanation": "Exponentiation converts additive log-mean changes to multiplicative ratios."
+    },
+    {
+      "question": "What should you investigate when conditional count variance greatly exceeds mean?",
+      "options": [
+        "Only the intercept sign",
+        "Whether all counts are negative",
+        "Overdispersion, exposure and model specification"
+      ],
+      "correct": 2,
+      "explanation": "Consider appropriate variance estimation or a negative binomial model."
+    }
+  ]
 }
