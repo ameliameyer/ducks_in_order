@@ -8,8 +8,8 @@
     "Here p=3/5=.6 and log-likelihood is about -3.365.",
     "When all observations agree, the maximizer lies at a boundary."
   ],
-  "practice": "Derive the MLE for the rate λ of independent exponential waiting times 2,3,5. Explain why logs are used.",
-  "answer": "Log-likelihood n log λ−λ sum(x); derivative n/λ−sum(x)=0. λ_hat=3/10=.3; second derivative −n/λ² is negative. Logs prevent products of tiny probabilities from underflowing and simplify derivatives.",
+  "practice": "Derive the MLE for the rate λ of independent exponential waiting times 2,3,5. Explain why logs are used.\n\nDebugging challenge: An analyst calls mean waiting time 10/3 the exponential rate. Correct the parameterization.",
+  "answer": "Log-likelihood n log λ−λ sum(x); derivative n/λ−sum(x)=0. λ_hat=3/10=.3; second derivative −n/λ² is negative. Logs prevent products of tiny probabilities from underflowing and simplify derivatives.\n\nDebugging solution: Mean waiting time is 1/λ, so rate MLE is 3/10 per time unit. Distinguish scale and rate in software.",
   "takeaways": [
     "Logarithms transform products into sums.",
     "Assuming all optimization problems have a unique interior maximum."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "For independent observations, log-likelihood is what?",
+    "question": "For Bernoulli observations 1,0,1,1,0, what is the MLE of p?",
     "options": [
-      "The sum of individual log-likelihoods",
-      "The product of log-likelihoods",
-      "The sum of parameter values",
-      "Always zero"
+      ".6",
+      ".4",
+      "3"
     ],
     "correct": 0,
-    "explanation": "Logarithms transform products into sums."
+    "explanation": "The Bernoulli MLE is the sample proportion."
   },
   "writing_prompt": "Explain likelihood versus probability, log-likelihood, optimization, boundary solutions and uncertainty.",
   "objectives": [
@@ -48,5 +47,57 @@
       "Regularized likelihood adds a penalty; evaluate prediction on held-out data rather than selecting models solely by training likelihood."
     ]
   },
-  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
+  "questions": [
+    {
+      "question": "For Bernoulli observations 1,0,1,1,0, what is the MLE of p?",
+      "options": [
+        ".6",
+        ".4",
+        "3"
+      ],
+      "correct": 0,
+      "explanation": "The Bernoulli MLE is the sample proportion."
+    },
+    {
+      "question": "Why maximize log-likelihood instead of likelihood?",
+      "options": [
+        "It makes estimates always unbiased",
+        "It removes model assumptions",
+        "It preserves the maximizer and converts products into sums"
+      ],
+      "correct": 2,
+      "explanation": "Log is monotonic and simplifies independent-observation likelihoods."
+    },
+    {
+      "question": "Exponential waiting times 2,3,5: rate MLE?",
+      "options": [
+        "10",
+        ".3",
+        "3.333"
+      ],
+      "correct": 1,
+      "explanation": "Rate equals n divided by sum of waiting times."
+    },
+    {
+      "question": "Does a zero derivative guarantee a global maximum?",
+      "options": [
+        "No; check curvature, boundaries and other candidates",
+        "Yes always",
+        "Only for discrete parameters"
+      ],
+      "correct": 0,
+      "explanation": "Stationary points can be minima or local extrema."
+    },
+    {
+      "question": "What happens when all Bernoulli observations are successes?",
+      "options": [
+        "MLE is .5",
+        "The likelihood is always zero",
+        "The MLE is at p=1 on the closed parameter space"
+      ],
+      "correct": 2,
+      "explanation": "Boundary estimates require care; an interior derivative solution is not universal."
+    }
+  ]
 }
