@@ -8,8 +8,8 @@
     "Posterior mean and next-trial predictive success probability are 10/14≈.7143.",
     "The equal-tailed 95% credible interval is computed from posterior quantiles."
   ],
-  "practice": "Start with Beta(1,1), observe 12 successes in 20 independent trials, and compute the posterior and predictive probability. Explain why a stronger prior could alter the result.",
-  "answer": "Posterior Beta(13,9), mean and predictive probability 13/22≈.5909. A stronger prior has greater effective weight relative to the observed sample; perform prior sensitivity analysis.",
+  "practice": "Start with Beta(1,1), observe 12 successes in 20 independent trials, and compute the posterior and predictive probability. Explain why a stronger prior could alter the result.\n\nDebugging challenge: A Beta(2,2) prior is updated with 8 successes and 2 failures. An analyst reports 80% posterior predictive probability. Correct.",
+  "answer": "Posterior Beta(13,9), mean and predictive probability 13/22≈.5909. A stronger prior has greater effective weight relative to the observed sample; perform prior sensitivity analysis.\n\nDebugging solution: Posterior Beta(10,4); predictive probability 10/14≈71.43%. 80% is the observed proportion, not the posterior mean.",
   "takeaways": [
     "Bayes' rule multiplies prior and likelihood and normalizes by the marginal likelihood.",
     "Confusing a likelihood with a probability distribution over parameters."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "Which expression is proportional to the posterior?",
+    "question": "Beta(1,1) prior plus 12 successes and 8 failures gives which posterior?",
     "options": [
-      "Prior divided by likelihood",
-      "Likelihood times prior",
-      "Likelihood alone in every case",
-      "Prior minus evidence"
+      "Beta(13,9)",
+      "Beta(12,8)",
+      "Beta(9,13)"
     ],
-    "correct": 1,
-    "explanation": "Bayes' rule multiplies prior and likelihood and normalizes by the marginal likelihood."
+    "correct": 0,
+    "explanation": "Add success and failure counts to the respective prior parameters."
   },
   "writing_prompt": "Explain prior, likelihood, posterior, credible intervals and posterior predictive uncertainty; contrast with frequentist inference.",
   "objectives": [
@@ -48,5 +47,57 @@
       "For business decisions, combine posterior uncertainty with a loss or utility function rather than selecting solely on posterior means."
     ]
   },
-  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
+  "questions": [
+    {
+      "question": "Beta(1,1) prior plus 12 successes and 8 failures gives which posterior?",
+      "options": [
+        "Beta(13,9)",
+        "Beta(12,8)",
+        "Beta(9,13)"
+      ],
+      "correct": 0,
+      "explanation": "Add success and failure counts to the respective prior parameters."
+    },
+    {
+      "question": "What is the posterior predictive probability of the next success?",
+      "options": [
+        "12/20 exactly",
+        "9/22",
+        "13/22"
+      ],
+      "correct": 2,
+      "explanation": "For a Bernoulli observation, integrate p over the posterior."
+    },
+    {
+      "question": "What does a 95% credible interval express?",
+      "options": [
+        "95% of observations inside it",
+        "95% posterior probability under the specified model and prior",
+        "95% repeated-sampling coverage guaranteed"
+      ],
+      "correct": 1,
+      "explanation": "Credibility is conditional on the model, prior and observed data."
+    },
+    {
+      "question": "What happens when a prior becomes more concentrated at fixed mean?",
+      "options": [
+        "It generally has more influence relative to fixed data",
+        "It disappears",
+        "The likelihood becomes uniform"
+      ],
+      "correct": 0,
+      "explanation": "Prior concentration controls effective weight in this conjugate model."
+    },
+    {
+      "question": "What should accompany a result sensitive to prior choice?",
+      "options": [
+        "Only the preferred posterior",
+        "A claim that priors do not matter",
+        "Prior sensitivity analysis"
+      ],
+      "correct": 2,
+      "explanation": "Compare plausible priors and explain the resulting uncertainty."
+    }
+  ]
 }
