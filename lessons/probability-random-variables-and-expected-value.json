@@ -1,5 +1,5 @@
 {
-  "concept": "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=\u03a3xP(X=x).",
+  "concept": "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=ΣxP(X=x).",
   "example": "A customer spends $0 with probability .7, $100 with .2 and $300 with .1. Expected spend is $0+$20+$30=$50.",
   "breakdown": [
     "Identify the population, outcomes and units before calculating.",
@@ -7,10 +7,10 @@
     "Compute each intermediate quantity and check the denominator or dimensions.",
     "Interpret the result in the original business context; check assumptions."
   ],
-  "practice": "Campaign revenue is $0 with probability .5, $40 with .3 and $200 with .2. Cost is $35. Find expected net.",
-  "answer": "Expected revenue is $52; expected net is $17.",
+  "practice": "Campaign revenue is $0 with probability .5, $40 with .3 and $200 with .2. Cost is $35. Find expected net.\n\nDebugging challenge: A campaign has positive expected profit but a 50% chance of losing money. Explain the decision.",
+  "answer": "Expected revenue is $52; expected net is $17.\n\nDebugging solution: Expected profit alone is insufficient; examine loss magnitude, liquidity, risk tolerance, uncertainty in probabilities and alternatives.",
   "takeaways": [
-    "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=\u03a3xP(X=x).",
+    "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=ΣxP(X=x).",
     "Check whether assumptions and data grain match the question."
   ],
   "objectives": [
@@ -46,14 +46,65 @@
     }
   ],
   "check": {
-    "question": "What is the key principle in this lesson?",
+    "question": "Spend is 0,100,300 with probabilities .7,.2,.1. Expected spend?",
     "options": [
-      "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=\u03a3xP(X=x).",
-      "Always use the largest number as denominator.",
-      "One example proves causality.",
-      "Data quality never affects results."
+      "50",
+      "100",
+      "0"
     ],
     "correct": 0,
-    "explanation": "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=\u03a3xP(X=x)."
-  }
+    "explanation": "0+.2×100+.1×300=50."
+  },
+  "questions": [
+    {
+      "question": "Spend is 0,100,300 with probabilities .7,.2,.1. Expected spend?",
+      "options": [
+        "50",
+        "100",
+        "0"
+      ],
+      "correct": 0,
+      "explanation": "0+.2×100+.1×300=50."
+    },
+    {
+      "question": "For a fixed cost 35 and expected revenue 52, expected net?",
+      "options": [
+        "87",
+        "35",
+        "17"
+      ],
+      "correct": 2,
+      "explanation": "Linearity of expectation gives 52−35."
+    },
+    {
+      "question": "Does E[X+Y]=E[X]+E[Y] require independence?",
+      "options": [
+        "Only for normal variables",
+        "No",
+        "Yes"
+      ],
+      "correct": 1,
+      "explanation": "Linearity holds when expectations exist."
+    },
+    {
+      "question": "What is E[3X+2] if E[X]=4?",
+      "options": [
+        "14",
+        "12",
+        "18"
+      ],
+      "correct": 0,
+      "explanation": "Apply linearity."
+    },
+    {
+      "question": "Does positive expected profit guarantee profit on each trial?",
+      "options": [
+        "Yes",
+        "Only with a fixed cost",
+        "No"
+      ],
+      "correct": 2,
+      "explanation": "Expectation averages outcomes and does not capture all risk."
+    }
+  ]
 }
