@@ -7,8 +7,8 @@
     "Compute each intermediate quantity and check the denominator or dimensions.",
     "Interpret the result in the original business context; check assumptions."
   ],
-  "practice": "Of 200 cases, 90 late, 50 escalated and 20 both. Find P(late OR escalated) and P(neither).",
-  "answer": "(90+50-20)/200=0.60; P(neither)=0.40.",
+  "practice": "Of 200 cases, 90 late, 50 escalated and 20 both. Find P(late OR escalated) and P(neither).\n\nDebugging challenge: A report adds late and escalated case counts even though some cases are both. Correct the total.",
+  "answer": "(90+50-20)/200=0.60; P(neither)=0.40.\n\nDebugging solution: Use inclusion-exclusion: late + escalated − both. With 90,50,20 among 200, union count=120 and probability=.6.",
   "takeaways": [
     "The union rule P(A or B)=P(A)+P(B)-P(A and B) prevents counting overlap twice.",
     "Check whether assumptions and data grain match the question."
@@ -46,14 +46,65 @@
     }
   ],
   "check": {
-    "question": "What is the key principle in this lesson?",
+    "question": "P(A)=.4, P(B)=.3, P(A∩B)=.12. P(A∪B)?",
     "options": [
-      "The union rule P(A or B)=P(A)+P(B)-P(A and B) prevents counting overlap twice.",
-      "Always use the largest number as denominator.",
-      "One example proves causality.",
-      "Data quality never affects results."
+      ".58",
+      ".7",
+      ".12"
     ],
     "correct": 0,
-    "explanation": "The union rule P(A or B)=P(A)+P(B)-P(A and B) prevents counting overlap twice."
-  }
+    "explanation": "Subtract overlap once."
+  },
+  "questions": [
+    {
+      "question": "P(A)=.4, P(B)=.3, P(A∩B)=.12. P(A∪B)?",
+      "options": [
+        ".58",
+        ".7",
+        ".12"
+      ],
+      "correct": 0,
+      "explanation": "Subtract overlap once."
+    },
+    {
+      "question": "What is P(neither) in that example?",
+      "options": [
+        ".58",
+        ".3",
+        ".42"
+      ],
+      "correct": 2,
+      "explanation": "Take the complement of the union."
+    },
+    {
+      "question": "For mutually exclusive events, what is P(A∩B)?",
+      "options": [
+        "P(A)P(B) always",
+        "0",
+        "1"
+      ],
+      "correct": 1,
+      "explanation": "Mutually exclusive events cannot occur together."
+    },
+    {
+      "question": "How many unordered pairs can be chosen from five distinct objects?",
+      "options": [
+        "10",
+        "20",
+        "25"
+      ],
+      "correct": 0,
+      "explanation": "5 choose 2 = 5×4/2."
+    },
+    {
+      "question": "When does P(A∩B)=P(A)P(B)?",
+      "options": [
+        "Whenever A and B overlap",
+        "For every pair of events",
+        "When A and B are independent"
+      ],
+      "correct": 2,
+      "explanation": "Independence is the condition for the product rule."
+    }
+  ]
 }
