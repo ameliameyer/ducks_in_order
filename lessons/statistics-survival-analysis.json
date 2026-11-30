@@ -8,8 +8,8 @@
     "At time 5, the last at-risk observation has an event: S=0.",
     "Noninformative censoring and a well-defined time origin are important assumptions."
   ],
-  "practice": "Five customers are followed: event times 1 and 4, censoring at 2, 5 and 6. Calculate Kaplan–Meier survival immediately after each event and interpret it.",
-  "answer": "At 1: n=5,d=1,S=.8. At 4: n=3,d=1,S=.8×2/3≈.5333. Censoring at 2 removes one from risk set, not from past survival. Estimate applies under appropriate censoring assumptions.",
+  "practice": "Five customers are followed: event times 1 and 4, censoring at 2, 5 and 6. Calculate Kaplan–Meier survival immediately after each event and interpret it.\n\nDebugging challenge: A churn analyst labels every active customer at study end as never churning. Correct.",
+  "answer": "At 1: n=5,d=1,S=.8. At 4: n=3,d=1,S=.8×2/3≈.5333. Censoring at 2 removes one from risk set, not from past survival. Estimate applies under appropriate censoring assumptions.\n\nDebugging solution: Right-censor active customers at their last observed follow-up, define time origin and churn event, assess censoring assumptions, and use survival estimates rather than treating censored times as observed events.",
   "takeaways": [
     "Censoring supplies known event-free follow-up until censoring.",
     "Treating censored cases as permanent non-events."
@@ -21,15 +21,14 @@
     }
   ],
   "check": {
-    "question": "How does a right-censored observation affect Kaplan–Meier survival at its censoring time alone?",
+    "question": "What does right censoring mean?",
     "options": [
-      "Always reduces survival to zero",
-      "Counts as an event",
-      "Does not directly reduce survival; leaves later risk sets",
-      "Is discarded from all risk sets"
+      "Event time exceeds last observed follow-up",
+      "The event will never happen",
+      "The event occurred at censoring"
     ],
-    "correct": 2,
-    "explanation": "Censoring supplies known event-free follow-up until censoring."
+    "correct": 0,
+    "explanation": "The exact event time is unknown beyond the observed follow-up."
   },
   "writing_prompt": "Explain censoring, risk sets, survival versus hazard, Kaplan–Meier and proportional hazards.",
   "objectives": [
@@ -49,5 +48,57 @@
       "For competing events, cause-specific hazards and cumulative incidence answer different questions. Check proportional hazards and report uncertainty."
     ]
   },
-  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
+  "questions": [
+    {
+      "question": "What does right censoring mean?",
+      "options": [
+        "Event time exceeds last observed follow-up",
+        "The event will never happen",
+        "The event occurred at censoring"
+      ],
+      "correct": 0,
+      "explanation": "The exact event time is unknown beyond the observed follow-up."
+    },
+    {
+      "question": "At an event time with 5 at risk and 1 event, KM multiplier?",
+      "options": [
+        "0.2",
+        "1",
+        "0.8"
+      ],
+      "correct": 2,
+      "explanation": "Multiply survival by 1−d/n."
+    },
+    {
+      "question": "After survival .8, three at risk and one event, new survival?",
+      "options": [
+        ".8",
+        "About .5333",
+        "About .4667"
+      ],
+      "correct": 1,
+      "explanation": "Multiply .8 by 2/3."
+    },
+    {
+      "question": "Does censoring alone cause a downward KM step?",
+      "options": [
+        "No",
+        "Yes always",
+        "Only if follow-up is long"
+      ],
+      "correct": 0,
+      "explanation": "Censoring changes later risk sets, not survival directly."
+    },
+    {
+      "question": "What does Cox proportional hazards assume?",
+      "options": [
+        "Every patient has identical event time",
+        "Hazard equals probability",
+        "Hazard ratios remain constant over time for fixed covariates"
+      ],
+      "correct": 2,
+      "explanation": "Proportional hazards specifies a time-invariant relative hazard under the model."
+    }
+  ]
 }
