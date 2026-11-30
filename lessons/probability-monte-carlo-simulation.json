@@ -7,8 +7,8 @@
     "Four times the hit fraction estimates π.",
     "The reported standard error scales the Bernoulli proportion SE by four."
   ],
-  "practice": "Simulate the probability total demand exceeds 120 when independent normal demands have means 50 and 60 and SDs 10 and 8. Give an analytic cross-check.",
-  "answer": "Draw both variables independently and estimate (a+b>120).mean(). Sum mean=110, SD=sqrt(164)≈12.806; analytic tail 1−Φ(10/12.806)≈.217. Compare differences using simulation SE.",
+  "practice": "Simulate the probability total demand exceeds 120 when independent normal demands have means 50 and 60 and SDs 10 and 8. Give an analytic cross-check.\n\nDebugging challenge: A simulation assumes independent demand despite shared seasonal shocks. Improve it.",
+  "answer": "Draw both variables independently and estimate (a+b>120).mean(). Sum mean=110, SD=sqrt(164)≈12.806; analytic tail 1−Φ(10/12.806)≈.217. Compare differences using simulation SE.\n\nDebugging solution: Model shared shocks or a justified joint distribution, estimate or stress-test dependence, compare analytic checks where possible and report model uncertainty separately from simulation SE.",
   "takeaways": [
     "SE scales as 1/sqrt(N).",
     "Using a seed as proof of accuracy."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "How does increasing independent simulations from N to 4N affect Monte Carlo SE?",
+    "question": "For independent simulated Bernoulli indicators with estimated p=.2 and N=10000, estimated SE?",
     "options": [
-      "Doubles",
-      "Quarters",
-      "Approximately halves",
-      "Eliminates it"
+      ".004",
+      ".02",
+      ".2"
     ],
-    "correct": 2,
-    "explanation": "SE scales as 1/sqrt(N)."
+    "correct": 0,
+    "explanation": "sqrt(.2×.8/10000)=.004."
   },
   "writing_prompt": "Explain simulation inputs, random seeds, numerical uncertainty and model uncertainty.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Using a seed as proof of accuracy.",
     "Ignoring correlation between simulated inputs."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "For independent simulated Bernoulli indicators with estimated p=.2 and N=10000, estimated SE?",
+      "options": [
+        ".004",
+        ".02",
+        ".2"
+      ],
+      "correct": 0,
+      "explanation": "sqrt(.2×.8/10000)=.004."
+    },
+    {
+      "question": "How many draws approximately halve Monte Carlo SE?",
+      "options": [
+        "Twice as many",
+        "Half as many",
+        "Four times as many"
+      ],
+      "correct": 2,
+      "explanation": "SE decreases at the square-root rate."
+    },
+    {
+      "question": "Does increasing simulations fix a wrong input model?",
+      "options": [
+        "Only with a seed",
+        "No",
+        "Yes"
+      ],
+      "correct": 1,
+      "explanation": "Simulation precision is distinct from model validity."
+    },
+    {
+      "question": "Independent normal demands have SDs 10 and 8. Sum SD?",
+      "options": [
+        "sqrt(164)",
+        "18",
+        "164"
+      ],
+      "correct": 0,
+      "explanation": "Independent variances add."
+    },
+    {
+      "question": "Why record random seeds and input assumptions?",
+      "options": [
+        "Guarantee real-world accuracy",
+        "Remove sampling uncertainty",
+        "Support reproducibility and model review"
+      ],
+      "correct": 2,
+      "explanation": "Seeds help reproduce draws; assumptions determine meaning."
+    }
+  ]
 }
