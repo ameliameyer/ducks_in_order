@@ -7,8 +7,8 @@
     "Exponential scale 2 means mean waiting time 2 and rate .5.",
     "The probability of waiting over 5 is exp(−2.5)≈.0821."
   ],
-  "practice": "For normal delivery times with mean 30 and SD 5, calculate P(25<X<35). Explain why the probability of exactly 30 is zero.",
-  "answer": "Standardize to −1 and +1. Φ(1)−Φ(−1)≈.6827. A single point has zero interval width under a continuous density.",
+  "practice": "For normal delivery times with mean 30 and SD 5, calculate P(25<X<35). Explain why the probability of exactly 30 is zero.\n\nDebugging challenge: A colleague treats normal density at a point as the probability of exactly that value. Correct.",
+  "answer": "Standardize to −1 and +1. Φ(1)−Φ(−1)≈.6827. A single point has zero interval width under a continuous density.\n\nDebugging solution: Density is not point probability; integrate density over an interval or subtract CDF values. A continuous point has zero mass.",
   "takeaways": [
     "A density integrates to one over its support.",
     "Treating density height as point probability."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "What is the area under a valid probability density?",
+    "question": "Normal mean 30, SD 5: z-score at 35?",
     "options": [
-      "Its mean",
-      "Its variance",
       "1",
-      "Its maximum height"
+      "5",
+      "7"
     ],
-    "correct": 2,
-    "explanation": "A density integrates to one over its support."
+    "correct": 0,
+    "explanation": "(35−30)/5=1."
   },
   "writing_prompt": "Explain PDF, CDF, quantiles and how to select a continuous distribution.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Treating density height as point probability.",
     "Confusing exponential rate with scale."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "Normal mean 30, SD 5: z-score at 35?",
+      "options": [
+        "1",
+        "5",
+        "7"
+      ],
+      "correct": 0,
+      "explanation": "(35−30)/5=1."
+    },
+    {
+      "question": "For that normal distribution, P(25<X<35)?",
+      "options": [
+        "About .95",
+        ".5",
+        "About .6827"
+      ],
+      "correct": 2,
+      "explanation": "The interval spans one SD on either side."
+    },
+    {
+      "question": "What is P(X=30) under a continuous normal model?",
+      "options": [
+        "The density at 30",
+        "0",
+        ".5"
+      ],
+      "correct": 1,
+      "explanation": "Point probabilities are zero for continuous densities."
+    },
+    {
+      "question": "Exponential mean 2: P(X>5)?",
+      "options": [
+        "exp(-2.5)",
+        "exp(-10)",
+        "1-exp(-2.5)"
+      ],
+      "correct": 0,
+      "explanation": "Rate=.5 and survival=e^(−rate×time)."
+    },
+    {
+      "question": "What does a CDF evaluate?",
+      "options": [
+        "Density at x",
+        "Expected value",
+        "P(X≤x)"
+      ],
+      "correct": 2,
+      "explanation": "The CDF accumulates probability up to x."
+    }
+  ]
 }
