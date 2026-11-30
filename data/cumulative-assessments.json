@@ -360,5 +360,176 @@
         ]
       }
     ]
+  },
+  {
+    "id": "statistics-probability-proficiency-v1",
+    "title": "Statistics and Probability · Cumulative proficiency assessment",
+    "scenario": "Seven independent synthetic business scenarios assess statistical reasoning, calculation, model choice and interpretation.",
+    "task": "Work independently for 90–120 minutes. Use a calculator or Python to verify arithmetic, but do not consult reference solutions on your first attempt. Self-score using the rubric after completing each section.",
+    "datasetLabel": "Shared scenario reference",
+    "copyLabel": "Copy scenario reference",
+    "dataset": "All data needed are provided in the individual tasks. Assume independent observations only where explicitly stated. For Python exercises use NumPy and SciPy. All business examples are synthetic.",
+    "sections": [
+      {
+        "title": "Probability and Bayes' theorem",
+        "points": 15,
+        "task": "In 10,000 transactions, 100 are fraudulent. A detector flags 90 fraudulent and 180 legitimate transactions. Construct the confusion matrix; calculate prevalence, sensitivity, specificity, precision and probability of fraud given no alert. Explain why sensitivity and precision differ.",
+        "solution": "TP=90, FN=10, FP=180, TN=9720. Prevalence=1%; sensitivity=90%; specificity=9720/9900≈98.18%; precision=90/270=33.33%; P(fraud|no alert)=10/9730≈0.103%. Sensitivity conditions on true fraud; precision conditions on an alert and depends on prevalence.",
+        "rubric": [
+          [
+            "Correct confusion matrix",
+            4
+          ],
+          [
+            "Prevalence, sensitivity and specificity",
+            4
+          ],
+          [
+            "Both conditional probabilities",
+            5
+          ],
+          [
+            "Clear base-rate interpretation",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "Distributions and expected value",
+        "points": 15,
+        "task": "A campaign yields revenue 0, 40 or 200 with probabilities .5, .3 and .2. Fixed cost is 35. Calculate expected net profit, variance and probability of a loss. Separately, model defects in 10 independent items with p=.1; calculate expected defects, variance and probability of no defects. State assumptions.",
+        "solution": "E[R]=52; E[R²]=8480; Var(R)=8480−2704=5776, SD=76. Fixed cost shifts mean to 17 but does not change variance. Loss probability=.5. Binomial mean=1, variance=.9, P(0)=.9^10≈.3487. Assumes independent common-probability trials and valid campaign outcome probabilities.",
+        "rubric": [
+          [
+            "Expected profit and loss probability",
+            5
+          ],
+          [
+            "Variance derivation",
+            4
+          ],
+          [
+            "Binomial calculations",
+            4
+          ],
+          [
+            "Assumptions",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "Sampling and statistical inference",
+        "points": 15,
+        "task": "A random sample of 100 independent customers has mean spend 120 and sample SD 40. Calculate SE and approximate 95% t confidence interval. Explain its meaning. A voluntary survey of 10,000 users gives mean 135; identify why larger n does not establish greater validity. Explain how repeated records per customer change the analysis.",
+        "solution": "SE=40/sqrt(100)=4. With df=99, t critical≈1.984; CI≈[112.06,127.94]. Under assumptions, repeated application of the procedure covers the fixed population mean 95% of the time. A convenience sample may have selection/nonresponse bias. Repeated records can violate independence; define customer versus transaction estimand and use customer aggregation or cluster-aware inference as appropriate.",
+        "rubric": [
+          [
+            "SE and interval",
+            5
+          ],
+          [
+            "Correct confidence interpretation",
+            4
+          ],
+          [
+            "Selection bias explanation",
+            3
+          ],
+          [
+            "Dependence and estimand",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "Hypothesis testing and power",
+        "points": 15,
+        "task": "Independent randomized groups of 2,000 users each yield 200 control and 240 treatment conversions. Calculate absolute and relative lift, pooled two-sided z test and approximate unpooled 95% interval. Decide whether this alone warrants launch when minimum worthwhile lift is 2 percentage points. Explain sample-size planning and why repeated unadjusted peeking is problematic.",
+        "solution": "Control=.10, treatment=.12; absolute lift=.02, relative lift=20%. Pooled proportion=.11, SE=sqrt(.11×.89×(1/2000+1/2000))≈.009895; z≈2.021, p≈.0432. Unpooled SE=sqrt(.10×.90/2000+.12×.88/2000)≈.009889; CI≈[.00062,.03938]. Significant against zero, but interval includes effects below the worthwhile threshold. Check design integrity, guardrails and costs. Plan n using baseline, MDE, alpha, power and assignment unit. Repeated unadjusted looks can inflate Type I error.",
+        "rubric": [
+          [
+            "Lift calculations",
+            3
+          ],
+          [
+            "Test statistic and p-value",
+            4
+          ],
+          [
+            "Interval and decision",
+            4
+          ],
+          [
+            "Power and peeking reasoning",
+            4
+          ]
+        ]
+      },
+      {
+        "title": "Regression and statistical modeling",
+        "points": 20,
+        "task": "For a fitted linear model yhat=200+15x, calculate prediction at x=12 and residual for observed y=400. Explain why the slope does not prove causality. For a logistic model logit(p)=−1+.5x, calculate p at x=2 and odds ratio per unit. For a Poisson log-link model with intercept log(2), slope log(1.5), calculate expected count at x=2 and effect of doubling exposure using a log offset. Finally explain residual diagnostics and select a method for censored customer churn times.",
+        "solution": "Linear prediction=380, residual=20. Slope is fitted association; confounding and design matter. Logistic score=0, probability=.5, OR=exp(.5)≈1.649. Poisson expected count=2×1.5²=4.5 at unit exposure; doubling exposure gives 9 with unchanged rate. Inspect residual structure, variance, dependence and specification; robust SE does not fix confounding. Use survival analysis such as Kaplan–Meier for descriptive time-to-churn, or Cox regression if justified; active customers at cutoff are right-censored, not observed never-churners.",
+        "rubric": [
+          [
+            "Linear calculation and causal limitation",
+            5
+          ],
+          [
+            "Logistic calculations and interpretation",
+            5
+          ],
+          [
+            "Poisson calculation and exposure",
+            5
+          ],
+          [
+            "Diagnostics and censoring",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Resampling and simulation",
+        "points": 10,
+        "task": "Simulate the probability that independent normal demands A~N(50,10²), B~N(60,8²) sum to more than 120 using 100,000 draws and a fixed seed. Report Monte Carlo SE and analytic cross-check. Describe a valid bootstrap for a mean based on repeated transactions from the same customers.",
+        "solution": "import numpy as np\nfrom scipy.stats import norm\nrng=np.random.default_rng(42)\na=rng.normal(50,10,100000); b=rng.normal(60,8,100000)\np=(a+b>120).mean()\nse=np.sqrt(p*(1-p)/len(a))\nanalytic=norm.sf(10/np.sqrt(164))\nprint(p,se,analytic)\nAnalytic probability≈.2174; simulated result should be close within Monte Carlo uncertainty, not necessarily identical. For clustered data, resample whole customers with replacement and preserve their records; align statistic with customer- or transaction-weighted estimand.",
+        "rubric": [
+          [
+            "Correct independent simulation",
+            4
+          ],
+          [
+            "Monte Carlo SE and analytic comparison",
+            4
+          ],
+          [
+            "Cluster bootstrap reasoning",
+            2
+          ]
+        ]
+      },
+      {
+        "title": "Statistical interpretation and communication",
+        "points": 10,
+        "task": "Write a stakeholder summary of the experiment in section four. The treatment also increased support contacts; the guardrail magnitude and uncertainty are unavailable. Explain what is known, what is not and the decision you recommend. Include how missing data or selective reporting could distort the result.",
+        "solution": "Treatment conversion was 12% versus 10%, an estimated +2 points (+20% relative); the approximate 95% interval is +0.06 to +3.94 points. Evidence supports a nonzero positive effect under the test assumptions but does not establish lift above the 2-point worthwhile threshold. Support-contact harm must be quantified against predefined guardrails before unconditional rollout. Check assignment, outcome completeness and differential missingness; report all prespecified outcomes and disclose exploratory analyses. Recommend reviewing the guardrail and costs before a launch decision.",
+        "rubric": [
+          [
+            "Accurate effect and uncertainty",
+            4
+          ],
+          [
+            "Practical significance and guardrail decision",
+            3
+          ],
+          [
+            "Missingness and reporting limitations",
+            3
+          ]
+        ]
+      }
+    ]
   }
 ]
