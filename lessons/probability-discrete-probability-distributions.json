@@ -7,8 +7,8 @@
     "A Poisson rate of 3 gives zero-event probability exp(−3)≈.0498.",
     "Binomial mean=np and variance=np(1−p); Poisson mean and variance both equal λ."
   ],
-  "practice": "A batch contains 10 independent items each with 0.1 defect probability. Compute expected defects and probability of no defects. Explain when binomial assumptions fail.",
-  "answer": "Mean=1; P(0)=.9^10≈.3487. Dependence between defects or changing defect probabilities invalidates the ordinary binomial assumptions.",
+  "practice": "A batch contains 10 independent items each with 0.1 defect probability. Compute expected defects and probability of no defects. Explain when binomial assumptions fail.\n\nDebugging challenge: Defects cluster within manufacturing batches. Explain why a binomial model may underestimate uncertainty.",
+  "answer": "Mean=1; P(0)=.9^10≈.3487. Dependence between defects or changing defect probabilities invalidates the ordinary binomial assumptions.\n\nDebugging solution: Positive within-batch dependence can increase count variance. Consider cluster-aware analysis or a suitable hierarchical count model; validate against observed batch variation.",
   "takeaways": [
     "Binomial requires fixed n and common independent Bernoulli trials.",
     "Confusing P(X=k) with P(X≥k)."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "Which distribution models the number of successes in fixed independent trials with constant success probability?",
+    "question": "Ten independent trials with p=.1: expected successes?",
     "options": [
-      "Poisson",
-      "Binomial",
-      "Normal",
-      "Exponential"
+      "1",
+      "10",
+      ".1"
     ],
-    "correct": 1,
-    "explanation": "Binomial requires fixed n and common independent Bernoulli trials."
+    "correct": 0,
+    "explanation": "Binomial mean=np."
   },
   "writing_prompt": "Explain Bernoulli, binomial and Poisson models and their assumptions.",
   "objectives": [
@@ -39,5 +38,57 @@
     "Confusing P(X=k) with P(X≥k).",
     "Using Poisson for overdispersed counts without checking fit."
   ],
-  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified."
+  "study_prompt": "Choose a different business dataset, specify the assumptions, compute or simulate the result, and explain what conclusions are justified.",
+  "questions": [
+    {
+      "question": "Ten independent trials with p=.1: expected successes?",
+      "options": [
+        "1",
+        "10",
+        ".1"
+      ],
+      "correct": 0,
+      "explanation": "Binomial mean=np."
+    },
+    {
+      "question": "Probability of zero successes?",
+      "options": [
+        "0.1^10",
+        "0.9",
+        "0.9^10"
+      ],
+      "correct": 2,
+      "explanation": "All ten trials must fail."
+    },
+    {
+      "question": "What is binomial variance for n=10,p=.1?",
+      "options": [
+        "9",
+        ".9",
+        "1"
+      ],
+      "correct": 1,
+      "explanation": "np(1−p)=.9."
+    },
+    {
+      "question": "Poisson rate 3: probability of zero events?",
+      "options": [
+        "exp(-3)",
+        "3",
+        "1-exp(-3)"
+      ],
+      "correct": 0,
+      "explanation": "Poisson mass at zero is e^(−λ)."
+    },
+    {
+      "question": "Which assumption supports an ordinary binomial model?",
+      "options": [
+        "Any correlated binary observations",
+        "Unbounded number of successes at fixed n",
+        "Independent trials with common success probability"
+      ],
+      "correct": 2,
+      "explanation": "Ordinary binomial counts independent equal-probability trials."
+    }
+  ]
 }
