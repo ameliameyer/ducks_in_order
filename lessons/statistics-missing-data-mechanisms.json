@@ -7,8 +7,8 @@
     "Equal observed rates do not establish MCAR or rule out MNAR.",
     "Use domain knowledge and sensitivity analyses; multiple imputation under appropriate MAR assumptions can reflect uncertainty."
   ],
-  "practice": "A survey has higher nonresponse among younger respondents, and high earners may also refuse to disclose income even after conditioning on age. Identify plausible mechanisms and an analysis strategy.",
-  "answer": "Age-dependent nonresponse is consistent with MAR if no additional unobserved dependence remains. Income-dependent refusal conditional on age suggests MNAR. Model observed predictors of missingness, consider multiple imputation under MAR, and sensitivity analysis under plausible MNAR scenarios. Report uncertainty and compare complete-case results.",
+  "practice": "A survey has higher nonresponse among younger respondents, and high earners may also refuse to disclose income even after conditioning on age. Identify plausible mechanisms and an analysis strategy.\n\nDebugging challenge: An analyst replaces all missing income with zero and reports the population average. Diagnose.",
+  "answer": "Age-dependent nonresponse is consistent with MAR if no additional unobserved dependence remains. Income-dependent refusal conditional on age suggests MNAR. Model observed predictors of missingness, consider multiple imputation under MAR, and sensitivity analysis under plausible MNAR scenarios. Report uncertainty and compare complete-case results.\n\nDebugging solution: Zero is a substantive value, not missingness. Examine mechanisms, compare observed and missing groups, use justified imputation or weighting and sensitivity analysis; report uncertainty.",
   "takeaways": [
     "The distribution of missing values is unobserved, so MAR versus MNAR usually requires untestable assumptions or external evidence.",
     "Treating missing values as zeros."
@@ -20,15 +20,14 @@
     }
   ],
   "check": {
-    "question": "Can observed data alone generally distinguish MAR from MNAR?",
+    "question": "What defines MCAR?",
     "options": [
-      "Yes, by counting nulls",
-      "No, additional assumptions or evidence are needed",
-      "Yes, by fitting a regression",
-      "Yes, if sample size exceeds 100"
+      "Missingness independent of observed and unobserved data",
+      "Missingness depends on the missing value",
+      "Every column has equal missing rates"
     ],
-    "correct": 1,
-    "explanation": "The distribution of missing values is unobserved, so MAR versus MNAR usually requires untestable assumptions or external evidence."
+    "correct": 0,
+    "explanation": "MCAR concerns independence, not equal observed rates."
   },
   "writing_prompt": "Explain MCAR, MAR and MNAR using a business example, and compare deletion, imputation and sensitivity analysis.",
   "objectives": [
@@ -48,5 +47,57 @@
       "For prediction, fit imputation within training folds and consider missingness indicators if available at inference. For inference, distinguish the missingness model from the outcome model."
     ]
   },
-  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
+  "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
+  "questions": [
+    {
+      "question": "What defines MCAR?",
+      "options": [
+        "Missingness independent of observed and unobserved data",
+        "Missingness depends on the missing value",
+        "Every column has equal missing rates"
+      ],
+      "correct": 0,
+      "explanation": "MCAR concerns independence, not equal observed rates."
+    },
+    {
+      "question": "Income nonresponse depends on observed age only. Which mechanism is consistent?",
+      "options": [
+        "MNAR necessarily",
+        "MCAR necessarily",
+        "MAR"
+      ],
+      "correct": 2,
+      "explanation": "Conditional on age, missingness may be independent of missing income."
+    },
+    {
+      "question": "Income nonresponse depends on income even after conditioning on age. Which mechanism?",
+      "options": [
+        "MAR necessarily",
+        "MNAR",
+        "MCAR"
+      ],
+      "correct": 1,
+      "explanation": "Residual dependence on unobserved income violates MAR."
+    },
+    {
+      "question": "Does equal missingness by region prove MCAR?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if sample size exceeds 100"
+      ],
+      "correct": 0,
+      "explanation": "Observed patterns cannot establish independence from unobserved values."
+    },
+    {
+      "question": "What does multiple imputation aim to preserve?",
+      "options": [
+        "A single exact replacement for every missing value",
+        "Guaranteed unbiased estimates under MNAR",
+        "Uncertainty about missing values across plausible completed datasets"
+      ],
+      "correct": 2,
+      "explanation": "Imputation and pooling propagate uncertainty under the assumed model."
+    }
+  ]
 }
