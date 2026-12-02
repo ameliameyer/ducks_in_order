@@ -1,17 +1,23 @@
 {
-  "concept": "A probability distribution describes possible outcomes and their likelihoods. Mean summarizes center; variance and standard deviation describe spread.",
-  "example": "# Customer order count X has this probability distribution:\n# P(X=0)=0.2, P(X=1)=0.5, P(X=2)=0.3\n# E[X] = 0(0.2) + 1(0.5) + 2(0.3) = 1.1\n# E[X²] = 0²(0.2) + 1²(0.5) + 2²(0.3) = 1.7\n# Var(X) = 1.7 - 1.1² = 0.49",
+  "concept": "Probability is a way to quantify uncertainty before we know what will happen. A probability of 0 means an event is impossible under the model; 1 means it is certain, and 0.3 means a 30% chance. Imagine choosing one customer at random from a defined population and counting their orders during a week. Before choosing the customer, we do not know the count. The random variable X assigns a number to the outcome: X = weekly order count. A probability distribution tells us which values X can take and how probability is allocated across them. It describes the entire pattern of possible outcomes, not just their average. We use distributions to reason about risk, unusual observations, sampling uncertainty and predictions. The population, unit of analysis and time window must be defined first.",
+  "example": "# Run this after understanding the probability table above.\nimport numpy as np\nx = np.array([0., 1., 2.])\np = np.array([.2, .5, .3])\nassert np.all(p >= 0) and np.isclose(p.sum(), 1)\nmu = np.sum(x * p)\nvariance = np.sum((x - mu)**2 * p)\nsd = np.sqrt(variance)\nprint(mu, variance, sd)  # 1.1, 0.49, 0.7 (up to rounding)\nprint(p[x >= 1].sum())  # 0.8\nprint(np.cumsum(p))     # [0.2, 0.7, 1.0]",
   "breakdown": [
-    "Probabilities sum to 1.",
-    "Expected value is a probability-weighted average.",
-    "Variance measures expected squared deviation from the mean.",
-    "Standard deviation is the square root of variance: 0.7 here."
+    "x holds possible order counts; p holds their corresponding probabilities. This is a model of the population, not a list of observed customers.",
+    "Validate the probability mass function before calculation: probabilities must be nonnegative and sum to one.",
+    "Multiplying x * p produces the weighted contributions; summing gives the expected value.",
+    "Subtract mu from each outcome, square, multiply by its probability and sum to get population variance.",
+    "Taking the square root gives population standard deviation. np.var(x) alone would incorrectly treat the three possible outcomes as equally likely.",
+    "The Boolean mask x >= 1 selects the masses associated with at least one order; summing them gives the event probability.",
+    "np.cumsum(p) gives the CDF at the sorted support values. This assumes x is sorted as it is here."
   ],
-  "practice": "For X with P(0)=0.5, P(2)=0.5, compute E[X] and Var(X).\n\nDebugging challenge: An analyst calculates variance as E[X²]−E[X]. Fix the formula.",
-  "answer": "E[X] = 0(0.5) + 2(0.5) = 1\nE[X²] = 0 + 4(0.5) = 2\nVar(X) = 2 - 1² = 1\n\nDebugging solution: Subtract the squared mean: Var(X)=E[X²]−(E[X])². For the worked example, 1.7−1.21=.49.",
+  "practice": "Work through these without copying the example. Use a calculator or Python after doing the reasoning by hand.\n\n1. A customer places 0, 1, or 3 orders with probabilities .4, .4, .2. Define X; validate the PMF; find P(X≥1), F(1), the mean, variance and standard deviation.\n\n2. Compare two campaigns: A always earns $50; B earns $0 or $100 with equal probability. Both cost $30. Calculate expected net profit and standard deviation for both. Which has greater downside risk? Why is expected profit insufficient for a decision?\n\n3. Choose a starting distribution for each situation and justify assumptions: one user converts; number of conversions out of 50 independent equal-probability users; number of independent constant-rate arrivals per hour; time until next such arrival; a symmetric continuous measurement error.\n\n4. For normal delivery time with μ=30 and σ=5, calculate P(25<X<35) with scipy.stats.norm. Explain why P(X=30)=0 under the continuous model.\n\n5. A population has SD 12. Compare the SE of independent sample means at n=36 and n=144. Does the individual population distribution change?\n\n6. Debugging: a colleague computes np.var([0,1,2]) to calculate variance for probabilities [.2,.5,.3]. Explain the error and repair it.\n\n7. Transfer: use a small public dataset of counts or amounts. Define the unit and time window, plot an empirical distribution, calculate its mean and SD, describe skew and propose a model. Explain how you would check whether the model is appropriate.",
+  "answer": "1. X = weekly orders for a randomly selected customer. Masses sum to 1 and are nonnegative. P(X≥1)=.6; F(1)=.8. μ=0×.4+1×.4+3×.2=1. E[X²]=.4+1.8=2.2. Var=2.2−1²=1.2. SD=√1.2≈1.0954.\n\n2. Both expected net profits=$20. A has SD=0 and no loss under the model. B net outcomes −$30 and $70 have SD=$50 and loss probability .5. The better decision depends on risk, liquidity and reliability of the assumed probabilities.\n\n3. Bernoulli, binomial, Poisson, exponential and normal respectively. State independence, constant rate/probability, measurement support and symmetry assumptions as appropriate; these are starting models, not conclusions.\n\n4. from scipy.stats import norm\n   norm.cdf(35,loc=30,scale=5)-norm.cdf(25,loc=30,scale=5) ≈ .682689. An exact point has zero area under a continuous density; rounded measurements represent intervals.\n\n5. SE=12/√36=2; SE=12/√144=1. The individual population distribution stays the same. Independence and finite variance support the formula.\n\n6. np.var([0,1,2]) assumes equal weight for each value, giving 2/3 rather than .49. Use np.sum(p*(x-np.sum(p*x))**2). A real sample variance may use ddof=1 when estimating population variance from iid observations; that is a different task from computing a known PMF's population variance.\n\n7. Answers vary. Look for an explicit unit, valid denominator, treatment of missingness and duplicates, an appropriate histogram or bar chart, mean/SD interpretation, support and model assumptions, and evidence beyond visual resemblance.",
   "takeaways": [
-    "Expected value need not be a possible outcome.",
-    "Distinguish variability in individuals from uncertainty in an estimated mean."
+    "A distribution is a model of possible values and their probabilities, not just an average.",
+    "Use a PMF for discrete values, a PDF for continuous density and a CDF for cumulative probability.",
+    "Expected value summarizes long-run average; variance and SD summarize spread. Identical means can hide different risks.",
+    "Choose distributions using mechanism, support, assumptions and validation.",
+    "Sampling distributions underpin inference; predictive distributions help quantify uncertainty."
   ],
   "resources": [
     {
@@ -28,76 +34,355 @@
     }
   ],
   "check": {
-    "question": "For X=0 or 2 with equal probability, what is E[X]?",
+    "question": "What does P(X≥1) equal for masses .2,.5,.3 at 0,1,2?",
     "options": [
-      "1",
-      "2",
-      "0"
+      ".8",
+      ".5",
+      ".3"
     ],
     "correct": 0,
-    "explanation": "The probability-weighted mean is 1."
+    "explanation": "Add the probabilities of both qualifying outcomes."
   },
   "objectives": [
-    "Explain the purpose of probability and distributions in statistics workflows",
-    "Interpret the worked probability and distributions example step by step",
-    "Apply probability and distributions to a new dataset and validate the result"
+    "Define an outcome, event, random variable, PMF, PDF and CDF in plain English.",
+    "Calculate and interpret probabilities, expected value, variance and standard deviation by hand and in Python.",
+    "Distinguish discrete from continuous models and choose a plausible distribution based on mechanism and support.",
+    "Distinguish population variation from sampling uncertainty and explain connections to inference and ML."
   ],
   "common_mistakes": [
-    "Copying the example without checking assumptions or input data",
-    "Ignoring missing values, duplicate rows, or the unit of analysis",
-    "Failing to validate results against a simpler baseline or hand calculation"
+    "Treating every possible outcome as equally likely instead of using its probability.",
+    "Confusing density height with probability or a CDF with a PMF.",
+    "Assuming expected value must be an observed value or equating mean with mode.",
+    "Subtracting E[X] rather than its square in the variance shortcut.",
+    "Confusing standard deviation of observations with standard error of a mean.",
+    "Choosing a normal distribution automatically, or assuming more data fixes bias."
   ],
-  "study_prompt": "Without looking at the reference solution, explain when you would use probability and distributions, reproduce the example on a different dataset, and identify one situation where the method could mislead.",
+  "study_prompt": "After completing the practice, explain the difference between a probability model and observed frequency, and between a distribution of individual observations and a sampling distribution. Give your own business example and a model assumption that could fail.",
   "questions": [
     {
-      "question": "For X=0 or 2 with equal probability, what is E[X]?",
+      "question": "What does P(X≥1) equal for masses .2,.5,.3 at 0,1,2?",
+      "options": [
+        ".8",
+        ".5",
+        ".3"
+      ],
+      "correct": 0,
+      "explanation": "Add the probabilities of both qualifying outcomes."
+    },
+    {
+      "question": "What does F(1) equal for that distribution?",
+      "options": [
+        ".5",
+        ".8",
+        ".7"
+      ],
+      "correct": 2,
+      "explanation": "The CDF includes both 0 and 1."
+    },
+    {
+      "question": "What does a PDF height represent?",
+      "options": [
+        "Always a percentage",
+        "Probability density, not point probability",
+        "Probability of that exact continuous value"
+      ],
+      "correct": 1,
+      "explanation": "Integrate density over an interval to get probability."
+    },
+    {
+      "question": "For X=0 or 2 with equal probabilities, E[X]?",
       "options": [
         "1",
         "2",
         "0"
       ],
       "correct": 0,
-      "explanation": "The probability-weighted mean is 1."
+      "explanation": "The weighted mean can be a value never observed."
     },
     {
-      "question": "What is E[X²] in that example?",
+      "question": "For that same variable, E[X²]?",
       "options": [
-        "1",
         "4",
+        "1",
         "2"
       ],
       "correct": 2,
-      "explanation": "0²(.5)+2²(.5)=2."
+      "explanation": "0²×.5+2²×.5=2."
     },
     {
-      "question": "What is Var(X)?",
+      "question": "For that variable, variance?",
       "options": [
-        "0",
+        "2",
         "1",
-        "2"
+        "0"
       ],
       "correct": 1,
-      "explanation": "E[X²]−E[X]²=2−1=1."
+      "explanation": "E[X²]−(E[X])²=2−1."
     },
     {
       "question": "What units does standard deviation have?",
       "options": [
-        "The original variable's units",
+        "Original variable units",
         "Squared units",
-        "Always percentages"
+        "Always percentage points"
       ],
       "correct": 0,
-      "explanation": "Taking the square root of variance restores the original units."
+      "explanation": "Square root reverses the squared units."
     },
     {
-      "question": "Must an expected value be a possible observed outcome?",
+      "question": "Which model starts with one user's binary conversion?",
+      "options": [
+        "Normal",
+        "Exponential",
+        "Bernoulli"
+      ],
+      "correct": 2,
+      "explanation": "Bernoulli assigns probability to a single success/failure outcome."
+    },
+    {
+      "question": "Which model is plausible for counts of independent constant-rate arrivals?",
+      "options": [
+        "Bernoulli",
+        "Poisson",
+        "Uniform continuous"
+      ],
+      "correct": 1,
+      "explanation": "Poisson is a count model under the stated assumptions."
+    },
+    {
+      "question": "Population SD=12, independent sample size=36: SE of mean?",
+      "options": [
+        "2",
+        "12",
+        "1"
+      ],
+      "correct": 0,
+      "explanation": "Divide SD by sqrt(36), not by 36."
+    },
+    {
+      "question": "Two distributions have equal means. Must their spreads match?",
       "options": [
         "Yes",
-        "Only for discrete variables",
+        "Only if discrete",
         "No"
       ],
       "correct": 2,
-      "explanation": "The weighted average can lie between possible values."
+      "explanation": "Mean describes center, not the entire distribution."
+    },
+    {
+      "question": "What does the usual iid CLT approximate as n grows?",
+      "options": [
+        "All outcomes become equally likely",
+        "Distribution of standardized sample means",
+        "Distribution of individual outcomes"
+      ],
+      "correct": 1,
+      "explanation": "CLT concerns sampling distributions under its assumptions."
     }
-  ]
+  ],
+  "teaching_sections": [
+    {
+      "title": "1. Start with an event, then a random variable",
+      "paragraphs": [
+        "An outcome is a single result of an uncertain process. An event is a set of outcomes we care about. For example, choosing a customer and seeing two orders is an outcome for the count; 'at least one order' is an event containing every positive count.",
+        "A random variable is a numerical mapping from outcomes to values. Capital X names the variable; lowercase x is a particular possible value. P(X = 2) reads 'the probability that the order count equals two.' P(X ≥ 1) reads 'the probability that the count is at least one.' Random does not mean that every possible value is equally likely.",
+        "In real analytics, probabilities are usually estimated rather than known. If 30 out of 100 randomly sampled customers placed two orders, 0.30 is an observed relative frequency. Using that frequency to predict a new customer's behavior requires a representative sample and a stable population."
+      ]
+    },
+    {
+      "title": "2. Read a discrete distribution",
+      "paragraphs": [
+        "Discrete variables take countable values: number of orders, defects or support tickets. A probability mass function (PMF) assigns a probability to each value. Each mass is nonnegative and all masses sum to one. In this deliberately simplified model, customers can place only zero, one or two orders."
+      ],
+      "visual": {
+        "type": "bars",
+        "title": "Weekly orders per customer",
+        "xLabel": "Number of orders (x)",
+        "yLabel": "Probability",
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.3
+        ],
+        "max": 0.6
+      },
+      "table": {
+        "headers": [
+          "x",
+          "P(X = x)",
+          "x × P(X = x)",
+          "x² × P(X = x)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0.20",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0.50",
+            "0.50",
+            "0.50"
+          ],
+          [
+            "2",
+            "0.30",
+            "0.60",
+            "1.20"
+          ],
+          [
+            "Total",
+            "1.00",
+            "1.10",
+            "1.70"
+          ]
+        ]
+      },
+      "after": [
+        "The tallest bar is the mode: one order. P(X ≥ 1) = 0.50 + 0.30 = 0.80. P(X = 0 or X = 2) = 0.20 + 0.30 = 0.50 because these outcomes cannot both occur for the same selected customer.",
+        "The cumulative distribution function (CDF), F(x) = P(X ≤ x), adds probability up to a threshold. Here F(0) = 0.20, F(1) = 0.70, and F(2) = 1.00. A CDF is useful for questions about percentiles, service deadlines and the probability of exceeding a threshold."
+      ]
+    },
+    {
+      "title": "3. Continuous distributions: area, not bar height",
+      "paragraphs": [
+        "Continuous variables can take values along an interval, such as delivery time, temperature or a measurement modeled at arbitrary precision. Instead of assigning probability to individual points, a probability density function (PDF) allocates probability over intervals. The total area under a valid density is one. A density value is not itself a probability and can exceed one.",
+        "For a continuous model, P(X = 30) = 0, while P(25 < X < 35) can be substantial. This does not mean observing a rounded value of 30 is impossible; rounding corresponds to an interval of underlying values.",
+        "The normal curve below is a hypothetical distribution of delivery times with mean 30 minutes and standard deviation 5 minutes. The highlighted interval covers approximately 68.27% of deliveries under this model. Its symmetry is an assumption, not a universal property of delivery times."
+      ],
+      "visual": {
+        "type": "normal",
+        "title": "Normal distribution: delivery time",
+        "mean": 30,
+        "sd": 5,
+        "lower": 25,
+        "upper": 35,
+        "xLabel": "Delivery time (minutes)",
+        "yLabel": "Probability density"
+      },
+      "after": [
+        "The CDF gives P(X ≤ x) for both discrete and continuous variables. For continuous variables, P(a < X ≤ b) = F(b) − F(a). The CDF answers 'how much probability is to the left of this point?' rather than 'how high is the density?'"
+      ]
+    },
+    {
+      "title": "4. Expected value: the long-run average",
+      "paragraphs": [
+        "Expected value, also called the population mean, is the weighted average of possible values. For a discrete variable: E[X] = Σ x P(X = x). The symbol Σ means add over every possible value. Multiply each outcome by how likely it is, then add the contributions.",
+        "For the order-count example: 0 × .20 + 1 × .50 + 2 × .30 = 1.10 orders. Nobody needs to place 1.10 orders. Imagine 100 customers whose counts exactly follow these proportions: 20 place zero, 50 place one and 30 place two. They place 110 orders total, or 1.10 per customer.",
+        "The mode is 1 (most probable value), and the median is 1 (the CDF first reaches at least 0.5 at 1). The mean, median and mode answer different questions. For a strongly right-skewed spending distribution, a few big orders can pull the mean above the median.",
+        "For a continuous variable the same weighted-average idea becomes an integral, E[X] = ∫ x f(x) dx, when the expectation exists. You do not need to master integration to understand why this works."
+      ]
+    },
+    {
+      "title": "5. Variance and standard deviation: how spread out?",
+      "paragraphs": [
+        "Two populations can have the same expected value but very different risks. If every customer places one order, the mean is one and the spread is zero. If half place zero orders and half place two, the mean is also one, but demand varies substantially across customers."
+      ],
+      "visual": {
+        "type": "comparison",
+        "title": "Same mean, different variability",
+        "labels": [
+          "0",
+          "1",
+          "2"
+        ],
+        "series": [
+          {
+            "name": "A: everyone orders once",
+            "values": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "B: zero or two orders",
+            "values": [
+              0.5,
+              0,
+              0.5
+            ]
+          }
+        ]
+      },
+      "after": [
+        "Variance is E[(X − μ)²], where μ = E[X]. First subtract the mean from each possible outcome, square the deviation so positive and negative deviations do not cancel, weight by probability, then sum.",
+        "For our original distribution with μ = 1.1: (0−1.1)²×.2 = .242; (1−1.1)²×.5 = .005; (2−1.1)²×.3 = .243. Add them: .49 orders². The equivalent shortcut is E[X²] − (E[X])² = 1.7 − 1.21 = .49. These are two ways to compute the same quantity.",
+        "Standard deviation σ = √Var(X) = √.49 = .7 orders. Variance has squared units; standard deviation restores the original units. Standard deviation is a measure of spread, not the literal average absolute distance from the mean.",
+        "For distribution A, variance and SD are zero. For B, variance is one and SD is one. The same mean conceals this difference. In business, this matters for forecasting workload, safety stock, revenue risk and capacity planning."
+      ]
+    },
+    {
+      "title": "6. Choose a distribution based on the process",
+      "paragraphs": [
+        "A named distribution is a mathematical model with assumptions and parameters. You do not pick one just because its graph looks familiar. Start by asking what values are possible, how the outcome is generated and whether observations are dependent."
+      ],
+      "table": {
+        "headers": [
+          "Distribution",
+          "Models",
+          "Example / assumption"
+        ],
+        "rows": [
+          [
+            "Bernoulli(p)",
+            "One binary outcome",
+            "One customer converts or not; p is conversion probability."
+          ],
+          [
+            "Binomial(n,p)",
+            "Number of successes in n trials",
+            "Conversions among 100 independent users with a common p; count bounded by n."
+          ],
+          [
+            "Poisson(λ)",
+            "Nonnegative event counts",
+            "Ticket arrivals in a fixed interval under a constant-rate independent-increment model; mean and variance λ."
+          ],
+          [
+            "Uniform(a,b)",
+            "Equal density on a bounded interval",
+            "Hypothetical random arrival within a fixed time window; no preference within bounds."
+          ],
+          [
+            "Normal(μ,σ²)",
+            "Continuous symmetric measurements or approximate sampling distributions",
+            "Measurement error or sample means under appropriate assumptions; real values unbounded."
+          ],
+          [
+            "Exponential(λ)",
+            "Waiting time between events",
+            "Time until next arrival under a homogeneous Poisson process; nonnegative, right-skewed."
+          ]
+        ]
+      },
+      "after": [
+        "Real tickets may arrive in bursts; the Poisson assumptions could fail. Delivery times cannot be negative, and extreme skew can make normal a poor model. A binomial conversion model can fail when repeated observations from the same user are dependent. Check support, mechanism, fit and validation, and use an empirical distribution when a named model is not needed."
+      ]
+    },
+    {
+      "title": "7. A distribution of observations is not a sampling distribution",
+      "paragraphs": [
+        "The distribution of individual customer orders describes differences between customers. A sampling distribution describes how an estimator, such as the sample mean, would vary if you repeatedly drew samples and recomputed it. These are not the same distribution.",
+        "If independent observations have population SD .7, a mean of n=100 has standard error .7/√100 = .07. Individual observations still have SD .7. Larger samples make the mean more precise; they do not make the customers more alike or cure selection bias.",
+        "Under suitable conditions, the law of large numbers says the sample mean approaches the population mean; the central limit theorem says standardized sample means approach a normal distribution as n grows. Raw observations do not need to be normally distributed. These ideas underpin confidence intervals, hypothesis tests and experiment analysis."
+      ]
+    },
+    {
+      "title": "8. Connect probability to analytics and ML",
+      "paragraphs": [
+        "In an A/B test, binary conversion outcomes are modeled as Bernoulli observations; the difference in estimated conversion rates has a sampling distribution. In logistic regression, a model estimates a conditional probability of conversion given features. In a demand forecast, the distribution of future demand helps estimate stockout risk, not just an expected sales number.",
+        "A predicted probability is not certainty. A calibrated model assigning 0.8 to many similar cases should see roughly 80% positive outcomes among those cases, on suitable held-out data. Model assumptions, changes in population and data quality matter.",
+        "You do not need to memorize every distribution now. You should be able to define the random variable, read the probability representation, compute center and spread, and explain which model is a sensible starting point. The dedicated Probability track develops Bayes' theorem, discrete and continuous distributions, covariance, LLN/CLT and simulation in more depth."
+      ]
+    }
+  ],
+  "writing_prompt": "Explain probability distributions to a colleague who has never taken statistics. Use a customer-order example, explain why mean alone is insufficient, distinguish PMF/PDF/CDF, then describe how distributions relate to confidence intervals and model predictions."
 }
