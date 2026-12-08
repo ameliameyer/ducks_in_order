@@ -1,5 +1,5 @@
 {
-  "concept": "K-means is an unsupervised algorithm that partitions numeric observations into K clusters by minimizing within-cluster squared Euclidean distances to centroids. Lloyd's algorithm alternates assigning each point to its nearest centroid and recomputing each centroid as the mean of its assigned points. It converges to a local optimum, so initialization matters.",
+  "concept": "K-means partitions numeric observations into K groups without known labels. A centroid is the arithmetic mean vector of a cluster. The objective J = Σᵢ ||xᵢ − μ[zᵢ]||² minimizes the sum of squared Euclidean distances to assigned centroids. Lloyd’s algorithm alternates assignment and mean updates, each non-increasing J. It can converge to a local solution, not necessarily the global optimum.",
   "example": "import numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\nX = np.array([[1,1],[1,2],[2,1],[8,8],[8,9],[9,8]])\nmodel = KMeans(n_clusters=2, random_state=42, n_init=10)\nlabels = model.fit_predict(X)\nprint(model.cluster_centers_)\nprint(model.inertia_)\nprint(silhouette_score(X, labels))",
   "breakdown": [
     "Each row is a point and each column is a numeric feature.",
@@ -8,8 +8,8 @@
     "Expected centroids are approximately (1.33,1.33) and (8.33,8.33), in arbitrary order. Total inertia is 8/3.",
     "Silhouette compares within-cluster cohesion to separation from neighboring clusters. Higher scores can indicate better separation but do not prove useful business segments."
   ],
-  "practice": "For one-dimensional points 1, 2, 3, 9, 10, 11 and initial centers 2 and 9, perform an assignment and centroid update. Calculate final inertia. Explain how a feature measured in dollars could dominate one measured in years.",
-  "answer": "Assignments: {1,2,3} and {9,10,11}; updated means 2 and 10. Final inertia=(1−2)^2+(2−2)^2+(3−2)^2+(9−10)^2+(10−10)^2+(11−10)^2=4. Scaling comparable numeric features prevents arbitrary units from dominating Euclidean distance; choose scaling and features based on domain meaning.",
+  "practice": "For one-dimensional points 1, 2, 3, 9, 10, 11 and initial centers 2 and 9, perform an assignment and centroid update. Calculate final inertia. Explain how a feature measured in dollars could dominate one measured in years.\n\nIndependent project: Create 30 synthetic customers with purchase frequency, spend and recency. Standardize features, compare K=2–5, profile groups in original units, rerun with three seeds, and write a recommendation plus two limitations. Compare with unscaled results.",
+  "answer": "Assignments: {1,2,3} and {9,10,11}; updated means 2 and 10. Final inertia=(1−2)^2+(2−2)^2+(3−2)^2+(9−10)^2+(10−10)^2+(11−10)^2=4. Scaling comparable numeric features prevents arbitrary units from dominating Euclidean distance; choose scaling and features based on domain meaning.\n\nProject rubric: show reproducible data, preprocessing, inertia and silhouette for each K, stability comparison accounting for arbitrary labels, original-unit group summaries, a business action and limitations. No single correct K.",
   "takeaways": [
     "K-means minimizes within-cluster squared distance, not classification error.",
     "Choose K with diagnostics and business usefulness.",
@@ -28,11 +28,20 @@
   },
   "writing_prompt": "Explain K-means from initialization through convergence, the objective function, how to choose K, why feature scaling matters, and when DBSCAN might be more appropriate.",
   "deep_dive": {
-    "heading": "Choosing K and diagnosing limitations",
+    "heading": "Mathematics, implementation and evaluation",
     "paragraphs": [
-      "Compare inertia across K using an elbow plot; inertia always decreases as K increases. Compare silhouette scores for valid K values and inspect stability across seeds and samples.",
-      "Standardize numeric features when units differ, unless domain-specific weighting is intentional. Fit scaling on training data if applying the clustering to held-out or future observations.",
-      "K-means favors roughly compact, convex clusters and is sensitive to extreme points. DBSCAN can recover irregular shapes and mark noise, while hierarchical clustering offers nested groupings."
+      "Prerequisites: arithmetic means, vectors, Euclidean distance and variance. For points (1,2) and (4,6), squared distance is (1−4)²+(2−6)²=25; distance is 5. Squared distance gives the same nearest-center assignment as distance.",
+      "Manual iteration: points 1,2,3,9,10,11; initial centers 2 and 9. Assign each point to the nearest center. Cluster A={1,2,3}, B={9,10,11}. Updated centers are 2 and 10. Reassign: groups remain unchanged. Inertia falls from 7 to 4. The mean minimizes squared deviations because the derivative of Σ(x−μ)² is 2nμ−2Σx; setting it to zero yields μ=Σx/n.",
+      "K-means++ chooses subsequent starting centers with probability proportional to squared distance from the nearest already chosen center. Multiple starts reduce sensitivity; they do not guarantee a global optimum. Empty clusters need a defined policy such as reinitialization.",
+      "Standardization transforms each feature to (x−mean)/standard deviation. Without scaling, a dollar-valued feature may overwhelm a frequency feature. Do not automatically scale features whose units intentionally encode importance. Fit preprocessing only on training data if evaluating future assignments.",
+      "Inertia generally falls as K increases for globally optimal solutions; local solutions may break monotonicity. The elbow is subjective. Silhouette for point i is (b−a)/max(a,b), where a is mean within-cluster distance and b the smallest mean distance to another cluster. It ranges from −1 to 1; singleton silhouettes are conventionally zero. Evaluate stability, cluster sizes, domain utility and sensitivity to preprocessing.",
+      "K-means works best for compact groups in the chosen Euclidean feature space. Outliers pull means, elongated or unequal-density clusters may be split poorly, and arbitrary IDs are not ordinal. Compare DBSCAN, hierarchical clustering or Gaussian mixture models when assumptions fail."
+    ],
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\nX = np.array([[1,100],[2,110],[3,90],[9,900],[10,910],[11,890]])\nZ = StandardScaler().fit_transform(X)\nfor k in range(2, 5):\n    model = KMeans(n_clusters=k, n_init=10, random_state=42).fit(Z)\n    print(k, model.inertia_, silhouette_score(Z, model.labels_))\n\n# Lloyd’s algorithm, educational example with nonempty groups\nx = np.array([1.,2.,3.,9.,10.,11.])\ncenters = np.array([2.,9.])\nfor _ in range(100):\n    labels = ((x[:,None]-centers)**2).argmin(axis=1)\n    updated = np.array([x[labels==j].mean() if (labels==j).any() else centers[j] for j in range(len(centers))])\n    if np.allclose(updated, centers):\n        centers = updated\n        break\n    centers = updated\nlabels = ((x[:,None]-centers)**2).argmin(axis=1)\nprint(centers, ((x-centers[labels])**2).sum())  # [2. 10.], 4",
+    "questions": [
+      "Why is a mean rather than median used?",
+      "Why can increasing K reduce inertia without improving usefulness?",
+      "How would you check whether clusters persist across random seeds?"
     ]
   },
   "common_mistakes": [
@@ -48,8 +57,54 @@
     }
   ],
   "objectives": [
-    "Explain K-means clustering in your own words.",
-    "Apply the method to a small dataset and validate the result."
+    "Explain unsupervised learning and the K-means objective.",
+    "Calculate distances, assignments, centroids and inertia by hand.",
+    "Implement Lloyd’s algorithm and use scikit-learn with scaled features.",
+    "Choose K using multiple diagnostics and recognize failure cases.",
+    "Explain actionable segments without presenting clusters as ground truth."
   ],
-  "study_prompt": "Apply the concept to a customer analytics problem and justify your assumptions."
+  "study_prompt": "Apply the concept to a customer analytics problem and justify your assumptions.",
+  "questions": [
+    {
+      "question": "What does K-means optimize?",
+      "options": [
+        "Within-cluster squared distances to centroids",
+        "Classification accuracy on known labels",
+        "The number of features",
+        "Between-class prediction error"
+      ],
+      "correct": 0,
+      "explanation": "Centroids and assignments minimize the sum of squared distances within clusters."
+    },
+    {
+      "question": "What are updated centroids for {1,2,3} and {9,10,11}?",
+      "options": [
+        "2 and 10",
+        "1 and 9",
+        "3 and 11"
+      ],
+      "correct": 0,
+      "explanation": "Each centroid is the arithmetic mean."
+    },
+    {
+      "question": "Why not pick the K with lowest inertia alone?",
+      "options": [
+        "Inertia favors larger K",
+        "Inertia measures accuracy",
+        "Inertia never changes"
+      ],
+      "correct": 0,
+      "explanation": "More clusters permit lower within-cluster squared distances."
+    },
+    {
+      "question": "Which situation challenges K-means?",
+      "options": [
+        "Compact separated groups",
+        "Curved clusters with noise",
+        "Two numeric features"
+      ],
+      "correct": 1,
+      "explanation": "Euclidean centroid partitions may not recover curved structures."
+    }
+  ]
 }
