@@ -48,19 +48,6 @@
     "Ignoring unfinished work or customers who stayed.",
     "Assuming the first apparent explanation is the true cause."
   ],
-  "deep_dive": {
-    "heading": "Optional further example: estimating staffing needs",
-    "paragraphs": [
-      "Suppose Tier 2 expects 400 new tickets next month. Each ticket requires an average of 30 minutes of employee work. That is 400 × 0.5 = 200 hours of work.",
-      "Existing unfinished tickets require another estimated 40 hours, bringing the total to 240 hours.",
-      "Two employees each have 160 scheduled hours next month. After meetings and other responsibilities, suppose 70% of that time is available for ticket work. Available time is 2 × 160 × 0.70 = 224 hours.",
-      "The estimated shortage is 240 − 224 = 16 hours. This gives the manager an idea of the staffing gap, but it does not guarantee that adding 16 hours of coverage will eliminate all delays. Ticket arrivals and work times can vary."
-    ],
-    "questions": [
-      "If the average ticket takes 45 minutes rather than 30, would the estimated staffing shortage increase or decrease?"
-    ]
-  },
-  "study_prompt": "Optional: Apply the six framing questions to a real business request you have encountered. No coding or statistical calculations are required.",
   "example_title": "2. Example: Why are support tickets slow to complete?",
   "example_format": "prose",
   "worked_steps": [
