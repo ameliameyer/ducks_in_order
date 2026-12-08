@@ -7,8 +7,8 @@
     "Scores are 1, approximately .707, and 0.",
     "Ranking retrieves the most aligned vector first; handle zero norms and ties explicitly."
   ],
-  "practice": "Compare cosine similarity and Euclidean distance for query [1,0] and candidates [10,0] and [1,1].",
-  "answer": "Cosine: 1 versus 1/sqrt(2), so the first ranks higher. Euclidean distances: 9 versus 1, so the second is nearer. Select the metric expected by the embedding model and validate retrieval quality.",
+  "practice": "Compare cosine similarity and Euclidean distance for query [1,0] and candidates [10,0] and [1,1].\n\nIndependent transfer exercise: For unit vectors with cosine similarity .8, compute Euclidean distance. Would this identity apply directly to unnormalized vectors?",
+  "answer": "Cosine: 1 versus 1/sqrt(2), so the first ranks higher. Euclidean distances: 9 versus 1, so the second is nearer. Select the metric expected by the embedding model and validate retrieval quality.\n\nTransfer solution: Distance=√(2−2×.8)=√.4≈.6325. No, the identity requires unit vectors.",
   "takeaways": [
     "Cosine normalizes magnitudes and measures angular alignment.",
     "Do not compare vectors from incompatible embedding models or assume similarity implies factual relevance."
@@ -40,9 +40,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Vector search",
+    "heading": "Vector retrieval and representation limits",
     "paragraphs": [
-      "Exact nearest-neighbor search compares against every candidate; approximate indexes trade some recall for speed. Evaluate recall@K, latency and retrieval failures with representative queries. Store embedding-model version and reindex when compatibility changes."
+      "Embeddings encode objects in numeric spaces. The training objective determines what similarity means. Cosine similarity compares direction; dot product also reflects magnitude; Euclidean distance measures separation.",
+      "For query [1,0], candidate [10,0] has cosine 1 and distance 9; [1,1] has cosine 1/√2 and distance 1. Unit-normalized vectors satisfy squared Euclidean distance=2−2cosine.",
+      "Nearest-neighbor retrieval may be exact or approximate. Approximate indexes trade recall for speed and memory. Evaluate recall@K on representative labeled queries, not only geometric proximity.",
+      "Embedding models can encode bias, miss domain terminology and change across versions. Do not mix incompatible vector spaces; enforce access permissions before retrieval and evaluate task-specific relevance."
+    ],
+    "code": "import numpy as np\nq=np.array([1.,0.]); X=np.array([[10.,0.],[1.,1.]])\nprint(X@q/(np.linalg.norm(X,axis=1)*np.linalg.norm(q)))\nprint(np.linalg.norm(X-q,axis=1))",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

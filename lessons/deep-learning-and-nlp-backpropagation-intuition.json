@@ -8,8 +8,8 @@
     "With learning rate .1, parameters become 2.2 and .6; the new prediction is 5 and loss is approximately zero for this single example.",
     "A single-example fit says nothing about generalization."
   ],
-  "practice": "For x=3,y=4,w=1,b=0, derive gradients and take one step at learning rate .01.",
-  "answer": "Prediction=3; loss=1; dw=−6, db=−2. Updated w=1.06,b=.02; prediction=3.2; loss=.64.",
+  "practice": "For x=3,y=4,w=1,b=0, derive gradients and take one step at learning rate .01.\n\nIndependent transfer exercise: For x=2,w=3,b=1,y=5 and squared loss, compute both gradients and one update at .1.",
+  "answer": "Prediction=3; loss=1; dw=−6, db=−2. Updated w=1.06,b=.02; prediction=3.2; loss=.64.\n\nTransfer solution: z=7; loss=4; dw=8, db=4; updated w=2.2,b=.6.",
   "takeaways": [
     "Backpropagation computes derivatives; an optimizer chooses how to use them.",
     "Do not confuse gradient computation with parameter updates."
@@ -41,9 +41,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Gradient diagnostics",
+    "heading": "Reverse-mode differentiation",
     "paragraphs": [
-      "Check tensor shapes and gradient magnitudes, verify a tiny known example, and use finite differences for selected parameters if needed. Saturating activations and deep compositions can produce vanishing or exploding gradients; normalization, initialization and architecture choices can help."
+      "Forward propagation computes intermediate activations and a scalar loss. Backpropagation applies local derivatives in reverse order to compute gradients. When a parameter influences the loss through multiple paths, sum the contributions.",
+      "For z=wx+b and L=(z−y)², dw=2(z−y)x and db=2(z−y). With x=3,w=1,b=0,y=4, gradients −6 and −2; an update at .01 gives w=1.06,b=.02 and loss .64.",
+      "For a ReLU hidden neuron h=max(0,a), derivative is 1 for a>0 and 0 for a<0. At zero choose a subgradient convention. Repeated products of local derivatives can cause vanishing or exploding gradients.",
+      "Gradient checking compares analytic gradients with central finite differences on a small fixture. Automatic differentiation computes derivatives of the implemented graph, not a numerical finite-difference approximation. Correct gradients cannot fix an inappropriate objective."
+    ],
+    "code": "x,y,w,b=3.,4.,1.,0.\nf=lambda w:(w*x+b-y)**2\nh=1e-5\nprint(2*(w*x+b-y)*x,(f(w+h)-f(w-h))/(2*h))",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

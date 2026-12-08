@@ -8,8 +8,8 @@
     "Pipeline inference applies the learned vocabulary consistently.",
     "Four training examples illustrate mechanics only; collect representative labeled data and validate before deployment."
   ],
-  "practice": "Design a support-ticket classifier for billing, technical and access requests. Specify splits, metrics and ambiguous cases.",
-  "answer": "Use approved deidentified tickets or synthetic data, define mutually understood labels, split by time or customer where needed, compare majority and TF-IDF baselines, report macro-F1 and per-class recall, inspect ambiguous/multilabel tickets, and allow escalation rather than forced confident routing.",
+  "practice": "Design a support-ticket classifier for billing, technical and access requests. Specify splits, metrics and ambiguous cases.\n\nIndependent transfer exercise: A ticket contains both billing and login problems. Why might single-label accuracy be inadequate? Describe a leakage-safe evaluation.",
+  "answer": "Use approved deidentified tickets or synthetic data, define mutually understood labels, split by time or customer where needed, compare majority and TF-IDF baselines, report macro-F1 and per-class recall, inspect ambiguous/multilabel tickets, and allow escalation rather than forced confident routing.\n\nTransfer solution: Multiple valid labels or escalation may be required. Define label policy and agreement, split by time/customer as appropriate, fit text features within training folds, and assess multilabel or abstention metrics.",
   "takeaways": [
     "Learning vocabulary/IDF from held-out data can contaminate evaluation.",
     "Do not remove negation or domain-specific tokens blindly; avoid exposing private ticket text."
@@ -41,9 +41,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Choosing representations",
+    "heading": "Text features and evaluation",
     "paragraphs": [
-      "Bag-of-words discards much word order; n-grams retain short phrases. Contextual language models can represent context but add cost and complexity. Evaluate by task, language, domain, privacy and error consequences rather than assuming one representation always wins."
+      "Tokenization defines text units; bag-of-words ignores word order. TF-IDF combines term frequency and inverse document frequency. A common smoothed IDF is log((1+n)/(1+df))+1.",
+      "For n=9 documents and df=1, smoothed IDF=log(10/2)+1≈2.609; if df=9, IDF=1. Rare terms receive higher weight, although rare does not automatically mean useful.",
+      "Fit vocabulary and IDF on training text only. Word n-grams capture phrases; character n-grams can help with spelling variation. Sparse linear classifiers are useful baselines.",
+      "Use chronological or customer-disjoint splits when tickets share text. Report macro-F1 and per-class recall; ambiguous labels may require multilabel classification or abstention. Audit language coverage, label agreement and sensitive information."
+    ],
+    "code": "from sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nx=['invoice payment','billing charge','password reset','login access','report error','report failure']; y=['billing','billing','access','access','technical','technical']\nm=make_pipeline(TfidfVectorizer(),LogisticRegression()).fit(x,y)\nprint(m.predict(['invoice charge']))\n# Illustrative training only, not a performance estimate.",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

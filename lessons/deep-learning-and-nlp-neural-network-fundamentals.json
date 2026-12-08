@@ -7,8 +7,8 @@
     "ReLU replaces negative values with zero, producing [0,6].",
     "A stack of purely affine layers without nonlinearities remains affine."
   ],
-  "practice": "For inputs [1,2], weights [3,-1] and bias 0.5, compute the neuron output before and after ReLU.",
-  "answer": "z=3−2+.5=1.5; ReLU(z)=1.5. If z were negative, ReLU would return zero.",
+  "practice": "For inputs [1,2], weights [3,-1] and bias 0.5, compute the neuron output before and after ReLU.\n\nIndependent transfer exercise: Count parameters in a network with 4 inputs, 8 hidden units and 3 outputs. Explain why stacking linear layers without activations is insufficient for nonlinear modeling.",
+  "answer": "z=3−2+.5=1.5; ReLU(z)=1.5. If z were negative, ReLU would return zero.\n\nTransfer solution: 4×8+8+8×3+3=67. Composing affine transformations without nonlinear activations gives another affine transformation.",
   "takeaways": [
     "Without nonlinearities, stacked affine layers collapse to a single affine transformation.",
     "Do not assume deeper networks outperform simple baselines."
@@ -40,9 +40,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Architecture choices",
+    "heading": "Layers, activations and generalization",
     "paragraphs": [
-      "A dense network is useful for fixed-length features; convolutional and attention architectures exploit other structures. Choose output activation and loss together: regression may use an unrestricted output; binary classification often uses logits with a numerically stable binary cross-entropy loss."
+      "A dense layer maps n×p inputs through p×h weights and h biases to n×h activations. Without nonlinearities, stacked affine layers collapse into a single affine map.",
+      "ReLU=max(0,z); sigmoid maps to (0,1); softmax maps logits to a probability vector. For binary classification use numerically stable binary cross-entropy on logits; for multiclass classification use cross-entropy on logits.",
+      "A p-input, h-hidden, k-output network with two dense layers has ph+h+hk+k trainable parameters. More capacity does not guarantee better generalization.",
+      "For input [1,2], W=[[1,−1],[2,1]] and zero bias, hidden preactivations are [5,1]; ReLU leaves them unchanged. Output weights [2,1] give prediction 11. Initialization, scaling, regularization and validation all matter."
+    ],
+    "code": "import numpy as np\nX=np.array([[1.,2.]])\nW=np.array([[1.,-1.],[2.,1.]])\nh=np.maximum(0,X@W)\nprint(h,h@np.array([[2.],[1.]])) # [[5,1]], [[11]]",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

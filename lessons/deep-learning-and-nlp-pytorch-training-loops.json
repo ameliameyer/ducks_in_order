@@ -8,8 +8,8 @@
     "eval changes training-dependent layer behavior; no_grad disables gradient recording.",
     "The example approximates y=2x+1 and extrapolates to x=1; use a separate validation set for real performance claims."
   ],
-  "practice": "Adapt the loop to minibatches and explain how to select an epoch count without using the test set.",
-  "answer": "Use TensorDataset and DataLoader with shuffled training batches; reset gradients, forward, backward and step per batch. Evaluate held-out validation data after epochs with eval/no_grad, save the best validation checkpoint, and evaluate the final test only after selection.",
+  "practice": "Adapt the loop to minibatches and explain how to select an epoch count without using the test set.\n\nIndependent transfer exercise: Why must optimizer.step() be omitted during validation? Why is model.eval() alone insufficient to stop gradient recording?",
+  "answer": "Use TensorDataset and DataLoader with shuffled training batches; reset gradients, forward, backward and step per batch. Evaluate held-out validation data after epochs with eval/no_grad, save the best validation checkpoint, and evaluate the final test only after selection.\n\nTransfer solution: Updating parameters contaminates the held-out evaluation. eval() changes layer behavior but does not disable gradient tracking; use no_grad() or inference_mode() for evaluation.",
   "takeaways": [
     "Clearing gradients prevents unintended accumulation across updates.",
     "Do not evaluate dropout or batch-normalization models in training mode or confuse no_grad with eval."
@@ -41,9 +41,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Training workflow",
+    "heading": "Training and evaluation separation",
     "paragraphs": [
-      "For multiclass classification CrossEntropyLoss expects unnormalized logits and integer class targets in its standard usage. Track training and validation curves, record seeds and versions, and compare a simple baseline. Exact reproducibility can vary by hardware and operations."
+      "Training iterates minibatches: clear gradients, forward pass, compute loss, backpropagate, optimizer step. Gradients accumulate unless cleared. model.train() enables training behavior; model.eval() changes dropout and batch normalization behavior; no_grad disables gradient recording.",
+      "For regression, ensure predictions and targets have compatible shapes rather than accidentally broadcasting. For multiclass cross-entropy use raw logits and integer class labels. Do not apply softmax before CrossEntropyLoss.",
+      "Track sample-weighted losses, use validation to select checkpoints, reserve a final test set. Record seed, architecture, optimizer, data splits and dependencies. Hardware and operations may introduce nondeterminism.",
+      "Check finite losses, dimensions, device placement and gradient magnitudes. Compare against a baseline. The miniature example below demonstrates the loop, not evidence of generalization."
+    ],
+    "code": "import torch\nfrom torch.utils.data import DataLoader,TensorDataset\ntorch.manual_seed(42)\nx=torch.arange(10,dtype=torch.float32).reshape(-1,1)/10\ny=2*x+1\nm=torch.nn.Linear(1,1); opt=torch.optim.SGD(m.parameters(),lr=.1)\nloader=DataLoader(TensorDataset(x[:8],y[:8]),batch_size=4,shuffle=True)\nfor epoch in range(100):\n    m.train()\n    for a,b in loader:\n        opt.zero_grad(); loss=torch.nn.functional.mse_loss(m(a),b); loss.backward(); opt.step()\nm.eval()\nwith torch.no_grad(): print(torch.nn.functional.mse_loss(m(x[8:]),y[8:]).item())",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
