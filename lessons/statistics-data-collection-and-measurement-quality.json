@@ -1,0 +1,44 @@
+{
+  "concept": "Measurement translates a real-world construct into recorded observations. Reliability is consistency across repeated measurements; validity is whether the measurement represents the intended construct. Accurate computation cannot repair an invalid definition, incomplete sampling frame or biased measurement process.",
+  "example": "import pandas as pd\nd=pd.DataFrame({'actual':[1,1,1,0,0,0,0,0], 'recorded':[1,1,0,1,0,0,0,0]})\nprint(pd.crosstab(d.actual,d.recorded))\nprint(d.actual.mean(),d.recorded.mean())",
+  "breakdown": [
+    "Define the construct, operational definition, unit, eligible population, observation window and source. For example, customer churn may mean cancellation, expiration or 90 days of inactivity; each measures something different.",
+    "Distinguish random measurement error from systematic bias. If a scale always adds 2 kg, repeated measurements may agree closely while remaining biased. Averaging independent zero-mean noise improves precision but does not remove systematic error.",
+    "A binary measurement can have false positives and false negatives. In the example, TP=2,FN=1,FP=1,TN=4. Sensitivity=2/3, specificity=4/5. Recorded and true prevalence both equal 3/8 by coincidence; matching aggregate totals does not establish record-level accuracy.",
+    "Audit collection coverage, duplicate events, source lineage, timestamp semantics, units, coding changes and missingness. Compare with a trusted reference sample; quantify disagreements by time and subgroup. Assess inter-rater agreement when humans label data.",
+    "For predictive modeling, verify labels mature after the prediction horizon and features are available at scoring time. Keep label definition and collection versions documented; a change in measurement can look like model drift."
+  ],
+  "practice": "A quality audit of 200 eligible cases finds 40 true remakes. The system flags 50, of which 30 are true remakes. Calculate sensitivity, specificity, precision, recorded prevalence and true prevalence. Propose a correction workflow.",
+  "answer": "TP=30,FN=10,FP=20,TN=140. Sensitivity=.75; specificity=.875; precision=.60; recorded prevalence=.25; true prevalence=.20. Audit original-remake links, flag definitions and eligibility; investigate disagreements by source, repair verified records, validate on a separate representative sample and document remaining uncertainty.",
+  "takeaways": [
+    "Reliability and validity are different.",
+    "Aggregate agreement can conceal individual errors.",
+    "Validate measurement and coverage before drawing conclusions."
+  ],
+  "objectives": [
+    "Specify an operational definition.",
+    "Quantify measurement disagreement.",
+    "Design a reproducible collection-quality audit."
+  ],
+  "common_mistakes": [
+    "Treating a system flag as ground truth.",
+    "Confusing missing data with negative outcomes.",
+    "Assuming a larger sample removes systematic measurement bias."
+  ],
+  "check": {
+    "question": "A scale consistently reads 2 kg too high. What is the main problem?",
+    "options": [
+      "Systematic measurement bias",
+      "Random sampling variation",
+      "Perfect validity"
+    ],
+    "correct": 0,
+    "explanation": "Consistent readings can still systematically differ from the intended measurement."
+  },
+  "resources": [
+    {
+      "title": "NIST Engineering Statistics Handbook",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ]
+}

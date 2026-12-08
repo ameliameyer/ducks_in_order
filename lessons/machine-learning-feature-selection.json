@@ -1,0 +1,44 @@
+{
+  "concept": "Feature selection retains a subset of input variables to improve generalization, reduce cost or improve interpretability. Unlike PCA, it keeps original variables rather than creating projected components. Selection is a learned modeling decision and must be performed within training folds when informed by data.",
+  "example": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.feature_selection import SelectKBest,f_classif\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.model_selection import GridSearchCV,train_test_split\nX,y=load_breast_cancer(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,stratify=y,random_state=42)\np=make_pipeline(StandardScaler(),SelectKBest(f_classif),LogisticRegression(max_iter=2000))\ng=GridSearchCV(p,{'selectkbest__k':[5,10,'all']},cv=5,scoring='roc_auc').fit(Xtr,ytr)\nprint(g.best_params_,g.score(Xte,yte))",
+  "breakdown": [
+    "First remove invalid features: target proxies, future information, duplicate identifiers that cannot generalize, and features unavailable at deployment. This requires domain knowledge, not just correlation.",
+    "Filter methods rank variables using individual properties such as variance, correlation, mutual information or univariate tests. They are computationally efficient but can miss interactions. A feature with weak marginal association can still be useful jointly.",
+    "Wrapper methods compare subsets using model performance, such as recursive feature elimination. Embedded methods learn selection during fitting, such as Lasso or sparse logistic regression. Correlated features may substitute for one another, making selected sets unstable.",
+    "In the example, each cross-validation training fold fits its scaler, selection scores and classifier independently. GridSearchCV chooses the number of retained features from development data, then refits. The untouched test set evaluates the selected pipeline.",
+    "Evaluate against an all-features baseline with identical splits. Consider performance uncertainty, feature availability, computational cost, stability across folds and interpretability. Feature importance does not prove causality."
+  ],
+  "practice": "You have 100 features and 500 customers. An analyst ranks features using all labels, retains the top 10, then reports five-fold CV accuracy. Explain the flaw and redesign the experiment. Describe how you would check whether a smaller feature set is worthwhile.",
+  "answer": "The held-out fold labels influenced selection, making CV optimistic. Split off final test customers first, put selection in a pipeline, tune feature count and model parameters on development folds, then evaluate once on test data. Use grouped/time-aware splitting if needed. Compare against all features and a simple baseline, report stability, uncertainty and acquisition/maintenance cost.",
+  "takeaways": [
+    "Fit feature selection within training folds.",
+    "Filter, wrapper and embedded methods have different tradeoffs.",
+    "Compare against a baseline rather than assuming fewer features are better."
+  ],
+  "objectives": [
+    "Distinguish selection from extraction.",
+    "Implement leakage-safe supervised feature selection.",
+    "Assess feature subset stability and usefulness."
+  ],
+  "common_mistakes": [
+    "Ranking features using final test labels.",
+    "Removing correlated features without testing model performance.",
+    "Interpreting selection as causal evidence."
+  ],
+  "check": {
+    "question": "Where should supervised feature selection be fitted during cross-validation?",
+    "options": [
+      "Within each training fold",
+      "On the full dataset before splitting",
+      "On the final test set"
+    ],
+    "correct": 0,
+    "explanation": "The validation labels must not influence the feature-selection step."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn feature selection",
+      "url": "https://scikit-learn.org/stable/modules/feature_selection.html"
+    }
+  ]
+}

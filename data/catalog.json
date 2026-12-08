@@ -1590,5 +1590,21 @@
     "order": 26,
     "status": "ready",
     "file": "lessons/machine-learning-cluster-evaluation-and-selection.json"
+  },
+  {
+    "id": "statistics-data-collection-and-measurement-quality",
+    "title": "Data collection and measurement quality",
+    "track": "Statistics",
+    "order": 18,
+    "status": "ready",
+    "file": "lessons/statistics-data-collection-and-measurement-quality.json"
+  },
+  {
+    "id": "machine-learning-feature-selection",
+    "title": "Feature selection and dimensionality control",
+    "track": "Machine Learning",
+    "order": 27,
+    "status": "ready",
+    "file": "lessons/machine-learning-feature-selection.json"
   }
 ]
