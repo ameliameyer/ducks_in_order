@@ -7,8 +7,8 @@
     "Class 0 counts are (1,5), with smoothing (2,6)/8.",
     "Two occurrences of the first word yield likelihood ratio (.75/.25)^2=9; posterior for class 1=.9 in this example."
   ],
-  "practice": "Class A prior=.4 and P(word|A)=.6; B prior=.6 and P(word|B)=.2. With one word occurrence compute posterior P(A|word).",
-  "answer": "Unnormalized weights .24 and .12. Normalize: .24/.36=2/3. Multiple features would use conditional likelihoods under the model.",
+  "practice": "Class A prior=.4 and P(word|A)=.6; B prior=.6 and P(word|B)=.2. With one word occurrence compute posterior P(A|word).\n\nIndependent transfer exercise: A class has counts [4,0,2] over three tokens. Compute smoothed token probabilities with α=1.",
+  "answer": "Unnormalized weights .24 and .12. Normalize: .24/.36=2/3. Multiple features would use conditional likelihoods under the model.\n\nTransfer solution: Denominator=6+3=9; probabilities=[5/9,1/9,3/9].",
   "takeaways": [
     "The factorization is conditional on class membership.",
     "Correlated features can double-count evidence and cause overconfident probabilities."
@@ -39,9 +39,17 @@
     "Correlated features can double-count evidence and cause overconfident probabilities."
   ],
   "deep_dive": {
-    "heading": "Practical considerations",
+    "heading": "Class likelihoods and smoothing",
     "paragraphs": [
-      "Naive Bayes is fast and often a strong text baseline even when its independence assumption is imperfect. Smoothing prevents zero likelihoods for unseen terms. Fit vocabulary and preprocessing on training data; evaluate calibration if probabilities drive actions."
+      "Naive Bayes predicts argmax_c P(c)∏ⱼP(xⱼ|c), assuming features are conditionally independent given class. Features may be marginally dependent; conditional independence is the specific assumption. Use log scores log P(c)+Σ log P(xⱼ|c).",
+      "Suppose class A prior .4 and B prior .6. Two binary features are present; conditional probabilities under A are .6,.5 and under B .2,.4. Scores=.12 and .048; normalized posterior for A=.12/.168≈.7143 under the model.",
+      "Multinomial NB uses nonnegative feature counts and class-specific token probabilities. Additive smoothing gives P(token j|c)=(count_j+α)/(total counts+αV), avoiding zero probabilities for unseen tokens. Bernoulli NB models presence and absence; Gaussian NB uses class-specific normal densities.",
+      "Correlated evidence can be double-counted, yielding overconfident probabilities. Evaluate calibration, especially when probabilities drive decisions. Fit vocabulary only on training data. Compare with logistic regression as a baseline."
+    ],
+    "code": "from sklearn.naive_bayes import MultinomialNB\nimport numpy as np\nX=np.array([[3,0],[2,1],[0,3],[1,2]])\ny=np.array([1,1,0,0])\nm=MultinomialNB(alpha=1).fit(X,y)\nprint(m.feature_log_prob_,m.predict_proba([[2,0]]))",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

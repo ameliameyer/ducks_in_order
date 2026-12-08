@@ -7,8 +7,8 @@
     "Prediction at 10 gives 350.",
     "Assess residuals, fit, extrapolation, and omitted confounders before trusting interpretation."
   ],
-  "practice": "Under the same model, predict revenue for 12 active customers and explain why the coefficient may not be causal.\n\nDebugging challenge: A fitted model extrapolates far beyond its training predictor range. Explain the risk.",
-  "answer": "200 + 15(12) = 380.\nThe association could reflect confounders such as customer size or seasonality; regression alone does not establish causation.\n\nDebugging solution: The linear relationship may not hold outside observed support. Flag extrapolation, inspect training ranges and domain constraints, collect representative data and validate predictions.",
+  "practice": "Under the same model, predict revenue for 12 active customers and explain why the coefficient may not be causal.\n\nDebugging challenge: A fitted model extrapolates far beyond its training predictor range. Explain the risk.\n\nIndependent transfer exercise: Fit a line by hand to x=[1,2,3], y=[3,5,7]. Predict at x=4; explain the risk.",
+  "answer": "200 + 15(12) = 380.\nThe association could reflect confounders such as customer size or seasonality; regression alone does not establish causation.\n\nDebugging solution: The linear relationship may not hold outside observed support. Flag extrapolation, inspect training ranges and domain constraints, collect representative data and validate predictions.\n\nTransfer solution: Slope=2, intercept=1, prediction=9. x=4 is outside observed support; validate before relying on extrapolation.",
   "takeaways": [
     "Interpret coefficients conditionally and in units.",
     "Avoid extrapolating far beyond observed predictor values."
@@ -57,17 +57,18 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
   "deep_dive": {
-    "heading": "Diagnostics, leakage, and interpretation",
+    "heading": "Deriving and fitting ordinary least squares",
     "paragraphs": [
-      "Regression coefficients describe conditional associations under the model, not automatically causal effects. Confounding, selection bias, and reverse causation can invalidate causal interpretations.",
-      "Inspect residual patterns, influential observations, and whether variance changes with fitted values. Use out-of-sample evaluation for prediction; do not report in-sample R² as a guarantee of future performance.",
-      "A feature calculated using information after the prediction timestamp is data leakage. For example, predicting a late shipment using its eventual delivery date makes evaluation misleading."
+      "Simple regression models y=β₀+β₁x+ε. OLS chooses coefficients to minimize Σ(yᵢ−ŷᵢ)². The slope is Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)² and intercept is ȳ−slope×x̄, provided x varies.",
+      "For x=[1,2,3], y=[2,3,7], x̄=2, ȳ=4. Numerator=5, denominator=2, slope=2.5 and intercept=−1. Predictions=[1.5,4,6.5]; residuals=[.5,−1,.5]; SSE=1.5.",
+      "Multiple regression uses ŷ=Xβ, with an intercept column in X. For full column rank, β=(XᵀX)⁻¹Xᵀy; numerical solvers generally avoid explicitly forming the inverse. A coefficient describes the expected change in fitted outcome per unit of one predictor holding others fixed.",
+      "R²=1−SSE/SST compares squared error with a mean baseline on the same data. It can be negative on held-out data. Adjusted R² penalizes additional predictors for in-sample comparisons. Evaluate MAE/RMSE on held-out data; inspect residuals and extrapolation."
     ],
+    "code": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX=np.array([[1],[2],[3]]); y=np.array([2,3,7])\nm=LinearRegression().fit(X,y)\nprint(m.intercept_,m.coef_,y-m.predict(X))\n# Tiny worked example, not evidence of generalization.",
     "questions": [
-      "What would make a feature unavailable at prediction time?",
-      "Why does a high R² not prove the predictors cause the outcome?"
-    ],
-    "code": "import statsmodels.formula.api as smf\nmodel = smf.ols('days_to_ship ~ case_complexity + units', data=training_cases).fit()\nprint(model.summary())\n# Evaluate predictions on a held-out, later time period."
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
+    ]
   },
   "questions": [
     {

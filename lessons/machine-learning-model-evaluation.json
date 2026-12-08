@@ -7,8 +7,8 @@
     "Specificity=4/5=.8 and F1=2/3.",
     "Accuracy=6/8=.75; compare against prevalence and operational costs."
   ],
-  "practice": "Fraud classifier: TP=80, FP=120, FN=20, TN=9780. Calculate precision, recall and accuracy; discuss costly investigations.",
-  "answer": "Precision=.4, recall=.8, accuracy=.986. High accuracy hides false alerts. Evaluate precision at investigation capacity, recall and expected costs; calibrate probabilities if used for risk decisions.",
+  "practice": "Fraud classifier: TP=80, FP=120, FN=20, TN=9780. Calculate precision, recall and accuracy; discuss costly investigations.\n\nIndependent transfer exercise: Threshold A gives 10 FN and 100 FP; threshold B gives 20 FN and 30 FP. If FN costs $50 and FP costs $5, which minimizes observed cost?",
+  "answer": "Precision=.4, recall=.8, accuracy=.986. High accuracy hides false alerts. Evaluate precision at investigation capacity, recall and expected costs; calibrate probabilities if used for risk decisions.\n\nTransfer solution: A=$500+$500=$1000; B=$1000+$150=$1150. A minimizes observed cost; confirm on representative validation data.",
   "takeaways": [
     "Precision=TP/(TP+FP).",
     "Do not select decision thresholds using the final test set."
@@ -38,5 +38,19 @@
   "common_mistakes": [
     "Do not select decision thresholds using the final test set."
   ],
-  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan.",
+  "deep_dive": {
+    "heading": "Metrics, calibration and decision costs",
+    "paragraphs": [
+      "A binary confusion matrix counts TP, FP, FN, TN. Precision=TP/(TP+FP), recall=TP/(TP+FN), specificity=TN/(TN+FP), F1=2PR/(P+R). Accuracy can hide poor minority-class performance; balanced accuracy averages sensitivity and specificity. Undefined denominators require explicit handling.",
+      "For TP=80, FP=120, FN=20, TN=9780: precision=.4, recall=.8, specificity=9780/9900≈.9879, accuracy=.986, F1≈.5333. ROC AUC measures ranking across thresholds; PR curves emphasize positive-class retrieval and depend on prevalence.",
+      "Calibration asks whether events occur about 70% of the time among cases predicted near .7. Brier score averages (p−y)²; log loss heavily penalizes confident errors. A high AUC does not guarantee calibration. Choose action thresholds on validation data, considering capacity and costs.",
+      "Regression MAE is mean absolute error; RMSE is root mean squared error; R² compares squared errors to a mean baseline. MAPE is unstable near zero. Evaluate subgroup errors, time drift and uncertainty; avoid choosing a metric solely because it makes a model look good."
+    ],
+    "code": "from sklearn.metrics import precision_score,recall_score,f1_score,balanced_accuracy_score,brier_score_loss\nactual=[1,1,1,0,0,0,0,0]\np=[.9,.7,.3,.6,.2,.1,.2,.1]\npred=[int(x>=.5) for x in p]\nprint(precision_score(actual,pred),recall_score(actual,pred),f1_score(actual,pred),balanced_accuracy_score(actual,pred),brier_score_loss(actual,p))",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
+    ]
+  }
 }

@@ -7,8 +7,8 @@
     "Out-of-bag score uses trees that did not train on each observation.",
     "OOB can help diagnose forest performance under appropriate independent sampling; preserve final test data."
   ],
-  "practice": "Parent node contains 4 positive and 4 negative. Split left contains 3 positive,1 negative; right 1 positive,3 negative. Calculate weighted Gini reduction.",
-  "answer": "Parent=.5. Each child=1−.75²−.25²=.375. Weighted child impurity=.375; reduction=.125.",
+  "practice": "Parent node contains 4 positive and 4 negative. Split left contains 3 positive,1 negative; right 1 positive,3 negative. Calculate weighted Gini reduction.\n\nIndependent transfer exercise: Parent has 6 positives and 4 negatives. Left child has 4 positives and 0 negatives; right has 2 positives and 4 negatives. Calculate weighted Gini gain.",
+  "answer": "Parent=.5. Each child=1−.75²−.25²=.375. Weighted child impurity=.375; reduction=.125.\n\nTransfer solution: Parent=.48; left=0; right=1−(1/3)²−(2/3)²=4/9; weighted=.6×4/9≈.2667; gain≈.2133.",
   "takeaways": [
     "Less-correlated trees can yield lower ensemble variance.",
     "Do not use OOB as a substitute for group or temporal validation when observations are dependent."
@@ -39,9 +39,17 @@
     "Do not use OOB as a substitute for group or temporal validation when observations are dependent."
   ],
   "deep_dive": {
-    "heading": "Forest diagnostics",
+    "heading": "Splitting, bagging and interpretation",
     "paragraphs": [
-      "Tune depth, minimum leaf size, feature fraction and tree count using validation. Increasing trees usually stabilizes the ensemble but increases computation. Impurity-based importance can favor continuous/high-cardinality predictors; compare permutation importance and inspect correlated features."
+      "A tree recursively partitions feature space. Classification Gini impurity is 1−Σp_c², entropy is −Σp_c log₂p_c; regression trees often minimize squared deviations. A split maximizes parent impurity minus weighted child impurity.",
+      "A parent with 4 positives and 4 negatives has Gini=.5. A split into (3+,1−) and (1+,3−) gives each child .375; weighted impurity=.375, gain=.125. Compare competing splits using the same weights.",
+      "Unrestricted trees can memorize noise. Limit depth, leaf size or prune via validation. Bagging fits trees to bootstrap samples and aggregates predictions; random forests also sample candidate features at each split, reducing correlation among trees.",
+      "A bootstrap sample of n draws leaves about 36.8% of training observations out for large n. Out-of-bag estimates use trees that omitted each observation; repeated tuning may still be optimistic. Impurity importance is biased toward some high-cardinality features; permutation importance can be diluted by correlated features."
+    ],
+    "code": "from sklearn.datasets import load_iris\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import cross_val_score\nX,y=load_iris(return_X_y=True)\nfor m in [DecisionTreeClassifier(max_depth=3,random_state=42),RandomForestClassifier(n_estimators=100,random_state=42)]:\n    print(type(m).__name__,cross_val_score(m,X,y,cv=5).mean())",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

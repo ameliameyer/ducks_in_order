@@ -7,8 +7,8 @@
     "Majority vote predicts 0.",
     "Larger K smooths predictions; small K can be sensitive to noise."
   ],
-  "practice": "For training points 0,2,4 with regression targets 10,20,50, predict at x=1 with K=2 and uniform weights. Explain what feature scaling does in two dimensions.",
-  "answer": "Nearest 0 and 2; average=15. Scaling can prevent a feature with larger numeric units from dominating Euclidean distance. Fit scaling within training folds.",
+  "practice": "For training points 0,2,4 with regression targets 10,20,50, predict at x=1 with K=2 and uniform weights. Explain what feature scaling does in two dimensions.\n\nIndependent transfer exercise: Training points 0,2,4 have targets 10,20,50. At x=3.5, compute K=2 uniform prediction and inverse-distance-weighted prediction.",
+  "answer": "Nearest 0 and 2; average=15. Scaling can prevent a feature with larger numeric units from dominating Euclidean distance. Fit scaling within training folds.\n\nTransfer solution: Neighbors 4 and 2, distances .5 and 1.5; uniform=35; inverse weights 2 and 2/3 give (100+40/3)/(8/3)=42.5.",
   "takeaways": [
     "Averaging more neighbors reduces local sensitivity but can increase bias.",
     "Beware high-dimensional distances and expensive prediction on large training sets."
@@ -39,9 +39,17 @@
     "Beware high-dimensional distances and expensive prediction on large training sets."
   ],
   "deep_dive": {
-    "heading": "Model selection",
+    "heading": "Neighborhoods and the curse of dimensionality",
     "paragraphs": [
-      "Use validation to choose K, distance metric and weights. KNN can model nonlinear local relationships but extrapolates poorly and is sensitive to irrelevant features. For classification, ties and class imbalance require explicit handling; probability estimates are neighbor fractions, not guaranteed calibrated."
+      "KNN stores training examples and finds the K closest to a query. For uniform classification weights, predicted class is the majority; class probabilities are class fractions. Regression averages target values. Distance weights give closer observations more influence; exact ties need a defined policy.",
+      "For training coordinates [0,1,2,8,9] with labels [0,0,1,1,1], query 1.1 has nearest distances .1,.9,1.1, labels 0,1,0. K=3 predicts class 0 with neighbor fraction 2/3.",
+      "Small K gives flexible, noisy boundaries; large K smooths boundaries and may miss local patterns. Tune K, metric and weights using validation. As dimension increases, distances can become less discriminative and irrelevant features harmful; scaling and feature selection can help.",
+      "KNN is useful for local nonlinear relationships and modest datasets. Prediction may be expensive, extrapolation weak, and probability calibration imperfect. A fitted scaling pipeline must be trained only on training folds."
+    ],
+    "code": "import numpy as np\nfrom sklearn.neighbors import KNeighborsClassifier\nX=np.array([[0.],[1.],[2.],[8.],[9.]])\ny=np.array([0,0,1,1,1])\nm=KNeighborsClassifier(n_neighbors=3).fit(X,y)\nprint(m.predict([[1.1]]),m.predict_proba([[1.1]]))",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

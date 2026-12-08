@@ -7,8 +7,8 @@
     "Balanced accuracy averages per-class recall; the constant classifier scores .5 if both classes appear.",
     "Use validation within the training data to select a model before final test evaluation."
   ],
-  "practice": "You predict next-month churn from monthly records with repeated customer IDs. Propose splits for future months and for entirely new customers.",
-  "answer": "For future months use chronological splits respecting feature availability and label windows; add a gap if necessary. For new customers use group-disjoint splits. Compare to a training churn-rate or business-rule baseline.",
+  "practice": "You predict next-month churn from monthly records with repeated customer IDs. Propose splits for future months and for entirely new customers.\n\nIndependent transfer exercise: A model predicts tomorrow's demand using a seven-day trailing average and tomorrow's final sales total. Identify invalid feature and appropriate evaluation.",
+  "answer": "For future months use chronological splits respecting feature availability and label windows; add a gap if necessary. For new customers use group-disjoint splits. Compare to a training churn-rate or business-rule baseline.\n\nTransfer solution: Tomorrow's final sales total is unavailable at scoring time. Use only data through today's cutoff and chronological validation against a naive or seasonal baseline.",
   "takeaways": [
     "Selection against test scores compromises independent evaluation.",
     "Do not fit preprocessing on all data before splitting."
@@ -38,5 +38,19 @@
   "common_mistakes": [
     "Do not fit preprocessing on all data before splitting."
   ],
-  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan.",
+  "deep_dive": {
+    "heading": "Designing a prediction experiment",
+    "paragraphs": [
+      "Define the prediction unit, target, horizon, scoring timestamp and intended deployment population first. For churn, a row might be customer-month, features available at month end, target cancellation in the next month.",
+      "Regression baselines include training mean or median; classification baselines include majority class, training prevalence probabilities or a business rule. Forecast baselines include last value and seasonal naive. Compare baselines and models on the same evaluation rows.",
+      "A random split is suitable only when rows are sufficiently independent and representative of deployment. Group split for unseen entities; chronological split for future observations. Overlapping label windows may require a gap. Stratify where appropriate without violating group/time constraints.",
+      "Fit parameters on training data; use validation or CV for choices; use final test only for evaluation. If a test set repeatedly drives choices, it has become validation data. Record splits and seeds for reproducibility."
+    ],
+    "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import mean_absolute_error\nX,y=load_diabetes(return_X_y=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\nfor m in [DummyRegressor(strategy='median'),LinearRegression()]:\n    m.fit(Xtr,ytr)\n    print(type(m).__name__,mean_absolute_error(yte,m.predict(Xte)))",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
+    ]
+  }
 }

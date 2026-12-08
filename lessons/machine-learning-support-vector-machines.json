@@ -7,8 +7,8 @@
     "RBF gamma controls how quickly similarity decays with distance.",
     "Evaluate on held-out data; tune C and gamma using training CV."
   ],
-  "practice": "For a labeled point y=+1 with decision score f(x)=.4, calculate hinge loss max(0,1−yf(x)). What about f(x)=1.5?",
-  "answer": "At .4 loss=.6 even though classification is correct, because margin is insufficient. At 1.5 loss=0.",
+  "practice": "For a labeled point y=+1 with decision score f(x)=.4, calculate hinge loss max(0,1−yf(x)). What about f(x)=1.5?\n\nIndependent transfer exercise: For w=(3,4), b=−5 and x=(2,1), compute score, predicted sign, geometric distance, and hinge loss if y=−1.",
+  "answer": "At .4 loss=.6 even though classification is correct, because margin is insufficient. At 1.5 loss=0.\n\nTransfer solution: Score=6+4−5=5; predicted +1; distance=5/5=1; hinge loss=max(0,1+5)=6.",
   "takeaways": [
     "RBF similarity is exp(−gamma||x−z||²).",
     "Kernel SVMs can be costly on large datasets; decision scores are not inherently calibrated probabilities."
@@ -39,9 +39,17 @@
     "Kernel SVMs can be costly on large datasets; decision scores are not inherently calibrated probabilities."
   ],
   "deep_dive": {
-    "heading": "Geometry and choice",
+    "heading": "Margins, hinge loss and kernels",
     "paragraphs": [
-      "For a linear SVM, the margin width scales inversely with ||w||. Support vectors determine the fitted boundary. Large C penalizes violations more strongly and can overfit; large gamma can produce highly local boundaries. Compare linear models on high-dimensional sparse data."
+      "A linear classifier uses f(x)=wᵀx+b; the sign selects a class coded −1 or +1. Geometric distance from the hyperplane is |f(x)|/||w||. The canonical margin width is 2/||w||.",
+      "Soft-margin linear SVM minimizes ½||w||²+CΣ max(0,1−yᵢf(xᵢ)) in a common formulation. For y=−1 and f=.2, hinge loss=1.2; for y=+1 and f=.4 it is .6 despite correct classification. Support vectors determine the solution.",
+      "The RBF kernel K(x,z)=exp(−γ||x−z||²) represents nonlinear similarities implicitly. Large gamma makes similarity decay quickly; large C penalizes violations strongly. Both can create overly flexible fits. Tune within validation, with scaling in the pipeline.",
+      "SVMs work well on some small or medium high-dimensional datasets but kernel fitting can become costly. Decision scores are not calibrated probabilities. If probabilities are required, use appropriately validated calibration."
+    ],
+    "code": "from sklearn.datasets import load_iris\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\nfrom sklearn.model_selection import cross_val_score\nX,y=load_iris(return_X_y=True)\np=make_pipeline(StandardScaler(),SVC(C=1,kernel='rbf',gamma='scale'))\nprint(cross_val_score(p,X,y,cv=5).mean())",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

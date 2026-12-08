@@ -7,8 +7,8 @@
     "Negative MAE is maximized, so the sign is reversed for reporting.",
     "The chosen estimator refits on training data; the final test measures its performance once."
   ],
-  "practice": "For coefficients [3,-2], calculate L1 and squared L2 penalties with λ=.5. Explain why the largest penalty is not automatically best.",
-  "answer": "L1=.5(3+2)=2.5; L2=.5(9+4)=6.5. A large penalty may underfit; choose using validation and an appropriate baseline. Library objective conventions differ.",
+  "practice": "For coefficients [3,-2], calculate L1 and squared L2 penalties with λ=.5. Explain why the largest penalty is not automatically best.\n\nIndependent transfer exercise: Training RMSE rises from 2 to 4 as regularization increases, while validation RMSE falls from 12 to 6 then rises to 9. Explain and select a region.",
+  "answer": "L1=.5(3+2)=2.5; L2=.5(9+4)=6.5. A large penalty may underfit; choose using validation and an appropriate baseline. Library objective conventions differ.\n\nTransfer solution: The first model likely overfits; intermediate regularization improves generalization; excessive shrinkage may underfit. Choose the region with validation RMSE 6, then independently test.",
   "takeaways": [
     "The L1 penalty has a kink at zero, encouraging sparsity.",
     "Do not repeatedly tune on test results or scale before cross-validation."
@@ -39,9 +39,17 @@
     "Do not repeatedly tune on test results or scale before cross-validation."
   ],
   "deep_dive": {
-    "heading": "Bias and variance",
+    "heading": "Bias–variance, Ridge, Lasso and Elastic Net",
     "paragraphs": [
-      "Strong regularization trades flexibility for stability; weak regularization may overfit. In highly correlated features lasso can select unstable subsets. Random search is useful for large spaces. Report the search space, metric, validation scheme and final test performance."
+      "For squared prediction error under a fixed data-generating process, expected error decomposes into squared bias, variance of the fitted prediction across training samples, and irreducible noise. Flexible models can reduce bias but increase variance; neither component is directly observable from a single fit.",
+      "Ridge adds λΣβⱼ², Lasso adds λΣ|βⱼ|, and Elastic Net combines L1 and L2. Ridge shrinks coefficients; Lasso can set coefficients exactly to zero; Elastic Net can help when predictors are correlated. Intercepts are typically unpenalized; library objective conventions vary.",
+      "With β=[3,−2], L1 penalty at λ=.5 is 2.5 and squared L2 penalty is 6.5. Stronger penalties can improve validation error until excessive shrinkage underfits. Scaling matters because penalties act on coefficient magnitude.",
+      "Hyperparameters such as λ, tree depth or K are chosen on validation data. Fit scaling in a pipeline. Grid search checks a finite grid; random search samples configurations. Keep test data untouched and record the search space."
+    ],
+    "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.linear_model import Ridge,Lasso,ElasticNet\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import cross_val_score\nX,y=load_diabetes(return_X_y=True)\nfor model in [Ridge(alpha=10),Lasso(alpha=1),ElasticNet(alpha=1,l1_ratio=.5)]:\n    p=make_pipeline(StandardScaler(),model)\n    print(type(model).__name__,-cross_val_score(p,X,y,cv=5,scoring='neg_mean_absolute_error').mean())",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

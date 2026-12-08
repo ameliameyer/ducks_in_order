@@ -7,8 +7,8 @@
     "Multiply each tree update by learning rate .05.",
     "Evaluate the ensemble on held-out data; tune rounds and complexity within training data."
   ],
-  "practice": "Current predictions [3,3,3] and targets [2,4,6]. A weak learner predicts residuals [-1,1,3]. Compute updated predictions with learning rate .1.",
-  "answer": "Updated predictions [2.9,3.1,3.3]. Initial squared errors [1,1,9]; updated [0.81,.81,7.29]. A small step improves this illustrative fit but does not prove generalization.",
+  "practice": "Current predictions [3,3,3] and targets [2,4,6]. A weak learner predicts residuals [-1,1,3]. Compute updated predictions with learning rate .1.\n\nIndependent transfer exercise: Current prediction=10, observed target=14, weak learner predicts residual 3, learning rate=.2. Find updated prediction and squared error before/after.",
+  "answer": "Updated predictions [2.9,3.1,3.3]. Initial squared errors [1,1,9]; updated [0.81,.81,7.29]. A small step improves this illustrative fit but does not prove generalization.\n\nTransfer solution: New prediction=10.6; old squared error=16; new squared error=3.4²=11.56.",
   "takeaways": [
     "Boosting is sequential, unlike bagging-based forests.",
     "Do not tune early stopping against the final test set; excessive rounds can overfit."
@@ -39,9 +39,17 @@
     "Do not tune early stopping against the final test set; excessive rounds can overfit."
   ],
   "deep_dive": {
-    "heading": "Modern boosting",
+    "heading": "Sequential residual correction",
     "paragraphs": [
-      "XGBoost, LightGBM and CatBoost implement variants of gradient-boosted trees with different optimization and categorical-feature handling. Compare them against simple baselines on consistent validation. Report configuration, runtime, calibration and subgroup errors, not only the best aggregate score."
+      "Boosting adds weak learners sequentially: F_m(x)=F_(m−1)(x)+ηh_m(x), with learning rate η. For half squared loss the negative gradient equals y−F(x), so the next learner approximates residuals. Other differentiable losses yield different pseudo-residuals.",
+      "For targets [2,4,6], initial constant mean=4 gives residuals [−2,0,2]. If a weak learner exactly predicts them, η=.1 updates predictions to [3.8,4,4.2]; SSE falls from 8 to 6.48. Real shallow trees approximate rather than perfectly reproduce gradients.",
+      "Random forests fit independent trees and average; boosting fits sequential corrections. Learning rate, tree depth, number of rounds and subsampling control complexity. Early stopping must monitor validation rather than final test data.",
+      "XGBoost, LightGBM and CatBoost are different boosted-tree implementations. Compare using identical realistic splits and metrics. Boosting may work especially well on tabular data but does not guarantee superior accuracy or calibrated probabilities."
+    ],
+    "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.ensemble import GradientBoostingRegressor\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.model_selection import cross_val_score\nX,y=load_diabetes(return_X_y=True)\nfor m in [DummyRegressor(),GradientBoostingRegressor(n_estimators=100,learning_rate=.05,max_depth=2,random_state=42)]:\n    print(type(m).__name__,-cross_val_score(m,X,y,cv=5,scoring='neg_mean_absolute_error').mean())",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

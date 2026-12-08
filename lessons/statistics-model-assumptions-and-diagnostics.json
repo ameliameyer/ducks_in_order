@@ -7,8 +7,8 @@
     "HC3 adjusts standard errors for heteroskedasticity under appropriate conditions.",
     "Robust standard errors do not repair omitted variables, nonlinear misspecification or dependent errors."
   ],
-  "practice": "A residual plot shows a U shape and increasing spread. Explain two separate problems and possible remedies.\n\nDebugging challenge: An analyst uses robust standard errors to claim omitted-variable bias is fixed. Explain.",
-  "answer": "U shape suggests incorrect conditional mean specification; consider justified nonlinear terms and validate out of sample. Increasing spread suggests heteroskedasticity; consider robust SE or an appropriate variance model. Check independence and influential observations separately.\n\nDebugging solution: Robust SE changes uncertainty estimation, not the fitted coefficients. Investigate omitted confounders and the identification design; choose dependence-aware inference where necessary.",
+  "practice": "A residual plot shows a U shape and increasing spread. Explain two separate problems and possible remedies.\n\nDebugging challenge: An analyst uses robust standard errors to claim omitted-variable bias is fixed. Explain.\n\nIndependent transfer exercise: Explain why a model with a funnel-shaped residual plot and highly correlated predictors may still predict adequately but yield unreliable conventional coefficient intervals.",
+  "answer": "U shape suggests incorrect conditional mean specification; consider justified nonlinear terms and validate out of sample. Increasing spread suggests heteroskedasticity; consider robust SE or an appropriate variance model. Check independence and influential observations separately.\n\nDebugging solution: Robust SE changes uncertainty estimation, not the fitted coefficients. Investigate omitted confounders and the identification design; choose dependence-aware inference where necessary.\n\nTransfer solution: Heteroskedasticity affects conventional uncertainty estimates; collinearity inflates coefficient variance. Assess out-of-sample prediction, use appropriate robust uncertainty, and avoid overstating individual effects.",
   "takeaways": [
     "Robust covariance estimates address a specific inference problem, not every model defect.",
     "Using R² as the only diagnostic."
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "Clustered observations may invalidate independence-based inference."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Residuals, inference and influence",
+    "paragraphs": [
+      "Residual eᵢ=yᵢ−ŷᵢ. A residual-versus-fitted plot can reveal nonlinear mean structure (curvature) or changing variance (funnel). A Q-Q plot compares residual quantiles with theoretical normal quantiles; exact small-sample normal-theory inference needs suitable error assumptions.",
+      "Exogeneity requires E[ε|X]=0 for the usual conditional-mean coefficient interpretation. Omitted variables, simultaneity and measurement error may violate it. Robust standard errors do not repair coefficient bias.",
+      "Multicollinearity inflates coefficient uncertainty. VIF for predictor j is 1/(1−Rⱼ²), where Rⱼ² comes from regressing that predictor on the others. If Rⱼ²=.9, VIF=10. Prediction may remain useful even when individual coefficients are unstable.",
+      "Leverage measures unusual predictor values; Cook's distance summarizes influence on fitted coefficients. Investigate unusual observations rather than automatically deleting them. For repeated entities or time dependence, use an appropriate grouped or time-aware evaluation and uncertainty procedure."
+    ],
+    "code": "import numpy as np\nimport statsmodels.api as sm\nx=np.arange(1,9); y=np.array([2,4,5,8,10,14,18,23])\nm=sm.OLS(y,sm.add_constant(x)).fit()\nprint(m.resid)\nprint(m.get_influence().cooks_distance[0])\nprint(m.get_robustcov_results(cov_type='HC3').bse)",
+    "questions": [
+      "Explain the mathematical intuition, assumptions and limitations.",
+      "Complete the independent transfer exercise without looking at its solution."
+    ]
+  }
 }
