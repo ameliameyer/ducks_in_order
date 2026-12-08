@@ -8,8 +8,8 @@
     "At time 5, the last at-risk observation has an event: S=0.",
     "Noninformative censoring and a well-defined time origin are important assumptions."
   ],
-  "practice": "Five customers are followed: event times 1 and 4, censoring at 2, 5 and 6. Calculate Kaplan–Meier survival immediately after each event and interpret it.\n\nDebugging challenge: A churn analyst labels every active customer at study end as never churning. Correct.",
-  "answer": "At 1: n=5,d=1,S=.8. At 4: n=3,d=1,S=.8×2/3≈.5333. Censoring at 2 removes one from risk set, not from past survival. Estimate applies under appropriate censoring assumptions.\n\nDebugging solution: Right-censor active customers at their last observed follow-up, define time origin and churn event, assess censoring assumptions, and use survival estimates rather than treating censored times as observed events.",
+  "practice": "Five customers are followed: event times 1 and 4, censoring at 2, 5 and 6. Calculate Kaplan–Meier survival immediately after each event and interpret it.\n\nDebugging challenge: A churn analyst labels every active customer at study end as never churning. Correct.\n\nIndependent transfer exercise: Six customers: events at 1 and 3, censoring at 2,4,5,6. Compute survival after each event.",
+  "answer": "At 1: n=5,d=1,S=.8. At 4: n=3,d=1,S=.8×2/3≈.5333. Censoring at 2 removes one from risk set, not from past survival. Estimate applies under appropriate censoring assumptions.\n\nDebugging solution: Right-censor active customers at their last observed follow-up, define time origin and churn event, assess censoring assumptions, and use survival estimates rather than treating censored times as observed events.\n\nTransfer solution: At 1, S=5/6; at 3, risk set=4, S=(5/6)(3/4)=.625.",
   "takeaways": [
     "Censoring supplies known event-free follow-up until censoring.",
     "Treating censored cases as permanent non-events."
@@ -41,11 +41,17 @@
     "Ignoring competing risks or informative censoring."
   ],
   "deep_dive": {
-    "heading": "Business applications",
+    "heading": "Censoring, risk sets and hazards",
     "paragraphs": [
-      "Use survival analysis for subscription churn, equipment failure and time to resolution. Define the cohort entry, event and observation cutoff consistently.",
-      "A hazard is an instantaneous event rate conditional on surviving to that time; a hazard ratio is not a probability ratio.",
-      "For competing events, cause-specific hazards and cumulative incidence answer different questions. Check proportional hazards and report uncertainty."
+      "Define time origin, event and follow-up. Right censoring means the event time exceeds observed follow-up. Kaplan–Meier requires suitable independent censoring assumptions.",
+      "At each event time with d events among n at risk, multiply survival by 1−d/n. With 5 at risk and one event, S=.8; after one censoring and one further event among 3 at risk, S=.8×2/3=.5333.",
+      "Hazard is instantaneous event rate conditional on survival. Cox regression models h(t|x)=h₀(t)exp(xβ). exp(β) is a hazard ratio, not a risk ratio. Check proportional hazards and censoring.",
+      "For retention, survival estimates remaining active beyond a time. Competing events may require competing-risk methods. Evaluate held-out cohorts using censoring-aware metrics."
+    ],
+    "code": "import numpy as np\nt=np.array([1,2,4,5,6]); event=np.array([1,0,1,0,0]); s=1.\nfor u in np.unique(t[event==1]):\n    n=(t>=u).sum(); d=((t==u)&(event==1)).sum(); s*=1-d/n\n    print(u,n,d,s)",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",

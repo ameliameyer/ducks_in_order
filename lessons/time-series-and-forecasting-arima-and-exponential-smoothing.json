@@ -8,8 +8,8 @@
     "Each predicts the same 12-month horizon; compare MAE against seasonal naive too.",
     "These fixed specifications are illustrative, not a claim of optimal order; inspect convergence warnings and residual diagnostics."
   ],
-  "practice": "Explain ARIMA(1,1,0), and choose a reasonable first smoothing model for monthly sales with a stable additive annual pattern and upward trend.",
-  "answer": "ARIMA(1,1,0) applies one ordinary difference and models the differenced series using one autoregressive lag, with no MA error lag. Holt-Winters additive trend and additive seasonality with period 12 is a candidate. Compare against seasonal naive using rolling-origin validation and inspect residual autocorrelation.",
+  "practice": "Explain ARIMA(1,1,0), and choose a reasonable first smoothing model for monthly sales with a stable additive annual pattern and upward trend.\n\nIndependent transfer exercise: Prior level 50, observed 70, α=.3. Compute updated level. For AR(1) c=1,φ=.8,last=10, compute one-step forecast.",
+  "answer": "ARIMA(1,1,0) applies one ordinary difference and models the differenced series using one autoregressive lag, with no MA error lag. Holt-Winters additive trend and additive seasonality with period 12 is a candidate. Compare against seasonal naive using rolling-origin validation and inspect residual autocorrelation.\n\nTransfer solution: Level=56; AR forecast=9.",
   "takeaways": [
     "Differencing is used to model integrated/nonstationary behavior where justified.",
     "Do not confuse MA innovation terms with a rolling average of observed values or ignore convergence warnings."
@@ -44,10 +44,17 @@
     "Do not confuse MA innovation terms with a rolling average of observed values or ignore convergence warnings."
   ],
   "deep_dive": {
-    "heading": "Diagnostics and model choice",
+    "heading": "Autoregression and smoothing",
     "paragraphs": [
-      "Use residual autocorrelation plots and appropriate Ljung-Box tests to check remaining dependence, accounting for estimated model parameters. Inspect forecast errors and structural changes.",
-      "Information criteria such as AIC can compare appropriate fitted specifications on comparable data, but rolling-origin accuracy and operational loss matter for deployment. Prediction intervals depend on model assumptions; evaluate their coverage."
+      "AR(p) predicts from lagged observations; MA(q) uses lagged innovations, not a rolling average of values. ARIMA(p,d,q) applies d differences before ARMA dynamics. Seasonal orders capture periodic dependence.",
+      "For AR(1) y_t=c+φy_(t−1)+ε_t, one-step conditional forecast is c+φy_last. With c=2, φ=.5, last=10, forecasts are 7 then 5.5. Stationarity requires |φ|<1 in this simple model.",
+      "Simple exponential smoothing updates level l_t=αy_t+(1−α)l_(t−1); Holt adds trend and Holt–Winters adds seasonality. With prior level 100, y=120, α=.2, new level=104.",
+      "Compare candidate orders and smoothing models against naive baselines using rolling validation. Inspect residual autocorrelation and intervals; information criteria are useful on comparable likelihoods but not a substitute for validation."
+    ],
+    "code": "import numpy as np\nfrom statsmodels.tsa.holtwinters import ExponentialSmoothing\nfrom statsmodels.tsa.arima.model import ARIMA\nt=np.arange(48); y=100+t+10*np.sin(2*np.pi*t/12)\nm=ExponentialSmoothing(y[:36],trend='add',seasonal='add',seasonal_periods=12).fit()\nprint(np.mean(abs(y[36:]-m.forecast(12))))\na=ARIMA(y[:36],order=(1,1,0)).fit()\nprint(np.mean(abs(y[36:]-a.forecast(12))))",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

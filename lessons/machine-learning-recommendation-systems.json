@@ -7,8 +7,8 @@
     "Scores are 1, 1/sqrt(2), 0.",
     "Rank unseen eligible items by score; handle zero-norm vectors explicitly."
   ],
-  "practice": "A user has two relevant items in a top-five list, and four relevant items total. Calculate precision@5 and recall@5. Explain a temporal evaluation design.",
-  "answer": "Precision@5=2/5=.4; recall@5=2/4=.5. Train from earlier interactions, validate on future interactions with candidates available at the recommendation time; avoid recommending already consumed items unless repeats are useful.",
+  "practice": "A user has two relevant items in a top-five list, and four relevant items total. Calculate precision@5 and recall@5. Explain a temporal evaluation design.\n\nIndependent transfer exercise: Relevant items occupy ranks 1 and 3 of a top-4 list; there are five relevant items overall. Compute precision and recall.",
+  "answer": "Precision@5=2/5=.4; recall@5=2/4=.5. Train from earlier interactions, validate on future interactions with candidates available at the recommendation time; avoid recommending already consumed items unless repeats are useful.\n\nTransfer solution: Precision=.5; recall=.4.",
   "takeaways": [
     "Collaborative methods learn from shared interaction patterns.",
     "Do not treat all unobserved interactions as negative labels; avoid time leakage and popularity bias."
@@ -39,9 +39,17 @@
     "Do not treat all unobserved interactions as negative labels; avoid time leakage and popularity bias."
   ],
   "deep_dive": {
-    "heading": "Ranking and deployment",
+    "heading": "Ranking, factorization and feedback",
     "paragraphs": [
-      "Ranking metrics include precision@K, recall@K, MAP and NDCG, which weights relevance near the top. Offline metrics depend on exposure bias; online experiments measure business impact. Consider candidate generation, reranking, diversity, eligibility and cold-start fallbacks."
+      "Content-based systems compare item attributes with user profiles; collaborative filtering exploits interactions. Matrix factorization learns user and item vectors whose dot product approximates affinity. Missing implicit feedback is not necessarily dislike.",
+      "A user vector [2,1] and items [1,0], [0,3] have scores 2 and 3. Rank the second first; a score is not necessarily a calibrated probability.",
+      "Candidate generation narrows the catalog; ranking scores candidates; reranking handles availability and diversity. Cold-start users or items need content or popularity baselines.",
+      "Precision@K measures relevant retrieved fraction; recall@K measures fraction of relevant items retrieved. NDCG discounts relevant items lower in the list. Evaluate temporal splits with eligible candidates and report coverage, popularity bias and feedback loops."
+    ],
+    "code": "import numpy as np\nu=np.array([2,1]); items=np.array([[1,0],[0,3],[1,1]])\ns=items@u\nprint(s,np.argsort(-s))",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

@@ -8,8 +8,8 @@
     "A small p-value is evidence against that null, not proof of every stationarity property.",
     "Inspect plots, rolling summaries and autocorrelation; structural breaks and short samples affect tests."
   ],
-  "practice": "For monthly values 100,110,121,133.1, calculate first differences and consecutive growth rates. Would log differences be useful? Explain the difference between deterministic trend and random walk.",
-  "answer": "Differences are 10,11,12.1; growth rates are all 10%. For positive values, log differences are approximately .09531, representing constant log growth. A deterministic trend follows a systematic function plus disturbances; a random walk accumulates shocks and may need differencing. Select transformations using model assumptions and validation.",
+  "practice": "For monthly values 100,110,121,133.1, calculate first differences and consecutive growth rates. Would log differences be useful? Explain the difference between deterministic trend and random walk.\n\nIndependent transfer exercise: Values at months 1–4 are 10,13,15,18. Compute first differences and seasonal differences with period 2.",
+  "answer": "Differences are 10,11,12.1; growth rates are all 10%. For positive values, log differences are approximately .09531, representing constant log growth. A deterministic trend follows a systematic function plus disturbances; a random walk accumulates shocks and may need differencing. Select transformations using model assumptions and validation.\n\nTransfer solution: First differences [3,2,3]; seasonal differences [5,5].",
   "takeaways": [
     "ADF tests a unit-root null under its specified model; failure to reject is not proof of nonstationarity.",
     "Do not repeatedly difference without checking for overdifferencing or interpret one stationarity test as definitive."
@@ -44,10 +44,17 @@
     "Do not repeatedly difference without checking for overdifferencing or interpret one stationarity test as definitive."
   ],
   "deep_dive": {
-    "heading": "Choosing transformations",
+    "heading": "Lags, differencing and dependence",
     "paragraphs": [
-      "A seasonal difference y_t−y_(t−s) compares observations one seasonal cycle apart. ACF patterns can suggest trend, seasonality or residual dependence but are not unique model-identification rules.",
-      "KPSS uses a stationarity null under its chosen specification, complementing ADF. Investigate conflicting results with plots, domain knowledge and structural-break considerations."
+      "Weak stationarity requires constant mean and variance and autocovariance depending only on lag. Autocorrelation at lag k measures association with observations k steps earlier; trends can cause misleading correlations.",
+      "First difference Δy_t=y_t−y_(t−1); seasonal difference y_t−y_(t−m). Log differences approximate proportional growth for small changes. A random walk accumulates shocks; a deterministic trend need not require differencing.",
+      "ADF tests a unit-root null under a specified regression; KPSS tests a stationarity null under its specification. Neither alone determines the best forecast transformation; check assumptions and validation.",
+      "Over-differencing can amplify noise. Compare forecasts on chronological validation and fit transformations only with available history."
+    ],
+    "code": "import numpy as np\nfrom statsmodels.tsa.stattools import acf\nx=np.array([100.,110.,121.,133.1])\nprint(np.diff(x),np.diff(np.log(x)))\nprint(acf(x,nlags=2,fft=False))",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

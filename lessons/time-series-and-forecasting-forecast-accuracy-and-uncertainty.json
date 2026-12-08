@@ -8,8 +8,8 @@
     "Three of four observations fall inside the supplied intervals: empirical coverage=75%.",
     "Four cases are insufficient to establish reliable calibration; evaluate coverage and width over many forecast origins and horizons."
   ],
-  "practice": "Actual demand is [0,10,20] and forecast is [2,8,25]. Compute MAE and RMSE and explain why MAPE fails. If missing demand costs more than excess inventory, how should evaluation change?",
-  "answer": "Absolute errors 2,2,5; MAE=3; RMSE=sqrt(33/3)=sqrt(11)≈3.317. MAPE divides by actual zero, so use an appropriate alternative. Use asymmetric business loss or quantile loss aligned with understock/overstock costs; report uncertainty, coverage and performance by horizon.",
+  "practice": "Actual demand is [0,10,20] and forecast is [2,8,25]. Compute MAE and RMSE and explain why MAPE fails. If missing demand costs more than excess inventory, how should evaluation change?\n\nIndependent transfer exercise: An interval contains 85 of 100 realized outcomes although nominal coverage is 90%. What should you report?",
+  "answer": "Absolute errors 2,2,5; MAE=3; RMSE=sqrt(33/3)=sqrt(11)≈3.317. MAPE divides by actual zero, so use an appropriate alternative. Use asymmetric business loss or quantile loss aligned with understock/overstock costs; report uncertainty, coverage and performance by horizon.\n\nTransfer solution: Empirical coverage=.85; inspect uncertainty, interval width, horizon and drift. Do not claim calibration from nominal coverage alone.",
   "takeaways": [
     "MAPE divides individual absolute errors by actual magnitudes.",
     "Do not report confidence intervals for the conditional mean as though they were prediction intervals for future observations."
@@ -44,10 +44,17 @@
     "Do not report confidence intervals for the conditional mean as though they were prediction intervals for future observations."
   ],
   "deep_dive": {
-    "heading": "Uncertainty in decisions",
+    "heading": "Metrics, intervals and asymmetric loss",
     "paragraphs": [
-      "Prediction intervals usually widen with forecast horizon, though model structure matters. Evaluate coverage together with interval width; arbitrarily wide intervals can cover well without being useful.",
-      "For inventory decisions, forecast quantiles may be more appropriate than a mean prediction. Calibrate uncertainty on chronologically held-out data and monitor changes in coverage after deployment."
+      "Define errors by origin and horizon. MAE averages absolute error; RMSE emphasizes large misses; MAPE fails at zero actuals. MASE divides MAE by mean absolute in-sample naive or seasonal-naive differences, requiring a nonzero denominator.",
+      "For actual [0,10,20] and forecast [2,8,25], MAE=3 and RMSE=sqrt(11). If training naive MAE=4, MASE=.75. Compare identical forecast origins.",
+      "Prediction intervals target future observations. Evaluate empirical coverage and width by horizon; a nominal 90% interval need not attain 90% coverage under misspecification.",
+      "Quantile loss at τ is τ(y−q) when y≥q, otherwise (1−τ)(q−y). If underforecasting costs 3 times overforecasting, τ=.75 is optimal under the simplified linear cost model."
+    ],
+    "code": "import numpy as np\ny=np.array([0,10,20]); p=np.array([2,8,25]); e=y-p\nprint(abs(e).mean(),np.sqrt((e**2).mean()))\ntau=.75\nprint(np.maximum(tau*e,(tau-1)*e).mean())",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

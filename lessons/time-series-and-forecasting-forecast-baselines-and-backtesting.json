@@ -8,8 +8,8 @@
     "Use the same origins and horizons when comparing models.",
     "Any preprocessing, feature engineering and tuning must respect the same time cutoffs."
   ],
-  "practice": "Monthly demand repeats a 12-month pattern. Design a backtest for forecasting the next three months and define a seasonal naive baseline.",
-  "answer": "Use expanding or rolling history with successive forecast origins after at least one complete seasonal cycle, preferably several. Forecast each of the next three months using its value 12 months earlier. Score each horizon separately and jointly; preserve a final chronological test period. Include only exogenous values available at forecast time.",
+  "practice": "Monthly demand repeats a 12-month pattern. Design a backtest for forecasting the next three months and define a seasonal naive baseline.\n\nIndependent transfer exercise: At an origin with history [5,8,11], compute two-step naive and drift forecasts.",
+  "answer": "Use expanding or rolling history with successive forecast origins after at least one complete seasonal cycle, preferably several. Forecast each of the next three months using its value 12 months earlier. Score each horizon separately and jointly; preserve a final chronological test period. Include only exogenous values available at forecast time.\n\nTransfer solution: Naive [11,11]; drift slope=(11−5)/2=3, predictions [14,17].",
   "takeaways": [
     "Training on future observations can create unrealistic performance estimates.",
     "Do not choose hyperparameters using the final test period or use realized future covariates unavailable at prediction time."
@@ -44,10 +44,17 @@
     "Do not choose hyperparameters using the final test period or use realized future covariates unavailable at prediction time."
   ],
   "deep_dive": {
-    "heading": "Backtesting design",
+    "heading": "Rolling origins and horizon-specific evaluation",
     "paragraphs": [
-      "Set origin frequency and horizon to match operational decisions. If outcomes are reported late, use a gap or explicit availability timestamps. Multi-step forecasts may require recursive, direct or multi-output strategies.",
-      "A more complex model must outperform useful baselines on comparable windows and justify maintenance cost. Report performance variation across horizons, seasons and demand regimes."
+      "A forecast origin is the last available time; horizon h identifies a future step. Naive repeats last value; seasonal naive repeats corresponding previous-season values; drift extends average slope.",
+      "At each rolling origin, fit on available history and predict the next H steps. Evaluate identical origins and horizons for every candidate. Reserve final chronological holdout.",
+      "For series [10,12,14,16] with seasonal period 2, next two seasonal-naive forecasts are [14,16]; ordinary naive [16,16]; drift [18,20].",
+      "Only use exogenous variables known at the origin or forecast them separately. Handle reporting delays, missing periods and revised observations. Overlapping forecast errors may be dependent."
+    ],
+    "code": "import numpy as np\ny=np.array([10,12,14,16,18,20,22,24]); errors=[]\nfor origin in range(4,len(y)-1):\n    pred=y[origin-2:origin]\n    errors.append(np.abs(y[origin:origin+2]-pred))\nprint(np.mean(errors,axis=0))",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

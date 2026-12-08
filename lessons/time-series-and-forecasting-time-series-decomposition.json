@@ -8,8 +8,8 @@
     "The residual is observed minus estimated trend and seasonal components.",
     "Fit decomposition only using available history when components become forecasting features; full-series smoothing can leak future information."
   ],
-  "practice": "A monthly revenue series has larger seasonal swings as revenue grows. Propose a decomposition, explain how to estimate seasonally adjusted revenue, and identify two diagnostic checks.",
-  "answer": "Consider multiplicative decomposition or additive STL on positive log revenue. For multiplicative components, divide observed revenue by the seasonal factor; for additive components, subtract the seasonal component. Check residual autocorrelation, remaining seasonality, outliers, missing intervals and whether seasonal amplitude changes over time. Handle zero or negative observations before log transforms.",
+  "practice": "A monthly revenue series has larger seasonal swings as revenue grows. Propose a decomposition, explain how to estimate seasonally adjusted revenue, and identify two diagnostic checks.\n\nIndependent transfer exercise: Observed value 180, multiplicative seasonal factor 1.5. Calculate seasonally adjusted value.",
+  "answer": "Consider multiplicative decomposition or additive STL on positive log revenue. For multiplicative components, divide observed revenue by the seasonal factor; for additive components, subtract the seasonal component. Check residual autocorrelation, remaining seasonality, outliers, missing intervals and whether seasonal amplitude changes over time. Handle zero or negative observations before log transforms.\n\nTransfer solution: 180/1.5=120.",
   "takeaways": [
     "Multiplicative seasonality represents relative rather than constant absolute changes.",
     "Do not treat a smoothed component as an observed causal driver or use full-series smoothing in an honest forecast backtest."
@@ -44,10 +44,17 @@
     "Do not treat a smoothed component as an observed causal driver or use full-series smoothing in an honest forecast backtest."
   ],
   "deep_dive": {
-    "heading": "Practical decomposition",
+    "heading": "Components and seasonal adjustment",
     "paragraphs": [
-      "Inspect plots and calendar regularity before choosing a period. Weekly data may contain annual seasonality, and daily data may contain multiple seasonal periods.",
-      "Use holiday/event indicators where meaningful; distinguish recurring seasonality from one-off shocks. Compare decomposition methods on a held-out forecasting task rather than assuming cleaner components imply better forecasts."
+      "Additive y=T+S+R has seasonal swings in original units; multiplicative y=T×S×R has swings proportional to level. Positive log-transformed data can support additive decomposition on log scale.",
+      "If observed sales=120, trend=100 and additive seasonal effect=15, remainder=5 and seasonally adjusted sales=105. If seasonal factor=1.2, multiplicatively adjusted sales=100.",
+      "STL estimates trend and seasonal components with local smoothing. Robust fitting can reduce influence of exceptional observations. Set period from data frequency and business cycle.",
+      "Inspect residual autocorrelation, changing seasonality, missing intervals and calendar effects. Decomposition using future observations is descriptive, not a valid as-of predictive feature."
+    ],
+    "code": "import numpy as np\nimport pandas as pd\nfrom statsmodels.tsa.seasonal import STL\nt=np.arange(48); y=pd.Series(100+t+10*np.sin(2*np.pi*t/12),index=pd.date_range('2022-01-01',periods=48,freq='MS'))\nr=STL(y,period=12,robust=True).fit()\nprint((y-r.seasonal).tail())",
+    "questions": [
+      "Explain assumptions and failure modes.",
+      "Complete the transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."
