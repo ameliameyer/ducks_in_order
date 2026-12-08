@@ -1,0 +1,24 @@
+name: Curriculum quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate catalog, links, rubrics and dataset generation
+        run: python tests/validate_curriculum.py
+      - name: Check JavaScript syntax
+        run: find js -name '*.js' -print0 | xargs -0 -n 1 node --check
