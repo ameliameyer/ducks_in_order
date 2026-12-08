@@ -1,0 +1,11 @@
+# Academy syllabus and preliminary coverage audit
+
+Reviewed 2026-12-08. This is a topic-level comparison, not a verification of every lesson's accuracy or depth.
+
+Sources: [Berkeley Data 100](https://ds100.org/), [ISL Python](https://www.statlearning.com/), [scikit-learn MOOC](https://inria.github.io/scikit-learn-mooc/toc.html).
+
+Berkeley: question framing, cleaning, EDA, inference and prediction mapped to stages 1–5. ISL: regression, classification, resampling, regularization, trees, SVM, unsupervised learning, survival and multiple testing mapped to stages 3–10. scikit-learn MOOC: preprocessing, evaluation, model selection and interpretation mapped to stages 1, 4, 5 and 7.
+
+Gaps requiring explicit lessons or depth checks: data collection and measurement error; distance metrics and feature scaling; numerical and categorical preprocessing pipelines; loss functions and bias–variance; learning curves and nested cross-validation; nonlinear regression and splines; Gaussian mixture models; end-to-end independent capstones. Do not claim mastery from a completion flag.
+
+Lesson acceptance standard: objectives, prerequisites, concept, mathematical intuition, worked example, step-by-step explanation, code where relevant, assumptions, failure modes, independent practice, reference solution, transfer exercise and written sources. No required videos or paid reading. Preserve existing lesson IDs and cloud storage keys. Existing content is available but not individually audited.

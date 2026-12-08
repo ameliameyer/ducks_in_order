@@ -1,0 +1,167 @@
+[
+  {
+    "title": "Data preparation and problem framing",
+    "description": "Prepare trustworthy data and define a question.",
+    "lessons": [
+      "career-and-research-practice-framing-analytical-questions",
+      "sql-query-grain-and-join-duplication",
+      "python-pandas-filtering-and-grouping",
+      "python-joins-and-missing-data",
+      "statistics-missing-data-mechanisms",
+      "python-visualization-and-eda"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Mathematics and probability",
+    "description": "Understand model mathematics.",
+    "lessons": [
+      "mathematics-for-data-science-linear-algebra-vectors-and-matrices",
+      "mathematics-for-data-science-matrix-multiplication-and-transformations",
+      "mathematics-for-data-science-eigenvalues-and-eigenvectors",
+      "mathematics-for-data-science-calculus-derivatives-and-gradients",
+      "mathematics-for-data-science-partial-derivatives-and-chain-rule",
+      "mathematics-for-data-science-optimization-and-gradient-descent",
+      "mathematics-for-data-science-discrete-mathematics-and-logic",
+      "probability-counting-and-probability-rules",
+      "probability-conditional-probability-and-bayes-theorem",
+      "probability-random-variables-and-expected-value",
+      "probability-variance-and-covariance",
+      "probability-discrete-probability-distributions",
+      "probability-continuous-probability-distributions",
+      "probability-law-of-large-numbers-and-central-limit-theorem",
+      "probability-monte-carlo-simulation"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Statistical inference",
+    "description": "Quantify uncertainty.",
+    "lessons": [
+      "statistics-sampling-and-bias",
+      "statistics-maximum-likelihood-estimation",
+      "statistics-confidence-intervals",
+      "statistics-hypothesis-testing",
+      "statistics-statistical-power",
+      "statistics-bootstrap-and-permutation-tests",
+      "statistics-anova-and-multiple-comparisons",
+      "statistics-bayesian-inference"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Predictive modeling foundations",
+    "description": "Evaluate models before comparing them.",
+    "lessons": [
+      "machine-learning-baselines-and-train-test-splits",
+      "machine-learning-regression-and-classification",
+      "machine-learning-feature-engineering-and-leakage",
+      "machine-learning-cross-validation",
+      "machine-learning-model-evaluation"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Regression and classification",
+    "description": "Fit and diagnose supervised models.",
+    "lessons": [
+      "statistics-linear-regression",
+      "statistics-model-assumptions-and-diagnostics",
+      "statistics-logistic-regression",
+      "statistics-generalized-linear-models",
+      "machine-learning-k-nearest-neighbors",
+      "machine-learning-naive-bayes",
+      "machine-learning-support-vector-machines",
+      "machine-learning-regularization-and-hyperparameter-tuning",
+      "machine-learning-class-imbalance-and-calibration"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Clustering and dimensionality reduction",
+    "description": "Discover structure in unlabeled data.",
+    "lessons": [
+      "machine-learning-unsupervised-learning-and-clustering",
+      "machine-learning-k-means-clustering",
+      "machine-learning-hierarchical-clustering",
+      "machine-learning-dbscan-density-based-clustering",
+      "machine-learning-principal-component-analysis-pca",
+      "machine-learning-anomaly-detection"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Trees, ensembles and interpretation",
+    "description": "Compare nonlinear models and explain predictions.",
+    "lessons": [
+      "machine-learning-decision-trees-and-random-forests",
+      "machine-learning-gradient-boosting",
+      "machine-learning-interpretability",
+      "machine-learning-model-fairness-and-robustness"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Experimentation and decisions",
+    "description": "Design experiments and make decisions.",
+    "lessons": [
+      "experimentation-randomization-and-assignment",
+      "experimentation-a-b-test-design",
+      "experimentation-power-and-sample-size",
+      "experimentation-multiple-comparisons",
+      "experimentation-causal-inference",
+      "experimentation-randomization-and-validity",
+      "experimentation-sequential-testing-and-peeking",
+      "experimentation-variance-reduction-and-cuped",
+      "experimentation-quasi-experimental-designs",
+      "experimentation-a-b-n-testing-and-sample-ratio-mismatch",
+      "experimentation-experiment-readouts-and-practical-significance",
+      "decision-science-optimization-and-decision-thresholds",
+      "decision-science-cost-benefit-and-sensitivity-analysis"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Production and responsible data science",
+    "description": "Build reproducible, monitored models.",
+    "lessons": [
+      "mlops-and-ai-reproducible-pipelines",
+      "mlops-and-ai-experiment-tracking",
+      "mlops-and-ai-deployment-and-monitoring",
+      "mlops-and-ai-data-drift",
+      "mlops-and-ai-ai-assisted-analytics-verification",
+      "ethics-and-responsible-data-science-privacy-and-sensitive-data-handling",
+      "ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models",
+      "ethics-and-responsible-data-science-reproducibility-and-research-integrity",
+      "ethics-and-responsible-data-science-model-governance-and-documentation",
+      "ethics-and-responsible-data-science-communicating-uncertainty-and-limitations",
+      "mlops-and-ai-feature-stores-and-model-registries",
+      "mlops-and-ai-online-versus-batch-inference",
+      "mlops-and-ai-model-retraining-strategies"
+    ],
+    "optional": false
+  },
+  {
+    "title": "Specializations",
+    "description": "Optional extensions after the core.",
+    "lessons": [
+      "statistics-survival-analysis",
+      "machine-learning-recommendation-systems",
+      "deep-learning-and-nlp-neural-network-fundamentals",
+      "deep-learning-and-nlp-backpropagation-intuition",
+      "deep-learning-and-nlp-pytorch-training-loops",
+      "deep-learning-and-nlp-embeddings-and-vector-representations",
+      "deep-learning-and-nlp-natural-language-processing-basics",
+      "deep-learning-and-nlp-transformers-and-attention",
+      "deep-learning-and-nlp-llm-evaluation-and-responsible-use",
+      "time-series-and-forecasting-time-series-decomposition",
+      "time-series-and-forecasting-trend-seasonality-and-stationarity",
+      "time-series-and-forecasting-forecast-baselines-and-backtesting",
+      "time-series-and-forecasting-arima-and-exponential-smoothing",
+      "time-series-and-forecasting-forecast-accuracy-and-uncertainty",
+      "deep-learning-and-nlp-retrieval-augmented-generation-rag",
+      "deep-learning-and-nlp-structured-outputs-and-ai-agents"
+    ],
+    "optional": true
+  }
+]
