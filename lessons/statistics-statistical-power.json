@@ -7,8 +7,8 @@
     "Higher variability or stricter alpha generally increases required sample size.",
     "Power is a design property for a specified true effect, not the probability your hypothesis is true."
   ],
-  "practice": "Explain whether detecting a +0.5 percentage-point lift usually needs more or fewer observations than detecting +2 points, all else equal.\n\nDebugging challenge: A nonsignificant underpowered test is interpreted as proof that a feature has no effect. Correct the conclusion.",
-  "answer": "More observations are generally needed to reliably detect a smaller +0.5 percentage-point effect at the same alpha and power.\n\nDebugging solution: Inspect the confidence interval against meaningful effect thresholds. Low power and nonsignificance do not prove equivalence; use a prespecified equivalence design or collect more evidence under a valid plan.",
+  "practice": "Explain whether detecting a +0.5 percentage-point lift usually needs more or fewer observations than detecting +2 points, all else equal.\n\nDebugging challenge: A nonsignificant underpowered test is interpreted as proof that a feature has no effect. Correct the conclusion.\n\nIndependent transfer exercise: For independent equal-size groups with σ=8, δ=2, alpha=.05 and power=.8, estimate sample size using z values 1.96 and .84.",
+  "answer": "More observations are generally needed to reliably detect a smaller +0.5 percentage-point effect at the same alpha and power.\n\nDebugging solution: Inspect the confidence interval against meaningful effect thresholds. Low power and nonsignificance do not prove equivalence; use a prespecified equivalence design or collect more evidence under a valid plan.\n\nTransfer solution: 2×64×2.8²/4=250.88; round up to 251 per group.",
   "takeaways": [
     "Plan sample size before analyzing outcomes.",
     "Low power can make meaningful effects hard to detect."
@@ -103,5 +103,19 @@
       "correct": 2,
       "explanation": "Power calculations depend on the estimand, assumptions and design."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Power and sample-size planning",
+    "paragraphs": [
+      "Power is conditional on a specified true effect, variance, design and rejection rule. Minimum detectable effect is the effect at which the chosen design attains target power, not the smallest effect that could ever be significant.",
+      "For two independent equally sized groups with common known SD σ, a two-sided normal approximation gives n per group≈2σ²(z_(1−α/2)+z_(1−β))²/δ². For σ=10, δ=2, α=.05 and power=.8, n≈392 per group (round up using precise quantiles).",
+      "Halving the target effect approximately quadruples sample size in this setting. Higher variability, stricter alpha and higher desired power generally require more observations.",
+      "For binary conversion outcomes, use a proportion-specific calculation; clustered randomization, unequal allocation, attrition and repeated looks require design-specific adjustments. Do not compute retrospective observed power as a substitute for uncertainty intervals."
+    ],
+    "code": "from scipy.stats import norm\nfrom math import ceil\nsigma=10; delta=2\nn=ceil(2*sigma**2*(norm.ppf(.975)+norm.ppf(.8))**2/delta**2)\nprint(n) # 393",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
+  }
 }

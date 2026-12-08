@@ -7,8 +7,8 @@
     "Validation uses the training transformations.",
     "AUC assesses ranking, not calibration or causality."
   ],
-  "practice": "A churn model uses future cancellation date, lifetime revenue and prior 30-day purchases. Identify leakage risks.",
-  "answer": "Future cancellation reveals outcome. Lifetime revenue must be calculated as of scoring time. Prior purchases are valid only if available at scoring and correctly windowed. Audit lineage and timestamp cutoffs.",
+  "practice": "A churn model uses future cancellation date, lifetime revenue and prior 30-day purchases. Identify leakage risks.\n\nIndependent transfer exercise: Design a feature pipeline for predicting next month's cancellations using customer plan, past spend, and future cancellation date.",
+  "answer": "Future cancellation reveals outcome. Lifetime revenue must be calculated as of scoring time. Prior purchases are valid only if available at scoring and correctly windowed. Audit lineage and timestamp cutoffs.\n\nTransfer solution: Exclude future cancellation date, compute spend as of prediction date, impute/encode plan and impute/scale spend inside training folds, choose time-aware or grouped validation aligned with deployment.",
   "takeaways": [
     "Training-only fitting avoids using held-out information.",
     "Avoid target encoding using validation labels or future aggregates."
@@ -38,5 +38,20 @@
   "common_mistakes": [
     "Avoid target encoding using validation labels or future aggregates."
   ],
-  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan.",
+  "deep_dive": {
+    "heading": "Preprocessing pipelines and point-in-time features",
+    "paragraphs": [
+      "Start with the scoring timestamp and prediction target. Every input must be available by scoring time. Aggregate historical transactions using windows ending at that timestamp; audit late-arriving records and target-derived features.",
+      "Numeric preprocessing can impute missing values and scale features. Categorical preprocessing can impute and one-hot encode, allowing unseen categories. Fit these transformations on training data only; target encoding additionally requires leakage-safe out-of-fold construction.",
+      "A ColumnTransformer applies different transformations to numeric and categorical features. A Pipeline combines preprocessing with an estimator, so cross-validation refits all learned transformations inside each fold.",
+      "Data leakage includes future information, duplicate entities spanning folds, feature selection using test labels, and target proxies. Check realistic validation performance against simple baselines; exceptionally high scores warrant investigation.",
+      "Missingness may carry signal, but missing indicators and imputation should reflect the deployment process. Inspect category drift, missing rates, feature definitions and training-serving consistency."
+    ],
+    "code": "import pandas as pd\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.linear_model import LogisticRegression\nX=pd.DataFrame({'spend':[20,40,None,80,30,90], 'plan':['basic','pro','basic','pro',None,'pro']})\ny=[0,1,0,1,0,1]\nnum=make_pipeline(SimpleImputer(strategy='median'),StandardScaler())\ncat=make_pipeline(SimpleImputer(missing_values=None,strategy='most_frequent'),OneHotEncoder(handle_unknown='ignore'))\nprep=ColumnTransformer([('num',num,['spend']),('cat',cat,['plan'])])\nmodel=make_pipeline(prep,LogisticRegression())\nmodel.fit(X,y)\nprint(model.predict(pd.DataFrame({'spend':[50],'plan':['new']})))\n# Illustrative fit only; use held-out data or CV for evaluation.",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
+  }
 }

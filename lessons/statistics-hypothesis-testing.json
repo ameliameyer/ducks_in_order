@@ -7,8 +7,8 @@
     "The p-value describes data extremeness under H0, not the probability H0 is true.",
     "A small p-value does not establish practical business importance."
   ],
-  "practice": "If a two-sided test yields p=0.08 and alpha=0.05, state the decision and whether that proves the null hypothesis.\n\nDebugging challenge: An analyst switches from a two-sided test to a one-sided test after observing the direction. Explain the problem.",
-  "answer": "Do not reject H0 at alpha=0.05 because 0.08 > 0.05.\nThis does not prove H0; evidence is insufficient to reject it under this test.\n\nDebugging solution: Post-hoc choice changes the testing procedure and can inflate false positives. Prespecify direction when scientifically justified; otherwise report the two-sided result and interval.",
+  "practice": "If a two-sided test yields p=0.08 and alpha=0.05, state the decision and whether that proves the null hypothesis.\n\nDebugging challenge: An analyst switches from a two-sided test to a one-sided test after observing the direction. Explain the problem.\n\nIndependent transfer exercise: An experiment estimates a lift of 1.5 percentage points with SE .8 points. Compute the two-sided z-test p-value approximately and interpret at alpha=.05.",
+  "answer": "Do not reject H0 at alpha=0.05 because 0.08 > 0.05.\nThis does not prove H0; evidence is insufficient to reject it under this test.\n\nDebugging solution: Post-hoc choice changes the testing procedure and can inflate false positives. Prespecify direction when scientifically justified; otherwise report the two-sided result and interval.\n\nTransfer solution: z=1.875; p≈.0608; fail to reject. Approximate interval [−.068,3.068] percentage points; neither no effect nor practical benefit is established.",
   "takeaways": [
     "Statistical significance and effect size are different.",
     "Failing to reject is not proving no effect."
@@ -49,15 +49,18 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
   "deep_dive": {
-    "heading": "Design decisions before p-values",
+    "heading": "Tests, errors and effect sizes",
     "paragraphs": [
-      "Define the unit of randomization, primary outcome, minimum practically meaningful effect, and stopping rule before looking at results. Changing the metric after seeing outcomes can inflate false positives.",
-      "A p-value is the probability, assuming the null model and assumptions, of observing a statistic at least as extreme as the one obtained. It is not the probability the null hypothesis is true.",
-      "Report the estimated effect and uncertainty interval, not only whether p is below a threshold. Consider multiple comparisons when many metrics or segments are examined."
+      "Specify the null, alternative, statistic and significance level before examining outcomes. A two-sided test considers departures in either direction; choose a one-sided alternative only with prior justification.",
+      "A test statistic standardizes an estimate relative to its null value. For a large-sample z test with mean 520, null 500 and SE 10, z=2 and two-sided p=2P(Z≥2)≈.0455. The corresponding approximate 95% interval is [500.4,539.6].",
+      "Type I error is rejecting a true null; a valid level-α procedure controls its probability at α or below. Type II error is failing to reject a false null for a specified alternative. Power=1−β.",
+      "Choose tests based on design, not only outcome type: paired measurements need paired analysis; independent means may use Welch's t test; categorical counts may use chi-square or exact methods under appropriate assumptions. Multiple testing and optional stopping require explicit control.",
+      "A small p-value is not a large effect, causal proof or the probability the null is true. Report estimates, uncertainty, assumptions and practical significance."
     ],
+    "code": "from scipy.stats import norm\nz=(520-500)/10\nprint(2*norm.sf(abs(z)))\nprint(520-1.96*10,520+1.96*10)",
     "questions": [
-      "What would you pre-register for an experiment on invoice reminders?",
-      "Why is checking p-values daily and stopping at the first significant result problematic?"
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
     ]
   },
   "questions": [

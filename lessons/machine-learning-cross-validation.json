@@ -7,8 +7,8 @@
     "Preprocessing is refitted on each training fold.",
     "Fold SD describes variation; folds are not independent samples for a naive confidence interval."
   ],
-  "practice": "Choose CV for forecasting monthly demand and explain why ordinary shuffled K-fold is inappropriate.",
-  "answer": "Use rolling or expanding chronological windows, train on earlier months, validate on later ones. Add a gap for overlapping features or labels. Shuffling can let future observations influence predictions.",
+  "practice": "Choose CV for forecasting monthly demand and explain why ordinary shuffled K-fold is inappropriate.\n\nIndependent transfer exercise: A customer churn dataset has ten monthly rows per customer. You want performance on unseen customers. Design validation and tuning.",
+  "answer": "Use rolling or expanding chronological windows, train on earlier months, validate on later ones. Add a gap for overlapping features or labels. Shuffling can let future observations influence predictions.\n\nTransfer solution: Reserve customers for final testing, use group-disjoint outer and inner folds for nested tuning (or grouped CV on development data), fit transformations inside each fold, and report performance for unseen customers.",
   "takeaways": [
     "GroupKFold prevents a group from crossing training and validation in a fold.",
     "Do not tune on outer test folds."
@@ -38,5 +38,20 @@
   "common_mistakes": [
     "Do not tune on outer test folds."
   ],
-  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan.",
+  "deep_dive": {
+    "heading": "Validation, model selection and nested CV",
+    "paragraphs": [
+      "Hold out a final test set before choosing models. K-fold CV partitions development data into K folds; fit on K−1, score on the remaining fold, repeat, and summarize scores. Fit all preprocessing inside each training fold.",
+      "Use stratified folds for classification when appropriate, grouped folds when records share customers or patients, and chronological splits for forecasting. Match the split to the intended future prediction setting.",
+      "If scores are .78,.82,.80,.79,.81, mean=.80; spread indicates variability across folds, not an independent-sample confidence interval because training folds overlap.",
+      "Hyperparameter search repeatedly uses validation results; the best score can be optimistic. Nested CV uses inner folds for tuning and untouched outer folds for evaluation. After choosing a workflow, refit using development data and evaluate once on the reserved test set if available.",
+      "Learning curves compare training and validation performance as training size grows. High errors on both suggest underfitting or irreducible noise; a large gap suggests overfitting, distribution mismatch or leakage issues."
+    ],
+    "code": "from sklearn.datasets import load_iris\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold, GridSearchCV, cross_val_score\nX,y=load_iris(return_X_y=True)\np=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000))\ninner=StratifiedKFold(3,shuffle=True,random_state=1)\nouter=StratifiedKFold(5,shuffle=True,random_state=2)\nsearch=GridSearchCV(p,{'logisticregression__C':[.1,1,10]},cv=inner)\nprint(cross_val_score(search,X,y,cv=outer))",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
+  }
 }

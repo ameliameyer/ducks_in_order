@@ -8,8 +8,8 @@
     "Here p=3/5=.6 and log-likelihood is about -3.365.",
     "When all observations agree, the maximizer lies at a boundary."
   ],
-  "practice": "Derive the MLE for the rate λ of independent exponential waiting times 2,3,5. Explain why logs are used.\n\nDebugging challenge: An analyst calls mean waiting time 10/3 the exponential rate. Correct the parameterization.",
-  "answer": "Log-likelihood n log λ−λ sum(x); derivative n/λ−sum(x)=0. λ_hat=3/10=.3; second derivative −n/λ² is negative. Logs prevent products of tiny probabilities from underflowing and simplify derivatives.\n\nDebugging solution: Mean waiting time is 1/λ, so rate MLE is 3/10 per time unit. Distinguish scale and rate in software.",
+  "practice": "Derive the MLE for the rate λ of independent exponential waiting times 2,3,5. Explain why logs are used.\n\nDebugging challenge: An analyst calls mean waiting time 10/3 the exponential rate. Correct the parameterization.\n\nIndependent transfer exercise: Derive the rate MLE for four independent exponential times 1,2,3,4. Identify the likelihood and stationary point.",
+  "answer": "Log-likelihood n log λ−λ sum(x); derivative n/λ−sum(x)=0. λ_hat=3/10=.3; second derivative −n/λ² is negative. Logs prevent products of tiny probabilities from underflowing and simplify derivatives.\n\nDebugging solution: Mean waiting time is 1/λ, so rate MLE is 3/10 per time unit. Distinguish scale and rate in software.\n\nTransfer solution: L(λ)=λ⁴ exp(−10λ); log L=4 log λ−10λ; derivative 4/λ−10=0; λ=.4, with negative second derivative.",
   "takeaways": [
     "Logarithms transform products into sums.",
     "Assuming all optimization problems have a unique interior maximum."
@@ -40,11 +40,17 @@
     "Confusing maximizing likelihood with minimizing prediction error for every model."
   ],
   "deep_dive": {
-    "heading": "Connection to machine learning",
+    "heading": "Likelihood and model fitting",
     "paragraphs": [
-      "Gaussian errors with constant variance lead to least squares for mean coefficients; Bernoulli negative log-likelihood gives binary cross-entropy.",
-      "Under regularity conditions, MLEs are asymptotically normal; observed information can approximate variance. These conditions may fail at boundaries or under separation.",
-      "Regularized likelihood adds a penalty; evaluate prediction on held-out data rather than selecting models solely by training likelihood."
+      "The likelihood L(θ;x) treats observed data x as fixed and varies model parameters θ. It is not a probability distribution over θ. For independent observations, multiply probability masses or densities; maximize their log sum for numerical stability.",
+      "For Bernoulli observations [1,0,1,1,0], L(p)=p³(1−p)². Log-likelihood ℓ(p)=3 log p+2 log(1−p). Differentiate: 3/p−2/(1−p)=0, giving p=3/5=.6. Second derivative is negative in the interior. All-success or all-failure samples have boundary optima.",
+      "For independent normal observations with unknown mean and known variance, minimizing negative log-likelihood is equivalent to minimizing squared errors. Bernoulli negative log-likelihood gives binary cross-entropy. This connects statistical estimation to machine learning loss.",
+      "MLEs are not automatically unbiased; the normal variance MLE divides by n rather than n−1. Approximate normality and information-based standard errors require regularity assumptions. Model misspecification and logistic separation can invalidate naive inference."
+    ],
+    "code": "import numpy as np\nfrom scipy.special import xlogy\nx=np.array([1,0,1,1,0]); p=x.mean()\nfor q in [.3,p,.9]:\n    print(q, xlogy(x.sum(),q)+xlogy(len(x)-x.sum(),1-q))",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",

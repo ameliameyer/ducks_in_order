@@ -7,8 +7,8 @@
     "1.96 is the approximate normal critical value for 95% two-sided coverage.",
     "The method assumes the normal approximation is suitable; small samples may need a t-based interval."
   ],
-  "practice": "A sample mean is 120 and standard error is 5. Compute an approximate 95% normal confidence interval and explain it correctly.\n\nDebugging challenge: A report says 95% of individual customer purchases are between the confidence limits for the mean. Correct it.",
-  "answer": "120 ± 1.96(5) = 120 ± 9.8 = [110.2, 129.8].\nAcross repeated samples, approximately 95% of intervals built by this procedure would contain the fixed population mean, if assumptions hold.\n\nDebugging solution: A mean confidence interval targets the population mean, not individual purchases. Use a suitable prediction interval or distribution summary for individual outcomes.",
+  "practice": "A sample mean is 120 and standard error is 5. Compute an approximate 95% normal confidence interval and explain it correctly.\n\nDebugging challenge: A report says 95% of individual customer purchases are between the confidence limits for the mean. Correct it.\n\nIndependent transfer exercise: A random sample of 16 approximately normal observations has mean 50 and sample SD 8. Construct a 95% t interval using critical value 2.131.",
+  "answer": "120 ± 1.96(5) = 120 ± 9.8 = [110.2, 129.8].\nAcross repeated samples, approximately 95% of intervals built by this procedure would contain the fixed population mean, if assumptions hold.\n\nDebugging solution: A mean confidence interval targets the population mean, not individual purchases. Use a suitable prediction interval or distribution summary for individual outcomes.\n\nTransfer solution: SE=8/4=2; interval=50±4.262=[45.738,54.262].",
   "takeaways": [
     "Confidence level describes the procedure’s long-run coverage.",
     "Narrow intervals do not guarantee unbiased sampling."
@@ -49,17 +49,18 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.",
   "deep_dive": {
-    "heading": "Interpretation, assumptions, and practical uncertainty",
+    "heading": "Constructing and interpreting intervals",
     "paragraphs": [
-      "A 95% confidence interval is produced by a procedure that covers the fixed population parameter in 95% of repeated samples under its assumptions. It is not a 95% probability statement about a fixed parameter after seeing this particular interval.",
-      "For a sample mean with approximately independent observations, the t interval uses sample standard deviation and a t critical value. For clustered observations such as repeated orders per customer, treating every order as independent understates uncertainty.",
-      "Distinguish statistical precision from practical significance: a narrow interval around a tiny effect may still be unimportant to the business."
+      "An estimate varies across samples. Standard error estimates its sampling variability. For an IID mean, estimated SE=s/√n. A t interval is x̄±t_(1−α/2,n−1)×SE; exact under IID normal sampling, often approximate for sufficiently large samples.",
+      "For n=25, mean=80, sample SD=10, SE=2 and t critical value≈2.064. The 95% interval is [75.87,84.13]. If population σ were known and the normal model appropriate, use z=1.96 instead.",
+      "Coverage is a property of repeated sampling procedures. Confidence intervals for a mean are not prediction intervals for an individual. A narrow interval can still miss the truth under systematic bias; clustered observations require appropriate methods.",
+      "For proportions, Wilson intervals often behave better than the naive Wald interval, particularly near 0 or 1. For complex estimators, consider bootstrap or model-based intervals; match the method to the sampling design."
     ],
+    "code": "from scipy.stats import t\nn=25; mean=80; s=10\nse=s/n**.5\nprint(t.interval(.95, df=n-1, loc=mean, scale=se))",
     "questions": [
-      "Why is it incorrect to say there is a 95% chance the fixed mean is inside this observed interval?",
-      "How would repeated measures from the same customer change the analysis?"
-    ],
-    "code": "import scipy.stats as stats\nimport numpy as np\nx = np.array([8, 10, 11, 9, 12, 10], dtype=float)\nn = len(x)\nmean = x.mean()\nsem = stats.sem(x)\nci = stats.t.interval(0.95, df=n-1, loc=mean, scale=sem)\nprint(mean, ci)"
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
   },
   "questions": [
     {

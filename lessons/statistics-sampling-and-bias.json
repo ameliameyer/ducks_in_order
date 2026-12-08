@@ -7,8 +7,8 @@
     "Customers without tickets have zero inclusion probability here.",
     "A large sample of ticket-openers still cannot automatically represent all customers."
   ],
-  "practice": "Describe a better sampling strategy for estimating satisfaction across all active customers and one likely nonresponse bias.\n\nDebugging challenge: A voluntary survey of 10,000 users claims to represent all customers. Identify two threats and a better design.",
-  "answer": "Randomly sample from the full active-customer roster, not only support tickets.\nInvite selected customers with consistent outreach.\nCompare response rates by customer size or activity; dissatisfied customers may respond at different rates.\n\nDebugging solution: Self-selection and coverage bias may persist despite large n. Sample randomly from the full eligible roster, track nonresponse and consider appropriate adjustment and sensitivity analysis.",
+  "practice": "Describe a better sampling strategy for estimating satisfaction across all active customers and one likely nonresponse bias.\n\nDebugging challenge: A voluntary survey of 10,000 users claims to represent all customers. Identify two threats and a better design.\n\nIndependent transfer exercise: A sample has equal numbers from two strata whose population shares are 30% and 70%, with means 100 and 200. Estimate the population mean.",
+  "answer": "Randomly sample from the full active-customer roster, not only support tickets.\nInvite selected customers with consistent outreach.\nCompare response rates by customer size or activity; dissatisfied customers may respond at different rates.\n\nDebugging solution: Self-selection and coverage bias may persist despite large n. Sample randomly from the full eligible roster, track nonresponse and consider appropriate adjustment and sensitivity analysis.\n\nTransfer solution: 0.3×100+0.7×200=170. Assumes the stratum estimates are representative.",
   "takeaways": [
     "Representativeness depends on selection and response mechanisms.",
     "Document who is missing from the data."
@@ -99,5 +99,19 @@
       "correct": 2,
       "explanation": "Weights should reflect target population composition and sampling design."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Sampling, estimands and bias",
+    "paragraphs": [
+      "Define the target population, sampling frame, unit and estimand before collecting data. The estimand is the quantity you want to know, such as mean satisfaction across active customers, not across transactions.",
+      "Simple random sampling gives each unit equal inclusion probability. Stratified sampling samples within groups; use population stratum weights to combine estimates. Cluster sampling samples groups of related units and requires cluster-aware uncertainty.",
+      "Suppose 80% of customers are small and 20% enterprise. Sample equal numbers from both groups; their mean satisfaction scores are 70 and 90. The population-weighted estimate is .8×70+.2×90=74, not the unweighted 80.",
+      "Coverage bias excludes eligible units; nonresponse bias occurs when response relates to the outcome; self-selection, survivorship and measurement bias can also distort results. Larger samples reduce random error, not these systematic problems."
+    ],
+    "code": "small_mean, enterprise_mean = 70, 90\nweighted_mean = .8*small_mean + .2*enterprise_mean\nprint(weighted_mean) # 74",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
+  }
 }

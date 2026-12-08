@@ -7,8 +7,8 @@
     "Permutation preserves pooled values while reassigning labels under exchangeability.",
     "The two-sided p-value compares absolute differences; the plus-one correction avoids zero Monte Carlo p-values."
   ],
-  "practice": "Describe how to bootstrap a median for repeated purchases from the same customers and how to test a randomized customer-level intervention.\n\nDebugging challenge: A treatment was randomized by account but an analyst permutes individual transactions. Repair.",
-  "answer": "Resample whole customers with replacement and retain their purchase records, using an estimand appropriate to customer or transaction weighting. Permute treatment assignments at customer level consistent with actual randomization, respecting strata or clusters.\n\nDebugging solution: Permute account assignments respecting the actual randomization and any strata; keep transactions grouped. Use a statistic aligned to the estimand and account-aware uncertainty.",
+  "practice": "Describe how to bootstrap a median for repeated purchases from the same customers and how to test a randomized customer-level intervention.\n\nDebugging challenge: A treatment was randomized by account but an analyst permutes individual transactions. Repair.\n\nIndependent transfer exercise: Of 999 valid random permutations, 24 have absolute test statistics at least as large as observed. Calculate the Monte Carlo p-value.",
+  "answer": "Resample whole customers with replacement and retain their purchase records, using an estimand appropriate to customer or transaction weighting. Permute treatment assignments at customer level consistent with actual randomization, respecting strata or clusters.\n\nDebugging solution: Permute account assignments respecting the actual randomization and any strata; keep transactions grouped. Use a statistic aligned to the estimand and account-aware uncertainty.\n\nTransfer solution: (24+1)/(999+1)=.025.",
   "takeaways": [
     "Bootstrap approximates sampling variability by replacement sampling.",
     "Resampling rows independently when observations are clustered."
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "The observed statistic is included in the Monte Carlo reference ranking under appropriate sampling."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Resampling for inference",
+    "paragraphs": [
+      "Bootstrap draws samples of size n with replacement from observed data, recomputes a statistic and uses its empirical distribution to approximate sampling uncertainty. For data [2,4,6], a possible bootstrap sample is [2,2,6] with mean 10/3.",
+      "A percentile interval uses the 2.5th and 97.5th percentiles of bootstrap estimates for nominal 95% coverage. It is approximate and may perform poorly for small samples, biased estimators, boundaries or heavy tails.",
+      "A permutation test simulates the null by rearranging labels according to exchangeability or the actual randomization design. For independent randomized groups, compare the observed difference to differences under valid reassignments. A two-sided Monte Carlo p-value can use (1+number at least as extreme)/(B+1).",
+      "Bootstrap estimates sampling variability; permutation tests construct a null distribution. Resample or permute at the correct unit: accounts, pairs, blocks or time segments where the design requires it. Neither method repairs selection bias."
+    ],
+    "code": "import numpy as np\nrng=np.random.default_rng(42)\nx=np.array([2,4,6,8,10])\nmeans=rng.choice(x,size=(10000,len(x)),replace=True).mean(axis=1)\nprint(np.quantile(means,[.025,.975]))",
+    "questions": [
+      "Explain the assumptions and limitations of this method.",
+      "Complete the independent transfer exercise before revealing the reference answer."
+    ]
+  }
 }
