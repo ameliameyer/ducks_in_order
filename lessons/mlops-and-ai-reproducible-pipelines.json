@@ -8,8 +8,8 @@
     "Test data uses the same fitted transformations; MAE measures held-out prediction error.",
     "A seed alone does not guarantee identical results across hardware, versions or nondeterministic operations."
   ],
-  "practice": "A model trained last month cannot be reproduced because its source table changed. Design a reproducibility manifest.",
-  "answer": "Record code commit, immutable dataset snapshot or reconstructible source versions, query and cutoff, split IDs, feature definitions, dependencies, seed, parameters, metrics and artifact identity. Preserve approved data access and retention. Rebuild and compare predictions within documented tolerances.",
+  "practice": "A model trained last month cannot be reproduced because its source table changed. Design a reproducibility manifest.\n\nIndependent transfer exercise: A monthly source table overwrites earlier records. What must be preserved to reproduce a training run?",
+  "answer": "Record code commit, immutable dataset snapshot or reconstructible source versions, query and cutoff, split IDs, feature definitions, dependencies, seed, parameters, metrics and artifact identity. Preserve approved data access and retention. Rebuild and compare predictions within documented tolerances.\n\nTransfer solution: An approved immutable snapshot or reconstructible versioned source, extraction query/cutoff, feature and split definitions, code/dependencies, model settings, seed and evaluation manifest. A seed alone is insufficient.",
   "takeaways": [
     "Training-only fitting protects evaluation and packages transformation state.",
     "Do not load untrusted serialized model objects; formats such as pickle can execute code."
@@ -41,9 +41,17 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Reproducibility standard",
+    "heading": "Reproducible training and scoring",
     "paragraphs": [
-      "Keep a small known-answer fixture and an automated training entry point. Record source licenses and permissions. Save model artifacts with immutable identifiers, compatible environments and checksums where appropriate; verify reproducibility rather than merely listing a seed."
+      "Separate data extraction, validation, feature construction, training, evaluation and packaging. Each stage should have declared inputs and outputs. A training manifest records code commit, data snapshot, feature specification, split policy, dependencies, seed, configuration and artifact checksum.",
+      "Reproducibility is not just a random seed: mutable tables, changing dependency versions, nondeterministic parallel computation and changing feature logic can alter results. Record tolerances where bitwise equality is unrealistic.",
+      "Use a fitted pipeline to serialize preprocessing together with the estimator. Do not refit preprocessing during inference. Validate the input schema, feature order, missingness and output shape.",
+      "Test invariants such as unique entity keys, no future timestamps, disjoint split IDs and finite scores. A rerun should either reproduce the expected artifact within tolerance or fail with an informative reason."
+    ],
+    "code": "import numpy as np\nfrom sklearn.datasets import load_diabetes\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import train_test_split\nX,y=load_diabetes(return_X_y=True)\na,b,c,d=train_test_split(X,y,random_state=42)\ndef fit(): return make_pipeline(StandardScaler(),Ridge(alpha=1)).fit(a,c)\nassert np.allclose(fit().predict(b),fit().predict(b))",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

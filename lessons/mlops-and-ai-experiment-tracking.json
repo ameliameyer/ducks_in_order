@@ -8,8 +8,8 @@
     "The selected configuration requires an independent test or outer validation to assess selection-adjusted performance.",
     "An experiment tracker can record these fields together with code, environment, data and artifact references."
   ],
-  "practice": "Design an MLflow-style experiment record for a customer churn classifier. Which metrics and metadata should be included?",
-  "answer": "Record run ID, timestamp, code revision, data snapshot, split policy, preprocessing, model parameters, PR AUC/recall/precision and calibration metrics, subgroup results, threshold policy, runtime, seed and artifact location. Avoid private row data or credentials in logs; compare like-for-like evaluation.",
+  "practice": "Design an MLflow-style experiment record for a customer churn classifier. Which metrics and metadata should be included?\n\nIndependent transfer exercise: Run A has validation MAE 10 on a random split, B has MAE 12 on a chronological split. Can you conclude A is better?",
+  "answer": "Record run ID, timestamp, code revision, data snapshot, split policy, preprocessing, model parameters, PR AUC/recall/precision and calibration metrics, subgroup results, threshold policy, runtime, seed and artifact location. Avoid private row data or credentials in logs; compare like-for-like evaluation.\n\nTransfer solution: No. Rerun both under an identical deployment-representative split, metric and data version. Document differences and select on validation data.",
   "takeaways": [
     "Consistent evaluation supports meaningful comparisons.",
     "Do not continually select configurations using the final test set or log confidential training records."
@@ -41,9 +41,17 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Experiment management",
+    "heading": "Run comparison and artifact lineage",
     "paragraphs": [
-      "Use a versioned configuration and descriptive run names. Compare against a baseline, record failed attempts and compute cost, and distinguish model development metrics from operational outcomes. A tracking server requires access controls and an approved artifact store."
+      "A development run is an attempt to fit and evaluate a model, not necessarily a causal experiment. Assign run IDs and record parent run, dataset/split identifiers, source commit, parameters, metrics, elapsed time and artifacts.",
+      "Compare candidates using identical validation splits and scoring rules. Keep the final test set out of routine experimentation. Report variability across folds, not only the best score.",
+      "Record the metric direction and units: negative MAE in scikit-learn is a score to maximize, while positive MAE is an error to minimize. Record thresholds and subgroup counts when relevant.",
+      "Store only approved artifacts and metadata. Never log credentials or private row-level examples. An artifact registry should link the selected model to its training run and approval."
+    ],
+    "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.linear_model import Ridge\nfrom sklearn.model_selection import cross_val_score,KFold\nX,y=load_diabetes(return_X_y=True)\ncv=KFold(5,shuffle=True,random_state=42)\nfor a in [.1,1,10]:\n    s=-cross_val_score(Ridge(alpha=a),X,y,cv=cv,scoring='neg_mean_absolute_error')\n    print({'alpha':a,'validation_mae':float(s.mean()),'fold_sd':float(s.std())})",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

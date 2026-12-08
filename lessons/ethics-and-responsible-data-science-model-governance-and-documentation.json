@@ -8,8 +8,8 @@
     "Identify monitoring, ownership and fallback responsibilities.",
     "Record version, approval and dependencies in the real model record."
   ],
-  "practice": "A model is proposed for a different department than the one it was validated for. What governance checks are needed?",
-  "answer": "Review intended use, population, data availability, consent/permissions, new decision risks and performance assumptions. Revalidate on representative data, assess subgroup outcomes and operational impact, obtain appropriate approval, define monitoring and fallback, and update the versioned documentation. Do not assume prior approval transfers automatically.",
+  "practice": "A model is proposed for a different department than the one it was validated for. What governance checks are needed?\n\nIndependent transfer exercise: A model validated for one laboratory is reused at another with different workflows. What release gate is needed?",
+  "answer": "Review intended use, population, data availability, consent/permissions, new decision risks and performance assumptions. Revalidate on representative data, assess subgroup outcomes and operational impact, obtain appropriate approval, define monitoring and fallback, and update the versioned documentation. Do not assume prior approval transfers automatically.\n\nTransfer solution: Check transferability, feature/label definitions, data permissions and downstream risks; validate on representative new-lab data and obtain appropriate approval with monitoring and rollback.",
   "takeaways": [
     "A model card communicates scope, evidence and limitations.",
     "Documentation does not replace testing or approval; do not silently broaden intended use."
@@ -41,9 +41,17 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Lifecycle controls",
+    "heading": "Model cards and lifecycle controls",
     "paragraphs": [
-      "Maintain links between code, model artifact, feature contracts, training data versions and evaluation. Define thresholds for review, incident escalation and rollback. Record decisions and approvals; preserve appropriate audit evidence without retaining unnecessary sensitive records."
+      "A model card specifies intended use, excluded uses, population, training data provenance, version, evaluation design, metrics, subgroup limitations and uncertainty. A system-level record additionally describes downstream decisions, owners and dependencies.",
+      "Use explicit release criteria: representative validation, data/schema tests, privacy and fairness review where appropriate, operational tests, documented fallback and designated approver. Documentation supports but cannot substitute for evidence.",
+      "Version feature contracts and model artifacts together. Record approval state and rollback compatibility. Reassess when data, objective, population, downstream workflow or regulations change.",
+      "Assign accountable owners for incident response, monitoring, retraining and retirement. Maintain a change log and a mechanism to investigate or challenge consequential decisions."
+    ],
+    "code": "card={'model_version':'v1','intended_use':'synthetic churn prioritization','excluded_uses':['automatic eligibility denial'],'evaluation':'chronological holdout','approval':'not approved','owner':'designated model owner'}\nprint(card)",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

@@ -8,8 +8,8 @@
     "The gate returns False; investigate subgroup errors and uncertainty.",
     "Real criteria require sufficient group sample sizes, representative evaluation and appropriate review."
   ],
-  "practice": "A model's recall declines after a change in customer behavior, and new labels are available. Propose a retraining and release plan.",
-  "answer": "Verify measurement and source integrity, quantify performance change and affected groups, establish a chronological training/validation/test design, train a challenger with versioned features, compare against champion and simple baseline, assess calibration, business cost and uncertainty, then release through approved staged rollout with rollback and monitoring.",
+  "practice": "A model's recall declines after a change in customer behavior, and new labels are available. Propose a retraining and release plan.\n\nIndependent transfer exercise: A new model improves ROC AUC but worsens calibration and exceeds latency budget. Should it automatically replace the champion?",
+  "answer": "Verify measurement and source integrity, quantify performance change and affected groups, establish a chronological training/validation/test design, train a challenger with versioned features, compare against champion and simple baseline, assess calibration, business cost and uncertainty, then release through approved staged rollout with rollback and monitoring.\n\nTransfer solution: No. Apply prespecified business and operational gates; investigate calibration and latency, test mitigation on development data, and promote only after representative validation and approval.",
   "takeaways": [
     "Drift alone does not demonstrate improved performance from retraining.",
     "Do not promote solely on training performance or one unadjusted metric."
@@ -41,9 +41,18 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Lifecycle strategy",
+    "heading": "Champion–challenger and safe promotion",
     "paragraphs": [
-      "Keep model, feature, data and configuration versions linked. Account for delayed outcomes, feedback loops and changes to the intervention itself. Compare on the same representative evaluation data, document approval and monitor the released version; retain a compatible recovery option."
+      "Retraining can be scheduled, triggered by performance decline or prompted by source/business changes. Drift alone should trigger investigation rather than automatic promotion. Verify labels are mature and feature definitions consistent.",
+      "Use chronological or grouped development and test splits aligned with deployment. Compare the current champion, challenger and simple baseline on identical representative data; include calibration, subgroup errors, operational cost and uncertainty.",
+      "Example: champion recall .80 and challenger .85 may not justify promotion if precision drops below investigator capacity or performance differences are uncertain. Define acceptance criteria before reviewing candidate scores.",
+      "Stage release with shadow evaluation, canary or other approved rollout, monitor both service and outcome signals, and maintain compatible rollback artifacts. Track delayed labels and avoid repeatedly tuning against the same final test set.",
+      "Retire models when use cases end or assumptions no longer hold. Record reasons, dependencies, approvals and retention requirements."
+    ],
+    "code": "champion={'recall':.80,'precision':.50}\nchallenger={'recall':.85,'precision':.35}\nminimum_precision=.45\nprint(challenger['precision']>=minimum_precision and challenger['recall']>champion['recall'])",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

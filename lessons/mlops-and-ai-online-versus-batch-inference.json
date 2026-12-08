@@ -8,8 +8,8 @@
     "Scores can feed a prioritized daily work queue; store scoring timestamp and feature snapshot in production.",
     "An online endpoint would validate a single request and obtain sufficiently fresh features."
   ],
-  "practice": "Choose inference patterns for monthly customer retention outreach and a real-time transaction fraud decision. Describe failure handling.",
-  "answer": "Batch often suits monthly outreach; generate a versioned, idempotent score table and reconcile eligible counts. Online may suit fraud decisions if latency and features justify it; enforce timeouts, schema validation, monitoring and an approved fallback. Confirm whether near-real-time microbatching could meet requirements more simply.",
+  "practice": "Choose inference patterns for monthly customer retention outreach and a real-time transaction fraud decision. Describe failure handling.\n\nIndependent transfer exercise: A marketing list is refreshed weekly but the team proposes a millisecond online API. What would you recommend?",
+  "answer": "Batch often suits monthly outreach; generate a versioned, idempotent score table and reconcile eligible counts. Online may suit fraud decisions if latency and features justify it; enforce timeouts, schema validation, monitoring and an approved fallback. Confirm whether near-real-time microbatching could meet requirements more simply.\n\nTransfer solution: Confirm decision freshness requirements; a weekly batch may be cheaper and simpler. Define cutoff, idempotent output, reconciliation, monitoring and failure handling.",
   "takeaways": [
     "Online inference supports immediate request-time decisions at added service complexity.",
     "Do not deploy a real-time endpoint merely because it sounds more advanced."
@@ -41,9 +41,18 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Serving contracts",
+    "heading": "Inference architecture and reliability",
     "paragraphs": [
-      "Define entity keys, feature availability, model version, prediction time, output schema and expected latency. Batch processing needs duplicate prevention, cutoff consistency and backfill policy. Online serving needs concurrency limits, timeouts, health checks and safe degradation."
+      "Batch scores a collection at a scheduled cutoff; online scores individual requests under latency constraints. Microbatching can serve intermediate freshness needs. Select the simplest design meeting the decision's requirements.",
+      "For monthly churn outreach, a batch job produces one row per eligible customer and model version at a defined timestamp. Make writes idempotent so retries do not duplicate rows. Reconcile input eligibility, scored counts and failures.",
+      "For online fraud scoring, validate request schema, feature freshness and artifact compatibility; enforce timeout budgets and approved fallbacks. Monitor latency percentiles, errors and throughput, not only average latency.",
+      "Separate score generation from downstream actions where practical. Include model version, score timestamp and request/entity key. Protect logs and avoid storing unnecessary raw inputs.",
+      "Test load, failure recovery, duplicate requests and rollback. Online deployment increases complexity and is not automatically superior to batch."
+    ],
+    "code": "import pandas as pd\nscores=pd.DataFrame({'customer':[1,2],'score':[.2,.7],'model_version':['v1','v1'],'as_of':['2026-01-01']*2})\nretried=pd.concat([scores,scores],ignore_index=True)\nkey=['customer','model_version','as_of']\nassert not retried.drop_duplicates(key).duplicated(key).any()\nprint(retried.drop_duplicates(key))",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

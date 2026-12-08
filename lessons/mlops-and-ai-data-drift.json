@@ -8,8 +8,8 @@
     "Report effect size and operational relevance alongside significance.",
     "A drift alert does not establish that prediction error increased."
   ],
-  "practice": "A model's feature distribution changes during holiday season, but outcome labels are delayed. Design an investigation.",
-  "answer": "Compare to equivalent historical seasonal periods, inspect source changes, missingness, subgroup shifts and score distributions, verify feature contracts, and evaluate matured labels later. Use a documented threshold for temporary fallback or review; do not automatically retrain from a drift p-value alone.",
+  "practice": "A model's feature distribution changes during holiday season, but outcome labels are delayed. Design an investigation.\n\nIndependent transfer exercise: A holiday-period model flags higher spend and more new categories; labels arrive after 30 days. Design a response.",
+  "answer": "Compare to equivalent historical seasonal periods, inspect source changes, missingness, subgroup shifts and score distributions, verify feature contracts, and evaluate matured labels later. Use a documented threshold for temporary fallback or review; do not automatically retrain from a drift p-value alone.\n\nTransfer solution: Compare seasonal reference periods, verify schema/freshness and feature semantics, inspect subgroup and score shifts, use approved fallback if necessary, then evaluate matured labels. Do not retrain solely because PSI is high.",
   "takeaways": [
     "Concept drift concerns the predictive relationship, which may change without obvious marginal feature shifts.",
     "Large samples can make trivial shifts statistically significant; check effect sizes and decision impact."
@@ -41,9 +41,18 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Monitoring design",
+    "heading": "Distribution monitoring and delayed outcomes",
     "paragraphs": [
-      "Track feature-level distributions, missingness, categorical cardinality and score distributions. Use multivariate checks where justified and avoid alerting on every unadjusted test. Confirm performance with delayed labels, and compare against seasonal baselines and relevant subgroups."
+      "Covariate drift means P(X) changes; label shift in the technical sense changes P(Y) while P(X|Y) stays stable; concept drift changes P(Y|X). These may coexist. A change in feature distribution is not proof of degraded prediction.",
+      "Compare representative reference and current windows, accounting for seasonality, feature versions, sampling and missingness. For numerical inputs inspect quantiles and distribution distances; for categories inspect frequencies and new levels.",
+      "Population stability index (PSI) is Σ(q−p)log(q/p) over fixed bins, where p and q are reference/current proportions. Zero bins require a documented smoothing rule; thresholds are heuristics, not universal guarantees. KS tests compare empirical CDFs but significance depends on sample size.",
+      "Monitor scores and operational signals immediately, then join matured outcomes to prediction IDs to evaluate calibration, errors and subgroup performance. Never label still-pending outcomes negative.",
+      "Investigate source changes before retraining. Drift may reflect a legitimate population shift, a broken pipeline or a model failure; each requires a different response."
+    ],
+    "code": "import numpy as np\np=np.array([.5,.3,.2]); q=np.array([.3,.4,.3])\nprint(np.sum((q-p)*np.log(q/p)))\n# Fixed nonempty bins; illustrative PSI, not a release threshold.",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

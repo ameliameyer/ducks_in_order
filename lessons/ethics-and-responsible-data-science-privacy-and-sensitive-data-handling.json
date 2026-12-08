@@ -8,8 +8,8 @@
     "Small-cell suppression alone does not establish anonymity: differencing releases and auxiliary information can reveal records.",
     "Real policies must account for applicable requirements, permissions and disclosure risk."
   ],
-  "practice": "A portfolio dataset contains names, exact birth dates, ZIP codes and transactions. Explain how to create a safe public alternative.",
-  "answer": "Do not publish the original data without explicit authorization and a privacy review. Prefer a licensed public or independently synthetic dataset. Remove unnecessary identifiers and assess combinations, outliers, rare groups, metadata and repeated releases. Document source, license, transformations and residual risk. Never assume removing names makes records anonymous.",
+  "practice": "A portfolio dataset contains names, exact birth dates, ZIP codes and transactions. Explain how to create a safe public alternative.\n\nIndependent transfer exercise: Why is replacing names with hashed email addresses insufficient for public release?",
+  "answer": "Do not publish the original data without explicit authorization and a privacy review. Prefer a licensed public or independently synthetic dataset. Remove unnecessary identifiers and assess combinations, outliers, rare groups, metadata and repeated releases. Document source, license, transformations and residual risk. Never assume removing names makes records anonymous.\n\nTransfer solution: Hashes may be guessed from predictable emails and linked across datasets; other fields can reidentify people. Use approved privacy review and preferably independent synthetic/public data.",
   "takeaways": [
     "Pseudonymous records may still be linked to individuals.",
     "Do not upload employer or patient data to public repositories or unapproved AI services."
@@ -41,9 +41,18 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Privacy-aware analysis",
+    "heading": "Privacy by design",
     "paragraphs": [
-      "Identify purpose and authorized audience before acquiring data. Use synthetic fixtures for development, restrict production access, avoid sensitive logs and temporary files, and document disposal. Differential privacy is a formal approach to bounding disclosure under specific mechanisms and privacy budgets, not simply adding arbitrary noise."
+      "Inventory data fields by purpose, sensitivity and retention need. Minimize collection, restrict access by role, encrypt approved storage/transfers and record access. Use synthetic or appropriately licensed public data for portfolios.",
+      "Direct identifiers identify individuals; quasi-identifiers such as age, ZIP and dates can identify through combinations. Pseudonymization preserves linkability and is not automatically anonymization. Predictable hashes may be guessed.",
+      "Aggregation reduces exposure but small cells, repeated releases and overlapping queries can reveal information. Apply a documented disclosure-control policy and review residual reidentification risk. Differential privacy adds calibrated randomness under a formal privacy definition; it is not ordinary masking.",
+      "For ML, inspect training artifacts, logs, example outputs, feature stores and model endpoints for exposure. Restrict sensitive audit data and do not assume models cannot memorize records.",
+      "Document approved purpose, access, retention, deletion and incident response. Legal obligations depend on jurisdiction and data type; seek appropriate organizational review."
+    ],
+    "code": "import pandas as pd\n# Independently synthetic records, not derived from private customers.\nd=pd.DataFrame({'region':['North','North','South'],'value':[10,20,30]})\ns=d.groupby('region').value.agg(['size','sum'])\nprint(s.loc[s['size']>=2])\n# Illustrative cell suppression only, not a privacy guarantee.",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

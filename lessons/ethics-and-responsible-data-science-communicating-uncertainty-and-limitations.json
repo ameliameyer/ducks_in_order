@@ -8,8 +8,8 @@
     "Wilson or other suitable intervals may have better coverage, especially near boundaries or with small samples.",
     "Sampling intervals do not capture systematic measurement bias or confounding."
   ],
-  "practice": "A randomized experiment estimates a +1 percentage-point effect with 95% CI [−0.5,+2.5] points. Explain it to a stakeholder whose minimum worthwhile lift is +2 points.",
-  "answer": "The estimate is positive but uncertain; the interval includes possible harm, negligible benefit and worthwhile benefit. Do not claim equivalence or proven improvement. Discuss guardrails, costs, design validity and whether additional evidence is worthwhile under a valid plan.",
+  "practice": "A randomized experiment estimates a +1 percentage-point effect with 95% CI [−0.5,+2.5] points. Explain it to a stakeholder whose minimum worthwhile lift is +2 points.\n\nIndependent transfer exercise: A forecast of 500 orders has a prediction interval [350,700]. What should a staffing manager know?",
+  "answer": "The estimate is positive but uncertain; the interval includes possible harm, negligible benefit and worthwhile benefit. Do not claim equivalence or proven improvement. Discuss guardrails, costs, design validity and whether additional evidence is worthwhile under a valid plan.\n\nTransfer solution: 500 is a point forecast, not a guarantee. Plan capacity for plausible variation, explain interval assumptions and costs of understaffing/overstaffing, and monitor forecast errors.",
   "takeaways": [
     "Precision under a model is distinct from systematic error.",
     "Do not hide uncertainty or interpret a nonsignificant result as proof of no effect."
@@ -41,9 +41,18 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Reporting uncertainty",
+    "heading": "Reporting uncertainty for decisions",
     "paragraphs": [
-      "Show absolute and relative effects with denominators. Explain assumptions in plain language and distinguish measured results from scenarios. When uncertainty cannot be quantified credibly, describe its direction, potential magnitude and what evidence would reduce it."
+      "Distinguish sampling uncertainty, measurement error, model specification, missing data and future variability. A narrow confidence interval does not eliminate systematic bias or guarantee future outcomes.",
+      "For an estimated effect +1 point with interval [−.5,+2.5], describe the estimate and compatible range under assumptions; it spans harm and meaningful benefit if the threshold is +2 points. Avoid saying the intervention has no effect just because significance is absent.",
+      "A prediction interval targets a future observation and typically includes residual variability in addition to uncertainty in the estimated mean. Scenario ranges reflect assumptions rather than a formal confidence level.",
+      "Communicate the decision, magnitude, uncertainty, validity checks, limitations and what would change the recommendation. Separate factual findings from interpretations and speculative mechanisms.",
+      "Report denominators, subgroup sample sizes and missingness. Use appropriate precision: a model estimate does not become more certain because it has many decimal places."
+    ],
+    "code": "estimate,lo,hi=.01,-.005,.025\neligible=10000\nprint([round(x*eligible) for x in [estimate,lo,hi]])\n# Illustrative implied incremental conversions at fixed volume.",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

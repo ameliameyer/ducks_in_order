@@ -8,8 +8,8 @@
     "Reproducibility also requires source versions, transformations, environment and analysis decisions.",
     "A changed input or code revision must be traceable."
   ],
-  "practice": "You explored 30 subgroup comparisons and found one significant association. Explain how to report it and design a follow-up.",
-  "answer": "Report the full exploration scope and multiplicity, label the result exploratory, avoid presenting a post-hoc hypothesis as prespecified, report effect size and uncertainty, and test the finding on independent data or a prespecified follow-up with appropriate multiplicity control. Preserve code and provenance.",
+  "practice": "You explored 30 subgroup comparisons and found one significant association. Explain how to report it and design a follow-up.\n\nIndependent transfer exercise: A stakeholder asks you to remove an unfavorable month after seeing results. What do you do?",
+  "answer": "Report the full exploration scope and multiplicity, label the result exploratory, avoid presenting a post-hoc hypothesis as prespecified, report effect size and uncertainty, and test the finding on independent data or a prespecified follow-up with appropriate multiplicity control. Preserve code and provenance.\n\nTransfer solution: Keep the prespecified primary analysis; investigate legitimate data-quality reasons separately, disclose any exclusion and show sensitivity with and without the month. Do not hide unfavorable evidence.",
   "takeaways": [
     "Replication assesses consistency beyond the original analysis inputs.",
     "Do not omit unfavorable results or silently change definitions after observing outcomes."
@@ -41,9 +41,18 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Integrity checklist",
+    "heading": "Transparent analysis and replication",
     "paragraphs": [
-      "Preserve an analysis plan where appropriate, version inputs and code, document deviations, report negative results and make claims proportional to evidence. Share only authorized materials; private data can sometimes be represented by synthetic fixtures and controlled-access reproducibility instructions."
+      "Reproducibility means rerunning documented methods on the same data yields consistent results; replication tests a claim with independent evidence. Neither guarantees validity if the original assumptions are wrong.",
+      "Before confirmatory analysis, specify hypothesis, estimand, inclusion criteria, outcomes, tests and stopping rule. Exploratory analysis is legitimate but must be labeled as such.",
+      "If 30 independent true nulls are tested at .05, the chance of at least one false rejection is 1−.95³⁰≈.785. Report the full search scope and appropriate corrections; do not present a selected result as prespecified.",
+      "Maintain versioned code, provenance, data dictionaries, audit trails and a record of exclusions. Report negative findings and deviations rather than selecting favorable outputs.",
+      "For a public portfolio, use reproducible synthetic or licensed data, disclose assumptions and include instructions to recreate results. Never publish private work data without authorization."
+    ],
+    "code": "print(1-.95**30)\nfrom statsmodels.stats.multitest import multipletests\nprint(multipletests([.001,.03,.04,.2],method='holm')[1])",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

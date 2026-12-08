@@ -8,8 +8,8 @@
     "In production measure request errors, latency, feature validity and score distributions without logging unnecessary personal data.",
     "Outcome labels may arrive later; monitor predictive quality once they mature."
   ],
-  "practice": "A deployed churn model receives null activity features after a source change. Describe monitoring, immediate response and recovery.",
-  "answer": "Alert on feature completeness and schema violations, prevent invalid scoring or use a documented fallback, identify affected requests and source change, pause or roll back to a compatible version if necessary, repair and validate features, reconcile affected outputs and notify owners. Test recovery before resuming.",
+  "practice": "A deployed churn model receives null activity features after a source change. Describe monitoring, immediate response and recovery.\n\nIndependent transfer exercise: A score service has 99% successful responses but 20% of scores use a stale feature snapshot. Is it healthy?",
+  "answer": "Alert on feature completeness and schema violations, prevent invalid scoring or use a documented fallback, identify affected requests and source change, pause or roll back to a compatible version if necessary, repair and validate features, reconcile affected outputs and notify owners. Test recovery before resuming.\n\nTransfer solution: Not necessarily. Monitor feature freshness and prediction validity separately from uptime; identify affected requests, invoke approved fallback or pause, repair and reconcile.",
   "takeaways": [
     "Operational reliability includes data, service and outcome dimensions.",
     "Do not treat a successful HTTP response as evidence of a valid or useful prediction."
@@ -41,9 +41,18 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Release checklist",
+    "heading": "Operational architecture and failure handling",
     "paragraphs": [
-      "Use approved staging environments, representative acceptance tests, model cards, least privilege and resource limits. Shadow evaluation may compare outputs without acting on them; a canary limits exposure under a predefined policy. Monitor subgroup performance and maintain a documented rollback path."
+      "Define the scoring contract: eligible entities, required features, model version, output meaning, timestamp, latency budget and fallback. Batch jobs write a score table; online services accept requests and return scores.",
+      "Release gates include schema checks, artifact integrity, representative evaluation, latency/load tests and documented approval. Shadow testing compares scores without affecting decisions; canaries route limited traffic under a controlled release plan.",
+      "Monitor service metrics (errors, throughput, latency), data metrics (missingness, ranges, schema), model metrics (score distributions, matured-label performance) and business outcomes. Set owners and actionable alert thresholds.",
+      "If a required feature disappears, fail safely or use a validated fallback rather than silently substituting arbitrary values. Log affected versions and requests, roll back if needed, repair inputs and reconcile outputs.",
+      "Use only trusted model artifacts: loading serialized Python objects from untrusted sources can execute code. Version the model and preprocessing together."
+    ],
+    "code": "def validate(row):\n    required={'customer_id','spend_30d'}\n    if not required.issubset(row) or row['spend_30d'] is None:\n        raise ValueError('Missing required feature')\n    if row['spend_30d']<0:\n        raise ValueError('Invalid spend under this contract')\n    return row\nprint(validate({'customer_id':1,'spend_30d':42}))",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

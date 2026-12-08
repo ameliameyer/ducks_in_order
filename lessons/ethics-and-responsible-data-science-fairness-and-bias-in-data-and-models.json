@@ -8,8 +8,8 @@
     "The estimates need uncertainty intervals and context; observed gaps do not alone establish their cause.",
     "Audit data quality, outcome definitions, coverage and downstream consequences."
   ],
-  "practice": "A hiring screening model performs well overall but has a lower recall for a subgroup. Design an audit without assuming a particular remedy.",
-  "answer": "Review intended use and applicable rules with qualified stakeholders; examine label validity, representation, missingness, proxy features and selection effects. Compare subgroup sample sizes, recall, precision, FPR and uncertainty. Evaluate alternatives, human review, threshold policies and potential harms; document findings and monitor outcomes. Do not infer suitability from accuracy alone.",
+  "practice": "A hiring screening model performs well overall but has a lower recall for a subgroup. Design an audit without assuming a particular remedy.\n\nIndependent transfer exercise: Two groups have equal overall accuracy but different false-negative rates. Why might that matter?",
+  "answer": "Review intended use and applicable rules with qualified stakeholders; examine label validity, representation, missingness, proxy features and selection effects. Compare subgroup sample sizes, recall, precision, FPR and uncertainty. Evaluate alternatives, human review, threshold policies and potential harms; document findings and monitor outcomes. Do not infer suitability from accuracy alone.\n\nTransfer solution: Missed opportunities or harms may be distributed unevenly. Inspect counts, uncertainty, label quality, selection effects, error costs and intended use before choosing mitigation.",
   "takeaways": [
     "Equal opportunity concerns true-positive-rate parity.",
     "Dropping a sensitive column does not eliminate proxy effects; do not mechanically impose a fairness metric without context."
@@ -41,9 +41,18 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Responsible evaluation",
+    "heading": "Bias throughout the decision lifecycle",
     "paragraphs": [
-      "A fair-looking aggregate may hide intersectional or temporal differences. Small groups require privacy protection and careful uncertainty reporting. When base rates differ, calibration and error-rate parity can conflict under common conditions. Document tradeoffs rather than claiming universal fairness."
+      "Bias can arise from historical decisions, population coverage, measurement and label definitions, modeling choices and feedback loops. A model trained on selectively observed outcomes may learn past selection rather than underlying suitability.",
+      "Demographic parity compares selection rates, equal opportunity compares true-positive rates, equalized odds compares true- and false-positive rates. Calibration concerns observed outcomes at a given score. Metrics can conflict across different prevalence rates.",
+      "For group A with 40 positive labels and 32 true positives, recall=.8; group B with 10 positive labels and 5 true positives has recall=.5. The disparity warrants investigation, but small denominators produce uncertainty.",
+      "Audit data provenance, proxy features, missingness, intersectional coverage, error costs and the actual decision. Compare alternatives and assess harms with relevant domain and affected-stakeholder input.",
+      "Monitor downstream outcomes, appeals and changing populations. Removing a protected characteristic does not guarantee fairness; collecting sensitive audit attributes requires appropriate permission and safeguards."
+    ],
+    "code": "from scipy.stats import binomtest\nfor tp,n in [(32,40),(5,10)]:\n    ci=binomtest(tp,n).proportion_ci(confidence_level=.95)\n    print(tp/n,ci.low,ci.high)",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

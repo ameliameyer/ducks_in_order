@@ -8,8 +8,8 @@
     "The fixture exposes a grain/fanout defect without private data.",
     "Validate business semantics, not just syntactic execution."
   ],
-  "practice": "An AI assistant generates a SQL report that returns plausible totals but uses a filter on invoice date instead of service date. Explain your verification workflow.",
-  "answer": "Clarify metric definition and intended date grain; inspect source schema and filter boundaries; test known records spanning the two dates; compare against independent totals and previous reports; verify NULL and duplicate handling; document limitations and obtain stakeholder confirmation before publication.",
+  "practice": "An AI assistant generates a SQL report that returns plausible totals but uses a filter on invoice date instead of service date. Explain your verification workflow.\n\nIndependent transfer exercise: Generated code reports perfect churn accuracy. List checks before accepting it.",
+  "answer": "Clarify metric definition and intended date grain; inspect source schema and filter boundaries; test known records spanning the two dates; compare against independent totals and previous reports; verify NULL and duplicate handling; document limitations and obtain stakeholder confirmation before publication.\n\nTransfer solution: Verify target and as-of features, inspect leakage and duplicate entities, confirm realistic split and metric, compare baseline, run independent tests and review actual held-out predictions.",
   "takeaways": [
     "Execution and plausibility do not prove semantic correctness.",
     "Never send unapproved employer data to an AI service or execute generated writes without authorization."
@@ -41,9 +41,18 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "Three practice modes",
+    "heading": "Independent verification of generated analysis",
     "paragraphs": [
-      "First solve a problem independently to build recall. Next consult official documentation when needed. Finally use AI to critique, suggest alternatives and identify tests; explain every accepted change yourself. Validate citations and exact numeric claims against primary evidence."
+      "Treat generated queries, code, citations and explanations as hypotheses until verified. Start from the metric specification and actual schema, not the generated output.",
+      "Test small hand-calculated fixtures covering duplicates, NULLs, boundary dates, empty groups and unexpected keys. Compare output with an independent query or calculation and reconcile totals.",
+      "Example: two $50 orders joined to three tickets produce six rows and $300 rather than $100. SUM(DISTINCT amount) returns $50, also incorrect. Aggregate each child at the intended grain first.",
+      "Check statistical assumptions, data leakage, package versions, and whether claimed outputs were actually executed. Separate observed facts from inference. Use approved environments and never paste confidential records into an unauthorized service.",
+      "Keep a review record with generated changes, tests, expected/actual results, unresolved risks and reviewer signoff. AI assistance does not transfer accountability."
+    ],
+    "code": "orders=[50,50]\ntickets=[1,2,3]\nwrong=sum(a for a in orders for _ in tickets)\nassert wrong==300\nassert sum(set(orders))==50\nassert sum(orders)==100\nprint('Fixture exposes join fanout and DISTINCT error')",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."

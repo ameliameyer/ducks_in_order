@@ -8,8 +8,8 @@
     "Expected spend is 20 for entity 1 and 30 for entity 2; February spend must not leak into January.",
     "Real systems may distinguish event timestamp from actual ingestion/availability timestamp."
   ],
-  "practice": "A daily churn feature is computed from purchases in the preceding 30 days. Explain offline/online consistency and what a model registry entry should contain.",
-  "answer": "Use a shared feature definition, as-of cutoffs and availability timestamps; test historical and serving values for equivalent entity/time inputs. Registry entry records artifact/version, training code, data and feature versions, evaluation, intended use, dependencies, approval status and rollback compatibility.",
+  "practice": "A daily churn feature is computed from purchases in the preceding 30 days. Explain offline/online consistency and what a model registry entry should contain.\n\nIndependent transfer exercise: A historical feature recomputed today includes events arriving after the original scoring date. Identify the error.",
+  "answer": "Use a shared feature definition, as-of cutoffs and availability timestamps; test historical and serving values for equivalent entity/time inputs. Registry entry records artifact/version, training code, data and feature versions, evaluation, intended use, dependencies, approval status and rollback compatibility.\n\nTransfer solution: Point-in-time leakage. Filter by actual availability and event window, use versioned source data and verify offline/online parity.",
   "takeaways": [
     "Historical training must reproduce information actually available at scoring time.",
     "Do not assume a feature store automatically prevents leakage; verify availability semantics."
@@ -41,9 +41,17 @@
     "Use authorized environments and approved synthetic or public datasets."
   ],
   "deep_dive": {
-    "heading": "When infrastructure is warranted",
+    "heading": "Point-in-time correctness and versioned artifacts",
     "paragraphs": [
-      "A small batch project may need only versioned SQL, a feature table and artifact metadata. Dedicated stores and registries become useful with shared features, multiple models, low-latency requirements or governance complexity. Evaluate operational overhead and access controls."
+      "A feature definition specifies entity key, source, transformation, event time, availability time, freshness, type and missing policy. Historical training retrieval must reflect what was knowable at scoring time, including late-arriving data.",
+      "An offline feature store supports historical extraction and an online store supports low-latency retrieval. Both should use consistent definitions and test parity for the same entity and timestamp. A simple versioned table may suffice before adopting dedicated infrastructure.",
+      "Example: a purchase occurred Monday but arrived Wednesday. A Tuesday score must exclude it if the system did not know it yet, even though event time precedes Tuesday. Both event and availability timestamps matter.",
+      "A registry links model version to training run, immutable artifact checksum, dependencies, feature versions, evaluation, approval and lifecycle state. Promotion is an explicit operation, not simply choosing the latest timestamp."
+    ],
+    "code": "import pandas as pd\nd=pd.DataFrame({'event':pd.to_datetime(['2026-01-05','2026-01-05']),'available':pd.to_datetime(['2026-01-05','2026-01-07']),'amount':[20,50]})\ncutoff=pd.Timestamp('2026-01-06')\nprint(d.loc[(d.event<=cutoff)&(d.available<=cutoff),'amount'].sum()) # 20",
+    "questions": [
+      "Explain the operational assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Extend a portfolio model using this practice. Document versioning, validation, monitoring, failure handling, cost and privacy considerations."
