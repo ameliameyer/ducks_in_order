@@ -7,8 +7,8 @@
     "B: TPR=.5, FPR=0, selection=.25.",
     "Tiny groups illustrate metrics but yield very uncertain estimates."
   ],
-  "practice": "Two groups have similar accuracy but very different false-negative rates. Explain why this matters and propose a robustness audit.",
-  "answer": "Aggregate accuracy can conceal unequal missed opportunities or harms. Define relevant outcomes and costs; report group sizes, intervals, TPR/FPR/calibration, missingness and intersectional results where sample sizes permit. Stress-test temporal and population shifts and review data collection and thresholds.",
+  "practice": "Two groups have similar accuracy but very different false-negative rates. Explain why this matters and propose a robustness audit.\n\nIndependent transfer exercise: A model has 90% accuracy overall but 55% recall for a small subgroup. Describe an audit before deployment.",
+  "answer": "Aggregate accuracy can conceal unequal missed opportunities or harms. Define relevant outcomes and costs; report group sizes, intervals, TPR/FPR/calibration, missingness and intersectional results where sample sizes permit. Stress-test temporal and population shifts and review data collection and thresholds.\n\nTransfer solution: Check subgroup counts and uncertainty, label/feature quality, threshold and error costs, intersectional results where feasible, realistic holdouts and mitigation options; obtain relevant domain review.",
   "takeaways": [
     "Equal opportunity concerns parity of true-positive rates.",
     "Removing a sensitive feature does not necessarily remove proxy effects; do not infer fairness from one score."
@@ -39,9 +39,18 @@
     "Removing a sensitive feature does not necessarily remove proxy effects; do not infer fairness from one score."
   ],
   "deep_dive": {
-    "heading": "Robustness review",
+    "heading": "Subgroup evaluation and distribution shifts",
     "paragraphs": [
-      "Audit training coverage and label quality, especially where historical decisions influence labels. Compare performance across time, source systems and realistic perturbations. Document intended use, escalation procedures and retraining criteria; protect sensitive audit data."
+      "Fairness metrics answer different questions. Demographic parity compares positive prediction rates; equal opportunity compares true-positive rates; equalized odds compares true-positive and false-positive rates. Calibration compares outcome frequencies at a given score. These criteria may conflict when base rates differ.",
+      "For groups with TP/FN/FP/TN A=80/20/30/70 and B=50/50/10/90, TPRs are .8 and .5; FPRs .3 and .1. Overall accuracies .75 and .70 conceal different missed-positive rates. Report denominators and uncertainty.",
+      "Audit representation, label quality, measurement and historical decision biases. Sensitive characteristics may require protected access and legal/domain review. Removing a sensitive feature does not eliminate correlated proxies or unfair outcomes.",
+      "Robustness means evaluating realistic distribution shifts: new time periods, locations, missing fields, rare categories and perturbations. Distinguish covariate shift, prevalence shift and concept drift; use stress tests and monitoring aligned with actual deployment.",
+      "Define intended use, unacceptable harm, escalation and review procedures. Report subgroup sample sizes, confidence intervals and limitations. Do not optimize a single fairness metric without understanding the decision and impacts."
+    ],
+    "code": "import pandas as pd\nd=pd.DataFrame({'group':['A','B'],'TP':[80,50],'FN':[20,50],'FP':[30,10],'TN':[70,90]})\nd['TPR']=d.TP/(d.TP+d.FN)\nd['FPR']=d.FP/(d.FP+d.TN)\nd['accuracy']=(d.TP+d.TN)/d[['TP','FN','FP','TN']].sum(axis=1)\nprint(d)",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

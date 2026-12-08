@@ -7,8 +7,8 @@
     "Within-group SS=6, df=6; MSwithin=1.",
     "F=12/1=12; p=.008. Follow up with adjusted comparisons if appropriate."
   ],
-  "practice": "For three groups with between SS=40, within SS=60, and total n=18, calculate F. Explain how to compare pairs while controlling familywise error.\n\nDebugging challenge: Three departments have markedly unequal variances and sample sizes. Plan the analysis.",
-  "answer": "dfbetween=2, dfwithin=15; F=(40/2)/(60/15)=5. For all pairwise comparisons use Tukey HSD under appropriate assumptions or Holm-adjusted pairwise tests. Consider Welch ANOVA for unequal variances.\n\nDebugging solution: Check independence, distribution and outliers; consider Welch ANOVA and appropriate heteroskedastic pairwise comparisons with multiplicity adjustment. Report effects and intervals.",
+  "practice": "For three groups with between SS=40, within SS=60, and total n=18, calculate F. Explain how to compare pairs while controlling familywise error.\n\nDebugging challenge: Three departments have markedly unequal variances and sample sizes. Plan the analysis.\n\nIndependent transfer exercise: Four groups have total n=24, between SS=90 and within SS=100. Calculate F and eta-squared.",
+  "answer": "dfbetween=2, dfwithin=15; F=(40/2)/(60/15)=5. For all pairwise comparisons use Tukey HSD under appropriate assumptions or Holm-adjusted pairwise tests. Consider Welch ANOVA for unequal variances.\n\nDebugging solution: Check independence, distribution and outliers; consider Welch ANOVA and appropriate heteroskedastic pairwise comparisons with multiplicity adjustment. Report effects and intervals.\n\nTransfer solution: df=3 and 20; F=(90/3)/(100/20)=6; eta-squared=90/190≈.474.",
   "takeaways": [
     "The omnibus null is that all means are equal; rejection does not identify pairs.",
     "Running unadjusted pairwise tests after examining outcomes."
@@ -90,5 +90,20 @@
       "correct": 2,
       "explanation": "Welch methods accommodate unequal variances under suitable assumptions."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Decomposing variation and comparing groups",
+    "paragraphs": [
+      "One-way ANOVA tests H0: all group means equal. Total sum of squares decomposes into between-group SS=Σn_g(mean_g−grand_mean)² and within-group SS=ΣΣ(y−mean_g)².",
+      "For groups [9,10,11], [11,12,13], [13,14,15], grand mean=12; between SS=3×4+3×0+3×4=24; within SS=2+2+2=6. Degrees of freedom are 2 and 6. F=(24/2)/(6/6)=12.",
+      "Under classical assumptions F follows an F distribution under the null. A significant omnibus result means at least one group mean differs, not every pair. Effect size eta-squared=SSbetween/SStotal=24/30=.8 for this sample.",
+      "Use Tukey HSD for all pairwise comparisons under appropriate equal-variance assumptions or Holm-adjusted suitable pairwise tests. Welch ANOVA handles unequal variances; repeated or clustered observations require corresponding designs.",
+      "Inspect residuals, group sizes and outliers. Kruskal–Wallis compares rank distributions and is not generally a test of medians unless additional distributional assumptions hold."
+    ],
+    "code": "from scipy.stats import f_oneway\nfrom statsmodels.stats.multicomp import pairwise_tukeyhsd\nA=[9,10,11]; B=[11,12,13]; C=[13,14,15]\nprint(f_oneway(A,B,C))\nprint(pairwise_tukeyhsd(A+B+C,['A']*3+['B']*3+['C']*3))",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
+  }
 }

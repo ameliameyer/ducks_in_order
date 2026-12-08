@@ -9,8 +9,8 @@
     "Segment A has observed mean 110; segment B has observed mean 570, but one missing value and only two observed records. Avoid claiming a reliable segment difference.",
     "Boxplots visualize spread and possible extremes; inspect source records and business context rather than deleting extremes automatically."
   ],
-  "practice": "Using the example, calculate the missing-revenue fraction after deduplication, mean and median of observed revenue, and segment-level counts. Explain whether you would impute the missing value or remove the outlier. Propose two additional charts and what they would reveal.\n\nDebugging challenge: A duplicate customer ID has different transaction amounts. Should drop_duplicates on customer_id be used?",
-  "answer": "After verified deduplication there are 5 customers, one missing revenue (20%). Observed mean=340, median=130. A: 2 rows, 2 observed; B: 3 rows, 2 observed. Investigate missingness and the high value before choosing treatment; do not automatically impute or delete. A histogram shows skew; a missingness chart shows coverage by segment. More records are needed for reliable segment comparisons.\n\nDebugging solution: First determine grain. Multiple transactions may be legitimate; aggregate at customer grain if needed. Conflicting customer snapshots need a documented version rule. Do not discard valid records.",
+  "practice": "Using the example, calculate the missing-revenue fraction after deduplication, mean and median of observed revenue, and segment-level counts. Explain whether you would impute the missing value or remove the outlier. Propose two additional charts and what they would reveal.\n\nDebugging challenge: A duplicate customer ID has different transaction amounts. Should drop_duplicates on customer_id be used?\n\nIndependent transfer exercise: A scatterplot shows strong positive correlation in pooled data but negative within each customer segment. What should you investigate?",
+  "answer": "After verified deduplication there are 5 customers, one missing revenue (20%). Observed mean=340, median=130. A: 2 rows, 2 observed; B: 3 rows, 2 observed. Investigate missingness and the high value before choosing treatment; do not automatically impute or delete. A histogram shows skew; a missingness chart shows coverage by segment. More records are needed for reliable segment comparisons.\n\nDebugging solution: First determine grain. Multiple transactions may be legitimate; aggregate at customer grain if needed. Conflicting customer snapshots need a documented version rule. Do not discard valid records.\n\nTransfer solution: Stratification, differing segment means/composition and possible Simpson's paradox. Compare within-group and pooled relationships, clarify target estimand, and do not infer causality from correlation.",
   "takeaways": [
     "Validate data grain and quality first.",
     "Choose summaries appropriate for distributions.",
@@ -64,11 +64,18 @@
     "Explain how exploratory findings can inform hypotheses without proving them."
   ],
   "deep_dive": {
-    "heading": "A repeatable EDA workflow",
+    "heading": "An end-to-end exploratory workflow",
     "paragraphs": [
-      "Start with a data dictionary and intended decision. Validate keys, ranges, dates, units and population coverage. Use robust summaries such as median and IQR for skewed distributions.",
-      "Use histograms and boxplots for numerical variables, frequency tables for categories, scatterplots for numeric relationships, and stratified summaries for group comparisons. Correlation may miss nonlinear relationships and be distorted by confounding.",
-      "For predictive modeling, reserve the test set before data-driven feature selection or preprocessing decisions. Fit imputation and scaling only on training data. Record decisions in a reproducible notebook."
+      "Begin with a data dictionary, grain, source coverage and measurement units. Validate key uniqueness, data types, allowable ranges, dates, duplicates and reconciliation totals before interpreting plots.",
+      "Univariate analysis examines counts, quantiles, distributions and missingness; bivariate analysis uses scatterplots, grouped summaries and cross-tabulations; multivariate analysis checks interactions and confounding. Pearson correlation measures linear association; Spearman rank correlation measures monotonic association.",
+      "For skewed data, report median and IQR alongside mean. IQR fences Q1−1.5IQR and Q3+1.5IQR are exploratory flags, not deletion rules. Check whether outliers are data errors, legitimate rare events, or a different population.",
+      "Example values [10,12,13,15,100] have median 13 and mean 30. Removing 100 changes the mean to 12.5. Investigate the source and business meaning before modifying data. Compare robust and full-sample summaries.",
+      "For modeling, reserve test data before feature selection or outcome-driven EDA decisions. Document each cleaning decision and compare before/after counts. Use EDA to generate hypotheses, not confirm them without appropriate inference."
+    ],
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\nx=pd.Series([10,12,13,15,100],name='revenue')\nq1,q3=x.quantile([.25,.75]); iqr=q3-q1\nprint(x.describe(),x[(x<q1-1.5*iqr)|(x>q3+1.5*iqr)])\nx.plot.hist(bins=10)\nplt.xlabel('Revenue'); plt.show()",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "questions": [

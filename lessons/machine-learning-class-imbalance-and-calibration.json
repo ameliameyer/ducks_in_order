@@ -7,8 +7,8 @@
     "Brier score is mean squared probability error, lower is better.",
     "Average precision summarizes precision-recall ranking and depends on prevalence."
   ],
-  "practice": "In 1,000 cases, 20 are positive. A model flags 50 including 15 true positives. Compute precision and recall. If calibrated p=.2 for 100 comparable cases, what event count is expected?",
-  "answer": "Precision=15/50=.30, recall=15/20=.75. Expected event count is 20, not a guarantee of exactly 20. Consider capacity, costs and calibration curves before choosing thresholds.",
+  "practice": "In 1,000 cases, 20 are positive. A model flags 50 including 15 true positives. Compute precision and recall. If calibrated p=.2 for 100 comparable cases, what event count is expected?\n\nIndependent transfer exercise: For labels [1,0,1,0] and probabilities [.8,.3,.4,.1], calculate Brier score.",
+  "answer": "Precision=15/50=.30, recall=15/20=.75. Expected event count is 20, not a guarantee of exactly 20. Consider capacity, costs and calibration curves before choosing thresholds.\n\nTransfer solution: ((.8−1)²+.3²+(.4−1)²+.1²)/4=.125.",
   "takeaways": [
     "Calibration is a frequency property over groups of predictions.",
     "Never oversample before splitting; do not assume class-weighted probabilities are calibrated."
@@ -39,9 +39,18 @@
     "Never oversample before splitting; do not assume class-weighted probabilities are calibrated."
   ],
   "deep_dive": {
-    "heading": "Operational thresholds",
+    "heading": "Rare events, thresholds and reliable probabilities",
     "paragraphs": [
-      "With calibrated probabilities and constant false-positive/false-negative costs, a simple threshold is C_FP/(C_FP+C_FN) under those assumptions. Capacity limits and intervention effectiveness can require other rules. Check calibration after population shifts, and select thresholds on validation data."
+      "When prevalence is 1%, predicting all negatives gives 99% accuracy and zero recall. Compare PR curves, average precision, precision at capacity and recall; a random ranking's expected precision is approximately prevalence.",
+      "Class weighting changes the training objective; oversampling/undersampling changes the training distribution. Apply resampling only inside training folds, preserve representative validation prevalence and check probability calibration afterward. Threshold changes do not retrain a probability model.",
+      "Calibration asks whether cases scored near p experience events at frequency near p. Reliability diagrams compare mean predicted probability with observed fraction in bins, but small bins are noisy. Brier score=mean((p−y)²); log loss penalizes confident mistakes.",
+      "Sigmoid calibration fits a parametric mapping; isotonic calibration fits a monotonic flexible mapping and may overfit small calibration sets. Use separate calibration data or cross-validated calibration on development data, never the final test labels.",
+      "With false-positive cost 5 and false-negative cost 50, calibrated probabilities and zero correct-decision costs, threshold=5/55≈.091. Capacity and differing intervention benefits may require alternative decision rules. Monitor prevalence and calibration drift."
+    ],
+    "code": "from sklearn.calibration import CalibratedClassifierCV\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import brier_score_loss,average_precision_score\nX,y=load_breast_cancer(return_X_y=True)\na,b,c,d=train_test_split(X,y,stratify=y,random_state=42)\nm=CalibratedClassifierCV(RandomForestClassifier(n_estimators=50,random_state=42),cv=3,method='sigmoid').fit(a,c)\np=m.predict_proba(b)[:,1]\nprint(brier_score_loss(d,p),average_precision_score(d,p))",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

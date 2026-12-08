@@ -7,8 +7,8 @@
     "The unmatched customer gets NaN revenue.",
     "fillna(0) is appropriate only because the business definition treats no orders as zero revenue."
   ],
-  "practice": "Add an order_count column to revenue before merging, then fill missing revenue and count with zero.\n\nDebugging challenge: A lookup has duplicate customer IDs and a merge inflates total revenue. Diagnose and fix.",
-  "answer": "revenue = orders.groupby(\"customer\", as_index=False).agg(\n    amount=(\"amount\", \"sum\"), order_count=(\"amount\", \"size\"))\nresult = customers.merge(revenue, on=\"customer\", how=\"left\", validate=\"one_to_one\")\nresult[[\"amount\", \"order_count\"]] = result[[\"amount\", \"order_count\"]].fillna(0)\n\nDebugging solution: Inspect duplicate and missing keys, establish correct lookup grain, reject unresolved duplicates, merge with validate='many_to_one', inspect indicator and reconcile revenue.",
+  "practice": "Add an order_count column to revenue before merging, then fill missing revenue and count with zero.\n\nDebugging challenge: A lookup has duplicate customer IDs and a merge inflates total revenue. Diagnose and fix.\n\nIndependent transfer exercise: Explain the correct revenue value for a customer with no orders versus one with two orders whose prices are missing.",
+  "answer": "revenue = orders.groupby(\"customer\", as_index=False).agg(\n    amount=(\"amount\", \"sum\"), order_count=(\"amount\", \"size\"))\nresult = customers.merge(revenue, on=\"customer\", how=\"left\", validate=\"one_to_one\")\nresult[[\"amount\", \"order_count\"]] = result[[\"amount\", \"order_count\"]].fillna(0)\n\nDebugging solution: Inspect duplicate and missing keys, establish correct lookup grain, reject unresolved duplicates, merge with validate='many_to_one', inspect indicator and reconcile revenue.\n\nTransfer solution: Zero for no orders only if order coverage is verified; unknown for missing prices. Preserve flags and investigate the source.",
   "takeaways": [
     "Validate merge cardinality to avoid duplicated metrics.",
     "Missing, unknown, and zero can mean different things."
@@ -53,17 +53,19 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nA lookup has duplicate customer IDs and a merge inflates total revenue. Diagnose and fix.",
   "deep_dive": {
-    "heading": "Join validation and missingness as evidence",
+    "heading": "Merge contracts and structural zeros",
     "paragraphs": [
-      "Missing values are not automatically zero. A missing invoice amount may mean not yet billed, a broken integration, or a genuine zero—each requires a different treatment.",
-      "Use merge(..., indicator=True, validate='many_to_one') to expose unmatched records and detect duplicate lookup keys.",
-      "Audit both match rate and business impact: unmatched orders may be few in number but large in revenue."
+      "A merge contract specifies keys, expected cardinality and whether unmatched rows are permitted. pandas validate detects violations (one_to_one, one_to_many, many_to_one). indicator identifies left_only, right_only and both.",
+      "Unlike ordinary SQL equality joins, pandas merge can match null keys to other null keys. Reject or separately audit unknown identifiers before merging to prevent accidental matches.",
+      "Customers with no orders may have genuine zero spend only if the source has complete order coverage. Customers with orders whose amounts are all unknown have missing spend, not zero. Preserve this distinction using count and sum(min_count=1).",
+      "Reconcile row counts, unique keys, unmatched rates and monetary totals before and after merging. Unmatched records may be disproportionately important. Inspect keys for case, whitespace, type and date-version issues before normalizing.",
+      "For time-dependent customer attributes, select the version valid at the event timestamp rather than joining to the latest snapshot. This avoids historical misclassification and predictive leakage."
     ],
+    "code": "import pandas as pd\nc=pd.DataFrame({'id':[1,2,3]})\no=pd.DataFrame({'id':[1,1,2],'amount':[50,70,None]})\ng=o.groupby('id')['amount']\ns=pd.concat([g.size().rename('orders'),g.sum(min_count=1).rename('revenue')],axis=1).reset_index()\nr=c.merge(s,on='id',how='left',validate='one_to_one',indicator=True)\nr.loc[r['_merge'].eq('left_only'),'revenue']=0\nr['orders']=r['orders'].fillna(0)\nprint(r)",
     "questions": [
-      "How would you distinguish a legitimate unknown customer from a broken join?",
-      "What metric would show whether unmatched rows are financially material?"
-    ],
-    "code": "merged = orders.merge(customers, on='customer_id', how='left', indicator=True, validate='many_to_one')\nprint(merged['_merge'].value_counts(dropna=False))\nprint(merged.loc[merged['_merge'] == 'left_only', 'amount'].sum())"
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
   },
   "questions": [
     {

@@ -7,8 +7,8 @@
     "Each CTE reduces a source to one row per customer.",
     "The final joins preserve customer grain and avoid double counting."
   ],
-  "practice": "Explain why a customer with 2 orders and 3 tickets could show 6 joined rows. Then write a query that counts orders and tickets separately.\n\nDebugging challenge: A customer has two separate $50 orders and three tickets. The analyst fixes fanout with SUM(DISTINCT Amount). Explain why it fails.",
-  "answer": "WITH O AS (SELECT CustomerID, COUNT(*) AS OrderCount FROM Orders GROUP BY CustomerID),\nT AS (SELECT CustomerID, COUNT(*) AS TicketCount FROM Tickets GROUP BY CustomerID)\nSELECT c.CustomerID, COALESCE(O.OrderCount, 0) AS OrderCount,\n       COALESCE(T.TicketCount, 0) AS TicketCount\nFROM Customers c\nLEFT JOIN O ON c.CustomerID = O.CustomerID\nLEFT JOIN T ON c.CustomerID = T.CustomerID;\n\nDebugging solution: The result becomes $50 rather than $100. Aggregate orders by customer independently before joining ticket totals; reconcile original order amounts and customer key uniqueness.",
+  "practice": "Explain why a customer with 2 orders and 3 tickets could show 6 joined rows. Then write a query that counts orders and tickets separately.\n\nDebugging challenge: A customer has two separate $50 orders and three tickets. The analyst fixes fanout with SUM(DISTINCT Amount). Explain why it fails.\n\nIndependent transfer exercise: Two invoices each total $100 for one customer; four payments are joined by customer. Explain raw sum and SUM(DISTINCT InvoiceTotal).",
+  "answer": "WITH O AS (SELECT CustomerID, COUNT(*) AS OrderCount FROM Orders GROUP BY CustomerID),\nT AS (SELECT CustomerID, COUNT(*) AS TicketCount FROM Tickets GROUP BY CustomerID)\nSELECT c.CustomerID, COALESCE(O.OrderCount, 0) AS OrderCount,\n       COALESCE(T.TicketCount, 0) AS TicketCount\nFROM Customers c\nLEFT JOIN O ON c.CustomerID = O.CustomerID\nLEFT JOIN T ON c.CustomerID = T.CustomerID;\n\nDebugging solution: The result becomes $50 rather than $100. Aggregate orders by customer independently before joining ticket totals; reconcile original order amounts and customer key uniqueness.\n\nTransfer solution: Raw sum=$800 if all pairs match; SUM(DISTINCT)=$100, both wrong. Aggregate invoice totals independently to $200 and payments separately, then join.",
   "takeaways": [
     "Always state output grain before writing joins.",
     "Pre-aggregate separate fact tables to a common grain."
@@ -49,17 +49,19 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nDebugging challenge: A customer has two separate $50 orders and three tickets. The analyst fixes fanout with SUM(DISTINCT Amount). Explain why it fails.",
   "deep_dive": {
-    "heading": "Diagnosing one-to-many join inflation",
+    "heading": "Grain, reconciliation and join cardinality",
     "paragraphs": [
-      "Before joining, state the intended output grain in one sentence: one row per customer, case, invoice, or line item. A join between cases and case items produces multiple rows per case, which can inflate case-level amounts.",
-      "Diagnose multiplicity with COUNT(*) and COUNT(DISTINCT key) before and after each join. Aggregate child tables to the intended grain before joining when you need case-level measures.",
-      "DISTINCT is not a general repair: it may hide legitimate duplicate-looking transactions and cannot undo a duplicated SUM."
+      "Every table has an intended grain, such as one row per case or per case product. A primary key may be composite. Verify uniqueness instead of trusting column names. Two child tables joined through a parent may generate a Cartesian product within each parent.",
+      "A case with 2 products and 3 instructions produces 6 rows when both children are joined directly. If product revenue is 50 and 70, the joined sum becomes 360 instead of 120. Aggregate each child independently to case grain first.",
+      "For each join, predict cardinality, check duplicates and unmatched keys, then reconcile additive totals against the original source. COUNT(DISTINCT CaseID) can diagnose multiplication but does not fix duplicated amounts. SUM(DISTINCT Amount) wrongly collapses legitimate equal values.",
+      "LEFT JOIN retains unmatched parent rows; a WHERE filter on the right table can effectively turn it into an inner join. Place eligibility predicates in ON when unmatched parents must remain. Distinguish zero child records from unknown amounts.",
+      "Many-to-many bridges require an explicit allocation rule when aggregating facts across overlapping categories. Do not sum nonadditive measures such as percentages or distinct customers across overlapping groups."
     ],
+    "code": "-- T-SQL: validate case-level lookup uniqueness\nSELECT CaseID, COUNT(*) AS RowCount\nFROM Cases\nGROUP BY CaseID\nHAVING COUNT(*) > 1;\n\nWITH P AS (\n SELECT CaseID, SUM(LineAmount) AS Revenue\n FROM CaseProducts GROUP BY CaseID\n), I AS (\n SELECT CaseID, COUNT(*) AS InstructionCount\n FROM CaseInstructions GROUP BY CaseID\n)\nSELECT C.CaseID,P.Revenue,COALESCE(I.InstructionCount,0) AS InstructionCount\nFROM Cases C LEFT JOIN P ON C.CaseID=P.CaseID\nLEFT JOIN I ON C.CaseID=I.CaseID;",
     "questions": [
-      "How would you detect cases with no items?",
-      "What is the expected row count after the join if Cases has one row per CaseID?"
-    ],
-    "code": "WITH ItemTotals AS (\n    SELECT CaseID, SUM(LineAmount) AS ItemRevenue\n    FROM CaseItems\n    GROUP BY CaseID\n)\nSELECT c.CaseID, c.CustomerID, i.ItemRevenue\nFROM Cases AS c\nLEFT JOIN ItemTotals AS i ON i.CaseID = c.CaseID;"
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
   },
   "questions": [
     {

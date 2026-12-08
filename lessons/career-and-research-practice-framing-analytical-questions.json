@@ -8,8 +8,8 @@
     "Include unresolved tickets to avoid survivor bias.",
     "Descriptive differences motivate investigation but do not establish staffing effects."
   ],
-  "practice": "A stakeholder says customers are leaving because prices increased. Frame descriptive, predictive and causal questions and identify needed data.",
-  "answer": "Descriptive: how did churn change around pricing dates by comparable cohorts? Predictive: which eligible accounts are likely to churn next month using as-of features? Causal: what would churn have been under the previous pricing policy, requiring credible randomized or quasi-experimental identification. Obtain account history, pricing exposure, eligibility, churn definitions and relevant pre-treatment factors.",
+  "practice": "A stakeholder says customers are leaving because prices increased. Frame descriptive, predictive and causal questions and identify needed data.\n\nIndependent transfer exercise: A manager wants to predict customer departures and prove a price increase caused them. Define two separate analysis plans.",
+  "answer": "Descriptive: how did churn change around pricing dates by comparable cohorts? Predictive: which eligible accounts are likely to churn next month using as-of features? Causal: what would churn have been under the previous pricing policy, requiring credible randomized or quasi-experimental identification. Obtain account history, pricing exposure, eligibility, churn definitions and relevant pre-treatment factors.\n\nTransfer solution: Prediction: customer-level as-of features, future churn label, chronological evaluation. Causation: define price exposure and counterfactual, use a credible experiment or quasi-experimental design, assess confounding and overlap.",
   "takeaways": [
     "Methods should follow the question and evidence.",
     "Do not promise causal answers when the available design supports only association."
@@ -41,9 +41,18 @@
     "Use authorized or synthetic data and distinguish verified evidence from assumptions."
   ],
   "deep_dive": {
-    "heading": "Scoping agreement",
+    "heading": "From business problem to analytical design",
     "paragraphs": [
-      "Write a brief specifying stakeholders, decision deadline, metrics, data sources, exclusions, baseline, assumptions and deliverables. Agree what would constitute actionable evidence and what remains outside scope. Revise the question if the necessary evidence is unavailable."
+      "Separate the decision from the requested deliverable. A request for a dashboard may actually require a process change, better measurement or an experiment. Specify the decision, owner, eligible population, time horizon and what evidence would change the decision.",
+      "Define an estimand: the exact quantity of interest. Customer-weighted average turnaround and case-weighted average turnaround answer different questions. Define numerator, denominator, inclusion rules, timestamp and missing-data policy.",
+      "A descriptive question asks what happened; predictive asks what is likely to happen; causal asks what would happen under an intervention; prescriptive selects an action under constraints. Each needs different validation.",
+      "Example: a dental lab reports a high remake rate. Define remake cases divided by eligible cases, verify original-remake linkage and attribution, reconcile duplicates and time periods before comparing production labs. An observed association alone cannot establish a cause.",
+      "Create an analysis contract with source tables, grain, known limitations, validation checks, baseline and deliverable. If evidence cannot support the original claim, revise the question rather than forcing an answer."
+    ],
+    "code": "# Analysis specification (illustrative)\nspec={'unit':'case','metric':'remake cases / eligible cases','window':'complete reporting month','checks':['unique case ID','valid linkage','eligible denominator']}\nprint(spec)",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."

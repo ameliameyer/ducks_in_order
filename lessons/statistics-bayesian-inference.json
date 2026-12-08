@@ -8,8 +8,8 @@
     "Posterior mean and next-trial predictive success probability are 10/14≈.7143.",
     "The equal-tailed 95% credible interval is computed from posterior quantiles."
   ],
-  "practice": "Start with Beta(1,1), observe 12 successes in 20 independent trials, and compute the posterior and predictive probability. Explain why a stronger prior could alter the result.\n\nDebugging challenge: A Beta(2,2) prior is updated with 8 successes and 2 failures. An analyst reports 80% posterior predictive probability. Correct.",
-  "answer": "Posterior Beta(13,9), mean and predictive probability 13/22≈.5909. A stronger prior has greater effective weight relative to the observed sample; perform prior sensitivity analysis.\n\nDebugging solution: Posterior Beta(10,4); predictive probability 10/14≈71.43%. 80% is the observed proportion, not the posterior mean.",
+  "practice": "Start with Beta(1,1), observe 12 successes in 20 independent trials, and compute the posterior and predictive probability. Explain why a stronger prior could alter the result.\n\nDebugging challenge: A Beta(2,2) prior is updated with 8 successes and 2 failures. An analyst reports 80% posterior predictive probability. Correct.\n\nIndependent transfer exercise: Beta(3,7) prior and 12 successes in 20 trials: calculate posterior and predictive probability of success.",
+  "answer": "Posterior Beta(13,9), mean and predictive probability 13/22≈.5909. A stronger prior has greater effective weight relative to the observed sample; perform prior sensitivity analysis.\n\nDebugging solution: Posterior Beta(10,4); predictive probability 10/14≈71.43%. 80% is the observed proportion, not the posterior mean.\n\nTransfer solution: Beta(15,15); predictive probability=.5. Observed proportion=.6; prior pulls the posterior toward .3.",
   "takeaways": [
     "Bayes' rule multiplies prior and likelihood and normalizes by the marginal likelihood.",
     "Confusing a likelihood with a probability distribution over parameters."
@@ -40,11 +40,18 @@
     "Ignoring prior sensitivity or model misspecification."
   ],
   "deep_dive": {
-    "heading": "Beyond conjugate models",
+    "heading": "Prior, posterior and posterior prediction",
     "paragraphs": [
-      "Conjugacy is convenient but not necessary; numerical integration, MCMC and variational inference approximate more complex posteriors.",
-      "Posterior predictive checks compare simulated data from the fitted model with observed patterns; they can reveal poor fit.",
-      "For business decisions, combine posterior uncertainty with a loss or utility function rather than selecting solely on posterior means."
+      "Bayesian inference treats unknown parameters probabilistically under a model. Posterior p(θ|data)=likelihood×prior/evidence, where evidence normalizes the posterior. A prior expresses assumptions before observing these data.",
+      "For Bernoulli trials with success probability p and Beta(a,b) prior, s successes and f failures produce Beta(a+s,b+f). With Beta(2,2) and 8 successes, 2 failures, posterior Beta(10,4) has mean 10/14=.7143. The next-trial predictive success probability equals this mean.",
+      "A 95% equal-tail credible interval uses the posterior .025 and .975 quantiles. Its probability interpretation is conditional on the specified model and prior. A frequentist confidence interval instead has repeated-sampling coverage.",
+      "Prior sensitivity matters especially with small samples. Compare reasonable priors and posterior predictive checks. Posterior predictive simulations include parameter uncertainty and outcome variability; plug-in predictions alone can understate uncertainty.",
+      "When conjugacy is unavailable, numerical integration, MCMC or variational inference may approximate the posterior. Diagnose sampling convergence and approximation error. Bayesian decision rules combine posterior uncertainty with explicit losses."
+    ],
+    "code": "import numpy as np\nfrom scipy.stats import beta\nrng=np.random.default_rng(42)\nfor a,b in [(1,1),(2,2),(20,20)]:\n    aa,bb=a+8,b+2\n    print(aa/(aa+bb),beta.ppf([.025,.975],aa,bb))\n    p=rng.beta(aa,bb,10000)\n    print(rng.binomial(10,p).mean())",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",

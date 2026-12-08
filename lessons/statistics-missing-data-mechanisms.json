@@ -7,8 +7,8 @@
     "Equal observed rates do not establish MCAR or rule out MNAR.",
     "Use domain knowledge and sensitivity analyses; multiple imputation under appropriate MAR assumptions can reflect uncertainty."
   ],
-  "practice": "A survey has higher nonresponse among younger respondents, and high earners may also refuse to disclose income even after conditioning on age. Identify plausible mechanisms and an analysis strategy.\n\nDebugging challenge: An analyst replaces all missing income with zero and reports the population average. Diagnose.",
-  "answer": "Age-dependent nonresponse is consistent with MAR if no additional unobserved dependence remains. Income-dependent refusal conditional on age suggests MNAR. Model observed predictors of missingness, consider multiple imputation under MAR, and sensitivity analysis under plausible MNAR scenarios. Report uncertainty and compare complete-case results.\n\nDebugging solution: Zero is a substantive value, not missingness. Examine mechanisms, compare observed and missing groups, use justified imputation or weighting and sensitivity analysis; report uncertainty.",
+  "practice": "A survey has higher nonresponse among younger respondents, and high earners may also refuse to disclose income even after conditioning on age. Identify plausible mechanisms and an analysis strategy.\n\nDebugging challenge: An analyst replaces all missing income with zero and reports the population average. Diagnose.\n\nIndependent transfer exercise: Of 100 survey participants, 70 observed values average 80. Missing values might average 50 or 90. Calculate sensitivity bounds under these scenarios.",
+  "answer": "Age-dependent nonresponse is consistent with MAR if no additional unobserved dependence remains. Income-dependent refusal conditional on age suggests MNAR. Model observed predictors of missingness, consider multiple imputation under MAR, and sensitivity analysis under plausible MNAR scenarios. Report uncertainty and compare complete-case results.\n\nDebugging solution: Zero is a substantive value, not missingness. Examine mechanisms, compare observed and missing groups, use justified imputation or weighting and sensitivity analysis; report uncertainty.\n\nTransfer solution: .7×80+.3×50=71; .7×80+.3×90=83. These are scenario results, not formal identified bounds unless the assumed range is justified.",
   "takeaways": [
     "The distribution of missing values is unobserved, so MAR versus MNAR usually requires untestable assumptions or external evidence.",
     "Treating missing values as zeros."
@@ -40,11 +40,18 @@
     "Assuming a missingness test establishes MAR."
   ],
   "deep_dive": {
-    "heading": "Choosing a strategy",
+    "heading": "Missingness, imputation and sensitivity",
     "paragraphs": [
-      "Complete-case analysis can reduce precision and introduce bias; its validity depends on the estimand and mechanism.",
-      "Single mean imputation distorts variance and relationships. Multiple imputation pools estimates and uncertainty across plausible completed datasets.",
-      "For prediction, fit imputation within training folds and consider missingness indicators if available at inference. For inference, distinguish the missingness model from the outcome model."
+      "MCAR means missingness does not depend on observed or missing values; MAR means missingness depends on observed information but not the missing value conditional on that information; MNAR allows dependence on unobserved values. Observed data alone generally cannot distinguish MAR from MNAR.",
+      "Profile missingness by time, source and subgroup. Structural not-applicable values, delayed outcomes and ingestion failures require different policies. A null after a join may reflect a broken key rather than a missing underlying measurement.",
+      "Complete-case analysis can bias estimates and reduce precision. Mean imputation preserves the observed mean but suppresses variation and can distort correlations. Multiple imputation draws plausible missing values, analyzes each completed dataset and pools estimates and within/between-imputation uncertainty under assumptions.",
+      "For prediction, use median or model-based imputation and missing indicators when justified; fit them inside training folds. For inference, use a missing-data strategy appropriate to the estimand and include uncertainty, not simply the best predictive imputer.",
+      "Sensitivity example: 80 of 100 observed incomes average 50; 20 missing incomes could average 30 or 70. Full-population means would be .8×50+.2×30=46 or .8×50+.2×70=54. Report dependence on assumptions."
+    ],
+    "code": "import pandas as pd\nd=pd.DataFrame({'region':['A','A','B','B'],'income':[40,None,60,None]})\nprint(d.assign(missing=d.income.isna()).groupby('region').missing.mean())\nfor missing_mean in [30,50,70]:\n    print(.8*50+.2*missing_mean)",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",

@@ -7,8 +7,8 @@
     "Logistic regression returns probabilities in [0,1] and uses regularization by default in scikit-learn.",
     "These tiny examples illustrate mechanics, not generalization."
   ],
-  "practice": "Define regression and classification targets for delivery operations, and choose evaluation metrics.",
-  "answer": "Regression: delivery minutes, evaluate MAE/RMSE. Classification: late delivery under a defined SLA, evaluate precision/recall, calibration and costs. Probabilities support risk-based prioritization.",
+  "practice": "Define regression and classification targets for delivery operations, and choose evaluation metrics.\n\nIndependent transfer exercise: Predict both case turnaround hours and risk of exceeding 48 hours. Define suitable metrics and a baseline for each.",
+  "answer": "Regression: delivery minutes, evaluate MAE/RMSE. Classification: late delivery under a defined SLA, evaluate precision/recall, calibration and costs. Probabilities support risk-based prioritization.\n\nTransfer solution: Regression: held-out MAE/RMSE versus training median/mean. Classification: precision, recall, PR AUC and calibration versus prevalence or business-rule baseline. Use the same realistic split.",
   "takeaways": [
     "Duration is a numeric target.",
     "Do not confuse logistic probabilities with unbounded linear predictions."
@@ -38,5 +38,20 @@
   "common_mistakes": [
     "Do not confuse logistic probabilities with unbounded linear predictions."
   ],
-  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan."
+  "study_prompt": "Apply this concept to a customer retention prediction project. Define the prediction time, target, available inputs and validation plan.",
+  "deep_dive": {
+    "heading": "Choosing targets, models and metrics",
+    "paragraphs": [
+      "Regression predicts numeric outcomes; classification predicts categories or their probabilities. Define the outcome at a fixed horizon and unit before building features. Count, ordinal and time-to-event outcomes may benefit from specialized models.",
+      "For delivery operations, regression predicts minutes late or total turnaround, while classification predicts whether a case breaches an SLA. These are different estimands. A numeric prediction threshold can yield a classification, but may not estimate calibrated event risk.",
+      "Start with a simple baseline, choose a loss aligned with the objective, split data according to deployment, fit preprocessing only on training folds and compare held-out performance. For asymmetric costs, consider quantile regression or decision thresholds.",
+      "Regression MAE summarizes typical absolute error; RMSE penalizes large errors. Classification precision/recall describe threshold-dependent performance; calibration describes probability reliability. Multiclass metrics may use macro averaging (equal class weight) or weighted averaging.",
+      "An interpretable simpler model can be preferable when its performance is similar and operational requirements favor transparency. Document limitations, prediction coverage and downstream decisions."
+    ],
+    "code": "from sklearn.datasets import load_diabetes,load_iris\nfrom sklearn.linear_model import LinearRegression,LogisticRegression\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import cross_val_score\nX,y=load_diabetes(return_X_y=True)\nprint(-cross_val_score(LinearRegression(),X,y,cv=5,scoring='neg_mean_absolute_error').mean())\nX,y=load_iris(return_X_y=True)\nprint(cross_val_score(make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000)),X,y,cv=5,scoring='f1_macro').mean())",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
+  }
 }

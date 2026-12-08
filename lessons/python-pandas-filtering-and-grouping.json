@@ -8,8 +8,8 @@
     "agg assigns names to summed revenue and row counts.",
     "as_index=False leaves customer as a regular column."
   ],
-  "practice": "Modify the code to keep only orders with amount > 400 and calculate average amount per customer.\n\nDebugging challenge: A report uses count on amount to count orders, but amounts may be missing. Fix it.",
-  "answer": "result = (orders.loc[orders[\"amount\"] > 400]\n          .groupby(\"customer\", as_index=False)\n          .agg(avg_amount=(\"amount\", \"mean\")))\n\nDebugging solution: Use size when each row is an order, or nunique on a validated order ID when grain differs. Report missing amounts separately.",
+  "practice": "Modify the code to keep only orders with amount > 400 and calculate average amount per customer.\n\nDebugging challenge: A report uses count on amount to count orders, but amounts may be missing. Fix it.\n\nIndependent transfer exercise: Lab A has 2 remakes in 20 cases and B has 9 in 30. Compute overall case-weighted rate and average lab rate.",
+  "answer": "result = (orders.loc[orders[\"amount\"] > 400]\n          .groupby(\"customer\", as_index=False)\n          .agg(avg_amount=(\"amount\", \"mean\")))\n\nDebugging solution: Use size when each row is an order, or nunique on a validated order ID when grain differs. Report missing amounts separately.\n\nTransfer solution: Case-weighted=11/50=.22; unweighted lab average=(.10+.30)/2=.20. Choose according to estimand.",
   "takeaways": [
     "Filter order changes results: before grouping filters rows; after grouping filters groups.",
     "Check grain after every groupby."
@@ -54,17 +54,19 @@
   ],
   "study_prompt": "Explain the assumptions behind this method, work through a new business example without copying the solution, and describe one validation check that would catch a plausible error.\n\nA report uses count on amount to count orders, but amounts may be missing. Fix it.",
   "deep_dive": {
-    "heading": "Avoiding silent grain and missing-value errors",
+    "heading": "Aggregation semantics and reproducible transformations",
     "paragraphs": [
-      "Filtering before aggregation answers a different question from filtering after aggregation. To find customers with lifetime spend over $1,000, group first and filter the grouped result; filtering transactions over $1,000 first excludes smaller transactions.",
-      "Use validate='many_to_one' in merge when joining many orders to one customer. It raises an error if your lookup key is unexpectedly duplicated.",
-      "groupby excludes missing group keys by default; consider dropna=False if missing customer identifiers should be counted and audited."
+      "Boolean indexing selects rows; groupby changes the grain; transform broadcasts a group statistic back to original rows. Use parentheses for compound masks and & or | for elementwise conditions.",
+      "For orders of 700 and 400 by customer A and 300 by B, filtering amounts above 1000 before grouping returns no rows; grouping first and filtering total above 1000 returns A with 1100.",
+      "size counts rows; count excludes missing values; nunique counts distinct nonmissing values by default. A sum of all missing values may become zero unless min_count=1 is used. Explicitly audit group keys with dropna=False.",
+      "Rates must use appropriate denominators. If two labs have remake rates 1/10 and 20/100, the combined case-weighted rate is 21/110, not the unweighted average of 10% and 20%.",
+      "Use named aggregations, consistent types, and assertions on keys and reconciliation totals. Avoid chained assignment; use .loc and .copy() when creating a modified subset."
     ],
+    "code": "import pandas as pd\ndf=pd.DataFrame({'customer':['A','A','B',None],'amount':[700,400,300,None]})\ng=df.groupby('customer',dropna=False)['amount']\nsummary=pd.concat([g.size().rename('rows'),g.count().rename('observed'),g.sum(min_count=1).rename('revenue')],axis=1)\nprint(summary)\nprint(df.assign(customer_total=g.transform('sum',min_count=1)))",
     "questions": [
-      "Why is filtering orders to amount > 1000 before groupby incorrect here?",
-      "What does the missing customer group tell you about data quality?"
-    ],
-    "code": "import pandas as pd\norders = pd.DataFrame({'customer':[1,1,2,None], 'amount':[700,400,300,50]})\nspend = orders.groupby('customer', dropna=False, as_index=False).agg(total=('amount','sum'), orders=('amount','size'))\nprint(spend.loc[spend['total'] > 1000])"
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
   },
   "questions": [
     {

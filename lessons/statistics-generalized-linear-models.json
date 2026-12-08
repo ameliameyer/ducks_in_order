@@ -8,8 +8,8 @@
     "Inspect residuals and dispersion; overdispersion can invalidate conventional Poisson standard errors.",
     "For differing observation durations, include log exposure as an offset rather than modeling raw counts as comparable rates."
   ],
-  "practice": "A count model has intercept log(2) and slope log(1.5). Compute expected count at x=2. If exposure doubles, what happens when log exposure is an offset?\n\nDebugging challenge: A model compares monthly incident counts across sites with different operating hours without exposure. Improve.",
-  "answer": "μ=2×1.5²=4.5. Doubling exposure doubles expected count to 9 at the same rate. Check count assumptions, exposure and overdispersion.\n\nDebugging solution: Use log operating hours as an offset when modeling rates is justified, check positive exposure, assess overdispersion and validate predictions. Interpret coefficients as conditional rate ratios.",
+  "practice": "A count model has intercept log(2) and slope log(1.5). Compute expected count at x=2. If exposure doubles, what happens when log exposure is an offset?\n\nDebugging challenge: A model compares monthly incident counts across sites with different operating hours without exposure. Improve.\n\nIndependent transfer exercise: A Poisson rate model predicts 2 incidents per 100 hours at x=0; rate ratio per unit x is 1.25. Predict incidents for 300 hours at x=2.",
+  "answer": "μ=2×1.5²=4.5. Doubling exposure doubles expected count to 9 at the same rate. Check count assumptions, exposure and overdispersion.\n\nDebugging solution: Use log operating hours as an offset when modeling rates is justified, check positive exposure, assess overdispersion and validate predictions. Interpret coefficients as conditional rate ratios.\n\nTransfer solution: Expected count=3×2×1.25²=9.375 under the stated model.",
   "takeaways": [
     "The log link ensures a positive conditional mean and multiplicative effects.",
     "Using ordinary linear regression for sparse counts without checking fit."
@@ -41,11 +41,18 @@
     "Interpreting log-scale coefficients as additive raw-count changes."
   ],
   "deep_dive": {
-    "heading": "Model selection and diagnostics",
+    "heading": "Response distributions, links and exposure",
     "paragraphs": [
-      "For binary outcomes, binomial logit models probability; for counts, Poisson log models expected counts; for continuous positive skewed outcomes, a Gamma GLM may be suitable.",
-      "Check conditional variance, residuals, influential observations and out-of-sample fit. Negative binomial models are one option for overdispersed counts.",
-      "A link is not the same as transforming the observed target; it transforms the conditional mean."
+      "GLMs combine a response distribution, linear predictor η=Xβ and link g(μ)=η. Gaussian identity models continuous means, binomial logit models binary probabilities, and Poisson log models expected counts. A link transforms the conditional mean, not necessarily observed y.",
+      "A Poisson model with η=log(2)+log(1.5)x implies μ=2×1.5^x. At x=2, μ=4.5. Each unit increase multiplies the expected count by 1.5 conditional on other predictors.",
+      "For exposure e>0, use log(e) as an offset with fixed coefficient 1: μ=e exp(Xβ). This models a rate per exposure unit. Doubling exposure doubles expected counts at equal rates.",
+      "Poisson conditional variance equals mean; overdispersion can invalidate conventional standard errors. Check Pearson residuals and dispersion, consider negative binomial or robust uncertainty where appropriate. Zero inflation and dependence need separate investigation.",
+      "Compare models using predictive metrics, residual diagnostics and appropriate likelihood criteria on the same data. For positive continuous skewed responses, Gamma with log link may be suitable; cannot include zeros in ordinary Gamma models."
+    ],
+    "code": "import numpy as np\nimport statsmodels.api as sm\nx=np.array([0,0,1,1,2,2]); y=np.array([1,2,2,3,4,6]); exposure=np.array([1,2,1,2,1,2])\nm=sm.GLM(y,sm.add_constant(x),family=sm.families.Poisson(),offset=np.log(exposure)).fit()\nprint(m.params,np.exp(m.params))\nprint(m.predict([[1,2]],offset=[np.log(3)]))",
+    "questions": [
+      "Explain the assumptions and the practical consequences of violating them.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it.",
