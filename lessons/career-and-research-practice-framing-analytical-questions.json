@@ -1,18 +1,22 @@
 {
-  "concept": "A useful analytical question identifies a decision-maker, decision, target population, unit of analysis, outcome, time horizon and available evidence. Distinguish descriptive, diagnostic, predictive, causal and prescriptive questions because each requires different data and validation.",
-  "example": "Vague: Why is support slow?\nDecision: Which queue should receive additional staffing next month?\nPopulation: eligible tickets received in the last 12 complete weeks\nUnit: ticket, with queue assignment history\nOutcomes: business-hour response time, SLA breaches, unresolved backlog\nAnalysis: descriptive queue comparisons plus workload and capacity scenarios",
+  "concept": "The way a question is phrased can change the entire project and outcome. A stakeholder may ask for a report, a prediction, or an explanation without knowing exactly which information would help them act. Your job is to turn the concern into an answerable question tied to a business decision. A useful question tells us who or what to study, what to measure, what evidence to collect, and how the result will inform an action. Start with the decision, not the algorithm.",
+  "example": "Imagine the support director asks why tickets are taking so long to complete. You could immediately calculate average resolution time by agent, but that might answer the wrong question. Perhaps tickets are waiting on customers, being transferred between queues, or arriving faster than the team can complete them.\n\nAfter speaking with the director, you learn that they need to determine staffing needs for next month. We can now break the request into six concrete decisions before collecting data.",
   "breakdown": [
-    "Translate a vague concern into a decision.",
-    "Specify the eligible population and measurement window.",
-    "Define ticket grain and queue attribution.",
-    "Include unresolved tickets to avoid survivor bias.",
-    "Descriptive differences motivate investigation but do not establish staffing effects."
+    "Identify the actual staffing decision and constraints.",
+    "Define the 12-week arrival cohort and separately account for existing backlog.",
+    "Keep ticket, queue visit and queue-period grains distinct.",
+    "Define outcomes, denominators, measurement clocks and unresolved cases.",
+    "Compare demand, capacity and delay mechanisms before selecting a forecasting or causal method.",
+    "Define an action rule, validation and uncertainty."
   ],
-  "practice": "A stakeholder says customers are leaving because prices increased. Frame descriptive, predictive and causal questions and identify needed data.\n\nIndependent transfer exercise: A manager wants to predict customer departures and prove a price increase caused them. Define two separate analysis plans.",
-  "answer": "Descriptive: how did churn change around pricing dates by comparable cohorts? Predictive: which eligible accounts are likely to churn next month using as-of features? Causal: what would churn have been under the previous pricing policy, requiring credible randomized or quasi-experimental identification. Obtain account history, pricing exposure, eligibility, churn definitions and relevant pre-treatment factors.\n\nTransfer solution: Prediction: customer-level as-of features, future churn label, chronological evaluation. Causation: define price exposure and counterfactual, use a credible experiment or quasi-experimental design, assess confounding and overlap.",
+  "practice": "A manager says: 'Customers are leaving because we increased prices.' The company needs to decide whether to change its pricing policy or offer targeted retention incentives. Write a short analysis plan using Decision, Population, Unit, Outcomes, Analysis and Decision criteria. Separate the descriptive question (what changed), predictive question (who may leave), and causal question (did the price change cause departures?). State which data you would need and what would make each conclusion credible.",
+  "answer": "Decision: choose whether to revise pricing, test retention offers or retain the policy. Population: eligible customer accounts exposed to pricing decisions, including nonchurners and comparable unexposed accounts when available; define enrollment and observation windows. Unit: account for churn, account-period for longitudinal analysis; avoid multiplying accounts by transactions. Outcomes: a consistent cancellation/nonrenewal definition within a fixed horizon, retained contribution and intervention cost; incomplete follow-up is not automatically nonchurn. Descriptive: compare churn rates and customer mix before/after by cohort and exposure. Predictive: forecast next-period churn using information available at scoring time and chronological holdouts. Causal: estimate the difference between churn under the changed price and churn under a credible alternative; use randomized policy variation if feasible or a justified quasi-experiment, assess confounding and uncertainty. Decision criteria: compare incremental retained contribution with intervention costs and customer experience guardrails; do not infer treatment benefit from high predicted risk.",
   "takeaways": [
-    "Methods should follow the question and evidence.",
-    "Do not promise causal answers when the available design supports only association."
+    "Start with the decision and then define the question.",
+    "One ticket is an observational unit; hours are a measurement unit.",
+    "Define the outcome and denominator before comparing groups.",
+    "Keep forecasting workload, diagnosing delay and estimating intervention effects separate.",
+    "A useful analysis ends with an actionable recommendation and its limitations."
   ],
   "resources": [
     {
@@ -21,39 +25,134 @@
     }
   ],
   "check": {
-    "question": "What should be established before selecting an algorithm?",
+    "question": "The director wants next month's staffing plan. Which metric is most directly relevant to workload capacity?",
     "options": [
-      "The decision, question and available evidence",
-      "The most complicated model",
-      "The final chart palette",
-      "The desired finding"
+      "Active handling hours required plus remaining backlog effort",
+      "Elapsed resolution hours multiplied by ticket count regardless of waiting",
+      "Number of dashboard views"
     ],
     "correct": 0,
-    "explanation": "Methods should follow the question and evidence."
+    "explanation": "Capacity concerns labor demand; elapsed resolution can include time when no employee is working."
   },
-  "writing_prompt": "Explain how to transform a vague request into a measurable question and distinguish analytical question types.",
+  "writing_prompt": "Explain the six framing steps using a new business problem. For each step, explain why your choice matters and what would happen if you defined it incorrectly.",
   "objectives": [
-    "Explain the principles, assumptions and practical tradeoffs.",
-    "Complete the example and independent exercise, then justify the conclusion."
+    "Turn a vague stakeholder request into a decision-oriented analytical question.",
+    "Distinguish population, unit of analysis, measurement unit and outcome.",
+    "Choose evidence and methods based on whether the question is descriptive, diagnostic, predictive, causal or prescriptive.",
+    "Design an analysis that accounts for bias, data grain, uncertainty and operational constraints."
   ],
   "common_mistakes": [
-    "Do not promise causal answers when the available design supports only association.",
-    "Use authorized or synthetic data and distinguish verified evidence from assumptions."
+    "Using an algorithm before clarifying the decision.",
+    "Excluding unresolved tickets and understating long delays.",
+    "Treating elapsed resolution time as active labor time.",
+    "Confusing the ticket grain with the queue visit grain.",
+    "Assuming that queues with slower resolution automatically need more staff."
   ],
   "deep_dive": {
-    "heading": "From business problem to analytical design",
+    "heading": "From question to method: a worked staffing calculation",
     "paragraphs": [
-      "Separate the decision from the requested deliverable. A request for a dashboard may actually require a process change, better measurement or an experiment. Specify the decision, owner, eligible population, time horizon and what evidence would change the decision.",
-      "Define an estimand: the exact quantity of interest. Customer-weighted average turnaround and case-weighted average turnaround answer different questions. Define numerator, denominator, inclusion rules, timestamp and missing-data policy.",
-      "A descriptive question asks what happened; predictive asks what is likely to happen; causal asks what would happen under an intervention; prescriptive selects an action under constraints. Each needs different validation.",
-      "Example: a dental lab reports a high remake rate. Define remake cases divided by eligible cases, verify original-remake linkage and attribution, reconcile duplicates and time periods before comparing production labs. An observed association alone cannot establish a cause.",
-      "Create an analysis contract with source tables, grain, known limitations, validation checks, baseline and deliverable. If evidence cannot support the original claim, revise the question rather than forcing an answer."
+      "Suppose one queue expects 400 new tickets next month, with average active handling time of 30 minutes per ticket. New workload is 400×0.5=200 hours. Existing backlog requires another estimated 40 hours. Total expected workload is 240 hours.",
+      "Two employees each have 160 scheduled hours; if 70% is available for ticket handling, productive capacity is 2×160×.70=224 hours. The expected deficit is 16 hours, or 16/112≈0.14 full-time-equivalent months at the same productive fraction. This is a workload estimate, not a recommendation to hire 0.14 people or a guarantee of meeting SLA.",
+      "If volume is 20% higher, workload becomes 480×.5+40=280 hours and the deficit rises to 56 hours. If handling time estimates are unreliable, a time study may be more valuable than a complex forecast.",
+      "Descriptive: where and when are delays occurring? Diagnostic: what factors are associated with those delays? Predictive: how much work is likely next month? Causal: how would adding coverage change waiting relative to not adding it? Prescriptive: what staffing allocation best meets constraints? Each is a different question, not a different label for the same result."
     ],
-    "code": "# Analysis specification (illustrative)\nspec={'unit':'case','metric':'remake cases / eligible cases','window':'complete reporting month','checks':['unique case ID','valid linkage','eligible denominator']}\nprint(spec)",
     "questions": [
-      "Explain the assumptions and the practical consequences of violating them.",
-      "Complete the transfer exercise before revealing the reference solution."
+      "Why would a queue with longer elapsed resolution time not necessarily require more staffing?",
+      "What additional evidence would support a causal claim that reassigning an employee reduces SLA breaches?"
     ]
   },
-  "study_prompt": "Apply this lesson to a realistic portfolio or interview scenario. Document the question, evidence, assumptions, decision, limitations and validation."
+  "study_prompt": "Before opening a dataset, write your own analysis contract for a business question: decision, population, unit, outcomes, methods, decision criteria and validation.",
+  "example_title": "2. Example: Why are support tickets slow to complete?",
+  "example_format": "prose",
+  "worked_steps": [
+    {
+      "title": "Decision — What are they looking to do?",
+      "paragraphs": [
+        "Determine staffing needs for next month: which queues need more coverage, during which hours, and whether to reassign existing employees or request additional staffing.",
+        "Ask: What action can the stakeholder actually take? What constraints apply? Would a different result lead to a different action? If staffing cannot change, the relevant decision may instead be routing, training or workflow improvement.",
+        "Example answer: the director can move one employee between queues but needs evidence before requesting a new hire. This narrows the analysis to queue workload, available capacity and delays that staffing could plausibly address."
+      ]
+    },
+    {
+      "title": "Population — What data would paint a clearer picture?",
+      "paragraphs": [
+        "Start with all eligible support tickets received during the last 12 complete weeks, including tickets that remain open at the analysis cutoff. Exclude spam, test tickets and duplicates under documented rules; do not exclude difficult tickets just because they took longer.",
+        "The population is the group of entities you want to draw conclusions about, not simply the rows that happen to be in a spreadsheet. The observed 12-week cohort is evidence for planning next month, provided seasonality, staffing and customer mix are considered.",
+        "For capacity planning, also retrieve tickets already open at the beginning of those 12 weeks. They are not new arrivals in the cohort, but they still consume capacity. Include daily arrivals, completions, beginning backlog and end backlog."
+      ]
+    },
+    {
+      "title": "Unit of analysis — What does one observation represent?",
+      "paragraphs": [
+        "One ticket is the primary unit for ticket-level resolution and SLA outcomes. Its queue assignment history is a related event-level table: one ticket can visit multiple queues or return to the same queue.",
+        "The unit of analysis is not the measurement unit. Ticket is the observational unit; business hours are a measurement unit for time. If you want to study waiting in each queue, one queue visit is a second, distinct grain. For staffing forecasts, queue × day or queue × hour is an appropriate planning grain.",
+        "Joining ticket outcomes to every assignment event and then averaging or counting without accounting for that grain can give transferred tickets extra weight. Calculate ticket-level metrics once per ticket; aggregate nonoverlapping queue intervals separately."
+      ]
+    },
+    {
+      "title": "Outcomes — What would demonstrate that tickets are slow?",
+      "paragraphs": [
+        "An outcome is the quantity you intend to explain, predict or improve. For this decision, define time from ticket creation to final resolution using a documented business-hours calendar. Distinguish first-response time, queue waiting, active handling and customer-wait time if the source captures them. Status timestamps alone do not necessarily measure labor effort.",
+        "A mean can hide long delays. Report median and 90th-percentile resolution time among completed tickets, labeling that denominator. For unresolved tickets, report age and backlog; if estimating time-to-resolution for all arrivals, use right-censoring-aware methods. An open ticket that has already missed its deadline is a known SLA breach; an open ticket not yet due is not a confirmed success. Report pending outcomes separately or use a defined mature cohort.",
+        "Define metrics precisely. For example, SLA breach rate among tickets with known SLA outcomes = breached tickets / tickets with known SLA outcomes. Also report eligible and pending counts so the denominator cannot silently change between queues."
+      ]
+    },
+    {
+      "title": "Analysis — How will we answer the question?",
+      "paragraphs": [
+        "Begin descriptively: compare weekly arrivals, completions, backlog, waiting time and available staffed hours by queue. Plot demand by day/hour and stratify by priority, issue type and complexity. Compare actual handling time if reliable effort logs exist. Determine whether delays are concentrated before assignment, during work or while awaiting external responses.",
+        "Next diagnose plausible explanations. A queue with high volume per staffed hour and growing internal waiting may be a staffing candidate. A queue dominated by customer waits or unusually complex work might require another intervention. Check confounding, data quality and changes in routing; an association does not establish that understaffing caused the delay.",
+        "Forecast next month's arrival volume using historical patterns and known business changes. Estimate workload in hours as forecast ticket counts × expected handling hours per ticket by type, plus expected work remaining in backlog. Compare with productive staff hours after meetings, leave, training and other obligations. This is a planning scenario, not a guarantee of SLA performance; variability and queueing can require extra capacity."
+      ]
+    },
+    {
+      "title": "Decision criteria — How will the result change the action?",
+      "paragraphs": [
+        "Agree on a rule before examining results: prioritize queues with persistent capacity deficits and high internal waiting, while protecting coverage elsewhere. Validate forecasts against historical weeks and examine a range of demand and handling-time assumptions.",
+        "If the evidence is inconclusive, recommend a limited staffing or routing pilot with a comparison design rather than presenting the preferred explanation as proven. Success could be lower internal waiting and fewer SLA breaches without worsening another queue."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "The director wants next month's staffing plan. Which metric is most directly relevant to workload capacity?",
+      "options": [
+        "Active handling hours required plus remaining backlog effort",
+        "Elapsed resolution hours multiplied by ticket count regardless of waiting",
+        "Number of dashboard views"
+      ],
+      "correct": 0,
+      "explanation": "Capacity concerns labor demand; elapsed resolution can include time when no employee is working."
+    },
+    {
+      "question": "What is the difference between ticket and hour in this analysis?",
+      "options": [
+        "Ticket is an observational unit; hour is a measurement unit",
+        "Both are always interchangeable units of analysis",
+        "Hour is the target population"
+      ],
+      "correct": 0,
+      "explanation": "The observational unit defines what each row represents; the measurement unit defines how a variable is quantified."
+    },
+    {
+      "question": "An unresolved ticket has not yet reached its SLA deadline. How should it be treated?",
+      "options": [
+        "Pending rather than a confirmed success",
+        "Automatically successful",
+        "Automatically breached"
+      ],
+      "correct": 0,
+      "explanation": "Its final outcome is unknown; distinguish pending from observed breaches and successes."
+    },
+    {
+      "question": "A queue has high waiting time and low staffed hours. What is established?",
+      "options": [
+        "An association requiring further investigation",
+        "A proven causal effect of adding staff",
+        "The exact number of employees to hire"
+      ],
+      "correct": 0,
+      "explanation": "Case mix, demand and other factors may explain the difference. A credible comparison or intervention is necessary for causality."
+    }
+  ]
 }

@@ -13,3 +13,7 @@ Lesson acceptance standard: objectives, prerequisites, concept, mathematical int
 ## Corrective coverage update
 
 88 core lessons and 17 optional specializations; 205 reference catalog entries. Added nonlinear regression and splines (including additive models), LDA/QDA, and bias–variance and learning/validation curves. Existing cross-validation lesson includes executable nested-CV example; existing feature engineering lesson includes mixed numeric/categorical ColumnTransformer example. Their presence is verified by inspection, not execution. Six capstones, nine Academy mastery assessments and thirteen interactive demos have been authored. Independent mathematical, execution, accessibility and live-browser verification remain open. Counts describe content availability, not certification.
+
+## Instructional quality standard — worked-example revision
+
+The first framing lesson now uses a decision-first worked case, with explicit questions, reasoning, operational definitions, calculation, method selection and a distinct transfer problem. For subsequent lesson audits, require explanation of why each step matters, what can go wrong, and how to choose a method, not just an algorithm or list of terms. Use readable prose for non-code examples. This is the first revised lesson, not a completed whole-curriculum depth audit.
