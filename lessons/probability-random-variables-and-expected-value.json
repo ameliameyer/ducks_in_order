@@ -2,21 +2,20 @@
   "concept": "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=ΣxP(X=x).",
   "example": "A customer spends $0 with probability .7, $100 with .2 and $300 with .1. Expected spend is $0+$20+$30=$50.",
   "breakdown": [
-    "Identify the population, outcomes and units before calculating.",
-    "Translate the scenario into the mathematical operation described in the concept.",
-    "Compute each intermediate quantity and check the denominator or dimensions.",
-    "Interpret the result in the original business context; check assumptions."
+    "A random variable maps outcomes to numbers. Discrete variables have a probability mass function; continuous variables use densities. A distribution describes uncertainty before observing the outcome.",
+    "For spend X with values 0,100,300 and probabilities .7,.2,.1, E[X]=50. This is a long-run average, not a possible individual outcome in this example. E[g(X)]=Σg(x)p(x); for continuous X replace the sum by an integral.",
+    "Linearity: E[aX+bY+c]=aE[X]+bE[Y]+c, even if X and Y are dependent, provided expectations exist. In general E[XY] is not E[X]E[Y] unless suitable conditions such as independence hold."
   ],
-  "practice": "Campaign revenue is $0 with probability .5, $40 with .3 and $200 with .2. Cost is $35. Find expected net.\n\nDebugging challenge: A campaign has positive expected profit but a 50% chance of losing money. Explain the decision.",
-  "answer": "Expected revenue is $52; expected net is $17.\n\nDebugging solution: Expected profit alone is insufficient; examine loss magnitude, liquidity, risk tolerance, uncertainty in probabilities and alternatives.",
+  "practice": "Campaign revenue is $0 with probability .5, $40 with .3 and $200 with .2. Cost is $35. Find expected net.\n\nDebugging challenge: A campaign has positive expected profit but a 50% chance of losing money. Explain the decision.\n\nIndependent transfer exercise: A payout is $0 with probability .8 and $500 otherwise. A ticket costs $90. Calculate expected net and probability of losing money.",
+  "answer": "Expected revenue is $52; expected net is $17.\n\nDebugging solution: Expected profit alone is insufficient; examine loss magnitude, liquidity, risk tolerance, uncertainty in probabilities and alternatives.\n\nTransfer solution: Expected net=.2*500-90=$10; loss probability=.8.",
   "takeaways": [
     "Expected value is the probability-weighted average of outcomes, not the most likely outcome. E[X]=ΣxP(X=x).",
     "Check whether assumptions and data grain match the question."
   ],
   "objectives": [
-    "Explain the core relationship",
-    "Reproduce the worked example",
-    "Solve a new scenario independently"
+    "Calculate expectation from a distribution.",
+    "Apply linearity without assuming independence.",
+    "Distinguish expected value from the most likely outcome."
   ],
   "common_mistakes": [
     "Confusing the denominator or the unit of analysis",
@@ -24,15 +23,17 @@
   ],
   "study_prompt": "Solve without notes, then explain the answer and one limitation.",
   "deep_dive": {
-    "heading": "Apply this concept in analytics",
+    "heading": "Random variables and expectation",
     "paragraphs": [
-      "State the unit of analysis first: customer, transaction, ticket or time period. An incorrect denominator can produce a mathematically valid but misleading result.",
-      "Validate the result using a second approach, such as manual counts or a small Python calculation, before generalizing."
+      "A random variable maps outcomes to numbers. Discrete variables have a probability mass function; continuous variables use densities. A distribution describes uncertainty before observing the outcome.",
+      "For spend X with values 0,100,300 and probabilities .7,.2,.1, E[X]=50. This is a long-run average, not a possible individual outcome in this example. E[g(X)]=Σg(x)p(x); for continuous X replace the sum by an integral.",
+      "Linearity: E[aX+bY+c]=aE[X]+bE[Y]+c, even if X and Y are dependent, provided expectations exist. In general E[XY] is not E[X]E[Y] unless suitable conditions such as independence hold.",
+      "Expected net value is useful for decisions but does not measure risk. A positive average can coexist with a high probability of loss. Compare distributions, downside and uncertainty in estimated probabilities."
     ],
-    "code": "A customer spends $0 with probability .7, $100 with .2 and $300 with .1. Expected spend is $0+$20+$30=$50.",
+    "code": "import numpy as np\nx=np.array([0,100,300]); p=np.array([.7,.2,.1])\nassert np.isclose(p.sum(),1)\nprint(x@p) # 50\nprint((x**2)@p) # 11000",
     "questions": [
-      "What assumption is needed for this calculation?",
-      "What would change if the data contained duplicate records?"
+      "Explain the assumptions behind the worked example.",
+      "Solve the independent transfer exercise before revealing its solution."
     ]
   },
   "resources": [

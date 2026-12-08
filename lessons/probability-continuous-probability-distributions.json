@@ -2,13 +2,12 @@
   "concept": "A continuous variable is described by a probability density; interval probabilities are integrals of the density. The CDF gives P(X≤x). Normal models symmetric variation, exponential models waiting times under a homogeneous Poisson process, and uniform models equal density over a bounded interval.",
   "example": "from scipy.stats import norm, expon\nprint(norm.cdf(110,loc=100,scale=10))\nprint(expon.sf(5,scale=2))",
   "breakdown": [
-    "110 is one standard deviation above the normal mean.",
-    "The normal cumulative probability is approximately .8413.",
-    "Exponential scale 2 means mean waiting time 2 and rate .5.",
-    "The probability of waiting over 5 is exp(−2.5)≈.0821."
+    "A density f(x) is not a probability at a point. P(a<X≤b)=F(b)−F(a), where F is the CDF, and the total area under the density is one. A quantile is the inverse CDF. Density can exceed one when concentrated over a small interval.",
+    "Normal(μ,σ²) is symmetric. Z=(X−μ)/σ follows standard normal when X is normal. For delivery times with μ=30 and σ=5, P(25<X<35)=Φ(1)−Φ(−1)=.6827. The 95th percentile is μ+1.645σ≈38.22.",
+    "Uniform(a,b) has density 1/(b−a) inside its interval. Exponential waiting times have rate λ, mean 1/λ and survival e^(−λt); SciPy uses scale=1/λ. Memorylessness requires the exponential model."
   ],
-  "practice": "For normal delivery times with mean 30 and SD 5, calculate P(25<X<35). Explain why the probability of exactly 30 is zero.\n\nDebugging challenge: A colleague treats normal density at a point as the probability of exactly that value. Correct.",
-  "answer": "Standardize to −1 and +1. Φ(1)−Φ(−1)≈.6827. A single point has zero interval width under a continuous density.\n\nDebugging solution: Density is not point probability; integrate density over an interval or subtract CDF values. A continuous point has zero mass.",
+  "practice": "For normal delivery times with mean 30 and SD 5, calculate P(25<X<35). Explain why the probability of exactly 30 is zero.\n\nDebugging challenge: A colleague treats normal density at a point as the probability of exactly that value. Correct.\n\nIndependent transfer exercise: Waiting time is exponential with mean 10 minutes. Find P(X>15) and median waiting time.",
+  "answer": "Standardize to −1 and +1. Φ(1)−Φ(−1)≈.6827. A single point has zero interval width under a continuous density.\n\nDebugging solution: Density is not point probability; integrate density over an interval or subtract CDF values. A continuous point has zero mass.\n\nTransfer solution: e^-1.5≈.2231; median=10 ln(2)≈6.93 minutes.",
   "takeaways": [
     "A density integrates to one over its support.",
     "Treating density height as point probability."
@@ -31,8 +30,9 @@
   },
   "writing_prompt": "Explain PDF, CDF, quantiles and how to select a continuous distribution.",
   "objectives": [
-    "Explain Continuous probability distributions in mathematical and practical terms.",
-    "Reproduce the worked example and validate an independent solution."
+    "Interpret PDF, CDF, survival and quantiles.",
+    "Standardize and calculate normal probabilities.",
+    "Choose distributions based on support and assumptions."
   ],
   "common_mistakes": [
     "Treating density height as point probability.",
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "The CDF accumulates probability up to x."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Choosing continuous distributions",
+    "paragraphs": [
+      "A density f(x) is not a probability at a point. P(a<X≤b)=F(b)−F(a), where F is the CDF, and the total area under the density is one. A quantile is the inverse CDF. Density can exceed one when concentrated over a small interval.",
+      "Normal(μ,σ²) is symmetric. Z=(X−μ)/σ follows standard normal when X is normal. For delivery times with μ=30 and σ=5, P(25<X<35)=Φ(1)−Φ(−1)=.6827. The 95th percentile is μ+1.645σ≈38.22.",
+      "Uniform(a,b) has density 1/(b−a) inside its interval. Exponential waiting times have rate λ, mean 1/λ and survival e^(−λt); SciPy uses scale=1/λ. Memorylessness requires the exponential model.",
+      "Lognormal models positive right-skewed values when log(X) is normal; gamma is a flexible positive distribution; Student t has heavier tails and appears in inference. Check support, histograms, Q-Q plots and domain assumptions before selecting a model. Real delivery times cannot be negative, so normal may only approximate their central range."
+    ],
+    "code": "from scipy.stats import norm, expon, uniform\nprint(norm.cdf(35,loc=30,scale=5)-norm.cdf(25,loc=30,scale=5))\nprint(norm.ppf(.95,loc=30,scale=5))\nprint(expon.sf(5,scale=2))\nprint(uniform.cdf(3,loc=0,scale=4))",
+    "questions": [
+      "Explain the assumptions behind the worked example.",
+      "Solve the independent transfer exercise before revealing its solution."
+    ]
+  }
 }

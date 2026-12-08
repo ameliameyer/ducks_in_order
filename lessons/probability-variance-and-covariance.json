@@ -2,13 +2,12 @@
   "concept": "Variance measures expected squared deviation from the mean. Covariance measures joint deviations: Cov(X,Y)=E[(X−EX)(Y−EY)]. Correlation divides covariance by both standard deviations, making it unitless. Zero covariance does not generally imply independence.",
   "example": "import numpy as np\nx=np.array([1,2,3]); y=np.array([2,4,6])\nprint(np.var(x),np.cov(x,y,ddof=0)[0,1],np.corrcoef(x,y)[0,1])",
   "breakdown": [
-    "Means are 2 and 4.",
-    "Population variance of x is (1+0+1)/3=2/3.",
-    "Covariance is (2+0+2)/3=4/3.",
-    "Correlation equals 1 because y=2x."
+    "Population variance Var(X)=E[(X−μ)²]=E[X²]−μ². Standard deviation is its square root, measured in original units. For a sample, dividing squared deviations by n−1 gives an unbiased variance estimator under IID sampling.",
+    "For X=[1,2,3], mean=2, squared deviations=[1,0,1], population variance=2/3 and sample variance=1. Covariance with Y=[3,2,1] is (−1+0−1)/3=−2/3. Correlation is −1.",
+    "Var(aX+b)=a²Var(X); Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y). Covariance can be positive, negative or zero. Correlation normalizes covariance by standard deviations; it is undefined for constant variables."
   ],
-  "practice": "For X=[1,2,3], Y=[3,2,1], calculate population covariance and correlation. What happens to variance if X is multiplied by 10?\n\nDebugging challenge: A risk model adds variances of two correlated revenue streams. Repair.",
-  "answer": "Covariance = −2/3; correlation = −1; variance is multiplied by 100. Adding a constant does not change variance.\n\nDebugging solution: Include twice their covariance in variance of the sum; estimate dependence and stress-test assumptions.",
+  "practice": "For X=[1,2,3], Y=[3,2,1], calculate population covariance and correlation. What happens to variance if X is multiplied by 10?\n\nDebugging challenge: A risk model adds variances of two correlated revenue streams. Repair.\n\nIndependent transfer exercise: Two revenue streams have variances 25 and 36 and covariance 12. Calculate variance and SD of total revenue.",
+  "answer": "Covariance = −2/3; correlation = −1; variance is multiplied by 100. Adding a constant does not change variance.\n\nDebugging solution: Include twice their covariance in variance of the sum; estimate dependence and stress-test assumptions.\n\nTransfer solution: 25+36+2*12=85; SD=√85≈9.22.",
   "takeaways": [
     "Cov(aX,bY)=ab Cov(X,Y).",
     "Confusing population and sample denominators."
@@ -31,8 +30,9 @@
   },
   "writing_prompt": "Explain variance, covariance, correlation and why correlation is not causation.",
   "objectives": [
-    "Explain Variance and covariance in mathematical and practical terms.",
-    "Reproduce the worked example and validate an independent solution."
+    "Calculate sample and population variance.",
+    "Calculate and interpret covariance and correlation.",
+    "Apply variance rules and explain nonlinear dependence."
   ],
   "common_mistakes": [
     "Confusing population and sample denominators.",
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "A negative exact affine relationship has correlation −1."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Variation and dependence",
+    "paragraphs": [
+      "Population variance Var(X)=E[(X−μ)²]=E[X²]−μ². Standard deviation is its square root, measured in original units. For a sample, dividing squared deviations by n−1 gives an unbiased variance estimator under IID sampling.",
+      "For X=[1,2,3], mean=2, squared deviations=[1,0,1], population variance=2/3 and sample variance=1. Covariance with Y=[3,2,1] is (−1+0−1)/3=−2/3. Correlation is −1.",
+      "Var(aX+b)=a²Var(X); Var(X+Y)=Var(X)+Var(Y)+2Cov(X,Y). Covariance can be positive, negative or zero. Correlation normalizes covariance by standard deviations; it is undefined for constant variables.",
+      "Zero correlation does not imply independence: for symmetric X, Y=X² can have zero covariance despite exact nonlinear dependence. Covariance matrices summarize pairwise variation and support PCA."
+    ],
+    "code": "import numpy as np\nx=np.array([1,2,3]); y=np.array([3,2,1])\nprint(np.var(x),np.var(x,ddof=1))\nprint(np.cov(x,y,ddof=0))\nprint(np.corrcoef(x,y))",
+    "questions": [
+      "Explain the assumptions behind the worked example.",
+      "Solve the independent transfer exercise before revealing its solution."
+    ]
+  }
 }

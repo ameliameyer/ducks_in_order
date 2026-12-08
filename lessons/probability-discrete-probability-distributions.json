@@ -2,13 +2,12 @@
   "concept": "Discrete variables take countable values with probability mass summing to one. Bernoulli models a single binary outcome, binomial counts successes in independent equal-probability trials, and Poisson models event counts under a constant-rate independent-increment process.",
   "example": "from scipy.stats import binom, poisson\nprint(binom.pmf(2,5,.2))\nprint(binom.sf(1,5,.2))\nprint(poisson.pmf(0,3))",
   "breakdown": [
-    "Exactly two successes: choose(5,2) × .2² × .8³ = .2048.",
-    "At least two is 1−P(X≤1)=.26272.",
-    "A Poisson rate of 3 gives zero-event probability exp(−3)≈.0498.",
-    "Binomial mean=np and variance=np(1−p); Poisson mean and variance both equal λ."
+    "A PMF assigns probability to countable outcomes. The CDF accumulates P(X≤k); the survival function gives P(X>k). All masses are nonnegative and sum to one.",
+    "Bernoulli(p): one binary trial, mean p, variance p(1−p). Binomial(n,p): n independent trials with common p; P(X=k)=C(n,k)p^k(1−p)^(n−k), mean np, variance np(1−p). For 5 trials at p=.2, P(X=2)=10×.04×.512=.2048.",
+    "Poisson(λ): counts over a fixed exposure under a constant-rate Poisson process; P(X=k)=e^(−λ)λ^k/k!, mean and variance λ. For λ=3, P(X=0)=e^(−3)≈.0498."
   ],
-  "practice": "A batch contains 10 independent items each with 0.1 defect probability. Compute expected defects and probability of no defects. Explain when binomial assumptions fail.\n\nDebugging challenge: Defects cluster within manufacturing batches. Explain why a binomial model may underestimate uncertainty.",
-  "answer": "Mean=1; P(0)=.9^10≈.3487. Dependence between defects or changing defect probabilities invalidates the ordinary binomial assumptions.\n\nDebugging solution: Positive within-batch dependence can increase count variance. Consider cluster-aware analysis or a suitable hierarchical count model; validate against observed batch variation.",
+  "practice": "A batch contains 10 independent items each with 0.1 defect probability. Compute expected defects and probability of no defects. Explain when binomial assumptions fail.\n\nDebugging challenge: Defects cluster within manufacturing batches. Explain why a binomial model may underestimate uncertainty.\n\nIndependent transfer exercise: A support team averages 4 arrivals per hour under a Poisson process. Calculate probability of no arrivals in 30 minutes and expected arrivals in 3 hours.",
+  "answer": "Mean=1; P(0)=.9^10≈.3487. Dependence between defects or changing defect probabilities invalidates the ordinary binomial assumptions.\n\nDebugging solution: Positive within-batch dependence can increase count variance. Consider cluster-aware analysis or a suitable hierarchical count model; validate against observed batch variation.\n\nTransfer solution: λ=2 for 30 min, P(0)=e^-2≈.1353; expected arrivals over 3 hours=12.",
   "takeaways": [
     "Binomial requires fixed n and common independent Bernoulli trials.",
     "Confusing P(X=k) with P(X≥k)."
@@ -31,8 +30,9 @@
   },
   "writing_prompt": "Explain Bernoulli, binomial and Poisson models and their assumptions.",
   "objectives": [
-    "Explain Discrete probability distributions in mathematical and practical terms.",
-    "Reproduce the worked example and validate an independent solution."
+    "Distinguish PMF, CDF and survival probabilities.",
+    "Select Bernoulli, binomial, Poisson or geometric models.",
+    "Calculate probabilities and assess assumptions."
   ],
   "common_mistakes": [
     "Confusing P(X=k) with P(X≥k).",
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "Ordinary binomial counts independent equal-probability trials."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Choosing discrete distributions",
+    "paragraphs": [
+      "A PMF assigns probability to countable outcomes. The CDF accumulates P(X≤k); the survival function gives P(X>k). All masses are nonnegative and sum to one.",
+      "Bernoulli(p): one binary trial, mean p, variance p(1−p). Binomial(n,p): n independent trials with common p; P(X=k)=C(n,k)p^k(1−p)^(n−k), mean np, variance np(1−p). For 5 trials at p=.2, P(X=2)=10×.04×.512=.2048.",
+      "Poisson(λ): counts over a fixed exposure under a constant-rate Poisson process; P(X=k)=e^(−λ)λ^k/k!, mean and variance λ. For λ=3, P(X=0)=e^(−3)≈.0498.",
+      "Geometric models trials until first success (support 1,2,...), mean 1/p. Negative binomial can model overdispersed counts under suitable parameterizations. Compare empirical mean and variance, exposure, dependence and changing rates before selecting a model."
+    ],
+    "code": "from scipy.stats import bernoulli, binom, poisson, geom\nprint(binom.pmf(2,5,.2)) # .2048\nprint(binom.sf(1,5,.2)) # P(X>=2)\nprint(poisson.pmf(0,3))\nprint(geom.mean(.2)) # 5",
+    "questions": [
+      "Explain the assumptions behind the worked example.",
+      "Solve the independent transfer exercise before revealing its solution."
+    ]
+  }
 }

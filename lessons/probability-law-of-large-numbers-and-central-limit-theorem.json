@@ -2,13 +2,12 @@
   "concept": "The law of large numbers describes convergence of sample averages toward the expected value under suitable conditions. The central limit theorem describes the distribution of standardized sample means: for independent identically distributed observations with finite nonzero variance, it approaches standard normal as n grows.",
   "example": "import numpy as np\nrng=np.random.default_rng(42)\nmeans=rng.exponential(scale=2,size=(5000,100)).mean(axis=1)\nprint(means.mean(),means.std())",
   "breakdown": [
-    "Individual exponential observations are skewed.",
-    "Each simulated mean uses 100 observations.",
-    "The sampling distribution centers near 2.",
-    "Its standard error is 2/sqrt(100)=.2; it becomes approximately normal."
+    "The law of large numbers says that sample averages converge to the population expectation under appropriate conditions. It does not say that individual observations become less variable.",
+    "For IID observations with finite variance σ², E[X̄]=μ and Var(X̄)=σ²/n, so standard error=σ/√n. With μ=80, σ=12, n=36, SE=2. At n=144, SE=1.",
+    "The central limit theorem says √n(X̄−μ)/σ converges in distribution to standard normal for IID observations with finite nonzero variance. Even skewed observations can yield approximately normal sample means. Required sample size depends on skewness and tails; n=30 is not a universal guarantee."
   ],
-  "practice": "For independent observations with mean 80 and SD 12, find the mean and standard error of averages of 36 observations. What happens at n=144?\n\nDebugging challenge: A dashboard has 1,000 purchases from only 20 customers. Explain why treating purchases as independent may overstate precision.",
-  "answer": "Mean=80; SE=12/6=2. At n=144, SE=1. Larger n reduces SE at the square-root rate; the underlying individual distribution need not change.\n\nDebugging solution: Within-customer dependence reduces effective information; use a customer-level estimand or cluster-aware uncertainty, depending on the question.",
+  "practice": "For independent observations with mean 80 and SD 12, find the mean and standard error of averages of 36 observations. What happens at n=144?\n\nDebugging challenge: A dashboard has 1,000 purchases from only 20 customers. Explain why treating purchases as independent may overstate precision.\n\nIndependent transfer exercise: A population has mean 50 and SD 20. For 100 independent observations, approximate P(X̄>54) using the CLT. What if measurements are strongly dependent?",
+  "answer": "Mean=80; SE=12/6=2. At n=144, SE=1. Larger n reduces SE at the square-root rate; the underlying individual distribution need not change.\n\nDebugging solution: Within-customer dependence reduces effective information; use a customer-level estimand or cluster-aware uncertainty, depending on the question.\n\nTransfer solution: SE=2; z=2; probability≈.0228. Dependence changes variance of the mean; use an appropriate dependence-aware method.",
   "takeaways": [
     "The CLT concerns a sampling distribution, not the distribution of original observations.",
     "Assuming n=30 guarantees normality."
@@ -31,8 +30,9 @@
   },
   "writing_prompt": "Distinguish LLN, CLT, population SD and standard error, including dependence limitations.",
   "objectives": [
-    "Explain Law of large numbers and central limit theorem in mathematical and practical terms.",
-    "Reproduce the worked example and validate an independent solution."
+    "Distinguish LLN and CLT.",
+    "Calculate standard error of a sample mean.",
+    "Explain sampling distributions and when IID assumptions fail."
   ],
   "common_mistakes": [
     "Assuming n=30 guarantees normality.",
@@ -90,5 +90,19 @@
       "correct": 2,
       "explanation": "Covariances between observations affect variance of the mean."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Sampling distributions and uncertainty",
+    "paragraphs": [
+      "The law of large numbers says that sample averages converge to the population expectation under appropriate conditions. It does not say that individual observations become less variable.",
+      "For IID observations with finite variance σ², E[X̄]=μ and Var(X̄)=σ²/n, so standard error=σ/√n. With μ=80, σ=12, n=36, SE=2. At n=144, SE=1.",
+      "The central limit theorem says √n(X̄−μ)/σ converges in distribution to standard normal for IID observations with finite nonzero variance. Even skewed observations can yield approximately normal sample means. Required sample size depends on skewness and tails; n=30 is not a universal guarantee.",
+      "The sampling distribution describes a statistic across hypothetical repeated samples, not the histogram of individual data. Dependence, selection bias, heavy tails and nonstationarity can invalidate naive uncertainty calculations. Larger samples do not fix systematic bias."
+    ],
+    "code": "import numpy as np\nrng=np.random.default_rng(42)\nfor n in [1,10,100]:\n    means=rng.exponential(scale=2,size=(5000,n)).mean(axis=1)\n    print(n,means.mean(),means.std(),2/np.sqrt(n))",
+    "questions": [
+      "Explain the assumptions behind the worked example.",
+      "Solve the independent transfer exercise before revealing its solution."
+    ]
+  }
 }
