@@ -531,5 +531,440 @@
         ]
       }
     ]
+  },
+  {
+    "id": "academy-eda-v1",
+    "title": "Academy · Data preparation and EDA",
+    "scenario": "A service company wants an accurate case-quality dashboard before developing a predictive model.",
+    "task": "Attempt independently before revealing solutions. Show calculations, runnable code where requested, assumptions and limitations. Self-score each criterion; a critical validity error requires review regardless of total.",
+    "datasetLabel": "Shared assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Cases: (id,lab,remake_flag,amount) = (1,A,1,100),(2,A,0,50),(3,B,0,NULL),(4,B,1,200). Items per case: 2,3,1,2. Verified reference remake IDs: 1,3. Case 3 has one item with unknown amount; all others have valid case totals. One row per case.",
+    "sections": [
+      {
+        "title": "Metric and measurement",
+        "task": "Compute recorded and true remake rates, sensitivity, specificity and precision. Explain why aggregate agreement can be misleading.",
+        "solution": "Recorded positives 1,4; true positives 1,3. Both rates 2/4=.5. TP=1,FP=1,FN=1,TN=1, so sensitivity,specificity,precision each .5. Same aggregate rate masks two wrong classifications. Verify definitions and links.",
+        "points": 25,
+        "rubric": [
+          [
+            "Correct rates and confusion counts",
+            15
+          ],
+          [
+            "Measurement interpretation and audit",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Grain and missingness",
+        "task": "Predict the raw joined case revenue sum after joining items. Give SQL or pandas pseudocode to return trustworthy lab totals and distinguish unknown from zero.",
+        "solution": "Raw observed total=2×100+3×50+2×200=750; original observed sum=350. Aggregate or retain case grain before joining item summaries; A=150, B observed=200 with one unknown case amount, not complete total. Report missing count, unique IDs and reconciliation.",
+        "points": 25,
+        "rubric": [
+          [
+            "Fanout calculation",
+            8
+          ],
+          [
+            "Correct grain and query logic",
+            12
+          ],
+          [
+            "Missingness disclosure",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Exploration and diagnosis",
+        "task": "Observed turnaround [10,12,13,15,100]. Compute mean, median, and propose outlier and missingness checks. Explain why removal is not automatic.",
+        "solution": "Mean=30, median=13. Inspect source timestamps, unit changes, case complexity, errors and legitimate extreme events. Compare full/robust summaries, assess missingness by lab/time, document policy. MCAR/MAR/MNAR cannot be established solely from observed rates.",
+        "points": 25,
+        "rubric": [
+          [
+            "Correct summaries",
+            8
+          ],
+          [
+            "Diagnostic workflow",
+            12
+          ],
+          [
+            "Assumptions and limitations",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Design a trustworthy report",
+        "task": "Write a concise analysis contract and a validation plan for the quality dashboard and subsequent model.",
+        "solution": "Specify decision, eligible cases, grain, period, numerator/denominator, remake definition, source lineage, null policy and owner. Test keys, fanout, reference labels, dates and reconciliation. For prediction define scoring cutoff, future target, time split and train-only preprocessing.",
+        "points": 25,
+        "rubric": [
+          [
+            "Metric contract",
+            10
+          ],
+          [
+            "Data validation tests",
+            10
+          ],
+          [
+            "Model readiness and leakage safeguards",
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-math-v1",
+    "title": "Academy · Mathematical foundations",
+    "scenario": "Explain and calculate the mathematics underlying a small regression and dimensionality-reduction task.",
+    "task": "Attempt independently before revealing solutions. Show calculations, runnable code where requested, assumptions and limitations. Self-score each criterion; a critical validity error requires review regardless of total.",
+    "datasetLabel": "Shared assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "X=[[1,2],[1,3]], y=[4,5], w=[0,1]. C=[[5,4],[4,5]]. Scalar loss L(u)=(u−4)^2.",
+    "sections": [
+      {
+        "title": "Vectors and matrices",
+        "task": "Compute Xw, residual vector Xw−y, X transpose X and X transpose y. State dimensions.",
+        "solution": "Xw=[2,3], residual=[−2,−2], XᵀX=[[2,5],[5,13]], Xᵀy=[9,23]. Dimensions X 2×2, w 2, outputs 2; Gram matrix 2×2.",
+        "points": 25,
+        "rubric": [
+          [
+            "Products and residuals",
+            15
+          ],
+          [
+            "Shape and interpretation",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Eigenvalues and PCA",
+        "task": "Find C eigenvalues and normalized leading direction; explained variance; projection of centered vector [2,2] onto that direction.",
+        "solution": "Eigenvalues 9,1. v=(1,1)/√2 up to sign. Explained fraction=.9. Score=4/√2=2√2; reconstructed projection=(2,2). Scaling alters covariance; variance is not necessarily predictive usefulness.",
+        "points": 25,
+        "rubric": [
+          [
+            "Eigenvalues and direction",
+            12
+          ],
+          [
+            "Projection and variance",
+            8
+          ],
+          [
+            "Interpretation",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Derivatives and optimization",
+        "task": "For mean squared error compute gradient at supplied w and one update at learning rate .05. For scalar L starting u=0, show two updates at .25 and explain behavior at 1.",
+        "solution": "MSE=4; gradient=2Xᵀr/2=[−4,−10]. New w=[.2,1.5]; predictions [3.2,4.7], MSE=.365. Scalar updates 2 then 3. At eta=1 oscillates 0,8, loss remains 16.",
+        "points": 25,
+        "rubric": [
+          [
+            "Gradient and update",
+            15
+          ],
+          [
+            "Scalar convergence reasoning",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Implementation and chain rule",
+        "task": "Write NumPy gradient checking pseudocode; derive binary cross-entropy gradient for sigmoid p of z=wx+b. At x=3,w=b=0,y=1 calculate gradients.",
+        "solution": "Use central differences per basis vector e: (L(w+he)−L(w−he))/(2h), compare with analytic gradient via allclose. BCE derivative wrt z=p−y; dw=(p−y)x=−1.5, db=−.5. Explain step size and numerical stability.",
+        "points": 25,
+        "rubric": [
+          [
+            "Gradient check implementation",
+            12
+          ],
+          [
+            "Chain rule derivation",
+            8
+          ],
+          [
+            "Numerical caveats",
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-supervised-v1",
+    "title": "Academy · Supervised machine learning",
+    "scenario": "A retention team predicts churn within 90 days with capacity to contact 10% of eligible accounts.",
+    "task": "Attempt independently before revealing solutions. Show calculations, runnable code where requested, assumptions and limitations. Self-score each criterion; a critical validity error requires review regardless of total.",
+    "datasetLabel": "Shared assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "At a fixed cutoff: features recency, orders_90d, tenure, support_count; suspicious field cancellation_date. Cohorts 0–3 chronological, outcomes fully matured. Final cohort 1000 accounts, 80 positives; model flags 100 including 40 true positives. Regression actual [2,4,6], predicted [3,4,4].",
+    "sections": [
+      {
+        "title": "Model design",
+        "task": "Define target, split, baseline and leakage controls. Select features within a defensible workflow.",
+        "solution": "Binary churn in next 90 days at cutoff, only available features; exclude future cancellation_date. Train cohorts 0–1, tune/calibrate cohort 2 or time-aware development folds, evaluate cohort 3 once. Compare prevalence/rule baseline, logistic and tree model. Fit imputation, scaling, selection within folds.",
+        "points": 25,
+        "rubric": [
+          [
+            "Target and realistic split",
+            10
+          ],
+          [
+            "Leakage control",
+            10
+          ],
+          [
+            "Baselines",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Classification metrics",
+        "task": "Compute confusion matrix, accuracy, precision, recall, F1 and compare accuracy with all-negative baseline.",
+        "solution": "TP40 FP60 FN40 TN860. Accuracy=.90, precision=.4, recall=.5, F1=2*.4*.5/.9=.4444. All-negative accuracy=.92 yet recall=0. Use PR metrics, calibration and capacity-based decision.",
+        "points": 25,
+        "rubric": [
+          [
+            "Correct counts and metrics",
+            18
+          ],
+          [
+            "Baseline interpretation",
+            7
+          ]
+        ]
+      },
+      {
+        "title": "Regression and loss",
+        "task": "Compute MAE and RMSE for fixture. Explain when regularized regression or a different loss is preferable.",
+        "solution": "Errors predicted−actual=[1,0,−2]; MAE=1; RMSE=√(5/3)=1.291. Ridge helps correlated features, Lasso may induce sparsity; choose on development data. MAE more robust to large residuals than squared loss; asymmetric costs may justify quantile loss.",
+        "points": 25,
+        "rubric": [
+          [
+            "Calculations",
+            10
+          ],
+          [
+            "Model/loss selection",
+            10
+          ],
+          [
+            "Assumptions",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Implementation and decision",
+        "task": "Write sklearn pipeline pseudocode including feature selection, CV and final scoring. Explain why churn risk is not treatment uplift.",
+        "solution": "Pipeline(imputer, scaler, selector, classifier), GridSearchCV on development with appropriate time/group splits; choose settings and capacity threshold using development only; final test scores once. Report AP, Brier, precision/recall at capacity and subgroup results. Incremental retention effect requires credible treatment comparison.",
+        "points": 25,
+        "rubric": [
+          [
+            "Leakage-safe implementation",
+            15
+          ],
+          [
+            "Evaluation and operational decision",
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-unsupervised-v1",
+    "title": "Academy · Unsupervised machine learning",
+    "scenario": "Identify groups without labels and justify whether they are useful.",
+    "task": "Attempt independently before revealing solutions. Show calculations, runnable code where requested, assumptions and limitations. Self-score each criterion; a critical validity error requires review regardless of total.",
+    "datasetLabel": "Shared assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "1D points [0,1,5,6], initial K-means centroids 0,5. DBSCAN points [0,.1,.2,.3,2], eps=.11, min_samples=3 including self. Covariance eigenvalues [6,3,1].",
+    "sections": [
+      {
+        "title": "K-means",
+        "task": "Assign points, update centroids, calculate updated inertia. Explain convergence and initialization.",
+        "solution": "Groups [0,1],[5,6]; centroids .5,5.5; inertia=.25×4=1. Alternating assignment/update does not increase objective under exact steps but can settle in local optima. Multiple starts and scaling matter.",
+        "points": 25,
+        "rubric": [
+          [
+            "Assignment and centroid",
+            12
+          ],
+          [
+            "Inertia",
+            8
+          ],
+          [
+            "Convergence caveats",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Density and hierarchy",
+        "task": "Classify DBSCAN core/border/noise. For A={0,2},B={5,9}, compute single, complete and average linkage.",
+        "solution": "Core .1,.2; border 0,.3; noise 2. Cross distances 5,9,3,7; single 3, complete 9, average 6. Linkage choice changes geometry; DBSCAN struggles with varying densities.",
+        "points": 25,
+        "rubric": [
+          [
+            "DBSCAN classification",
+            12
+          ],
+          [
+            "Linkage calculations",
+            10
+          ],
+          [
+            "Limitations",
+            3
+          ]
+        ]
+      },
+      {
+        "title": "PCA and mixtures",
+        "task": "Compute retained variance for two PCs. Given weighted Gaussian densities .12,.08 compute responsibilities and explain EM.",
+        "solution": "Retained=(6+3)/10=.9. Responsibilities .6,.4. E-step posterior memberships, M-step weighted means/covariances/weights; likelihood improvement not global optimum. PCA projections are not original features.",
+        "points": 25,
+        "rubric": [
+          [
+            "Calculations",
+            10
+          ],
+          [
+            "EM explanation",
+            10
+          ],
+          [
+            "Assumptions",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Evaluation design",
+        "task": "Write a clustering comparison plan. Candidate A silhouette .62 with 5% noise, B .75 with 60% noise excluded. Compute silhouette for a=4,b=3; recommend how to choose.",
+        "solution": "Silhouette=−.25. B's metric covers fewer observations; compare coverage, profiles, stability using ARI on common observations, consistent geometry and business usefulness. Fit meaningful transformations, test K-means/hierarchy/DBSCAN/GMM, justify parameters; no true labels implied.",
+        "points": 25,
+        "rubric": [
+          [
+            "Metric and coverage",
+            10
+          ],
+          [
+            "Comparison and stability plan",
+            10
+          ],
+          [
+            "Interpretation",
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-advanced-v1",
+    "title": "Academy · Advanced modeling",
+    "scenario": "Select and explain a model whose scores will inform resource allocation.",
+    "task": "Attempt independently before revealing solutions. Show calculations, runnable code where requested, assumptions and limitations. Self-score each criterion; a critical validity error requires review regardless of total.",
+    "datasetLabel": "Shared assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Validation models: A logistic AP=.42,B forest AP=.46,C boosting AP=.47; no uncertainty reported. Labels [1,0,1,0], scores [.8,.3,.4,.1]. FP cost 5,FN cost 50; correct costs zero. Explanation baseline 50, contributions +12,−4,+2 on same output scale.",
+    "sections": [
+      {
+        "title": "Ensembles and regularization",
+        "task": "Explain bagging vs boosting, Ridge vs Lasso, and why C is not automatically best.",
+        "solution": "Bagging averages independently resampled models to reduce variance; boosting sequentially fits residuals/negative gradients. Ridge penalizes squared coefficients, Lasso absolute coefficients and can induce sparsity. Compare uncertainty on same splits, latency, calibration and simplicity.",
+        "points": 25,
+        "rubric": [
+          [
+            "Ensemble reasoning",
+            10
+          ],
+          [
+            "Regularization",
+            8
+          ],
+          [
+            "Selection justification",
+            7
+          ]
+        ]
+      },
+      {
+        "title": "Probability calibration",
+        "task": "Calculate Brier score and cost-optimal threshold under fixture assumptions. Design calibration procedure.",
+        "solution": "Brier=(.04+.09+.36+.01)/4=.125. Threshold=5/55=.0909 under calibrated probabilities, constant costs and zero correct costs. Fit sigmoid/isotonic on held-out development or CV; evaluate calibration and capacity on untouched test.",
+        "points": 25,
+        "rubric": [
+          [
+            "Brier",
+            8
+          ],
+          [
+            "Threshold",
+            8
+          ],
+          [
+            "Calibration protocol",
+            9
+          ]
+        ]
+      },
+      {
+        "title": "Interpretation",
+        "task": "Compute prediction from attributions; explain correlated-feature permutation importance and causal limits.",
+        "solution": "Prediction=60. Correlated features may substitute, making marginal shuffle importance small or unrealistic. Consider grouped ablation, held-out permutation, local explanations and domain review. SHAP scale/background matters; contributions do not establish intervention effects.",
+        "points": 25,
+        "rubric": [
+          [
+            "Attribution calculation",
+            5
+          ],
+          [
+            "Importance diagnostics",
+            10
+          ],
+          [
+            "Causal limitations",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Robustness and tuning",
+        "task": "Describe nested CV, subgroup metrics and a promotion rule for candidate models.",
+        "solution": "Inner development folds tune; outer folds estimate procedure performance; final independent holdout if available. Compare TPR/FPR/calibration by subgroup with counts and uncertainty, time shifts, operational costs. Predeclare minimum meaningful gain and safety/latency gates; no test-set tuning.",
+        "points": 25,
+        "rubric": [
+          [
+            "Nested evaluation",
+            10
+          ],
+          [
+            "Robustness audit",
+            8
+          ],
+          [
+            "Promotion decision",
+            7
+          ]
+        ]
+      }
+    ]
   }
 ]

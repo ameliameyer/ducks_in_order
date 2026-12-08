@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  function draft(key,status){const area=el('textarea',undefined,'practice-area');area.rows=9;area.value=read(key);area.setAttribute('aria-label','Your assessment answer');area.addEventListener('input',()=>{if(save(key,area.value,status))status.textContent='Draft saved.'});return area}
  function reference(solution){const wrap=el('div'),button=el('button','Reveal reference approach','btn'),answer=el('pre',solution);button.type='button';answer.style.whiteSpace='pre-wrap';answer.hidden=true;button.setAttribute('aria-expanded','false');button.onclick=()=>{answer.hidden=!answer.hidden;button.textContent=answer.hidden?'Reveal reference approach':'Hide reference approach';button.setAttribute('aria-expanded',String(!answer.hidden))};wrap.append(button,answer);return wrap}
  try{
- const response=await fetch('data/cumulative-assessments.json?v=19');if(!response.ok)throw Error('Unable to load assessments');const items=await response.json();
+ const response=await fetch('data/cumulative-assessments.json?v=21');if(!response.ok)throw Error('Unable to load assessments');const items=await response.json();
  items.forEach((a,i)=>{
  const card=el('article',undefined,'panel');card.style.minWidth='min(100%,320px)';card.append(el('h3',a.title),el('p',a.scenario),el('p',a.task));
  if(!Array.isArray(a.sections)){const status=el('p','Draft saves as you type.','small-muted');card.append(draft('dio-v10-assessment-'+i,status),status,reference(a.solution));root.append(card);return}
