@@ -1,0 +1,207 @@
+[
+  {
+    "id": "segmentation",
+    "title": "Customer segmentation",
+    "level": "Core · unsupervised learning",
+    "brief": "A subscription retailer needs a manageable set of customer segments for different outreach strategies. Group customers using only information available at the analysis cutoff; do not assume a cluster represents a causal treatment opportunity.",
+    "dataset": "customers.csv — one row per synthetic customer; customer_id, recency_days, orders_90d, contribution_90d, tenure_months, support_tickets_90d. 1,200 rows.",
+    "topics": [
+      "python-visualization-and-eda",
+      "machine-learning-distance-metrics-and-feature-scaling",
+      "machine-learning-k-means-clustering",
+      "machine-learning-dbscan-density-based-clustering",
+      "machine-learning-cluster-evaluation-and-selection",
+      "machine-learning-principal-component-analysis-pca"
+    ],
+    "tasks": [
+      "Validate customer grain, missing values and feature distributions; justify transformations and exclusions.",
+      "Compare scaled K-means for k=2–8 against hierarchical clustering or DBSCAN. Do not include customer_id in distance calculations.",
+      "Report silhouette, coverage/noise, cluster sizes and seed/resampling stability. Profile segments in original units; use PCA only for visualization or justified modeling.",
+      "Propose a distinct action per usable segment and explain how an experiment would test its incremental impact."
+    ],
+    "deliverables": [
+      "Reproducible notebook or scripts",
+      "Cluster comparison table and visualization",
+      "Original-unit segment profiles",
+      "One-page business recommendation"
+    ],
+    "solution": "A defensible approach log-transforms skewed nonnegative recency/orders/contribution, scales features, compares candidate k values and a density method, and chooses a stable interpretable partition with adequate coverage. Use adjusted Rand index on common observations across seeds; for DBSCAN state noise fraction and how silhouette was calculated. PCA plot is diagnostic, not proof of structure. No unique correct k is prescribed; report actual measured results. Test segment-specific outreach with randomized assignment before claiming uplift.",
+    "rubric": [
+      "Data integrity and representation (20)",
+      "Algorithm comparison and leakage-safe transformations (25)",
+      "Stability, separation and coverage (25)",
+      "Actionable profiles and limitations (20)",
+      "Reproducibility (10)"
+    ]
+  },
+  {
+    "id": "churn",
+    "title": "Customer churn prediction",
+    "level": "Core · supervised learning",
+    "brief": "A retention team can contact only 10% of eligible customers. Predict cancellation within 90 days, compare models and prioritize review without claiming that high risk equals intervention benefit.",
+    "dataset": "churn.csv — one customer per scoring cohort; customer_id, cohort, recency_days, orders_90d, contribution_90d, tenure_months, support_tickets_90d, churn_90d. 2,400 rows; cohorts 0–3 represent successive periods, all labels mature.",
+    "topics": [
+      "machine-learning-baselines-and-train-test-splits",
+      "machine-learning-feature-engineering-and-leakage",
+      "statistics-logistic-regression",
+      "machine-learning-decision-trees-and-random-forests",
+      "machine-learning-class-imbalance-and-calibration",
+      "machine-learning-model-evaluation"
+    ],
+    "tasks": [
+      "Use cohorts 0–1 for fitting, 2 for selection/calibration/threshold development and 3 once for final evaluation. Do not use customer_id as a feature.",
+      "Compare prevalence/rule baseline, logistic regression and a tree ensemble. Fit preprocessing only on fitting data or within development folds.",
+      "Report average precision, ROC AUC, Brier score, precision and recall at the 10% contact capacity. Inspect calibration and cohort differences.",
+      "Explain why ranking risk is not equivalent to ranking incremental retention value."
+    ],
+    "deliverables": [
+      "Reproducible training and evaluation code",
+      "Metric and calibration plots",
+      "Capacity-based decision recommendation",
+      "Model card"
+    ],
+    "solution": "Fit median imputation/scaling with logistic regression in a pipeline and a tree ensemble with suitable missing-value handling. Use chronological development splits and choose the model/threshold without cohort 3 labels. Rank final probabilities and flag the top floor(0.1*n) with a deterministic tie rule. Precision=TP/flagged, recall=TP/all positives. Report actual final metrics against prevalence and a recency rule. A contact experiment is needed to estimate intervention benefit.",
+    "rubric": [
+      "Target, split and leakage control (25)",
+      "Baselines and model comparison (20)",
+      "Calibration and capacity metrics (25)",
+      "Decision and limitations (20)",
+      "Reproducibility (10)"
+    ]
+  },
+  {
+    "id": "experiment",
+    "title": "A/B test investigation",
+    "level": "Core · experimentation",
+    "brief": "A product team tests a simplified checkout experience. Decide whether to ship using conversion as primary outcome and error rate as guardrail. Assume the protocol set minimum worthwhile conversion lift at 1 percentage point and maximum acceptable error-rate increase at 0.5 points.",
+    "dataset": "experiment.csv — user_id, assigned_arm, converted, error, preperiod_activity. 8,000 unique synthetic users, exactly 4,000 per arm under complete random assignment.",
+    "topics": [
+      "experimentation-a-b-test-design",
+      "experimentation-randomization-and-validity",
+      "statistics-confidence-intervals",
+      "experimentation-variance-reduction-and-cuped",
+      "experimentation-experiment-readouts-and-practical-significance"
+    ],
+    "tasks": [
+      "Write a pre-analysis plan using assigned users as the denominator, two-sided alpha=.05 and a fixed horizon. State the exact-count allocation design.",
+      "Audit keys, assignment totals, binary outcome coverage and pre-period balance. Do not apply an independent multinomial SRM test to an exact fixed-count design without qualification.",
+      "Compute absolute/relative conversion lift, pooled two-proportion test and unpooled confidence interval; compute guardrail difference and uncertainty.",
+      "Recommend ship/iterate/stop using the effect threshold, guardrail and uncertainty. Discuss exploratory CUPED and why repeated peeking needs a valid rule."
+    ],
+    "deliverables": [
+      "Pre-analysis plan",
+      "Integrity checks",
+      "Effect and guardrail table with intervals",
+      "Executive readout"
+    ],
+    "solution": "Use intent-to-treat rates. For arm B minus A, delta=pB−pA, pooled p=(successA+successB)/(nA+nB), null SE=sqrt(p(1−p)(1/nA+1/nB)); unpooled SE uses arm-specific variances. Report both conversion and errors; use the prespecified business thresholds, not p-value alone. Exact counts are fixed by design; audit departures from them and logging. The generator creates stochastic outcomes; derive actual values from the dataset rather than assuming the generating probabilities equal observed rates.",
+    "rubric": [
+      "Protocol and integrity (25)",
+      "Correct estimates and uncertainty (30)",
+      "Guardrail and practical significance (25)",
+      "Communication and reproducibility (20)"
+    ]
+  },
+  {
+    "id": "clv",
+    "title": "Customer lifetime value",
+    "level": "Specialization · customer analytics",
+    "brief": "Finance wants a 12-month customer contribution forecast to plan outreach budgets. Estimate future contribution, not past revenue or causal retention uplift.",
+    "dataset": "clv.csv — customer_id, cohort, recency_days, orders_90d, contribution_90d, tenure_months, support_tickets_90d, future_contribution_12m. 2,400 synthetic rows across four successive scoring cohorts; complete future windows.",
+    "topics": [
+      "machine-learning-customer-lifetime-value",
+      "statistics-survival-analysis",
+      "statistics-linear-regression",
+      "machine-learning-feature-engineering-and-leakage",
+      "machine-learning-model-evaluation"
+    ],
+    "tasks": [
+      "Define the future contribution label and cutoff. Explain contractual vs noncontractual churn and why historical spend is not CLV.",
+      "Train on cohorts 0–1, select on cohort 2, evaluate on cohort 3. Compare global/cohort-appropriate mean baseline with a regression model; handle zero future contribution without MAPE.",
+      "Report MAE, aggregate predicted versus actual contribution, bias, and top-decile realized value capture. Discuss negative contributions if applicable and uncertainty.",
+      "Calculate a separate illustrative discounted survival-based CLV for $200 contribution, .75 retention, .10 discount and two years; distinguish this from the dataset's undiscounted fixed-horizon target."
+    ],
+    "deliverables": [
+      "Point-in-time modeling notebook",
+      "Baseline and error report",
+      "Value ranking and finance memo",
+      "Assumption and limitation register"
+    ],
+    "solution": "The illustrative discounted CLV equals 200(.75/1.1)+200(.75/1.1)^2=$229.34. The CSV label is undiscounted 12-month contribution, so do not compare it directly to an infinite-horizon discounted quantity. Fit preprocessing on training only; a regularized regression or tree regressor can be compared to the training mean. For top-decile capture divide actual contribution among highest predicted decile by total actual contribution when total is positive. Report actual holdout results and note synthetic assumptions.",
+    "rubric": [
+      "Estimand and temporal design (25)",
+      "Baseline and modeling (25)",
+      "Value and ranking evaluation (25)",
+      "Business interpretation and uncertainty (15)",
+      "Reproducibility (10)"
+    ]
+  },
+  {
+    "id": "forecast",
+    "title": "Demand forecasting",
+    "level": "Specialization · time series",
+    "brief": "Operations needs weekly staffing forecasts four weeks ahead. Forecast workload and quantify uncertainty rather than reporting a single point forecast as guaranteed.",
+    "dataset": "demand.csv — week_start, demand, holiday. 208 consecutive synthetic weekly observations with trend, annual seasonality and noise. Holiday indicator is calendar-known.",
+    "topics": [
+      "time-series-and-forecasting-time-series-decomposition",
+      "time-series-and-forecasting-forecast-baselines-and-backtesting",
+      "time-series-and-forecasting-arima-and-exponential-smoothing",
+      "time-series-and-forecasting-forecast-accuracy-and-uncertainty"
+    ],
+    "tasks": [
+      "Audit chronological coverage and plot trend/seasonality. Hold out final 26 weeks.",
+      "Use rolling four-week origins within the first 182 weeks; compare last-value, seasonal naive (52-week lag), and at least one fitted model. Use identical origins.",
+      "Select a model using validation only; evaluate four-week horizons on final period using information available at each origin. Report MAE, RMSE and MASE where denominator is nonzero.",
+      "Construct and evaluate empirical or model-based prediction intervals; discuss asymmetric staffing costs and residual dependence."
+    ],
+    "deliverables": [
+      "Time-series notebook",
+      "Backtest table by horizon",
+      "Forecast chart with intervals",
+      "Staffing recommendation"
+    ],
+    "solution": "Use expanding training windows with at least 104 weeks before validation origins; seasonal naive for horizon h uses value at origin+h−52. Compare Holt-Winters or a lagged regression with leakage-safe features. Freeze model specification before final holdout; refit on newly available observations at each planned origin if protocol allows. Estimate intervals from development residuals by horizon or a justified probabilistic model, and report held-out coverage/width. Do not tune on final outcomes.",
+    "rubric": [
+      "Chronology and baseline integrity (25)",
+      "Model comparison and backtesting (30)",
+      "Uncertainty and metrics (25)",
+      "Operational recommendation (10)",
+      "Reproducibility (10)"
+    ]
+  },
+  {
+    "id": "production",
+    "title": "End-to-end ML system",
+    "level": "Core · production capstone",
+    "brief": "Turn the churn model into a reproducible weekly batch scoring workflow. Demonstrate data validation, versioned output, monitoring and safe release decisions locally; no cloud account or paid service is required.",
+    "dataset": "Reuse churn.csv for model development; score_input.csv contains 300 synthetic scoring records with intentionally missing values and one duplicate entity. No outcomes are supplied for these live-like records.",
+    "topics": [
+      "mlops-and-ai-reproducible-pipelines",
+      "mlops-and-ai-experiment-tracking",
+      "mlops-and-ai-deployment-and-monitoring",
+      "mlops-and-ai-data-drift",
+      "mlops-and-ai-online-versus-batch-inference",
+      "ethics-and-responsible-data-science-model-governance-and-documentation"
+    ],
+    "tasks": [
+      "Build a repeatable train/evaluate/score command or script. Save a trusted local fitted pipeline and manifest with versions, data checksum and split policy.",
+      "Validate schema, unique customer IDs, types, feature ranges and missingness. Reject or quarantine duplicate keys; use a documented trained imputation policy for permitted missing values.",
+      "Write idempotent scores keyed by entity, model version and as-of date. Record scored/rejected counts and error reasons without sensitive inputs.",
+      "Compare current feature missingness and score distributions to a reference window. Simulate a broken schema and demonstrate fail-safe behavior; design delayed-label monitoring and rollback."
+    ],
+    "deliverables": [
+      "Runnable local pipeline and dependency list",
+      "Automated validation tests and manifest",
+      "Versioned score output and monitoring report",
+      "Model card and rollback runbook"
+    ],
+    "solution": "Use a versioned fitted sklearn pipeline, separate train and score entry points, SHA-256 input checksums and explicit schema validation. On duplicate IDs reject the batch or quarantine all ambiguous rows according to the documented policy; do not silently keep an arbitrary record. Ensure reruns produce identical keys and equivalent predictions. Test a missing required column, invalid value and duplicate key. Drift alerts initiate investigation; without mature labels, do not claim measured performance decline. Provide evidence from actual local runs.",
+    "rubric": [
+      "Reproducible pipeline and manifest (25)",
+      "Validation and failure tests (25)",
+      "Idempotent output and monitoring (25)",
+      "Governance and rollback (15)",
+      "Documentation (10)"
+    ]
+  }
+]
