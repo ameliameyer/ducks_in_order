@@ -1606,5 +1606,13 @@
     "order": 27,
     "status": "ready",
     "file": "lessons/machine-learning-feature-selection.json"
+  },
+  {
+    "id": "machine-learning-customer-lifetime-value",
+    "track": "Machine Learning",
+    "title": "Customer lifetime value modeling",
+    "order": 28,
+    "status": "ready",
+    "file": "lessons/machine-learning-customer-lifetime-value.json"
   }
 ]

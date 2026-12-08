@@ -152,6 +152,7 @@
     "description": "Optional extensions after the core.",
     "lessons": [
       "statistics-survival-analysis",
+      "machine-learning-customer-lifetime-value",
       "machine-learning-recommendation-systems",
       "deep-learning-and-nlp-neural-network-fundamentals",
       "deep-learning-and-nlp-backpropagation-intuition",
