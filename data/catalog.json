@@ -1558,5 +1558,21 @@
     "order": 12,
     "status": "ready",
     "file": "lessons/snowflake-snowflake-dimensional-warehouse-project.json"
+  },
+  {
+    "id": "machine-learning-distance-metrics-and-feature-scaling",
+    "title": "Distance metrics and feature scaling",
+    "track": "Machine Learning",
+    "order": 23,
+    "status": "ready",
+    "file": "lessons/machine-learning-distance-metrics-and-feature-scaling.json"
+  },
+  {
+    "id": "machine-learning-loss-functions-and-optimization",
+    "title": "Loss functions and optimization",
+    "track": "Machine Learning",
+    "order": 24,
+    "status": "ready",
+    "file": "lessons/machine-learning-loss-functions-and-optimization.json"
   }
 ]

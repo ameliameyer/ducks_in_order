@@ -1,0 +1,48 @@
+{
+  "concept": "A loss function quantifies prediction error or another modeling objective. Training minimizes an empirical objective, often mean loss plus a regularization penalty. Evaluation on unseen data estimates generalization; the training objective and business metric need not be identical.",
+  "example": "import numpy as np\ny=np.array([2.,4.,8.]); pred=np.array([3.,3.,5.])\ne=y-pred\nprint(np.mean(e**2),np.mean(abs(e))) # 11/3, 5/3\np=np.array([.8,.2,.7]); labels=np.array([1,0,1])\nprint(-np.mean(labels*np.log(p)+(1-labels)*np.log(1-p)))",
+  "breakdown": [
+    "Residuals are −1,1,3. MSE=(1+1+9)/3=11/3; MAE=(1+1+3)/3=5/3. MSE penalizes large errors more strongly; RMSE takes its square root to return to target units.",
+    "Binary cross-entropy is −[y log(p)+(1−y)log(1−p)]. Confident wrong probabilities incur large loss. For numerical calculations, avoid log(0) via stable library implementations.",
+    "For constant predictor c and squared loss J(c)=Σ(y−c)²/n, derivative is 2(c−mean(y)). The minimizing constant is the mean. Absolute loss is minimized by a median.",
+    "Gradient descent updates parameters θ←θ−η∇J(θ). A learning rate η that is too large may diverge; too small may converge slowly. Nonconvex objectives may have local minima or saddle points.",
+    "Regularization adds a penalty, such as λΣθ², to discourage overly complex fits. Tune penalty strength using validation data. Business costs may favor a different metric or decision threshold."
+  ],
+  "practice": "For observed values [1,2,9] and constant predictions 4 and 2, calculate MSE and MAE for both. Which constant minimizes each? Explain why training loss alone is insufficient.",
+  "answer": "Predict 4: MSE=(9+4+25)/3=38/3; MAE=(3+2+5)/3=10/3. Predict 2: MSE=(1+0+49)/3=50/3; MAE=(1+0+7)/3=8/3. The mean 4 minimizes MSE; median 2 minimizes MAE. Held-out evaluation is needed for generalization.",
+  "takeaways": [
+    "Loss defines the training objective.",
+    "Optimization finds parameters; validation assesses generalization.",
+    "Choose losses and metrics with business costs in mind."
+  ],
+  "objectives": [
+    "Calculate MSE, MAE and binary cross-entropy.",
+    "Explain gradients and learning rate.",
+    "Distinguish training objectives, regularization and evaluation."
+  ],
+  "common_mistakes": [
+    "Confusing a lower training loss with better test performance.",
+    "Comparing metrics with different units directly.",
+    "Using accuracy alone for imbalanced classification."
+  ],
+  "check": {
+    "question": "Which constant minimizes squared error?",
+    "options": [
+      "Mean",
+      "Median in every dataset",
+      "Maximum"
+    ],
+    "correct": 0,
+    "explanation": "Differentiating squared error gives the sample mean."
+  },
+  "resources": [
+    {
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/"
+    },
+    {
+      "title": "scikit-learn model evaluation",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    }
+  ]
+}

@@ -56,6 +56,8 @@
       "machine-learning-baselines-and-train-test-splits",
       "machine-learning-regression-and-classification",
       "machine-learning-feature-engineering-and-leakage",
+      "machine-learning-distance-metrics-and-feature-scaling",
+      "machine-learning-loss-functions-and-optimization",
       "machine-learning-cross-validation",
       "machine-learning-model-evaluation"
     ],

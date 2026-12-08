@@ -1,0 +1,44 @@
+{
+  "concept": "Distance measures dissimilarity in a chosen feature space. Euclidean distance is √Σ(xᵢ−yᵢ)²; Manhattan distance is Σ|xᵢ−yᵢ|. Cosine similarity is the dot product divided by the product of vector norms; cosine dissimilarity is 1 minus similarity and is not generally a metric. Scaling changes which features dominate distance-based models.",
+  "example": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nX=np.array([[1,100],[2,200],[3,100]])\nprint(np.linalg.norm(X[0]-X[1]))\nZ=StandardScaler().fit_transform(X)\nprint(np.linalg.norm(Z[0]-Z[1]))",
+  "breakdown": [
+    "For A=(1,100) and B=(2,200), Euclidean distance=√10001≈100.005; Manhattan=101. The second feature dominates because of its numerical scale.",
+    "Standardization uses z=(x−μ)/σ. Min-max scaling uses (x−min)/(max−min). Robust scaling uses median and interquartile range; it can reduce sensitivity to extreme values.",
+    "For X above, population SDs are √(2/3) and √(20000/9). The standardized difference is about (1.225,2.121), giving distance √6≈2.449.",
+    "Fit scaling on training data only for predictive evaluation; transform validation and test using the fitted scaler. Constant features contain no distance information.",
+    "K-means, KNN, PCA and many regularized models are sensitive to scale. Trees typically do not require scaling. Cosine similarity is useful for comparing directions of nonzero vectors; categorical features need appropriate representations."
+  ],
+  "practice": "A=(1,1000), B=(4,1000), C=(1,1100). Which is nearest A under Euclidean distance? Now divide the second feature by 100. Repeat. Explain why a choice of units can alter predictions.",
+  "answer": "Original: B distance 3, C distance 100; B is nearest. Rescaled: B distance 3, C distance 1; C is nearest. Scaling changes feature weighting and must reflect the problem.",
+  "takeaways": [
+    "Scaling is a modeling choice, not merely formatting.",
+    "Learn preprocessing parameters on training data.",
+    "Choose distances appropriate to features and model."
+  ],
+  "objectives": [
+    "Calculate Euclidean and Manhattan distances.",
+    "Compare standardized, min-max and robust scaling.",
+    "Explain effects on KNN, K-means and PCA."
+  ],
+  "common_mistakes": [
+    "Fitting preprocessing before splitting data.",
+    "Treating categorical codes as meaningful numerical distances.",
+    "Scaling intentionally weighted features without considering domain meaning."
+  ],
+  "check": {
+    "question": "Which model is generally most sensitive to arbitrary measurement units?",
+    "options": [
+      "K-nearest neighbors",
+      "An ordinary decision tree",
+      "A count of records"
+    ],
+    "correct": 0,
+    "explanation": "KNN selects neighbors using distances."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn preprocessing",
+      "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    }
+  ]
+}
