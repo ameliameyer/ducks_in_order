@@ -1574,5 +1574,21 @@
     "order": 24,
     "status": "ready",
     "file": "lessons/machine-learning-loss-functions-and-optimization.json"
+  },
+  {
+    "id": "machine-learning-gaussian-mixture-models",
+    "title": "Gaussian mixture models and expectation-maximization",
+    "track": "Machine Learning",
+    "order": 25,
+    "status": "ready",
+    "file": "lessons/machine-learning-gaussian-mixture-models.json"
+  },
+  {
+    "id": "machine-learning-cluster-evaluation-and-selection",
+    "title": "Cluster evaluation, stability and model selection",
+    "track": "Machine Learning",
+    "order": 26,
+    "status": "ready",
+    "file": "lessons/machine-learning-cluster-evaluation-and-selection.json"
   }
 ]

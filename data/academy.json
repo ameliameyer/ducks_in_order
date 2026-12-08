@@ -87,6 +87,8 @@
       "machine-learning-k-means-clustering",
       "machine-learning-hierarchical-clustering",
       "machine-learning-dbscan-density-based-clustering",
+      "machine-learning-gaussian-mixture-models",
+      "machine-learning-cluster-evaluation-and-selection",
       "machine-learning-principal-component-analysis-pca",
       "machine-learning-anomaly-detection"
     ],

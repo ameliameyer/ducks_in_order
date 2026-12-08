@@ -1,0 +1,49 @@
+{
+  "concept": "A Gaussian mixture model (GMM) represents a density as a weighted sum of Gaussian components: p(x)=Σ πₖ N(x|μₖ,Σₖ), where nonnegative mixture weights sum to one. Each component has its own mean and covariance. Unlike K-means, a GMM assigns posterior membership probabilities rather than requiring a hard assignment, and can represent elliptical components.",
+  "example": "import numpy as np\nfrom sklearn.mixture import GaussianMixture\nrng=np.random.default_rng(42)\nX=np.vstack([rng.normal(-2,1,(100,1)),rng.normal(2,1.5,(100,1))])\nm=GaussianMixture(n_components=2,n_init=5,random_state=42).fit(X)\nprint(m.weights_,m.means_.ravel())\nprint(m.predict_proba([[0.]]))\nprint(m.bic(X))",
+  "breakdown": [
+    "Prerequisites: normal density, conditional probability, Bayes' theorem, covariance and maximum likelihood. A mixture sums component densities weighted by their proportions; unlike a single Gaussian, it may be multimodal.",
+    "The E-step calculates responsibilities rᵢₖ=πₖN(xᵢ|μₖ,Σₖ)/ΣⱼπⱼN(xᵢ|μⱼ,Σⱼ). If weighted densities are .12 and .08 for an observation, responsibilities are .6 and .4. They sum to one.",
+    "The M-step updates effective counts Nₖ=Σᵢrᵢₖ, weights πₖ=Nₖ/n, means μₖ=Σᵢrᵢₖxᵢ/Nₖ and covariance Σₖ=Σᵢrᵢₖ(xᵢ−μₖ)(xᵢ−μₖ)ᵀ/Nₖ for unconstrained full covariance. Repeat until likelihood improvement is small.",
+    "Example: points 0 and 4 have responsibilities .8 and .2 for component A. N_A=1, π_A=.5, μ_A=.8. The other component has complementary responsibilities and mean 3.2. These are soft weighted updates.",
+    "EM is a likelihood-improving iterative method under exact updates, not a guarantee of the global optimum. Covariances can become singular; regularization, multiple starts and appropriate covariance constraints help.",
+    "Compare spherical, diagonal, tied and full covariances. BIC=−2log L+d log n, AIC=−2log L+2d, with d free parameters. Smaller values are preferred when comparing models on the same data; also inspect held-out log likelihood, convergence and component utility."
+  ],
+  "practice": "For points 0,2,8, component A responsibilities [.9,.8,.1], calculate its effective count, weight and updated mean. Calculate the complementary component B mean. Then fit GMMs with 1–4 components to synthetic overlapping distributions, compare BIC and held-out log likelihood, and inspect uncertain memberships.",
+  "answer": "N_A=1.8; weight=.6; mean=(0+1.6+.8)/1.8=1.3333. N_B=1.2; mean=(0+.4+7.2)/1.2≈6.3333. Project rubric: reproducible simulation, development/held-out split, component/covariance comparison, membership probabilities and discussion of initialization and overlapping components.",
+  "takeaways": [
+    "Responsibilities are probabilities under the fitted model, not verified group membership.",
+    "EM alternates soft assignment and weighted parameter estimation.",
+    "K-means and GMM use different objectives and geometry."
+  ],
+  "objectives": [
+    "Calculate posterior responsibilities and weighted updates.",
+    "Explain EM and covariance structure.",
+    "Fit and evaluate mixture models."
+  ],
+  "common_mistakes": [
+    "Treating component IDs as ordered labels.",
+    "Assuming EM finds a global optimum.",
+    "Comparing BIC across different datasets or feature representations without justification."
+  ],
+  "check": {
+    "question": "What does the E-step calculate?",
+    "options": [
+      "Posterior component responsibilities",
+      "Final test accuracy",
+      "A hard class label from known targets"
+    ],
+    "correct": 0,
+    "explanation": "Responsibilities are conditional membership probabilities under current mixture parameters."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn Gaussian mixture models",
+      "url": "https://scikit-learn.org/stable/modules/mixture.html"
+    },
+    {
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/"
+    }
+  ]
+}

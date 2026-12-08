@@ -1,0 +1,45 @@
+{
+  "concept": "Without known labels, cluster evaluation combines internal geometry, stability across reasonable perturbations, domain interpretability and downstream usefulness. No single internal metric proves that clusters are real or actionable. With trustworthy reference labels, external agreement metrics can additionally evaluate partitions.",
+  "example": "from sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import silhouette_score,davies_bouldin_score,calinski_harabasz_score,adjusted_rand_score\nX,_=make_blobs(n_samples=300,centers=3,cluster_std=.8,random_state=42)\nZ=StandardScaler().fit_transform(X)\nfor k in range(2,6):\n    a=KMeans(n_clusters=k,n_init=10,random_state=1).fit(Z)\n    b=KMeans(n_clusters=k,n_init=10,random_state=2).fit(Z)\n    print(k,a.inertia_,silhouette_score(Z,a.labels_),davies_bouldin_score(Z,a.labels_),calinski_harabasz_score(Z,a.labels_),adjusted_rand_score(a.labels_,b.labels_))",
+  "breakdown": [
+    "Inertia sums squared distances to assigned centroids and favors larger K; compare its reduction rather than simply picking the minimum. The globally optimal inertia cannot increase with K, but imperfect optimization can break monotonicity.",
+    "Silhouette for an observation is (b−a)/max(a,b), where a is mean distance within its group and b is the smallest mean distance to another group. For a=2,b=5, score=.6. Negative values suggest another group may be closer. Singleton silhouettes are zero by convention.",
+    "Davies–Bouldin compares within-group scatter to separation, with lower generally better; Calinski–Harabasz compares between-group to within-group dispersion, with higher generally better. These favor particular geometries; use consistent features and distance assumptions.",
+    "Adjusted Rand Index compares partitions on the same observations and is invariant to label permutation. ARI=1 means identical partitions, near 0 indicates chance-level agreement under its reference model, and negative values are possible. Compare seeds and resampling, predicting common held-out observations when the algorithm supports it.",
+    "For DBSCAN, report noise fraction explicitly; noise is not automatically an ordinary cluster. A high silhouette after excluding most observations can be misleading. If fewer than two retained clusters exist, silhouette is undefined; label counts must be between 2 and n−1.",
+    "Profile segments using original-unit summaries, sizes and distributions, not just standardized centers. Define a concrete business use, compare against a simple segmentation baseline, and document tradeoffs and stability. If labels exist, use ARI or adjusted mutual information instead of raw accuracy on arbitrary cluster IDs."
+  ],
+  "practice": "Candidate A has silhouette .62, 5% noise, three stable interpretable clusters. Candidate B has silhouette .75 after excluding 60% as noise and six unstable clusters. Explain why B is not automatically preferable. Compute silhouette for a=4,b=3.",
+  "answer": "B excludes much more data and has unstable groups; compare coverage, purpose, noise handling and stability before deciding. Silhouette=(3−4)/4=−.25. Negative score suggests the observation is on average closer to another cluster.",
+  "takeaways": [
+    "Evaluate coverage, separation, stability and usefulness together.",
+    "Do not compare cluster metrics calculated on different subsets without disclosure.",
+    "Cluster labels are arbitrary; use permutation-invariant agreement metrics."
+  ],
+  "objectives": [
+    "Compute and interpret silhouette.",
+    "Compare internal and external evaluation metrics.",
+    "Design a defensible cluster selection process."
+  ],
+  "common_mistakes": [
+    "Selecting K solely by inertia.",
+    "Treating noise as a verified anomaly.",
+    "Using silhouette as proof of business relevance."
+  ],
+  "check": {
+    "question": "Two identical partitions have different numeric cluster IDs. Which metric can compare them directly?",
+    "options": [
+      "Adjusted Rand Index",
+      "Raw label accuracy",
+      "Mean squared label difference"
+    ],
+    "correct": 0,
+    "explanation": "ARI is invariant to permutations of cluster labels."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn clustering performance evaluation",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html#clustering-performance-evaluation"
+    }
+  ]
+}
