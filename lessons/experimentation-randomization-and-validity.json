@@ -7,8 +7,8 @@
     "p≈.000063 indicates strong evidence of mismatch.",
     "Investigate before interpreting treatment outcomes; fixed-balanced assignment would require exactly equal counts."
   ],
-  "practice": "Treatment page fails to load on some devices. Why is filtering to successful loads risky?",
-  "answer": "Successful loading is post-assignment and treatment-dependent. Filtering may bias the comparison. Audit assignment and device logs, recover outcome measurement if possible, and rerun if validity is compromised.",
+  "practice": "Treatment page fails to load on some devices. Why is filtering to successful loads risky?\n\nIndependent transfer exercise: Treatment has 8% missing outcomes and control 1%. Is complete-case comparison automatically unbiased?",
+  "answer": "Successful loading is post-assignment and treatment-dependent. Filtering may bias the comparison. Audit assignment and device logs, recover outcome measurement if possible, and rerun if validity is compromised.\n\nTransfer solution: No. Investigate missingness by assignment and pre-treatment characteristics, recover outcomes if feasible, use justified missing-data methods or sensitivity bounds, and report the limitation.",
   "takeaways": [
     "SRM can indicate broken instrumentation or selection.",
     "A nonsignificant SRM test does not establish validity."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "A nonsignificant SRM test does not establish validity."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Experiment integrity and selection effects",
+    "paragraphs": [
+      "Internal validity asks whether the estimated contrast is causal for the study population. External validity asks whether it transports to other populations, periods or implementations. Randomization does not automatically guarantee transportability.",
+      "Pre-treatment balance checks are diagnostic, not a requirement that every covariate p-value exceed .05. Investigate systematic differences, assignment bugs and unexpected missingness. SRM compares observed assignment counts with planned allocation using a test appropriate to the design.",
+      "Attrition or filtering after assignment can break comparability. If treatment causes an app crash, excluding crashed users conditions on treatment-dependent behavior. Preserve ITT where outcomes can be recovered; document missing-outcome assumptions and bounds.",
+      "Interference occurs when one unit's assignment affects another's outcome. Shared accounts, marketplaces and referral networks may require cluster or network-aware designs. Novelty and carryover effects may require longer observation or washout."
+    ],
+    "code": "from scipy.stats import chisquare\nprint(chisquare([5100,4900],f_exp=[5000,5000]))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

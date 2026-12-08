@@ -7,8 +7,8 @@
     "Difference is 2.",
     "Random assignment supports causal interpretation; sample size and measurement affect uncertainty."
   ],
-  "practice": "Premium feature users retain better. Describe a confounder and propose a study.",
-  "answer": "Prior engagement may cause both use and retention. Randomize an offer and analyze intention to treat. Observational adjustment requires sufficient pre-treatment confounders and overlap.",
+  "practice": "Premium feature users retain better. Describe a confounder and propose a study.\n\nIndependent transfer exercise: Low-risk customers (70%) have treatment effect .02; high-risk customers (30%) have effect .12. Estimate standardized ATE and state an identification assumption.",
+  "answer": "Prior engagement may cause both use and retention. Randomize an offer and analyze intention to treat. Observational adjustment requires sufficient pre-treatment confounders and overlap.\n\nTransfer solution: .7×.02+.3×.12=.05; conditional exchangeability given sufficient pre-treatment covariates, along with consistency, positivity and appropriate interference assumptions.",
   "takeaways": [
     "A common cause creates a backdoor path.",
     "Do not adjust for all variables indiscriminately."
@@ -42,5 +42,20 @@
   "common_mistakes": [
     "Do not adjust for all variables indiscriminately."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Identification, confounding and adjustment",
+    "paragraphs": [
+      "Potential outcomes define ATE=E[Y(1)−Y(0)]. Only one potential outcome is observed per unit. A causal contrast requires identification assumptions; prediction accuracy alone does not identify it.",
+      "In a directed acyclic graph, a confounder C causes both treatment T and outcome Y (T←C→Y). Adjusting for sufficient pre-treatment confounders blocks backdoor paths. A mediator lies on T→M→Y; adjusting changes the estimand. A collider T→K←Y can create bias when conditioned on.",
+      "Consistency requires observed outcome to match the potential outcome under received intervention; conditional exchangeability requires potential outcomes independent of assignment given covariates; positivity requires each treatment possible in relevant covariate strata. No interference is a separate assumption.",
+      "Standardization estimates mean outcomes under each treatment across the target covariate distribution. Inverse probability weighting uses propensity e(X)=P(T=1|X); extreme weights signal poor overlap. Neither adjusts unmeasured confounding automatically.",
+      "Example: equally common low/high engagement strata have treatment-control outcome differences .05 and .15. Standardized ATE=.5×.05+.5×.15=.10. Report assumptions, overlap and sensitivity, not just adjusted estimates."
+    ],
+    "code": "import numpy as np\nweights=np.array([.5,.5])\nmu1=np.array([.25,.75]); mu0=np.array([.20,.60])\nprint(weights@(mu1-mu0))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

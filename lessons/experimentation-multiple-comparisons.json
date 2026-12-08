@@ -7,8 +7,8 @@
     "Holm uses ordered step-down thresholds.",
     "BH uses ranked thresholds and targets FDR."
   ],
-  "practice": "For 20 independent true nulls at alpha=.05 calculate probability of at least one false rejection and Bonferroni threshold.",
-  "answer": "1-.95**20≈.642; threshold=.05/20=.0025.",
+  "practice": "For 20 independent true nulls at alpha=.05 calculate probability of at least one false rejection and Bonferroni threshold.\n\nIndependent transfer exercise: Apply Bonferroni, Holm and BH at .05 to sorted p-values [.001,.012,.03,.2].",
+  "answer": "1-.95**20≈.642; threshold=.05/20=.0025.\n\nTransfer solution: Bonferroni rejects first two (.0125 cutoff). Holm rejects first two (.0125,.0167,.025 then fail). BH rejects first three because .03≤.0375; fourth fails.",
   "takeaways": [
     "BH controls FDR under its assumptions.",
     "Do not redefine the family after inspecting p-values."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Do not redefine the family after inspecting p-values."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Controlling false discoveries",
+    "paragraphs": [
+      "For m independent true nulls tested at α, probability of at least one false rejection is 1−(1−α)^m. With 20 and .05 it is about .642. Independence is needed for this exact expression, not for the Bonferroni union bound.",
+      "Bonferroni uses α/m. Holm sorts p-values ascending and compares p_(i) with α/(m−i+1), stopping at first failure; it controls FWER under arbitrary dependence.",
+      "Benjamini–Hochberg sorts p-values and finds largest i satisfying p_(i)≤iq/m, rejecting all through i. It controls FDR under independence or suitable positive dependence. FDR is expected false-discovery proportion, not the chance any particular finding is false.",
+      "Define the family of hypotheses in advance. Primary confirmatory outcomes, secondary exploration and subgroup analyses may need distinct protocols. Do not select a favorable metric post hoc and report its unadjusted p-value as confirmatory."
+    ],
+    "code": "from statsmodels.stats.multitest import multipletests\np=[.001,.012,.03,.2]\nfor method in ['holm','fdr_bh']:\n    reject,adjusted,_,_=multipletests(p,alpha=.05,method=method)\n    print(method,reject,adjusted)",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

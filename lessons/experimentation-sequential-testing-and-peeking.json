@@ -7,8 +7,8 @@
     "Final-look rejection is near .05.",
     "Any-look rejection is larger; the simulation is illustrative, not universal."
   ],
-  "practice": "Plan five interim looks with overall alpha=.05 using a conservative correction.",
-  "answer": "Prespecify threshold .01 per look. Bonferroni's union bound controls overall false rejection at .05 even with dependent looks if each p-value is valid.",
+  "practice": "Plan five interim looks with overall alpha=.05 using a conservative correction.\n\nIndependent transfer exercise: At five planned looks using Bonferroni .01 each, observed p-values are .06,.03,.014,.009,.02. When does the success rule first trigger?",
+  "answer": "Prespecify threshold .01 per look. Bonferroni's union bound controls overall false rejection at .05 even with dependent looks if each p-value is valid.\n\nTransfer solution: Fourth look (.009<.01). This assumes valid individual p-values and the planned rule; no extra unplanned looks.",
   "takeaways": [
     "Multiple opportunities to reject change the stopping rule's null behavior.",
     "Do not use ordinary fixed-horizon confidence intervals as sequential guarantees."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Do not use ordinary fixed-horizon confidence intervals as sequential guarantees."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Valid interim decisions",
+    "paragraphs": [
+      "A fixed-horizon p-value controls error for a prespecified analysis. Repeatedly testing and stopping at significance changes the decision rule and generally raises false-positive probability.",
+      "For five prespecified looks, Bonferroni allocates .01 to each to control FWER≤.05 if each look has a valid p-value. This works even when looks are dependent, but can be conservative.",
+      "Group-sequential designs use prespecified boundaries or alpha-spending functions to distribute error over information time. O'Brien–Fleming-style boundaries are typically stringent early. Always-valid p-values or confidence sequences require their own assumptions and construction.",
+      "Monitor operational safety and data quality separately from efficacy. Prespecify what triggers suspension, futility or success. A dashboard can display estimates continuously, but decisions must follow the valid rule."
+    ],
+    "code": "import numpy as np\nfrom scipy.stats import norm\nrng=np.random.default_rng(42)\nx=rng.normal(size=(10000,100))\nlooks=np.array([20,40,60,80,100])\nz=x.cumsum(axis=1)[:,looks-1]/np.sqrt(looks)\np=2*norm.sf(abs(z))\nprint((p[:,-1]<.05).mean(),(p.min(axis=1)<.05).mean(),(p.min(axis=1)<.01).mean())",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

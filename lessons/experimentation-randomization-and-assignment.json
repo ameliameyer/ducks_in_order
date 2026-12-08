@@ -7,8 +7,8 @@
     "Persist assignment for repeat visits.",
     "Measure all eligible assigned users over the same follow-up window."
   ],
-  "practice": "A pricing intervention affects an entire company account. Choose the unit and analysis.",
-  "answer": "Randomize accounts; use account-level or cluster-aware inference. Specify whether the target effect weights accounts or users. Check spillover across accounts.",
+  "practice": "A pricing intervention affects an entire company account. Choose the unit and analysis.\n\nIndependent transfer exercise: A lab-wide workflow change affects every technician in a lab. Design assignment and analysis.",
+  "answer": "Randomize accounts; use account-level or cluster-aware inference. Specify whether the target effect weights accounts or users. Check spillover across accounts.\n\nTransfer solution: Randomize labs, avoid cross-lab spillovers, specify lab- or technician-weighted estimand, analyze assigned groups and use lab-level or cluster-aware uncertainty.",
   "takeaways": [
     "Stable assignment preserves the intended contrast.",
     "Do not exclude noncompliers after assignment."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Do not exclude noncompliers after assignment."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Potential outcomes and assignment design",
+    "paragraphs": [
+      "For each unit define Y(1), Y(0) and assigned treatment Z. Observed Y=ZY(1)+(1−Z)Y(0). The average treatment effect (ATE) is E[Y(1)−Y(0)]; random assignment makes the difference in group means unbiased for the finite-population average effect under complete randomization and no interference.",
+      "Randomize the smallest unit that avoids spillover: a user for isolated features, an account for shared billing, or a region for geographic interventions. Stratify on important pre-treatment covariates to improve balance. Cluster assignment requires cluster-aware inference.",
+      "Intention to treat (ITT) compares assigned groups regardless of uptake. Conditioning on actual uptake can reintroduce selection bias. Define whether effects are weighted by account or user before analysis.",
+      "A fixed assignment should persist through sessions. Audit eligibility, assignment timestamps, duplicate IDs and exposure, without dropping treatment-affected observations."
+    ],
+    "code": "import numpy as np\nrng=np.random.default_rng(42)\nbase=rng.normal(10,3,1000)\nz=rng.permutation(np.repeat([0,1],500))\ny=base+2*z\nprint(y[z==1].mean()-y[z==0].mean())",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

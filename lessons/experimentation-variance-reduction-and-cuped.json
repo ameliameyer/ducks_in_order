@@ -7,8 +7,8 @@
     "Centering X preserves the pooled mean.",
     "Adjustment reduces variance in this simulation; use appropriate regression-based uncertainty for estimated adjustment."
   ],
-  "practice": "If outcome variance is 100 and correlation with baseline is .6, calculate ideal linear residual variance.",
-  "answer": "100(1-.6²)=64, a 36% reduction. A treatment-affected covariate is not valid for ordinary CUPED.",
+  "practice": "If outcome variance is 100 and correlation with baseline is .6, calculate ideal linear residual variance.\n\nIndependent transfer exercise: If correlation with baseline is .8, what ideal variance and SE ratios result?",
+  "answer": "100(1-.6²)=64, a 36% reduction. A treatment-affected covariate is not valid for ordinary CUPED.\n\nTransfer solution: Variance ratio=1−.64=.36; SE ratio=√.36=.6, under the ideal linear adjustment assumptions.",
   "takeaways": [
     "Baseline predictors must not be consequences of treatment.",
     "Handle missing baseline values and clustering explicitly."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Handle missing baseline values and clustering explicitly."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Covariate adjustment and precision",
+    "paragraphs": [
+      "CUPED uses a pre-treatment covariate X correlated with outcome Y. Adjust Y*=Y−θ(X−E[X]), where θ=Cov(Y,X)/Var(X) minimizes variance among linear adjustments when Var(X)>0.",
+      "Expanding variance gives Var(Y*)=Var(Y)+θ²Var(X)−2θCov(Y,X). At optimal θ, residual variance=Var(Y)(1−ρ²). If Var(Y)=100 and ρ=.6, residual variance=64, reducing SE by a factor .8 for equal sample size.",
+      "With random assignment and a fixed pre-treatment covariate adjustment, expected treatment contrast is preserved. In practice estimate adjustment with an appropriate pooled or regression-based procedure and account for estimation in inference. Do not use covariates affected by treatment.",
+      "Consider missing pre-period history, seasonality and whether baseline predicts outcome. Compare adjusted and unadjusted estimates, report protocol and uncertainty; CUPED cannot fix invalid assignment or measurement."
+    ],
+    "code": "import numpy as np\nrng=np.random.default_rng(42)\nx=rng.normal(size=2000); z=rng.permutation(np.repeat([0,1],1000))\ny=2*z+3*x+rng.normal(size=2000)\ntheta=np.cov(y,x,ddof=1)[0,1]/np.var(x,ddof=1)\na=y-theta*(x-x.mean())\nprint(y[z==1].mean()-y[z==0].mean(),a[z==1].mean()-a[z==0].mean())\nprint(np.var(y[z==0]),np.var(a[z==0]))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

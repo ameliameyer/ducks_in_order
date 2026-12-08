@@ -7,8 +7,8 @@
     "The approximation yields roughly 3,800–3,900 users per arm.",
     "Translate enrollment into duration, allowing for follow-up and business cycles."
   ],
-  "practice": "Compare the sample requirements for a 1-point versus 2-point lift at fixed alpha and power.",
-  "answer": "The smaller effect requires roughly four times the sample size, though exact ratio depends on baseline and method. Use the same calculation with .11 instead of .12.",
+  "practice": "Compare the sample requirements for a 1-point versus 2-point lift at fixed alpha and power.\n\nIndependent transfer exercise: If 8,000 unique assignments are required in total and 500 eligible units arrive daily, estimate enrollment duration. With outcome maturity of 7 days, when can the last cohort be evaluated?",
+  "answer": "The smaller effect requires roughly four times the sample size, though exact ratio depends on baseline and method. Use the same calculation with .11 instead of .12.\n\nTransfer solution: 16 days of enrollment, then 7 additional days for last-cohort outcomes, subject to business cycles and protocol.",
   "takeaways": [
     "Smaller effects need greater precision.",
     "Do not interpret nonsignificance as proof of no effect."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Do not interpret nonsignificance as proof of no effect."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Planning sample size and duration",
+    "paragraphs": [
+      "Power depends on a specific alternative, not merely sample size. For two proportions with equal allocation, a normal approximation uses n≈[z_(1−α/2)√(2p̄(1−p̄))+z_(1−β)√(p₀(1−p₀)+p₁(1−p₁))]²/(p₁−p₀)² per arm.",
+      "For baseline .10, target .12, α=.05 and power=.80, the normal approximation requires roughly 3,840 observations per arm. Smaller lifts require much larger samples. Exact methods and software conventions may differ.",
+      "Convert sample size to duration using eligible unique assignment units per day, not page views. Cover relevant business cycles and wait for outcome windows to mature. Do not change stopping rules after viewing significance.",
+      "For equally sized clusters of size m and intracluster correlation ρ, design effect≈1+(m−1)ρ under a simple exchangeable model. Inflate independent sample requirements approximately, but also ensure adequate numbers of clusters."
+    ],
+    "code": "from scipy.stats import norm\nfrom math import ceil,sqrt\np0,p1=.10,.12\np=(p0+p1)/2\nn=ceil((norm.ppf(.975)*sqrt(2*p*(1-p))+norm.ppf(.8)*sqrt(p0*(1-p0)+p1*(1-p1)))**2/(p1-p0)**2)\nprint(n)",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

@@ -8,8 +8,8 @@
     "The low-benefit scenario has negative NPV and high scenario positive NPV.",
     "The rate, duration and benefits are illustrative assumptions, not known facts."
   ],
-  "practice": "A dashboard automation costs $5,000 upfront and $500 annually to maintain. It saves 200 labor hours annually valued at $30/hour. Calculate first-year undiscounted net benefit and break-even annual hours for first-year payback. State a limitation.",
-  "answer": "Annual gross benefit=200×30=$6,000. First-year net after initial and maintenance costs=$500. Break-even hours=(5000+500)/30≈183.33 hours. Savings may represent released capacity rather than cash savings; verify actual adoption and opportunity value. For multi-year evaluation discount incremental net flows and test assumptions.",
+  "practice": "A dashboard automation costs $5,000 upfront and $500 annually to maintain. It saves 200 labor hours annually valued at $30/hour. Calculate first-year undiscounted net benefit and break-even annual hours for first-year payback. State a limitation.\n\nIndependent transfer exercise: A project costs $2,000 now and saves $1,200 at each of the next two year ends. Calculate NPV at 10%.",
+  "answer": "Annual gross benefit=200×30=$6,000. First-year net after initial and maintenance costs=$500. Break-even hours=(5000+500)/30≈183.33 hours. Savings may represent released capacity rather than cash savings; verify actual adoption and opportunity value. For multi-year evaluation discount incremental net flows and test assumptions.\n\nTransfer solution: −2000+1200/1.1+1200/1.1²≈$82.64; modest positive NPV under assumptions.",
   "takeaways": [
     "Sensitivity analysis identifies assumptions and thresholds that materially affect the decision.",
     "Do not count sunk costs as incremental costs or assume all estimated time savings convert into cash savings."
@@ -44,10 +44,17 @@
     "Do not count sunk costs as incremental costs or assume all estimated time savings convert into cash savings."
   ],
   "deep_dive": {
-    "heading": "Decision communication",
+    "heading": "Incremental value and uncertainty",
     "paragraphs": [
-      "Create a baseline, downside and upside scenario using internally consistent assumptions. Include adoption, ongoing maintenance, failure risk and alternatives where relevant. Identify the break-even values that would reverse the recommendation.",
-      "Use Monte Carlo simulation when justified probability distributions and dependencies are available. Report uncertainty honestly and distinguish monetizable benefits from qualitative outcomes; avoid false precision."
+      "Compare against the next-best alternative and distinguish sunk costs from future incremental costs. Include implementation, maintenance, training, adoption and opportunity cost. Avoid counting the same benefit twice.",
+      "NPV=Σ CF_t/(1+r)^t, including initial outflow at t=0. With −5000 initially and net annual savings 5500 for two years at 10%, NPV≈−5000+5000+4545.45=$4545.45.",
+      "Break-even analysis solves for the input that sets net benefit or NPV to zero. Scenario analysis varies coherent combinations of assumptions; one-way sensitivity changes a single input while holding others fixed.",
+      "Use Monte Carlo only with defensible distributions and dependencies. Report range or probability of negative value with assumptions. Capacity released by automation is not necessarily cash savings; verify how the capacity is used."
+    ],
+    "code": "for hours in [100,200,300]:\n    annual=hours*30-500\n    npv=-5000+sum(annual/1.1**t for t in [1,2])\n    print(hours,round(npv,2))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

@@ -7,8 +7,8 @@
     "DiD=15 units.",
     "Causal interpretation requires credible counterfactual trends and no relevant interference or concurrent shocks."
   ],
-  "practice": "A region changes from 200 to 240; comparison region from 150 to 180. Calculate DiD and discuss validity.",
-  "answer": "DiD=40−30=10. Inspect pretrends, anticipation, composition, other policy changes and spillovers. One region per arm limits inference.",
+  "practice": "A region changes from 200 to 240; comparison region from 150 to 180. Calculate DiD and discuss validity.\n\nIndependent transfer exercise: Treatment region changes 100→130, comparison 90→110. Compute DiD. An instrument changes uptake by .2 and outcome by .04; compute Wald ratio.",
+  "answer": "DiD=40−30=10. Inspect pretrends, anticipation, composition, other policy changes and spillovers. One region per arm limits inference.\n\nTransfer solution: DiD=30−20=10. Wald=.04/.2=.2 under the required IV assumptions; neither calculation alone validates identification.",
   "takeaways": [
     "Untreated potential outcome changes must be comparable.",
     "Parallel-looking pretrends do not prove the counterfactual assumption."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Parallel-looking pretrends do not prove the counterfactual assumption."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "DiD, discontinuities and instruments",
+    "paragraphs": [
+      "Difference-in-differences estimates (treated post−treated pre)−(control post−control pre). If treated rises 200→240 and control 150→180, DiD=10. The identifying assumption is parallel untreated trends, not equal starting levels.",
+      "Inspect pre-period trends, anticipation, concurrent changes, composition and spillovers. Pretrend tests cannot prove parallel trends. With staggered adoption and heterogeneous effects, naive two-way fixed effects may be misleading; use appropriate group-time estimators.",
+      "Regression discontinuity compares units near an assignment cutoff. Identification needs continuity of potential outcomes at the cutoff and no problematic manipulation; the effect is local. Fuzzy RD uses discontinuity in treatment probability and additional assumptions.",
+      "Instrumental variables exploit variation in treatment induced by an instrument. Relevance, independence, exclusion and (for a standard local average treatment effect) monotonicity matter. Wald estimator=effect of instrument on outcome divided by effect on treatment. Weak instruments produce unstable estimates."
+    ],
+    "code": "import pandas as pd\nimport statsmodels.formula.api as smf\nd=pd.DataFrame({'treated':[0,0,1,1],'post':[0,1,0,1],'y':[150,180,200,240]})\nprint(smf.ols('y ~ treated * post',data=d).fit().params)\n# Four cell means illustrate the contrast only; no valid uncertainty estimate here.",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }

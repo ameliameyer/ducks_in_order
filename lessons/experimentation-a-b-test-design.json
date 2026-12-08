@@ -8,8 +8,8 @@
     "The pooled two-proportion z-test gives z approximately 1.63 and two-sided p approximately 0.103. The 95% interval for the difference is approximately −0.2 to +2.2 percentage points.",
     "At a predeclared 5% significance level, do not reject equal conversion rates. This is not proof of no effect. Compare the interval with the business minimum worthwhile lift and guardrails."
   ],
-  "practice": "An experiment assigns 4,000 users to each arm. A has 320 conversions; B has 400. Calculate absolute and relative lift, approximate two-sided z-test and 95% confidence interval. Explain whether to ship if the minimum worthwhile lift is 1 percentage point and latency worsens. What checks are required before interpreting results?",
-  "answer": "A=8%, B=10%; absolute lift=2 percentage points; relative lift=25%. Pooled p=0.09, SE=sqrt(0.09*0.91*(1/4000+1/4000))≈0.00640; z≈3.13, p≈0.0018. Approximate unpooled Wald 95% CI: 0.02±1.96*sqrt(0.08*0.92/4000+0.10*0.90/4000)≈[0.0075,0.0325]. The interval includes effects below the 1-point business threshold; latency guardrail may prevent launch. Check assignment balance, logging, eligibility, observation windows, sample size, predeclared stopping rules and interference.",
+  "practice": "An experiment assigns 4,000 users to each arm. A has 320 conversions; B has 400. Calculate absolute and relative lift, approximate two-sided z-test and 95% confidence interval. Explain whether to ship if the minimum worthwhile lift is 1 percentage point and latency worsens. What checks are required before interpreting results?\n\nIndependent transfer exercise: Control converts 100/1000; treatment 120/1000. Calculate absolute and relative lift and approximate unpooled 95% CI.",
+  "answer": "A=8%, B=10%; absolute lift=2 percentage points; relative lift=25%. Pooled p=0.09, SE=sqrt(0.09*0.91*(1/4000+1/4000))≈0.00640; z≈3.13, p≈0.0018. Approximate unpooled Wald 95% CI: 0.02±1.96*sqrt(0.08*0.92/4000+0.10*0.90/4000)≈[0.0075,0.0325]. The interval includes effects below the 1-point business threshold; latency guardrail may prevent launch. Check assignment balance, logging, eligibility, observation windows, sample size, predeclared stopping rules and interference.\n\nTransfer solution: Lift=.02 or 2 points; relative lift=20%; SE=sqrt(.09/1000+.1056/1000)≈.01399; CI≈[−.0074,.0474]. Inconclusive at 5% for a two-sided comparison.",
   "takeaways": [
     "Randomization supports causal inference under valid design and measurement.",
     "Statistical significance is not business significance.",
@@ -48,11 +48,17 @@
     "Ignoring sample ratio mismatch, multiple metrics or novelty effects."
   ],
   "deep_dive": {
-    "heading": "Design before analysis",
+    "heading": "Design and analyze a conversion experiment",
     "paragraphs": [
-      "Pre-register a primary metric, assignment unit, minimum detectable effect, alpha, power, sample size, duration and stopping rule. Use a two-sided test unless a one-sided design is justified in advance.",
-      "An A/A test can help validate instrumentation. Check sample ratio mismatch against the planned allocation; investigate unexpected imbalance before making causal claims.",
-      "For clustered assignment, use cluster-aware inference. For repeated looks or multiple variants, use an appropriate sequential or multiple-testing procedure."
+      "Write a protocol before launch: population, eligibility, unit, control, treatment, primary metric, guardrails, exposure window, effect threshold, allocation, sample size and stopping rule. Define numerator and denominator at the assignment unit.",
+      "For control 320/4000 and treatment 400/4000, rates=.08 and .10. Absolute lift=.02 (2 percentage points), relative lift=.02/.08=.25. The pooled null rate is 720/8000=.09; null SE=sqrt(.09×.91×(1/4000+1/4000))≈.0064; z≈3.13.",
+      "For an approximate confidence interval use the unpooled SE=sqrt(.08×.92/4000+.10×.90/4000)≈.00640. The 95% interval is roughly [.0075,.0325]. A significant result does not establish that the effect exceeds a 1-point minimum worthwhile lift.",
+      "Before interpreting, check sample ratio mismatch, assignment integrity, missing outcomes, exposure windows, guardrails, and whether the analysis matches the randomization design. For clusters or repeated measures use appropriate uncertainty rather than treating every event as independent."
+    ],
+    "code": "from scipy.stats import norm\nfrom math import sqrt\np0,p1,n=.08,.10,4000\np=(p0+p1)/2\nz=(p1-p0)/sqrt(p*(1-p)*2/n)\nse=sqrt((p0*(1-p0)+p1*(1-p1))/n)\nprint(z,2*norm.sf(abs(z)))\nprint((p1-p0)-1.96*se,(p1-p0)+1.96*se)",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Design an experiment for a new onboarding flow. Write an analysis plan before seeing results, including eligibility, assignment, outcomes, guardrails, power, stopping and launch criteria."

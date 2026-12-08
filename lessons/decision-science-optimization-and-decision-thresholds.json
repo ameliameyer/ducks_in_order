@@ -8,8 +8,8 @@
     "With capacity of two, rank positive expected savings and select the top two; if fewer are positive, do not fill capacity automatically.",
     "This simplified cost matrix assumes action avoids the false-negative loss when the event occurs; intervention effectiveness may be less than perfect."
   ],
-  "practice": "A churn intervention costs $15 per targeted customer and yields $100 contribution only if churn is prevented. A customer has churn risk .4 and treatment prevents churn in 50% of otherwise-churning customers. Compute expected net value and determine the risk threshold under these assumptions.",
-  "answer": "Expected benefit=.4×.5×100=$20; net value=$5. Break-even risk=15/(.5×100)=.30. This requires credible incremental treatment effectiveness and calibrated risk; targeting high-risk customers alone may not maximize incremental benefit.",
+  "practice": "A churn intervention costs $15 per targeted customer and yields $100 contribution only if churn is prevented. A customer has churn risk .4 and treatment prevents churn in 50% of otherwise-churning customers. Compute expected net value and determine the risk threshold under these assumptions.\n\nIndependent transfer exercise: Two customers have risks .8 and .4, prevention probabilities .1 and .7, value $100, treatment cost $10. Which is better to target?",
+  "answer": "Expected benefit=.4×.5×100=$20; net value=$5. Break-even risk=15/(.5×100)=.30. This requires credible incremental treatment effectiveness and calibrated risk; targeting high-risk customers alone may not maximize incremental benefit.\n\nTransfer solution: Net A=.8×.1×100−10=−$2; B=.4×.7×100−10=$18. Target B under stated assumptions.",
   "takeaways": [
     "A forecast or risk score is an input to a decision, not the decision itself.",
     "Do not derive an intervention's effectiveness from predictive risk alone or choose thresholds using the final test set."
@@ -44,10 +44,17 @@
     "Do not derive an intervention's effectiveness from predictive risk alone or choose thresholds using the final test set."
   ],
   "deep_dive": {
-    "heading": "Constrained optimization",
+    "heading": "Turning predictions into actions",
     "paragraphs": [
-      "Linear programming maximizes or minimizes a linear objective subject to linear constraints. Integer programming adds discrete decisions such as staffing counts. Verify feasibility, units and constraint direction.",
-      "When costs or effectiveness vary by individual, rank expected incremental utility rather than raw risk. Evaluate decisions on appropriate validation data and assess subgroup impacts and operational feasibility."
+      "Prediction estimates an outcome; decision-making selects actions that optimize incremental utility. For binary classification with calibrated p, zero correct-decision costs and constant FP/FN costs, predict positive when (1−p)C_FP≤pC_FN, i.e. p≥C_FP/(C_FP+C_FN).",
+      "For FP cost $5 and FN cost $50, threshold=5/55≈.0909. This is not necessarily the best threshold if costs vary, probabilities are miscalibrated or capacity is limited.",
+      "For intervention, use expected incremental treatment effect rather than risk alone. If prevention probability conditional on otherwise churning is q, value V and cost c, expected net=pqV−c under this simplified model. Rank by incremental value subject to budget.",
+      "Linear programming optimizes a linear objective with linear constraints; integer programming imposes discrete decisions. A feasible plan must respect units, capacities and constraints. Test assumptions using sensitivity analysis."
+    ],
+    "code": "import numpy as np\np=np.array([.1,.4,.8]); q=np.array([.8,.5,.1]); value=100; cost=15\nnet=p*q*value-cost\nprint(net,np.argsort(-net))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a realistic public or synthetic business dataset. Define the decision, available information, assumptions, baseline, validation and uncertainty before presenting a recommendation."

@@ -7,8 +7,8 @@
     "Holm first compares .02 to .025.",
     "Then .04 to .05; both reject."
   ],
-  "practice": "Planned allocation 50/25/25; observed 5000/2000/3000. Calculate SRM statistic.",
-  "answer": "Expected 5000/2500/2500. Chi-square=0+100+100=200, df=2. Investigate assignment and logging before analyzing outcomes.",
+  "practice": "Planned allocation 50/25/25; observed 5000/2000/3000. Calculate SRM statistic.\n\nIndependent transfer exercise: Three equally allocated arms have counts 1000,900,1100. Compute Pearson SRM statistic and degrees of freedom.",
+  "answer": "Expected 5000/2500/2500. Chi-square=0+100+100=200, df=2. Investigate assignment and logging before analyzing outcomes.\n\nTransfer solution: Expected 1000 each; χ²=0+10+10=20; df=2 under independent multinomial assignment. Investigate mismatch.",
   "takeaways": [
     "SRM is an integrity diagnostic.",
     "Do not discard observations to force balance."
@@ -42,5 +42,19 @@
   "common_mistakes": [
     "Do not discard observations to force balance."
   ],
-  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria."
+  "study_prompt": "Design a new product experiment using this concept. Specify the assignment unit, outcome, assumptions, analysis and decision criteria.",
+  "deep_dive": {
+    "heading": "Multi-arm design and allocation audits",
+    "paragraphs": [
+      "A/B/n compares several variants against a shared control. Decide contrasts, allocation and multiplicity before launch. Shared control creates dependence among comparisons; use a procedure appropriate to the planned family.",
+      "For planned proportions (.5,.25,.25) and 10,000 assignments, expected counts are 5000,2500,2500. Observed 5000,2000,3000 gives χ²=Σ(O−E)²/E=200, df=2 under independent multinomial assignment. This is strong evidence of mismatch under that design.",
+      "SRM tests counts, not outcomes. Investigate bucketing, eligibility, duplicate IDs, logging loss, routing and variant-specific exclusions. Fixed-count or cluster assignments may require different checks; do not apply a multinomial test blindly.",
+      "Allocate sample size for the primary contrasts and expected effect sizes. Do not repeatedly remove weak variants or add new ones without a design that supports adaptation."
+    ],
+    "code": "from scipy.stats import chisquare\nprint(chisquare([5000,2000,3000],f_exp=[5000,2500,2500]))",
+    "questions": [
+      "Explain the design assumptions and how violating them changes the conclusion.",
+      "Complete the independent transfer exercise before revealing the solution."
+    ]
+  }
 }
