@@ -7,8 +7,8 @@
     "Compute each intermediate quantity and check the denominator or dimensions.",
     "Interpret the result in the original business context; check assumptions."
   ],
-  "practice": "Of 200 cases, 90 late, 50 escalated and 20 both. Find P(late OR escalated) and P(neither).\n\nDebugging challenge: A report adds late and escalated case counts even though some cases are both. Correct the total.",
-  "answer": "(90+50-20)/200=0.60; P(neither)=0.40.\n\nDebugging solution: Use inclusion-exclusion: late + escalated − both. With 90,50,20 among 200, union count=120 and probability=.6.",
+  "practice": "Of 200 cases, 90 late, 50 escalated and 20 both. Find P(late OR escalated) and P(neither).\n\nDebugging challenge: A report adds late and escalated case counts even though some cases are both. Correct the total.\n\nIndependent transfer exercise: A batch has 4 defective and 6 good items. Draw two without replacement. Calculate probability at least one defective, then probability exactly one.",
+  "answer": "(90+50-20)/200=0.60; P(neither)=0.40.\n\nDebugging solution: Use inclusion-exclusion: late + escalated − both. With 90,50,20 among 200, union count=120 and probability=.6.\n\nTransfer solution: At least one=1−C(6,2)/C(10,2)=2/3. Exactly one=C(4,1)C(6,1)/C(10,2)=24/45≈.5333.",
   "takeaways": [
     "The union rule P(A or B)=P(A)+P(B)-P(A and B) prevents counting overlap twice.",
     "Check whether assumptions and data grain match the question."
@@ -24,15 +24,18 @@
   ],
   "study_prompt": "Solve without notes, then explain the answer and one limitation.",
   "deep_dive": {
-    "heading": "Apply this concept in analytics",
+    "heading": "Events, counting and probability axioms",
     "paragraphs": [
-      "State the unit of analysis first: customer, transaction, ticket or time period. An incorrect denominator can produce a mathematically valid but misleading result.",
-      "Validate the result using a second approach, such as manual counts or a small Python calculation, before generalizing."
+      "A sample space contains possible outcomes; an event is a subset. Probabilities are nonnegative, P(sample space)=1, and disjoint events have additive probabilities. Complement P(not A)=1−P(A).",
+      "Inclusion-exclusion P(A∪B)=P(A)+P(B)−P(A∩B). Of 100 tickets, 40 billing, 30 urgent, 12 both, union=.58, neither=.42, exactly one=.46.",
+      "The multiplication rule is P(A∩B)=P(A|B)P(B) when P(B)>0. For independent events it becomes P(A)P(B). Mutually exclusive events with positive probabilities are not independent.",
+      "Counting equally likely outcomes: permutations n!/(n−k)! for ordered sampling without replacement, combinations C(n,k) for unordered choices, n^k for k ordered choices with replacement. For selecting 2 of 5, C(5,2)=10.",
+      "For drawing two items without replacement from 3 defective and 7 good, probability both defective=(3/10)(2/9)=1/15; the second probability changes because the first draw changes the population. Counting gives C(3,2)/C(10,2)=3/45."
     ],
-    "code": "Of 100 tickets, 40 are billing, 30 urgent and 12 both. P(billing OR urgent)=(40+30-12)/100=0.58.",
+    "code": "from math import comb\nprint(comb(3,2)/comb(10,2))\nprint((40+30-12)/100)",
     "questions": [
-      "What assumption is needed for this calculation?",
-      "What would change if the data contained duplicate records?"
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "resources": [

@@ -7,8 +7,8 @@
     "B first scales x to [2,3]; A maps that to [8,3].",
     "Associativity gives A@(B@x)=(A@B)@x."
   ],
-  "practice": "Given A=[[1,2],[3,4]] and x=[2,1], compute Ax and A transpose. What shape is X transpose times X for a 100×5 design matrix?",
-  "answer": "Ax=[4,10]; A transpose=[[1,3],[2,4]]. XᵀX has shape 5×5 and contains column dot products.",
+  "practice": "Given A=[[1,2],[3,4]] and x=[2,1], compute Ax and A transpose. What shape is X transpose times X for a 100×5 design matrix?\n\nIndependent transfer exercise: A=[[2,1],[0,3]], B=[[1,0],[4,2]]. Compute AB and BA, and the shape of Xᵀy for X with 100 rows and 5 columns and y a 100-element vector.",
+  "answer": "Ax=[4,10]; A transpose=[[1,3],[2,4]]. XᵀX has shape 5×5 and contains column dot products.\n\nTransfer solution: AB=[[6,2],[12,6]]; BA=[[2,1],[8,10]]; Xᵀy has 5 elements.",
   "takeaways": [
     "The inner dimensions must agree; result shape is (3,4).",
     "Using * instead of @ for matrix multiplication in NumPy."
@@ -40,11 +40,18 @@
     "Assuming AB=BA."
   ],
   "deep_dive": {
-    "heading": "Linear models and transformations",
+    "heading": "Composition, rank and least squares",
     "paragraphs": [
-      "A linear transformation preserves addition and scalar multiplication. Translation requires an affine transformation or homogeneous coordinates.",
-      "For least squares, the normal equations are XᵀXβ=Xᵀy, but numerically stable QR or SVD solvers are often preferred over explicitly inverting XᵀX.",
-      "Shape checks catch many coding errors in linear models and neural networks."
+      "If A is m×n and B is n×p, AB is m×p; entry (i,j) is ΣₖAᵢₖBₖⱼ. For A=[[1,2],[0,1]], B=[[2,0],[0,3]], AB=[[2,6],[0,3]] while BA=[[2,4],[0,3]]. Order matters.",
+      "For x=(1,1), Bx=(2,3) and A(Bx)=(8,3). Matrix multiplication composes transformations right to left for column vectors. The identity leaves vectors unchanged; an inverse undoes an invertible square transformation.",
+      "Transpose exchanges rows and columns: (AB)ᵀ=BᵀAᵀ. For centered design matrix X, XᵀX contains feature dot products, and dividing by n−1 gives sample covariance. Xᵀy contains feature-response dot products.",
+      "OLS minimizes ||Xβ−y||². Setting its gradient to zero yields XᵀXβ=Xᵀy. A unique solution requires full column rank; QR or SVD solvers are preferable to explicit inversion, especially with ill-conditioned features.",
+      "Rank deficiency occurs when columns are linearly dependent; near-dependence can cause unstable coefficients. Use singular values, rank diagnostics and regularization where appropriate."
+    ],
+    "code": "import numpy as np\nA=np.array([[1,2],[0,1]]); B=np.diag([2,3])\nprint(A@B,B@A)\nX=np.column_stack([np.ones(3),[1,2,3]])\ny=np.array([3,5,7])\nbeta,*_=np.linalg.lstsq(X,y,rcond=None)\nprint(beta,X@beta) # [1,2], [3,5,7]",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."

@@ -7,8 +7,8 @@
     "Four times the hit fraction estimates π.",
     "The reported standard error scales the Bernoulli proportion SE by four."
   ],
-  "practice": "Simulate the probability total demand exceeds 120 when independent normal demands have means 50 and 60 and SDs 10 and 8. Give an analytic cross-check.\n\nDebugging challenge: A simulation assumes independent demand despite shared seasonal shocks. Improve it.",
-  "answer": "Draw both variables independently and estimate (a+b>120).mean(). Sum mean=110, SD=sqrt(164)≈12.806; analytic tail 1−Φ(10/12.806)≈.217. Compare differences using simulation SE.\n\nDebugging solution: Model shared shocks or a justified joint distribution, estimate or stress-test dependence, compare analytic checks where possible and report model uncertainty separately from simulation SE.",
+  "practice": "Simulate the probability total demand exceeds 120 when independent normal demands have means 50 and 60 and SDs 10 and 8. Give an analytic cross-check.\n\nDebugging challenge: A simulation assumes independent demand despite shared seasonal shocks. Improve it.\n\nIndependent transfer exercise: A simulation estimates event probability .04 from 10,000 independent draws. Compute SE and approximate 95% interval. How many draws reduce SE by half?",
+  "answer": "Draw both variables independently and estimate (a+b>120).mean(). Sum mean=110, SD=sqrt(164)≈12.806; analytic tail 1−Φ(10/12.806)≈.217. Compare differences using simulation SE.\n\nDebugging solution: Model shared shocks or a justified joint distribution, estimate or stress-test dependence, compare analytic checks where possible and report model uncertainty separately from simulation SE.\n\nTransfer solution: SE=√(.04×.96/10000)≈.00196; interval≈[.03616,.04384]. Quadruple to 40,000 draws, assuming similar probability.",
   "takeaways": [
     "SE scales as 1/sqrt(N).",
     "Using a seed as proof of accuracy."
@@ -90,5 +90,20 @@
       "correct": 2,
       "explanation": "Seeds help reproduce draws; assumptions determine meaning."
     }
-  ]
+  ],
+  "deep_dive": {
+    "heading": "Simulation, uncertainty and validation",
+    "paragraphs": [
+      "Monte Carlo estimates E[g(X)] by simulating independent draws Xᵢ from a specified model and averaging g(Xᵢ). For an event, g is an indicator and its mean estimates probability. Simulation approximates a model; it does not establish whether the model is true.",
+      "For independent simulation draws, estimated SE of a mean is s/√B. For probability p̂, SE≈√(p̂(1−p̂)/B). With p̂=.2 and 10,000 draws, SE=.004; approximate 95% Monte Carlo interval is .2±.00784. Rare events may require many more draws or specialized methods.",
+      "For independent normal demands with means 50,60 and SDs 10,8, total is normal with mean 110 and variance 164. P(total>120)=1−Φ(10/√164)≈.2175. Compare simulation with analytic results when available.",
+      "Dependence changes results. With correlation .5, total variance=100+64+2×.5×10×8=244, giving tail probability about .2610. Use a justified joint model or sensitivity scenarios rather than assuming independence.",
+      "Use reproducible random seeds, document distribution assumptions, report simulation error separately from uncertainty about inputs, and inspect sensitivity. More draws reduce numerical error at 1/√B but cannot eliminate model bias."
+    ],
+    "code": "import numpy as np\nfrom scipy.stats import norm\nrng=np.random.default_rng(42)\nfor rho in [0,.5]:\n    cov=[[100,rho*80],[rho*80,64]]\n    x=rng.multivariate_normal([50,60],cov,size=100000)\n    p=(x.sum(axis=1)>120).mean()\n    se=np.sqrt(p*(1-p)/len(x))\n    exact=norm.sf(10/np.sqrt(164+160*rho))\n    print(rho,p,se,exact)",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
+    ]
+  }
 }

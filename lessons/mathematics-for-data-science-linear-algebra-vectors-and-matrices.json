@@ -7,8 +7,8 @@
     "Each prediction is a row dot product: [0,2,4].",
     "The Euclidean norm of w is sqrt(5)."
   ],
-  "practice": "For a=[3,4] and b=[4,−3], compute dot product, norms and cosine similarity. Explain the result.",
-  "answer": "Dot=12−12=0; norms both 5; cosine similarity=0. Nonzero vectors are orthogonal. Their Euclidean distance is sqrt(50).",
+  "practice": "For a=[3,4] and b=[4,−3], compute dot product, norms and cosine similarity. Explain the result.\n\nIndependent transfer exercise: A=(2,3), B=(4,0). Compute dot product, norms, cosine similarity and projection of A onto B.",
+  "answer": "Dot=12−12=0; norms both 5; cosine similarity=0. Nonzero vectors are orthogonal. Their Euclidean distance is sqrt(50).\n\nTransfer solution: Dot=8; norms √13 and 4; cosine=2/√13≈.5547; projection=(2,0).",
   "takeaways": [
     "In the common row-observation convention, columns are features.",
     "Confusing elementwise multiplication with dot products."
@@ -40,11 +40,18 @@
     "Ignoring units when measuring distances."
   ],
   "deep_dive": {
-    "heading": "Geometry in data science",
+    "heading": "Vector geometry and design matrices",
     "paragraphs": [
-      "A dot product can be expressed as ||a||||b||cos(theta). Cosine similarity focuses on direction; Euclidean distance also depends on magnitude.",
-      "Matrix columns can represent features, and rows can be embedded as vectors. Scaling and centering affect geometry and model results.",
-      "A linear combination of features is the foundation of many models; adding an intercept makes it affine."
+      "A scalar is a number, a vector is an ordered list, and a matrix is a rectangular array. A design matrix X with n observations and p features has shape n×p; a coefficient vector w has p elements. Xw gives n predictions before adding an intercept.",
+      "For a=(3,4), b=(4,−3), dot product=3×4+4×(−3)=0. Both norms are 5, so cosine similarity is 0. Orthogonal vectors are perpendicular. Euclidean distance is √((3−4)²+(4+3)²)=√50.",
+      "A linear combination is a weighted sum of vectors. Linear independence means no vector can be written as a combination of the others; rank is the dimension of the span. Duplicate or redundant columns can prevent unique least-squares coefficients.",
+      "Projection onto a nonzero vector b is ((a·b)/(b·b))b. PCA projects centered observations onto directions of maximum variance; regression projects the response onto the column space of X.",
+      "NumPy uses @ for matrix products and * for elementwise multiplication. Check shapes before computing. Scaling changes distances, dot products and the importance of feature directions."
+    ],
+    "code": "import numpy as np\nX=np.array([[1,2],[3,4],[5,6]])\nw=np.array([2,-1])\nprint(X@w) # [0,2,4]\na=np.array([3.,4.]); b=np.array([1.,0.])\nprint((a@b)/(b@b)*b) # [3,0]\nprint(np.linalg.matrix_rank(X))",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."

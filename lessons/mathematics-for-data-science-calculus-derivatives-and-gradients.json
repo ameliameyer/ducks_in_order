@@ -8,8 +8,8 @@
     "Central finite differences approximate the derivative for debugging.",
     "The minimum is at w=3, with f=2."
   ],
-  "practice": "For f(x,y)=x²+3y², find the gradient at (2,−1), then take one gradient-descent step with learning rate .1.",
-  "answer": "Gradient=(2x,6y)=(4,−6). Update (2,−1)−.1(4,−6)=(1.6,−.4). Loss decreases from 7 to 3.04.",
+  "practice": "For f(x,y)=x²+3y², find the gradient at (2,−1), then take one gradient-descent step with learning rate .1.\n\nIndependent transfer exercise: For L(w)=(2w−6)², compute derivative at w=1 and update using η=.1. Calculate new loss.",
+  "answer": "Gradient=(2x,6y)=(4,−6). Update (2,−1)−.1(4,−6)=(1.6,−.4). Loss decreases from 7 to 3.04.\n\nTransfer solution: Derivative=4(2w−6)=−16; new w=2.6; old loss=16; new loss=.64.",
   "takeaways": [
     "The directional derivative is maximized along the normalized gradient.",
     "Assuming zero gradient guarantees a global minimum."
@@ -41,11 +41,18 @@
     "Using large finite-difference steps without checking numerical error."
   ],
   "deep_dive": {
-    "heading": "From derivatives to model training",
+    "heading": "Rates of change and model loss",
     "paragraphs": [
-      "For mean squared error L(w)=||Xw−y||²/n, the gradient is 2Xᵀ(Xw−y)/n.",
-      "A Hessian describes second derivatives and curvature; positive definite curvature at a stationary point supports a strict local minimum.",
-      "Differentiability and conditioning affect how reliably optimization methods converge."
+      "A derivative is the limit of the difference quotient (f(x+h)−f(x))/h as h approaches zero. For x^k, derivative=kx^(k−1); for exp(x), derivative=exp(x); for log(x), derivative=1/x on x>0.",
+      "For f(w)=(w−3)²+2, f′(w)=2(w−3), so at w=0 the slope is −6. Increasing w slightly decreases loss. At w=3, derivative is zero and second derivative=2>0, giving a strict minimum.",
+      "A gradient collects partial derivatives. For L(x,y)=x²+3y², ∇L=(2x,6y). At (2,−1) it is (4,−6). A step with learning rate .1 gives (1.6,−.4), changing loss from 7 to 3.04.",
+      "For mean squared error L(w)=||Xw−y||²/n, ∇L=2Xᵀ(Xw−y)/n. Each component describes the local sensitivity of loss to a coefficient. The Hessian is 2XᵀX/n, positive semidefinite.",
+      "A zero gradient can indicate a minimum, maximum or saddle. For f=x²−y², the origin is stationary but not a minimum. Finite differences help check analytical gradients; extremely small steps can suffer numerical cancellation."
+    ],
+    "code": "import numpy as np\nX=np.array([[1.,2.],[1.,3.]])\ny=np.array([4.,5.]); w=np.array([0.,1.])\ndef loss(w): return np.mean((X@w-y)**2)\ng=2*X.T@(X@w-y)/len(y)\nh=1e-5\nnumeric=np.array([(loss(w+h*e)-loss(w-h*e))/(2*h) for e in np.eye(len(w))])\nprint(g,numeric) # [-4,-10]",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."

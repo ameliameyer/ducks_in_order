@@ -8,8 +8,8 @@
     "Explained variance fraction is 3/(1+3)=.75.",
     "PCA projects centered observations onto selected eigenvector directions."
   ],
-  "practice": "For diagonal covariance [[9,0],[0,1]], identify eigenvalues and leading direction; compute variance explained. Explain what feature scaling could change.",
-  "answer": "Eigenvalues 9 and 1; leading direction [1,0] up to sign; explained fraction .9. Standardization changes covariance to correlation for nonconstant features and can alter principal directions and explained variance.",
+  "practice": "For diagonal covariance [[9,0],[0,1]], identify eigenvalues and leading direction; compute variance explained. Explain what feature scaling could change.\n\nIndependent transfer exercise: For C=[[5,4],[4,5]], identify eigenvalues, leading normalized eigenvector and explained variance fraction.",
+  "answer": "Eigenvalues 9 and 1; leading direction [1,0] up to sign; explained fraction .9. Standardization changes covariance to correlation for nonconstant features and can alter principal directions and explained variance.\n\nTransfer solution: Eigenvalues 9 and 1; leading vector (1,1)/√2 up to sign; explained fraction=.9.",
   "takeaways": [
     "Covariance eigenvalues quantify variance along orthonormal principal directions.",
     "Treating eigenvector sign as intrinsically meaningful."
@@ -42,11 +42,18 @@
     "Confusing eigenvalues with coordinates of observations."
   ],
   "deep_dive": {
-    "heading": "PCA connections",
+    "heading": "Eigenvectors, covariance and singular values",
     "paragraphs": [
-      "For centered X, covariance is XᵀX/(n−1); its eigenvectors are right singular vectors of X, and eigenvalues are squared singular values divided by n−1.",
-      "PCA is unsupervised: maximizing explained variance does not necessarily preserve the most predictive features.",
-      "Fit centering, scaling and PCA on training data when evaluating predictive workflows."
+      "An eigenvector v is a nonzero vector satisfying Av=λv. It identifies a direction preserved up to scale by a square linear transformation. Eigenvalues can be negative or complex in general; real symmetric covariance matrices have real nonnegative eigenvalues and orthogonal eigenvectors.",
+      "For C=[[2,1],[1,2]], C(1,1)=(3,3) and C(1,−1)=(1,−1). The eigenvalues are 3 and 1; normalized directions are (1,1)/√2 and (1,−1)/√2. The first direction accounts for 3/4 of total variance.",
+      "Solve det(A−λI)=0 to find eigenvalues in small examples; solve (A−λI)v=0 for directions. Repeated eigenvalues can make individual directions nonunique. Eigenvector signs are arbitrary.",
+      "For centered X, SVD X=UΣVᵀ yields covariance eigenvectors in V and eigenvalues sᵢ²/(n−1). SVD works for rectangular matrices and supports stable least-squares and PCA implementations.",
+      "PCA retains high-variance directions, not necessarily predictive information. Feature scaling changes covariance geometry. Fit preprocessing and PCA on training data when evaluating predictions."
+    ],
+    "code": "import numpy as np\nC=np.array([[2.,1.],[1.,2.]])\nvals,vecs=np.linalg.eigh(C)\nprint(vals,vecs,vals[-1]/vals.sum())\nX=np.array([[1.,1.],[2.,2.],[3.,3.]])\nXc=X-X.mean(axis=0)\n_,s,vt=np.linalg.svd(Xc,full_matrices=False)\nprint(s**2/(len(X)-1),vt)",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."

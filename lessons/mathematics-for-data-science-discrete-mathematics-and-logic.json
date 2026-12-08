@@ -7,8 +7,8 @@
     "Both Boolean expressions evaluate True by De Morgan's law.",
     "Python sets discard duplicates; SQL NULL introduces three-valued logic rather than ordinary two-valued logic."
   ],
-  "practice": "Of 100 customers, 40 use feature A, 30 use B, and 10 use both. Calculate union and neither. Rewrite NOT(A OR B) using De Morgan's law.",
-  "answer": "Union=40+30−10=60; neither=40. NOT(A OR B)=(NOT A) AND (NOT B). For SQL nullable predicates, UNKNOWN can affect filtering; define null policy explicitly.",
+  "practice": "Of 100 customers, 40 use feature A, 30 use B, and 10 use both. Calculate union and neither. Rewrite NOT(A OR B) using De Morgan's law.\n\nIndependent transfer exercise: Of 200 customers, 90 use A, 70 use B, 30 use both. Find exactly one, neither, and number of unordered pairs from 8 features.",
+  "answer": "Union=40+30−10=60; neither=40. NOT(A OR B)=(NOT A) AND (NOT B). For SQL nullable predicates, UNKNOWN can affect filtering; define null policy explicitly.\n\nTransfer solution: Exactly one=90+70−2×30=100; neither=200−(90+70−30)=70; combinations=8×7/2=28.",
   "takeaways": [
     "Inclusion-exclusion subtracts the overlap counted twice.",
     "Adding overlapping cohort sizes without subtracting overlap."
@@ -40,11 +40,18 @@
     "Assuming SQL predicates involving NULL behave like Python booleans."
   ],
   "deep_dive": {
-    "heading": "Counting and graphs",
+    "heading": "Sets, counting, predicates and graphs",
     "paragraphs": [
-      "Permutations count ordered selections; combinations count unordered selections. For example choosing two of five gives 5×4/2=10.",
-      "A graph contains vertices and edges. Directed graphs can represent dependencies, and directed acyclic graphs support topological ordering of pipeline tasks.",
-      "Validate whether a relationship is a set or multiset, whether edges are directed and whether cycles are possible."
+      "A set contains unique elements. Intersection A∩B means both conditions, union A∪B means either, and difference A\\B means A but not B. SQL tables may contain duplicates, so distinguish set semantics from row multiplicity.",
+      "Inclusion-exclusion gives |A∪B|=|A|+|B|−|A∩B|. Among 100 customers with 40 using A, 30 using B and 10 both, union=60 and neither=40. A AND B selects intersection; De Morgan gives NOT(A OR B)=NOT A AND NOT B.",
+      "SQL uses three-valued logic: comparisons with NULL can yield UNKNOWN, which WHERE excludes. A predicate and its negation may both exclude NULL. Define missing-value policy explicitly rather than assuming ordinary two-valued Boolean behavior.",
+      "Permutations count ordered selections n!/(n−k)!; combinations count unordered selections n!/[k!(n−k)!]. For five features choosing two, there are 10 unordered pairs and 20 ordered selections. Search spaces grow combinatorially.",
+      "Graphs contain vertices and edges. Directed acyclic graphs represent dependencies; topological ordering schedules tasks only after prerequisites. Graph paths also represent relationships in networks and causal models, but edges alone do not prove causality."
+    ],
+    "code": "from math import comb,perm\na={1,2,3}; b={3,4}\nprint(a|b,a&b,a-b)\nprint(comb(5,2),perm(5,2))\n# Python sets deduplicate; SQL joins may not.",
+    "questions": [
+      "Explain the mathematical idea and its application to data science.",
+      "Complete the transfer exercise before revealing the solution."
     ]
   },
   "study_prompt": "Choose a different business or modeling example, state assumptions, calculate the result independently, and explain how you would validate it."
