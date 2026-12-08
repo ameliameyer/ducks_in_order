@@ -1,0 +1,45 @@
+{
+  "concept": "Prediction error depends on systematic approximation error, sensitivity to the training sample and irreducible outcome noise. Learning curves vary training sample size; validation curves vary a model hyperparameter.",
+  "example": "import numpy as np\nfrom sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import KFold, learning_curve, validation_curve\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nX,y=load_diabetes(return_X_y=True)\nm=make_pipeline(StandardScaler(),Ridge())\ncv=KFold(5,shuffle=True,random_state=42)\nsizes,tr,va=learning_curve(m,X,y,cv=cv,train_sizes=[.25,.5,1.],scoring='neg_mean_absolute_error',shuffle=True,random_state=42)\nprint(sizes,-tr.mean(axis=1),-va.mean(axis=1))\ntr,va=validation_curve(m,X,y,param_name='ridge__alpha',param_range=[.01,1.,100.],cv=cv,scoring='neg_mean_absolute_error')\nprint(-tr.mean(axis=1),-va.mean(axis=1))",
+  "breakdown": [
+    "For squared error at a fixed x with Y=f(x)+ε, E[ε|x]=0, independent test noise and training samples D, expected test error equals (E_D[f̂_D(x)]−f(x))²+Var_D(f̂_D(x))+Var(ε|x). This identity is not a universal additive decomposition of every classification loss.",
+    "If true f(x)=5 and predictions across three equally likely training samples are 2,4,6, their mean=4, squared bias=1, variance=(4+0+4)/3=8/3. With noise variance 2, expected error=17/3.",
+    "A simple model may have high bias; a flexible model may have high variance. Regularization can increase bias while decreasing variance enough to improve generalization. More observations often reduce estimation variance but cannot fix all specification errors.",
+    "Learning curves compare mean training and validation scores across training sizes using consistent splits. Large persistent gap can suggest overfitting; high training and validation errors can suggest underfitting or high irreducible noise. Distribution shift and leakage can confound these patterns.",
+    "Validation curves compare a hyperparameter at a fixed development dataset size. Choose settings without using the final test set; nested CV estimates the selection procedure when needed. Error bars across overlapping folds are descriptive, not independent confidence intervals."
+  ],
+  "practice": "At a fixed x, true mean is 10; equally likely fitted values are 8,10,12; noise variance is 4. Calculate squared bias, variance and expected test MSE. A learning curve has training MAE 3 and validation MAE 9, with the gap shrinking as data increases. What would you investigate?",
+  "answer": "Mean prediction 10, squared bias 0, variance=8/3, expected MSE=20/3≈6.67. Investigate variance/overfitting, data representativeness and split integrity; collect more representative data or compare regularization within development folds. Do not infer exact bias or variance from curve shape alone.",
+  "objectives": [
+    "Compute the squared-error decomposition.",
+    "Distinguish learning and validation curves.",
+    "Use curves to guide model and data decisions."
+  ],
+  "takeaways": [
+    "Compute the squared-error decomposition.",
+    "Distinguish learning and validation curves.",
+    "Use curves to guide model and data decisions."
+  ],
+  "common_mistakes": [
+    "Selecting model complexity on the final test set.",
+    "Treating a model assumption as verified without diagnostics.",
+    "Interpreting synthetic example performance as real-world evidence."
+  ],
+  "check": {
+    "question": "Which curve changes the number of training examples?",
+    "options": [
+      "Learning curve",
+      "Validation curve",
+      "ROC curve"
+    ],
+    "correct": 0,
+    "explanation": "A learning curve varies training size; a validation curve varies a hyperparameter."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn learning and validation curves",
+      "url": "https://scikit-learn.org/stable/modules/learning_curve.html"
+    }
+  ],
+  "writing_prompt": "Explain the mechanism, assumptions, worked example and limitations in your own words."
+}

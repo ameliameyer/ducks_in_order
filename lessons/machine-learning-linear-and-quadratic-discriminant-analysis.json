@@ -1,0 +1,45 @@
+{
+  "concept": "LDA and QDA are generative classifiers that model class-conditional multivariate normal distributions and combine likelihoods with class priors using Bayes' rule. LDA shares a covariance matrix across classes; QDA estimates separate covariance matrices.",
+  "example": "from sklearn.datasets import load_iris\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import StratifiedKFold,cross_val_score\nX,y=load_iris(return_X_y=True)\ncv=StratifiedKFold(5,shuffle=True,random_state=42)\nfor m in [LinearDiscriminantAnalysis(),QuadraticDiscriminantAnalysis(reg_param=.1),LogisticRegression(max_iter=1000)]:\n    print(type(m).__name__,cross_val_score(m,X,y,cv=cv,scoring='accuracy').mean())",
+  "breakdown": [
+    "For class k with prior πₖ, mean μₖ and covariance Σₖ, the log posterior score up to a common constant is log πₖ−½log|Σₖ|−½(x−μₖ)ᵀΣₖ⁻¹(x−μₖ). Select the largest score; posterior probabilities normalize exponentiated scores.",
+    "With a shared covariance Σ, quadratic terms in x and determinant terms cancel in comparisons. The LDA score reduces to xᵀΣ⁻¹μₖ−½μₖᵀΣ⁻¹μₖ+log πₖ. The pairwise boundary is linear. QDA retains quadratic terms.",
+    "Example: two equally likely univariate normal classes with means 0 and 4 and shared variance 1. At x=3, log likelihood ratio favoring class 1 is −½(3−4)²+½(3−0)²=4. Its posterior is sigmoid(4)≈.982. Equal-prior boundary is x=2.",
+    "Unlike logistic regression, LDA and QDA model feature distributions given class. QDA is more flexible but estimates more covariance parameters, which can be unstable with small class sizes or collinear inputs. Regularized covariance or LDA shrinkage can help under appropriate conditions.",
+    "Check class-wise distributions, covariance stability, calibration, and held-out performance. Fit preprocessing and any feature selection inside folds. Compare to logistic regression; normality violations do not automatically invalidate a classifier's practical predictions."
+  ],
+  "practice": "Two equally likely classes have means 0 and 6, common variance 4. Calculate log odds for class 1 at x=4, its posterior probability and the boundary. Explain when QDA might be less stable.",
+  "answer": "Log odds = ((4−0)²−(4−6)²)/(2×4)=12/8=1.5. Posterior=1/(1+exp(−1.5))≈.818. Boundary x=3. QDA estimates class-specific covariance matrices, so small classes, many features or multicollinearity can cause unstable estimates.",
+  "objectives": [
+    "Derive the linear versus quadratic boundary distinction.",
+    "Compute Gaussian posterior odds.",
+    "Compare LDA, QDA and logistic regression."
+  ],
+  "takeaways": [
+    "Derive the linear versus quadratic boundary distinction.",
+    "Compute Gaussian posterior odds.",
+    "Compare LDA, QDA and logistic regression."
+  ],
+  "common_mistakes": [
+    "Selecting model complexity on the final test set.",
+    "Treating a model assumption as verified without diagnostics.",
+    "Interpreting synthetic example performance as real-world evidence."
+  ],
+  "check": {
+    "question": "Which assumption makes the LDA decision boundary linear?",
+    "options": [
+      "All classes share the same covariance matrix",
+      "All classes have identical means",
+      "All features are binary"
+    ],
+    "correct": 0,
+    "explanation": "Shared covariance cancels the quadratic terms in pairwise log-score comparisons."
+  },
+  "resources": [
+    {
+      "title": "scikit-learn LDA and QDA",
+      "url": "https://scikit-learn.org/stable/modules/lda_qda.html"
+    }
+  ],
+  "writing_prompt": "Explain the mechanism, assumptions, worked example and limitations in your own words."
+}

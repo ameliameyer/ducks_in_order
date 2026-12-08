@@ -1614,5 +1614,29 @@
     "order": 28,
     "status": "ready",
     "file": "lessons/machine-learning-customer-lifetime-value.json"
+  },
+  {
+    "id": "statistics-nonlinear-regression-and-splines",
+    "track": "Statistics",
+    "title": "Nonlinear regression and splines",
+    "order": 19,
+    "status": "ready",
+    "file": "lessons/statistics-nonlinear-regression-and-splines.json"
+  },
+  {
+    "id": "machine-learning-linear-and-quadratic-discriminant-analysis",
+    "track": "Machine Learning",
+    "title": "Linear and quadratic discriminant analysis",
+    "order": 29,
+    "status": "ready",
+    "file": "lessons/machine-learning-linear-and-quadratic-discriminant-analysis.json"
+  },
+  {
+    "id": "machine-learning-bias-variance-and-learning-curves",
+    "track": "Machine Learning",
+    "title": "Bias–variance trade-off and learning curves",
+    "order": 30,
+    "status": "ready",
+    "file": "lessons/machine-learning-bias-variance-and-learning-curves.json"
   }
 ]

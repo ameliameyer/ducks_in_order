@@ -61,6 +61,7 @@
       "machine-learning-feature-selection",
       "machine-learning-loss-functions-and-optimization",
       "machine-learning-cross-validation",
+      "machine-learning-bias-variance-and-learning-curves",
       "machine-learning-model-evaluation"
     ],
     "optional": false
@@ -71,7 +72,9 @@
     "lessons": [
       "statistics-linear-regression",
       "statistics-model-assumptions-and-diagnostics",
+      "statistics-nonlinear-regression-and-splines",
       "statistics-logistic-regression",
+      "machine-learning-linear-and-quadratic-discriminant-analysis",
       "statistics-generalized-linear-models",
       "machine-learning-k-nearest-neighbors",
       "machine-learning-naive-bayes",

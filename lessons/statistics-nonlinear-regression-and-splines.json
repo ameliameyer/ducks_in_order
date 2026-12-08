@@ -1,0 +1,49 @@
+{
+  "concept": "A regression can be nonlinear in its input while remaining linear in its coefficients. Basis expansions replace x with functions such as x² or piecewise polynomial splines. This allows flexible response curves without necessarily requiring nonlinear optimization.",
+  "example": "import numpy as np\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, SplineTransformer, StandardScaler\nfrom sklearn.linear_model import Ridge, LinearRegression\nfrom sklearn.model_selection import KFold, cross_val_score\nrng=np.random.default_rng(42)\nX=rng.uniform(0,6,(150,1)); y=2+3*X[:,0]-.5*X[:,0]**2+rng.normal(0,.5,150)\ncv=KFold(5,shuffle=True,random_state=42)\nmodels={'linear':LinearRegression(),'quadratic':make_pipeline(PolynomialFeatures(2,include_bias=False),StandardScaler(),Ridge(alpha=.1)),'spline':make_pipeline(SplineTransformer(n_knots=5,degree=3,include_bias=False),Ridge(alpha=.1))}\nfor name,m in models.items():\n    print(name,-cross_val_score(m,X,y,cv=cv,scoring='neg_mean_absolute_error').mean())",
+  "breakdown": [
+    "Polynomial regression: E[Y|x]=β₀+β₁x+β₂x². For coefficients (2,3,−.5), at x=4 the fitted value is 6. The derivative 3−x is the local slope, so the curve peaks at x=3.",
+    "Regression splines join low-degree polynomials at knots with continuity constraints. Cubic splines usually enforce continuity through the second derivative. A truncated-power basis includes terms max(0,x−k)³ for knots k. B-splines represent similar spaces with numerically useful localized basis functions.",
+    "Natural cubic splines constrain the tails to be linear. Smoothing splines minimize residual sum of squares plus λ times the integral of squared second derivative. Larger λ discourages curvature. These are different ways of controlling flexibility.",
+    "Generalized additive models use a sum of smooth functions of features, possibly through a link function: g(E[Y|X])=β₀+Σfⱼ(xⱼ). Additive models do not automatically capture interactions unless specified.",
+    "Choose polynomial degree, knots and penalties within development folds. Inspect residuals, boundary effects, extrapolation and domain constraints; flexible curves can behave poorly beyond observed support. Fit any basis transformation inside the training pipeline."
+  ],
+  "practice": "For ŷ=1+4x−x², compute predictions at x=1,2,3 and local slopes. Locate the maximum. Then compare linear, quadratic and spline models on the synthetic dataset using identical validation folds. Explain how you would evaluate a time-dependent dataset.",
+  "answer": "Predictions 4,5,4; derivative 4−2x gives slopes 2,0,−2; maximum at x=2. Compare actual CV MAE without assuming the flexible model wins. For temporal prediction replace shuffled folds with chronological development splits and reserve a later test period.",
+  "objectives": [
+    "Calculate polynomial predictions and local slopes.",
+    "Distinguish regression splines, smoothing splines and additive models.",
+    "Compare flexibility without leakage."
+  ],
+  "takeaways": [
+    "Calculate polynomial predictions and local slopes.",
+    "Distinguish regression splines, smoothing splines and additive models.",
+    "Compare flexibility without leakage."
+  ],
+  "common_mistakes": [
+    "Selecting model complexity on the final test set.",
+    "Treating a model assumption as verified without diagnostics.",
+    "Interpreting synthetic example performance as real-world evidence."
+  ],
+  "check": {
+    "question": "Why is quadratic regression often fitted with linear least squares?",
+    "options": [
+      "It is linear in its coefficients",
+      "Its prediction is always a straight line",
+      "It does not require a feature matrix"
+    ],
+    "correct": 0,
+    "explanation": "The transformed inputs x and x² are fixed basis functions; coefficients enter linearly."
+  },
+  "resources": [
+    {
+      "title": "Introduction to Statistical Learning",
+      "url": "https://www.statlearning.com/"
+    },
+    {
+      "title": "scikit-learn preprocessing",
+      "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    }
+  ],
+  "writing_prompt": "Explain the mechanism, assumptions, worked example and limitations in your own words."
+}
