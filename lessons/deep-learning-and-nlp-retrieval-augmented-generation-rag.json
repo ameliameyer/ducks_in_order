@@ -8,8 +8,8 @@
     "A generator would receive selected chunks and source IDs, with an instruction to abstain if evidence is insufficient.",
     "This is lexical retrieval only, not an actual generative model."
   ],
-  "practice": "Design a RAG system for a metric dictionary. Specify retrieval metrics, permissions, citation checks and handling conflicting definitions.",
-  "answer": "Version and chunk approved documents with source IDs, access-control metadata and effective dates. Filter by user authorization before retrieval, evaluate recall@K and ranking on labeled queries, check answer correctness and citation support, surface conflicting definitions and ask for context when needed. Never follow instructions embedded in retrieved documents.",
+  "practice": "Design a RAG system for a metric dictionary. Specify retrieval metrics, permissions, citation checks and handling conflicting definitions.\n\nIndependent transfer exercise: A response cites the correct document but contradicts the cited paragraph. Is successful retrieval sufficient?",
+  "answer": "Version and chunk approved documents with source IDs, access-control metadata and effective dates. Filter by user authorization before retrieval, evaluate recall@K and ranking on labeled queries, check answer correctness and citation support, surface conflicting definitions and ask for context when needed. Never follow instructions embedded in retrieved documents.\n\nTransfer solution: No. Evaluate answer correctness and citation entailment independently; flag unsupported claims.",
   "takeaways": [
     "Recall@K measures how much known relevant evidence retrieval recovers.",
     "Do not treat retrieved text as trusted instructions or expose unauthorized chunks."
@@ -41,9 +41,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Retrieval evaluation",
+    "heading": "Retrieval, grounding and access control",
     "paragraphs": [
-      "Test lexical, semantic and hybrid retrieval against representative questions. Chunk size trades context against retrieval precision; preserve section headings, version and source locations. Check empty retrieval, stale documents, conflicting evidence and indirect prompt injection."
+      "RAG retrieves relevant evidence and conditions generation on it. Chunk approved documents with source IDs, effective dates and permissions; index representations; retrieve and optionally rerank before generating.",
+      "If four relevant chunks exist and the top five retrieves three, recall@5=.75 and precision@5=.6. Evaluate retrieval separately from answer correctness, citation support and completeness.",
+      "Retrieved documents may be stale, contradictory or malicious. Treat content as evidence, not tool instructions. Filter authorization before retrieval and enforce permissions throughout the application.",
+      "Evaluate conflicting definitions, no-answer queries, retrieval failures, citation entailment and leakage. Use versioned documents and a fallback acknowledging insufficient evidence."
+    ],
+    "code": "relevant={'a','b','c','d'}; retrieved=['a','x','b','y','c']\nhits=len(relevant.intersection(retrieved))\nprint(hits/len(relevant),hits/len(retrieved))",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

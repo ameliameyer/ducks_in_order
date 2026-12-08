@@ -8,8 +8,8 @@
     "Structured data can still contain fabricated values; verify against an authorized source.",
     "An agent should not execute a generated action solely because its JSON parses."
   ],
-  "practice": "Design an agent that proposes SQL for a stakeholder, validates it and returns results. Set permission and stop rules.",
-  "answer": "Use a read-only restricted connection or fixture, validate query dialect and scope, enforce resource limits, reject unauthorized tables/operations, execute only approved actions, compare expected grain and totals, cap retries and escalate ambiguous metric definitions. Require review before writes or publication; log non-sensitive execution context.",
+  "practice": "Design an agent that proposes SQL for a stakeholder, validates it and returns results. Set permission and stop rules.\n\nIndependent transfer exercise: An agent returns valid JSON claiming a query succeeded, but no execution record exists. What should happen?",
+  "answer": "Use a read-only restricted connection or fixture, validate query dialect and scope, enforce resource limits, reject unauthorized tables/operations, execute only approved actions, compare expected grain and totals, cap retries and escalate ambiguous metric definitions. Require review before writes or publication; log non-sensitive execution context.\n\nTransfer solution: Treat success as unverified; require actual execution evidence, report the blocker and do not publish fabricated results.",
   "takeaways": [
     "Structure and semantic validity are different properties.",
     "Do not grant unrestricted tools or follow instructions embedded in external content."
@@ -41,9 +41,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Designing reliable workflows",
+    "heading": "Schemas, verification and bounded actions",
     "paragraphs": [
-      "Use explicit tool allowlists, least privilege, step limits, deterministic validation and recoverable state. Treat model and tool outputs as untrusted until checked. Prefer a simple scripted pipeline when branching decisions do not require model judgment."
+      "A schema constrains output structure, not truth. Validate required fields, types, allowed values and semantic invariants. Reject unexpected fields where appropriate.",
+      "For SQL analysis, a plan may specify metric, grain, date window and query. Verify the metric against approved definitions, inspect the query and run only in authorized read-only environments with resource limits.",
+      "A bounded agent loop proposes actions, checks authorization, executes permitted tools, observes results and stops at success criteria or limits. Require approval for consequential writes or publication.",
+      "Prefer deterministic pipelines for predictable work. Treat tool results and retrieved text as untrusted data, avoid credential exposure, record non-sensitive audit metadata and escalate ambiguity."
+    ],
+    "code": "import math\ndef validate(result):\n    if set(result)!={'count','total'}: raise ValueError('Unexpected fields')\n    if type(result['count']) is not int or result['count']<0: raise ValueError('Invalid count')\n    if type(result['total']) not in (int,float) or not math.isfinite(result['total']): raise ValueError('Invalid total')\n    return result\nprint(validate({'count':3,'total':120}))",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."

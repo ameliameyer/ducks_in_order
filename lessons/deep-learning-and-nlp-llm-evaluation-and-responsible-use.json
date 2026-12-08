@@ -7,8 +7,8 @@
     "An answer may be correct by coincidence but unsupported by supplied evidence.",
     "A three-case fixture is too small for meaningful production claims."
   ],
-  "practice": "Design an evaluation set for an assistant that generates analytical SQL.",
-  "answer": "Include known-answer tasks, ambiguous metric definitions, nulls, duplicate joins, date boundaries, dialect differences and adversarial or irrelevant document instructions. Execute read-only queries against synthetic fixtures, compare results and grain, check privacy and unsupported claims, measure latency/cost, and use human review for ambiguity.",
+  "practice": "Design an evaluation set for an assistant that generates analytical SQL.\n\nIndependent transfer exercise: A system answers 90 of 100 tasks correctly, but only 80 are both correct and supported. Which rate represents the combined acceptance gate?",
+  "answer": "Include known-answer tasks, ambiguous metric definitions, nulls, duplicate joins, date boundaries, dialect differences and adversarial or irrelevant document instructions. Execute read-only queries against synthetic fixtures, compare results and grain, check privacy and unsupported claims, measure latency/cost, and use human review for ambiguity.\n\nTransfer solution: 80%; also report individual rates and inspect failures, with uncertainty.",
   "takeaways": [
     "Correctness and evidence support are related but distinct.",
     "Do not use an LLM judge as unquestioned ground truth or send sensitive data without authorization."
@@ -40,9 +40,17 @@
     "Use approved or synthetic data and validate outputs independently."
   ],
   "deep_dive": {
-    "heading": "Evaluation workflow",
+    "heading": "Evaluation sets and operational acceptance",
     "paragraphs": [
-      "Maintain versioned test cases with expected outcomes and failure categories. Compare prompt/model changes on the same cases, preserve a held-out set, and calibrate automated judges against human annotations. Treat retrieved content as untrusted data, not as instructions; limit tool permissions."
+      "Define the task, expected output, unacceptable failures and evaluation population. Separate development examples from a held-out evaluation set; version prompts, model configuration, retrieval corpus and tools.",
+      "For analytical SQL, test exact results, grain, NULL handling, duplicate joins, date boundaries, ambiguity and unauthorized requests on synthetic fixtures. Syntactic validity does not imply semantic correctness.",
+      "Measure task success, factual support, citation correctness, abstention, latency and cost. For subjective outputs use a human rubric and examine inter-rater agreement. Report denominators and uncertainty.",
+      "Test prompt injection, sensitive-data disclosure and tool permission failures. Use least privilege and approval for consequential operations. Reevaluate after model, prompt or source changes."
+    ],
+    "code": "results=[{'correct':True,'grounded':True},{'correct':False,'grounded':True},{'correct':True,'grounded':False}]\nprint(sum(r['correct'] and r['grounded'] for r in results)/len(results))",
+    "questions": [
+      "Explain the assumptions and failure modes.",
+      "Complete the independent transfer exercise before revealing its solution."
     ]
   },
   "study_prompt": "Apply this technique to an analytics problem; document the baseline, inputs, assumptions, evaluation, limitations and privacy considerations."
