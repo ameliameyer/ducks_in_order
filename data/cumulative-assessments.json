@@ -966,5 +966,313 @@
         ]
       }
     ]
+  },
+  {
+    "id": "academy-experimentation-v1",
+    "title": "Academy · Experimentation and causal inference",
+    "scenario": "A product team evaluates a checkout change and a separate observational rollout.",
+    "task": "Work independently. Show calculations, implementation logic, assumptions and limitations. Self-score against the rubric after revealing solutions. Critical validity errors require remediation regardless of score.",
+    "datasetLabel": "Assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Randomized experiment: 4,000 users per arm, A 320 conversions and B 400; errors A 40, B 72. Minimum worthwhile conversion lift 1 point; maximum acceptable error increase .5 points. Separate regional rollout: treated pre/post 200/240, comparison 150/180.",
+    "sections": [
+      {
+        "title": "Design and integrity",
+        "task": "Specify estimand, assignment, stopping rule, guardrail and integrity checks. Explain when cluster-aware inference is needed.",
+        "solution": "ITT difference in conversion rates among eligible assigned users with fixed observation window; prespecify alpha, power, duration, assignment ratio, success and guardrails. Verify unique units, assignment integrity, missingness, exposure and mature labels. If accounts randomized, account-aware inference and explicit weighting.",
+        "points": 25,
+        "rubric": [
+          [
+            "Design and estimand",
+            12
+          ],
+          [
+            "Integrity and stopping",
+            13
+          ]
+        ]
+      },
+      {
+        "title": "Experiment calculations",
+        "task": "Compute absolute and relative conversion lift, pooled z-statistic, approximate unpooled 95% CI and error-rate difference. Recommend a decision.",
+        "solution": "A=.08 B=.10, lift .02 or 2 points, relative 25%. Pooled p=.09, SE≈.00640,z≈3.13,p≈.0018. Unpooled SE≈.00639, CI≈[.0075,.0325]. Error increase=.018−.01=.008 or .8 points, exceeding guardrail estimate. Do not ship as-is; examine guardrail uncertainty under prespecified rule and practical threshold.",
+        "points": 25,
+        "rubric": [
+          [
+            "Effect and interval",
+            15
+          ],
+          [
+            "Guardrail and decision",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Power and repeated tests",
+        "task": "Explain sample-size inputs, five-look Bonferroni rule and ideal CUPED variance reduction with correlation .6.",
+        "solution": "Inputs baseline variance/rate, MDE, alpha, power, allocation and dependence. Five prespecified valid tests use .01 each for familywise .05 by union bound. CUPED variance ratio=1−.6²=.64; SE ratio=.8. Use pre-treatment covariates and appropriate inference.",
+        "points": 25,
+        "rubric": [
+          [
+            "Power and stopping",
+            12
+          ],
+          [
+            "CUPED calculation and assumptions",
+            13
+          ]
+        ]
+      },
+      {
+        "title": "Causal identification",
+        "task": "Calculate DiD; explain parallel trends and distinguish confounder, mediator and collider. Propose alternative designs.",
+        "solution": "DiD=(240−200)−(180−150)=10. Parallel untreated trends, no anticipation/spillovers and stable composition matter; pretrends cannot prove identification. Confounder causes treatment/outcome; mediator lies on causal pathway; collider is common consequence. Consider randomized rollout or credible RD/IV under explicit assumptions.",
+        "points": 25,
+        "rubric": [
+          [
+            "DiD and assumptions",
+            12
+          ],
+          [
+            "Causal reasoning and design",
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-production-v1",
+    "title": "Academy · Production data science",
+    "scenario": "A churn pipeline must score customers every week without corrupting decisions when data changes.",
+    "task": "Work independently. Show calculations, implementation logic, assumptions and limitations. Self-score against the rubric after revealing solutions. Critical validity errors require remediation regardless of score.",
+    "datasetLabel": "Assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Training cutoff Monday 00:00. Purchase event Sunday 18:00, ingested Monday 09:00. Reference bins [.5,.3,.2], current [.3,.4,.3]. Champion recall .80 precision .50; challenger recall .85 precision .35; minimum precision .45.",
+    "sections": [
+      {
+        "title": "Reproducibility",
+        "task": "Design a versioned training manifest and pipeline with train/test isolation and automated tests.",
+        "solution": "Record code commit, source snapshot/hash, query cutoff, feature definitions, split IDs, dependencies, random seed, parameters, metrics and artifact checksum. Bundle fitted preprocessing and estimator. Assert key uniqueness, split disjointness, schema and as-of validity.",
+        "points": 25,
+        "rubric": [
+          [
+            "Manifest",
+            12
+          ],
+          [
+            "Pipeline and validation",
+            13
+          ]
+        ]
+      },
+      {
+        "title": "Point-in-time scoring",
+        "task": "Should the Sunday purchase enter Monday 00:00 features? Design a batch contract and retry behavior.",
+        "solution": "No; it was unavailable at cutoff. Require event and availability timestamps, eligible IDs, version, as-of date, schema and freshness. Idempotent output key (customer,model version,cutoff); quarantine duplicates or reject batch; reconcile counts.",
+        "points": 25,
+        "rubric": [
+          [
+            "Availability reasoning",
+            10
+          ],
+          [
+            "Scoring contract and idempotency",
+            15
+          ]
+        ]
+      },
+      {
+        "title": "Monitoring",
+        "task": "Calculate PSI using supplied bins, distinguish drift types and design delayed-label response.",
+        "solution": "PSI=.2 ln(5/3)+.1 ln(4/3)+.1 ln(3/2)≈.1715. Fixed bins and smoothing policy; threshold heuristic. Covariate shift P(X), label shift P(Y) with invariant P(X|Y), concept drift P(Y|X). Check source integrity and seasonality; evaluate matured labels before concluding degradation.",
+        "points": 25,
+        "rubric": [
+          [
+            "PSI calculation",
+            8
+          ],
+          [
+            "Drift and monitoring",
+            17
+          ]
+        ]
+      },
+      {
+        "title": "Governance and release",
+        "task": "Should challenger replace champion? Propose release tests, rollback and privacy safeguards.",
+        "solution": "No; challenger precision .35 fails .45 gate. Compare candidates on same chronological holdout, calibration, subgroup uncertainty and costs. Use approval, shadow/canary where appropriate, compatible rollback, data minimization and authorized logging. Never promote solely on drift or recall.",
+        "points": 25,
+        "rubric": [
+          [
+            "Promotion reasoning",
+            10
+          ],
+          [
+            "Release and governance",
+            15
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-specializations-v1",
+    "title": "Academy · Applied specializations",
+    "scenario": "Solve several independent applications. These are optional breadth checks rather than prerequisites for core mastery.",
+    "task": "Work independently. Show calculations, implementation logic, assumptions and limitations. Self-score against the rubric after revealing solutions. Critical validity errors require remediation regardless of score.",
+    "datasetLabel": "Assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Survival: 5 at risk initially, event at 1, censor at 2, event at 4, remaining two censored later. CLV: annual contribution 200, retention .75, discount .10, horizon 2. Forecast actual [0,10,20], prediction [2,8,25], naive training MAE 4. Ranking: relevant at ranks 1 and 3 of 5; 4 relevant total.",
+    "sections": [
+      {
+        "title": "Survival and CLV",
+        "task": "Compute Kaplan–Meier survival after both events and discounted CLV. Explain censoring and payment timing.",
+        "solution": "S(1)=4/5=.8; S(4)=.8×2/3≈.5333. CLV=200(.75/1.1)+200(.75/1.1)^2=$229.34. Censored accounts are not known never to churn. Contribution paid at year-end conditional on survival.",
+        "points": 25,
+        "rubric": [
+          [
+            "Survival",
+            10
+          ],
+          [
+            "CLV",
+            10
+          ],
+          [
+            "Assumptions",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Forecasting",
+        "task": "Compute MAE, RMSE, MASE; explain MAPE failure and design rolling-origin evaluation.",
+        "solution": "Absolute errors 2,2,5; MAE=3, RMSE=√11≈3.317, MASE=.75. MAPE undefined at zero. Use chronological rolling origins, same horizons, seasonal-naive baseline, development-only tuning and final holdout. Evaluate interval coverage and width.",
+        "points": 25,
+        "rubric": [
+          [
+            "Metrics",
+            12
+          ],
+          [
+            "Temporal evaluation",
+            13
+          ]
+        ]
+      },
+      {
+        "title": "Ranking and text",
+        "task": "Compute precision@5 and recall@5; design a text classification pipeline and retrieval evaluation.",
+        "solution": "Precision=.4, recall=.5. Fit TF-IDF and classifier within training folds, time/customer-disjoint split, macro-F1 and class recall. For retrieval use representative relevance judgments, recall@K, ranking quality and authorized candidates. Missing interaction is not necessarily dislike.",
+        "points": 25,
+        "rubric": [
+          [
+            "Ranking metrics",
+            8
+          ],
+          [
+            "NLP and retrieval design",
+            17
+          ]
+        ]
+      },
+      {
+        "title": "Neural networks and generative AI",
+        "task": "Count parameters for dense 4→8→3 with biases. Compute attention output for uniform weights and values [3,6,9], then mask last. Design LLM evaluation.",
+        "solution": "Parameters 4×8+8+8×3+3=67. Attention 6 unmasked,4.5 masked. Evaluate representative held-out tasks, factual support, exact results, permission failures, abstention, latency and cost; schemas do not prove truth.",
+        "points": 25,
+        "rubric": [
+          [
+            "Network and attention calculations",
+            12
+          ],
+          [
+            "Evaluation and safeguards",
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "academy-final-v1",
+    "title": "Academy · Final cross-topic data science assessment",
+    "scenario": "A fictional service business asks whether a new retention program should be expanded. Data quality, prediction, causal evaluation and operations are intertwined.",
+    "task": "Work independently. Show calculations, implementation logic, assumptions and limitations. Self-score against the rubric after revealing solutions. Critical validity errors require remediation regardless of score.",
+    "datasetLabel": "Assessment fixture and assumptions",
+    "copyLabel": "Copy assessment fixture",
+    "dataset": "Customer scoring cohorts 0–3 chronological; fully observed 90-day outcomes. Cases may have multiple products and payments. One source changed its churn definition in cohort 2. Cohort 3 has 1000 customers,100 churned; 100 highest-risk flags include 45 churners. Pilot randomized A/B: 500 per arm, retained A=400,B=425; contact cost $15, value of prevented churn $100. Assume treatment cost applies per assigned treated customer.",
+    "sections": [
+      {
+        "title": "Investigation and data contract",
+        "task": "Define target, estimand, source/grain validation, and how to handle changed churn definition. Separate descriptive, predictive and causal questions.",
+        "solution": "Define customer-level as-of eligibility and 90-day outcome, consistent operational churn definition, product/payment aggregation and source reconciliation. Investigate definition change, reconstruct comparable labels if possible or restrict/document affected periods. Descriptive rate, prospective risk, and treatment effect are distinct.",
+        "points": 25,
+        "rubric": [
+          [
+            "Grain, definition and integrity",
+            15
+          ],
+          [
+            "Distinct analytical questions",
+            10
+          ]
+        ]
+      },
+      {
+        "title": "Predictive implementation",
+        "task": "Design leakage-safe model selection, calculate capacity precision/recall and all-negative accuracy. Explain calibration and operational ranking.",
+        "solution": "Train 0–1, develop 2 only after label consistency resolved, evaluate 3 once. Fit transforms within development folds; compare prevalence, logistic/tree baselines. Precision=.45, recall=.45; all-negative accuracy=.9. Evaluate AP, Brier and subgroup performance; rank risk does not identify incremental benefit.",
+        "points": 25,
+        "rubric": [
+          [
+            "Pipeline and split",
+            12
+          ],
+          [
+            "Metrics",
+            8
+          ],
+          [
+            "Decision limitations",
+            5
+          ]
+        ]
+      },
+      {
+        "title": "Causal and economic evaluation",
+        "task": "Compute pilot lift, approximate unpooled 95% interval and incremental net value per assigned treatment. Recommend next action.",
+        "solution": "Retention A=.8 B=.85; lift=.05; SE=√(.8×.2/500+.85×.15/500)≈.02398; CI≈[.003,.097]. Net expected value per treated=.05×100−15=−$10; break-even lift=.15. Under stated costs even upper interval is below break-even. Do not expand as-is; verify experiment integrity and economics, consider alternative treatment and prespecified follow-up.",
+        "points": 25,
+        "rubric": [
+          [
+            "Effect and uncertainty",
+            12
+          ],
+          [
+            "Economics and recommendation",
+            13
+          ]
+        ]
+      },
+      {
+        "title": "Operational delivery and communication",
+        "task": "Write a one-page executive recommendation outline and a release/monitoring plan. Include limitations and critical failure conditions.",
+        "solution": "Report measurement issue, baseline/predictive evidence, randomized estimate and interval, unfavorable unit economics, decision not to expand unchanged. Separate risk scoring from intervention effect. Version data/model, validate as-of features, monitor quality and matured outcomes, define owner, fallback and rollback. Critical failures: leakage, wrong denominator, unresolved label inconsistency, unsupported causal claims.",
+        "points": 25,
+        "rubric": [
+          [
+            "Clear evidence-based memo",
+            12
+          ],
+          [
+            "Monitoring and governance",
+            13
+          ]
+        ]
+      }
+    ]
   }
 ]
