@@ -4,7 +4,7 @@
   "breakdown": [
     "Identify the actual staffing decision and constraints.",
     "Define the 12-week arrival cohort and separately account for existing backlog.",
-    "Keep ticket, queue visit and queue-period grains distinct.",
+    "Decide whether you are studying tickets or individual queue visits; count each observation at the appropriate level.",
     "Define outcomes, denominators, measurement clocks and unresolved cases.",
     "Compare demand, capacity and delay mechanisms before selecting a forecasting or causal method.",
     "Define an action rule, validation and uncertainty."
@@ -82,11 +82,103 @@
       ]
     },
     {
-      "title": "Unit of analysis — What does one observation represent?",
+      "title": "Unit of analysis — What are we studying?",
       "paragraphs": [
-        "One ticket is the primary unit for ticket-level resolution and SLA outcomes. Its queue assignment history is a related event-level table: one ticket can visit multiple queues or return to the same queue.",
-        "The unit of analysis is not the measurement unit. Ticket is the observational unit; business hours are a measurement unit for time. If you want to study waiting in each queue, one queue visit is a second, distinct grain. For staffing forecasts, queue × day or queue × hour is an appropriate planning grain.",
-        "Joining ticket outcomes to every assignment event and then averaging or counting without accounting for that grain can give transferred tickets extra weight. Calculate ticket-level metrics once per ticket; aggregate nonoverlapping queue intervals separately."
+        "Since we are investigating why support tickets take so long to complete, our unit of analysis would be an individual support ticket. However, a ticket may move between multiple support queues before being resolved.",
+        "Consider the following ticket history:"
+      ],
+      "blocks": [
+        {
+          "table": {
+            "headers": [
+              "Ticket",
+              "Queue",
+              "Time spent"
+            ],
+            "rows": [
+              [
+                "101",
+                "Tier 1",
+                "2 hours"
+              ],
+              [
+                "101",
+                "Tier 2",
+                "6 hours"
+              ],
+              [
+                "101",
+                "Tier 3",
+                "4 hours"
+              ],
+              [
+                "102",
+                "Tier 1",
+                "3 hours"
+              ]
+            ]
+          }
+        },
+        {
+          "paragraphs": [
+            "Although we have four records, we only have two tickets. Depending on our question, we may want to look at this data differently."
+          ]
+        },
+        {
+          "heading": "Question A: How long does it take to resolve a ticket?",
+          "table": {
+            "headers": [
+              "Ticket",
+              "Total time"
+            ],
+            "rows": [
+              [
+                "101",
+                "12 hours"
+              ],
+              [
+                "102",
+                "3 hours"
+              ]
+            ]
+          },
+          "paragraphs": [
+            "Our unit of analysis is the ticket. The average resolution time is (12 + 3) / 2 = 7.5 hours, assuming the recorded times cover the entire resolution period without overlap."
+          ]
+        },
+        {
+          "heading": "Question B: How much time do tickets spend in each queue?",
+          "table": {
+            "headers": [
+              "Queue",
+              "Average time per visit"
+            ],
+            "rows": [
+              [
+                "Tier 1",
+                "2.5 hours"
+              ],
+              [
+                "Tier 2",
+                "6 hours"
+              ],
+              [
+                "Tier 3",
+                "4 hours"
+              ]
+            ]
+          },
+          "paragraphs": [
+            "Our unit of analysis is now an individual queue visit. The underlying data hasn't changed. What we're studying has changed."
+          ]
+        },
+        {
+          "heading": "Why does this matter?",
+          "paragraphs": [
+            "If we counted the four original records as four separate tickets, we would overestimate the number of tickets our department received. In SQL, you may already account for this when deciding whether to use COUNT(*) or COUNT(DISTINCT TicketID).",
+            "This is also what we mean by data grain: what one row of a dataset represents. A ticket is what we study; hours are how we measure time."
+          ]
+        }
       ]
     },
     {
