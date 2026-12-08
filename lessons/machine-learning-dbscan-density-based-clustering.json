@@ -7,8 +7,8 @@
     "The isolated point 10 has insufficient neighbors.",
     "Expected labels are [0,0,0,1,1,1,-1] up to cluster-label permutation."
   ],
-  "practice": "With points [0,.1,.2,1] and eps=.11, min_samples=3, classify each point as core, border or noise.",
-  "answer": ".1 is core (neighbors 0,.1,.2). 0 and .2 are border (two neighbors including self, reachable from .1). 1 is noise.",
+  "practice": "With points [0,.1,.2,1] and eps=.11, min_samples=3, classify each point as core, border or noise.\n\nIndependent transfer exercise: For [0,.1,.2,.3,2] with eps=.11 and min_samples=3, identify core, border and noise points.",
+  "answer": ".1 is core (neighbors 0,.1,.2). 0 and .2 are border (two neighbors including self, reachable from .1). 1 is noise.\n\nTransfer solution: Core=.1,.2; border=0,.3; noise=2. The first four points form one density-connected cluster.",
   "takeaways": [
     "DBSCAN explicitly labels points not assigned to a dense cluster as noise.",
     "A single eps may fail when densities vary; high-dimensional distances can lose usefulness."
@@ -39,9 +39,18 @@
     "A single eps may fail when densities vary; high-dimensional distances can lose usefulness."
   ],
   "deep_dive": {
-    "heading": "Parameter selection",
+    "heading": "Density reachability and parameter selection",
     "paragraphs": [
-      "Inspect nearest-neighbor distances, domain distance scales and sensitivity across plausible eps/min_samples choices. Scale features appropriately. DBSCAN does not provide ordinary predict for arbitrary new observations in scikit-learn; plan assignment of future points separately."
+      "Define N_eps(p) as all observations within eps of p, including p. A core point has at least min_samples neighbors. Border points have fewer neighbors but fall within a core neighborhood. Noise is not reachable from a core. A chain of reachable core points can form a curved cluster.",
+      "For [0,.1,.2,1] with eps=.11 and min_samples=3, neighborhoods are {0,.1}, {0,.1,.2}, {.1,.2}, {1}. Only .1 is core; 0 and .2 are border; 1 is noise.",
+      "DBSCAN expands from core points by following density-connected neighborhoods. Border points reachable from multiple clusters can be assigned differently depending on order. Label −1 denotes noise in scikit-learn, not a verified anomaly.",
+      "Choose eps in the scaled feature space; a sorted distance-to-kth-neighbor plot may reveal a transition, but there is no universal elbow. Explore parameter sensitivity, noise fraction and cluster sizes. Increasing min_samples typically requires denser neighborhoods.",
+      "DBSCAN handles irregular shapes but struggles with substantially varying densities, high dimensions and unsuitable distances. HDBSCAN or OPTICS may help with variable density; compare empirically. Standard DBSCAN has no ordinary predict method for new data."
+    ],
+    "code": "import numpy as np\nfrom sklearn.cluster import DBSCAN\nfrom sklearn.neighbors import NearestNeighbors\nX=np.array([[0.],[.1],[.2],[3.],[3.1],[3.2],[10.]])\nd,_=NearestNeighbors(n_neighbors=3).fit(X).kneighbors(X)\nprint(np.sort(d[:,-1]))\nfor eps in [.11,.25,4.0]:\n    m=DBSCAN(eps=eps,min_samples=3).fit(X)\n    print(eps,m.labels_,m.core_sample_indices_)",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

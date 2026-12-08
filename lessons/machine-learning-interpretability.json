@@ -7,8 +7,8 @@
     "Shuffle one feature repeatedly and measure baseline minus shuffled score; positive importance means performance deteriorates.",
     "Correlated features can substitute for each other and mask importance. Negative estimates are possible."
   ],
-  "practice": "Two highly correlated predictors have low individual permutation importance, but removing both worsens performance. Explain why and propose additional checks.",
-  "answer": "Each predictor may substitute for the other. Joint permutation or group ablation can assess their combined contribution. Inspect held-out performance, correlation, local explanations and domain validity; do not equate importance with causal influence.",
+  "practice": "Two highly correlated predictors have low individual permutation importance, but removing both worsens performance. Explain why and propose additional checks.\n\nIndependent transfer exercise: A model explanation has baseline log odds 0 and contributions +1 and −.5. Compute predicted probability, and explain why contributions cannot be read as probability-point effects.",
+  "answer": "Each predictor may substitute for the other. Joint permutation or group ablation can assess their combined contribution. Inspect held-out performance, correlation, local explanations and domain validity; do not equate importance with causal influence.\n\nTransfer solution: Total log odds=.5; sigmoid(.5)≈.6225. The sigmoid is nonlinear, so log-odds contributions are not additive probability changes.",
   "takeaways": [
     "It measures a fitted model's reliance under a perturbation, not causal impact.",
     "Avoid explaining a poorly validated model; correlated features and unrealistic perturbations can mislead."
@@ -39,9 +39,18 @@
     "Avoid explaining a poorly validated model; correlated features and unrealistic perturbations can mislead."
   ],
   "deep_dive": {
-    "heading": "Explaining models responsibly",
+    "heading": "Global and local explanations, including SHAP",
     "paragraphs": [
-      "A local attribution decomposes a prediction relative to a reference or background under method-specific assumptions. Different backgrounds may change attributions. Partial dependence can average predictions at unrealistic feature combinations. Use conditional methods, domain review and actual error analysis where appropriate."
+      "Interpretability describes model behavior, not causal effects. Global methods summarize behavior over a population; local methods explain individual predictions. Start with a clear question: which features drive held-out accuracy, how predictions vary, or why a particular prediction differs from baseline?",
+      "Permutation importance compares a validation score before and after shuffling a feature. For MAE baseline 4 and shuffled MAE 7, error increases by 3. Correlated features can substitute for each other, and shuffling can create unrealistic combinations; use grouped permutation or ablation where appropriate.",
+      "Partial dependence averages model predictions as one feature is varied across rows; ICE curves show individual trajectories. Correlation can lead to extrapolation into implausible combinations. Accumulated local effects can reduce some extrapolation but has its own assumptions.",
+      "SHAP values allocate a prediction difference relative to an expected model output using Shapley-value principles. For baseline 50, contributions +12, −4, +2 on the same output scale give prediction 60. For classification, output may be log odds rather than probability; inspect the explainer configuration. Background and dependence assumptions matter.",
+      "Use explanations alongside model validation, subgroup error analysis and domain review. A feature contribution is not what would happen under an intervention. Avoid interpreting an attractive plot as proof of fairness or correctness."
+    ],
+    "code": "from sklearn.datasets import load_diabetes\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.inspection import permutation_importance\nX,y=load_diabetes(return_X_y=True,as_frame=True)\nXtr,Xte,ytr,yte=train_test_split(X,y,random_state=42)\nm=RandomForestRegressor(n_estimators=100,random_state=42).fit(Xtr,ytr)\nr=permutation_importance(m,Xte,yte,n_repeats=5,random_state=42,scoring='neg_mean_absolute_error')\nprint(sorted(zip(X.columns,r.importances_mean),key=lambda z:z[1],reverse=True))",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

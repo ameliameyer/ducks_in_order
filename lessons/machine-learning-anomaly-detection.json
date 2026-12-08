@@ -7,8 +7,8 @@
     "In scikit-learn predict returns -1 for outliers and 1 for inliers.",
     "Decision function values below zero indicate outliers at the fitted threshold; contamination sets an assumed training outlier proportion, not a known truth."
   ],
-  "practice": "Values are [9,10,10,11,100]. Compute median and median absolute deviation (MAD), and the modified z-score for 100 using .6745*(x−median)/MAD.",
-  "answer": "Median=10; deviations [1,0,0,1,90], MAD=1; score=.6745×90=60.705. Investigate the extreme; do not delete automatically. Handle MAD=0 separately.",
+  "practice": "Values are [9,10,10,11,100]. Compute median and median absolute deviation (MAD), and the modified z-score for 100 using .6745*(x−median)/MAD.\n\nIndependent transfer exercise: An alert team can review 50 cases daily. Among the top 50 flags, 15 are confirmed fraud; 30 fraud cases occurred in the evaluated population. Calculate precision at 50 and recall, assuming all cases are labeled.",
+  "answer": "Median=10; deviations [1,0,0,1,90], MAD=1; score=.6745×90=60.705. Investigate the extreme; do not delete automatically. Handle MAD=0 separately.\n\nTransfer solution: Precision=15/50=.30; recall=15/30=.50. If unreviewed cases are not reliably labeled, recall cannot be established this way.",
   "takeaways": [
     "Anomaly scores identify candidates, not confirmed causes.",
     "Avoid future-derived features and evaluating alerts only on reviewed positives."
@@ -39,9 +39,18 @@
     "Avoid future-derived features and evaluating alerts only on reviewed positives."
   ],
   "deep_dive": {
-    "heading": "Operational anomaly systems",
+    "heading": "Robust scores, isolation and alert policies",
     "paragraphs": [
-      "Separate detecting anomalies in historical contaminated data from novelty detection on future data. For time series, account for seasonality and changing baselines. Track precision at alert capacity, review outcomes and drift; verify that false positives do not overwhelm investigators."
+      "An anomaly is an observation inconsistent with a reference pattern. Point anomalies are unusual individually; contextual anomalies are unusual given time or group; collective anomalies are unusual sequences. Detection is not proof of error or fraud.",
+      "A robust univariate score uses median and MAD=median(|x−median|). Modified z=.6745(x−median)/MAD. For [9,10,10,11,100], median=10 and MAD=1, giving score 60.705 for 100. MAD=0 needs a separate policy. A common threshold is a heuristic, not a guaranteed false-positive rate.",
+      "Isolation Forest uses random feature splits; unusual points tend to require shorter isolation paths. Local Outlier Factor compares local density with neighbors; it can detect points unusual relative to a neighborhood. One-class SVM estimates a boundary for normal data, but scaling and tuning matter.",
+      "Distinguish outlier detection in contaminated historical data from novelty detection on new observations. Fit on an appropriate reference period; avoid future information. For LOF, use novelty=True when predicting new observations and follow its separate scoring semantics.",
+      "Select an alert threshold with labeled cases, review capacity or documented cost. Report precision at top K, recall where labels exist, false-alert volume, and time/subgroup performance. Monitor drift and investigate flags before deleting data."
+    ],
+    "code": "import numpy as np\nfrom sklearn.ensemble import IsolationForest\nX=np.array([[0],[.1],[-.1],[.2],[-.2],[10.]])\nm=IsolationForest(contamination=1/6,random_state=42).fit(X)\nprint(m.predict(X),m.decision_function(X))\n# Lower decision_function values indicate more unusual points.",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

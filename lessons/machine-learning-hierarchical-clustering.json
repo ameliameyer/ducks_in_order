@@ -7,8 +7,8 @@
     "The linkage matrix records merges, heights and resulting cluster sizes.",
     "Cutting at height 2 yields two clusters; numeric labels are arbitrary."
   ],
-  "practice": "For clusters A={0,2}, B={5,9}, compute single, complete and average linkage distances.",
-  "answer": "Cross distances: 5,9,3,7. Single=3, complete=9, average=6. Choice affects group shape and sensitivity to chaining.",
+  "practice": "For clusters A={0,2}, B={5,9}, compute single, complete and average linkage distances.\n\nIndependent transfer exercise: For clusters A={1,3}, B={7,8}, calculate single, complete, average linkage and Ward SSE increase.",
+  "answer": "Cross distances: 5,9,3,7. Single=3, complete=9, average=6. Choice affects group shape and sensitivity to chaining.\n\nTransfer solution: Cross distances 6,7,4,5; single=4, complete=7, average=5.5. Centroids 2 and 7.5, sizes 2 each; Ward SSE increase=(2×2/4)×5.5²=30.25.",
   "takeaways": [
     "Complete linkage defines distance by the maximum pairwise distance.",
     "Do not read dendrogram leaf order as a metric ranking; distance-based clustering is sensitive to scaling."
@@ -39,9 +39,18 @@
     "Do not read dendrogram leaf order as a metric ranking; distance-based clustering is sensitive to scaling."
   ],
   "deep_dive": {
-    "heading": "When to use it",
+    "heading": "Linkage, merge heights and dendrograms",
     "paragraphs": [
-      "Hierarchical clustering is useful when nested segments are meaningful or K is not known beforehand. Pairwise-distance methods can require quadratic memory or time depending on implementation. Validate cluster stability and interpretability rather than treating the dendrogram as ground truth."
+      "Agglomerative clustering starts with singleton clusters. At each step, choose the closest pair according to a linkage criterion, merge them, recompute distances and repeat until one cluster remains. Cutting the resulting tree yields a partition.",
+      "For A={0,2}, B={5,9}, cross distances are 5,9,3,7. Single linkage uses min=3, complete uses max=9, average uses mean=6. Single can chain across bridges; complete favors compact groups; average balances pairwise distances.",
+      "Ward linkage chooses the merge minimizing the increase in within-cluster SSE. For sizes n_A,n_B and centroids μ_A,μ_B, the increase is n_A n_B/(n_A+n_B)×||μ_A−μ_B||². For A and B above, means 1 and 7, sizes 2 each, increase=36. Ward requires Euclidean geometry; software merge heights may use a transformed scale.",
+      "A dendrogram joins branches at linkage heights, not probabilities or elapsed time. For points 0,1,5,6 under complete linkage, pairs merge at distance 1, then the two pairs merge at distance 6. A cut at height 2 yields two clusters. Ties can alter merge order.",
+      "Hierarchical methods can be expensive for large n and generally do not give a native out-of-sample prediction rule. Select linkage and cuts using stability, interpretability and domain constraints, not the appearance of the tree alone."
+    ],
+    "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy.cluster.hierarchy import linkage,dendrogram,fcluster\nX=np.array([[0.],[1.],[5.],[6.]])\nZ=linkage(X,method='complete')\nprint(Z, fcluster(Z,t=2,criterion='distance'))\ndendrogram(Z)\nplt.axhline(2,color='gray',linestyle='--')\nplt.ylabel('Complete-linkage distance')\nplt.show()",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

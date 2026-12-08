@@ -7,8 +7,8 @@
     "The leading component explains all variance; the second has approximately zero variance.",
     "Transform returns projected coordinates; reconstruction can recover these rank-one data with one component."
   ],
-  "practice": "Covariance eigenvalues are 6,3,1. How much variance do the first two components retain? Explain when standardizing features changes PCA.",
-  "answer": "(6+3)/(6+3+1)=90%. Scaling alters relative variance and therefore covariance geometry. Standardize when units should not dominate; fit on training data for predictive evaluation.",
+  "practice": "Covariance eigenvalues are 6,3,1. How much variance do the first two components retain? Explain when standardizing features changes PCA.\n\nIndependent transfer exercise: A covariance matrix has eigenvalues 9,4,1. How many components retain at least 90% variance? What does this not guarantee?",
+  "answer": "(6+3)/(6+3+1)=90%. Scaling alters relative variance and therefore covariance geometry. Standardize when units should not dominate; fit on training data for predictive evaluation.\n\nTransfer solution: First two retain 13/14≈92.86%, so two suffice. This does not guarantee predictive usefulness, causal meaning or preservation of rare signals.",
   "takeaways": [
     "PCA uses feature variation without target labels.",
     "Do not assume high-variance components are predictive; avoid fitting PCA on held-out rows."
@@ -39,9 +39,18 @@
     "Do not assume high-variance components are predictive; avoid fitting PCA on held-out rows."
   ],
   "deep_dive": {
-    "heading": "Mathematical intuition",
+    "heading": "Covariance, eigenvectors and reconstruction",
     "paragraphs": [
-      "For centered X, covariance is XᵀX/(n−1). For a unit vector v, projected variance is vᵀCv. Its maximum occurs at the largest-eigenvalue eigenvector. PCA reduces dimensions but may obscure feature meaning and nonlinear structure."
+      "Center the data by subtracting each feature mean. The sample covariance matrix is C=X_centeredᵀX_centered/(n−1). For unit vector v, projected variance is vᵀCv. The largest-eigenvalue eigenvector maximizes this quantity; successive eigenvectors are orthogonal.",
+      "For X rows (1,1),(2,2),(3,3),(4,4), mean=(2.5,2.5); C has every entry 5/3. Eigenvalues are 10/3 and 0, eigenvectors proportional to (1,1) and (1,−1). The first component retains 100% of variance; signs are arbitrary.",
+      "Scores are centered observations projected onto component directions. With r components, reconstruction is scores×component matrix plus feature means. Explained variance ratio is eigenvalue divided by sum of eigenvalues. SVD computes components without explicitly forming covariance.",
+      "Standardization before PCA changes the geometry: unscaled features with large variance dominate. Fit scaling and PCA within training folds when used in a predictive pipeline. PCA is linear and sensitive to outliers; directions of high variance are not necessarily most predictive or interpretable.",
+      "Choose components using a scree plot, cumulative variance, reconstruction error and downstream validation. Do not automatically equate 95% explained variance with 95% of useful information."
+    ],
+    "code": "import numpy as np\nfrom sklearn.decomposition import PCA\nX=np.array([[1.,1.],[2.,2.],[3.,3.],[4.,4.]])\np=PCA(n_components=1).fit(X)\nZ=p.transform(X)\nprint(np.cov(X,rowvar=False),p.components_,p.explained_variance_ratio_)\nprint(np.mean((X-p.inverse_transform(Z))**2))",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
     ]
   },
   "study_prompt": "Choose a realistic business dataset. Define the target or unsupervised objective, compare this approach with a simple alternative, and document validation, assumptions and limitations."

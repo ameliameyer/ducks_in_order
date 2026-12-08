@@ -7,8 +7,8 @@
     "K-means assigns every point to a cluster, while DBSCAN can label low-density points as noise (-1).",
     "Compare assignments, cluster sizes and the original feature distributions. Inspect whether the groups are actionable rather than assuming one algorithm is correct."
   ],
-  "practice": "A retailer wants customer segments, but a small set of customers makes unusually large purchases. Compare K-means, DBSCAN and hierarchical clustering. Describe how you would select features and validate the resulting segments.",
-  "answer": "Use meaningful features such as recency, frequency and monetary value; inspect skew and consider log transforms and scaling. K-means gives a fixed partition but extreme points can pull centroids. DBSCAN can identify noise and irregular shapes but depends on density parameters. Hierarchical clustering reveals nested groups but can be expensive. Compare stability, separation, interpretability and downstream business usefulness.",
+  "practice": "A retailer wants customer segments, but a small set of customers makes unusually large purchases. Compare K-means, DBSCAN and hierarchical clustering. Describe how you would select features and validate the resulting segments.\n\nIndependent transfer exercise: A retailer finds clusters separating customers almost entirely by spend, but wants to distinguish engagement patterns. Propose changes and validation.",
+  "answer": "Use meaningful features such as recency, frequency and monetary value; inspect skew and consider log transforms and scaling. K-means gives a fixed partition but extreme points can pull centroids. DBSCAN can identify noise and irregular shapes but depends on density parameters. Hierarchical clustering reveals nested groups but can be expensive. Compare stability, separation, interpretability and downstream business usefulness.\n\nTransfer solution: Inspect feature scales and skew, include frequency/recency and behavioral features, compare transformations and weighting, assess stability and profiles, and validate against the intended engagement action.",
   "takeaways": [
     "No labels does not mean no validation.",
     "Feature engineering and distance define similarity.",
@@ -41,5 +41,19 @@
     "Explain Unsupervised learning and clustering in your own words.",
     "Apply the method to a small dataset and validate the result."
   ],
-  "study_prompt": "Apply the concept to a customer analytics problem and justify your assumptions."
+  "study_prompt": "Apply the concept to a customer analytics problem and justify your assumptions.",
+  "deep_dive": {
+    "heading": "Choosing an unsupervised method",
+    "paragraphs": [
+      "Unlike supervised learning, there is no known target y. The objective is defined by the algorithm and representation rather than predictive error against labels. A cluster is a hypothesis about structure, not a discovered truth.",
+      "Start with a unit of analysis and purpose: customer segmentation uses one row per customer, with recency, frequency and spend measured at a common cutoff. Inspect skew, missingness, redundant features and units. Consider log1p for nonnegative skewed counts before scaling.",
+      "K-means minimizes squared distances to centroids; hierarchical methods construct nested partitions; DBSCAN connects dense regions and flags noise; Gaussian mixtures estimate probabilistic membership. PCA compresses correlated features, while anomaly detection ranks unusual observations.",
+      "A valid workflow compares several representations, parameters and algorithms, measures stability and separation, profiles groups in original units, and tests whether segments support a useful action. For future assignment, reserve later observations and use a method with a defined prediction rule."
+    ],
+    "code": "import numpy as np\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans, DBSCAN, AgglomerativeClustering\nX=np.array([[1,100],[2,110],[1,105],[9,900],[10,910],[9,890],[20,1500]])\nZ=StandardScaler().fit_transform(X)\nfor m in [KMeans(n_clusters=2,n_init=10,random_state=42),DBSCAN(eps=.5,min_samples=2),AgglomerativeClustering(n_clusters=2)]:\n    print(type(m).__name__,m.fit_predict(Z))",
+    "questions": [
+      "Explain the assumptions and tradeoffs in your own words.",
+      "Complete the transfer exercise before revealing the reference solution."
+    ]
+  }
 }
