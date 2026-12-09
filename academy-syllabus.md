@@ -17,3 +17,6 @@ Lesson acceptance standard: objectives, prerequisites, concept, mathematical int
 ## Instructional quality standard — worked-example revision
 
 The first framing lesson now uses a decision-first worked case, with explicit questions, reasoning, operational definitions, calculation, method selection and a distinct transfer problem. For subsequent lesson audits, require explanation of why each step matters, what can go wrong, and how to choose a method, not just an algorithm or list of terms. Use readable prose for non-code examples. This is the first revised lesson, not a completed whole-curriculum depth audit.
+
+## Project lifecycle organization
+The 88 core and 17 optional lesson IDs are preserved and reordered by project lifecycle. Stage-specific tool refreshers link to existing catalog entries and do not count as additional core requirements. Mathematics is introduced near its application. Reporting and privacy are considered from the start, and the process is iterative. Personal resources are saved by stable stage ID and optional lesson ID via the existing account-scoped store. Individual lesson depth remains subject to review.

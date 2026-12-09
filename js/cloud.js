@@ -1,8 +1,8 @@
 /* Account-scoped persistence. Guest records remain untouched until explicitly imported. */
 (()=>{
 'use strict';
-let native;try{native=window.localStorage}catch{native=null}const PROGRESS='ducks-in-order-progress-v4',NOTES='ducks-in-order-lesson-notes-v6',OLDNOTES='ducks-in-order-lesson-notes-v5',VOCAB='dio-vocabulary-v1',PROJECTS='ducks-in-order-projects-v8';
-const known=k=>[PROGRESS,NOTES,OLDNOTES,VOCAB,PROJECTS].includes(k)||/^dio-(?:v10-assessment-|assessment-)/.test(k);
+let native;try{native=window.localStorage}catch{native=null}const PROGRESS='ducks-in-order-progress-v4',NOTES='ducks-in-order-lesson-notes-v6',OLDNOTES='ducks-in-order-lesson-notes-v5',VOCAB='dio-vocabulary-v1',PROJECTS='ducks-in-order-projects-v8',RESOURCES='dio-academy-resources-v1';
+const known=k=>[PROGRESS,NOTES,OLDNOTES,VOCAB,PROJECTS,RESOURCES].includes(k)||/^dio-(?:v10-assessment-|assessment-)/.test(k);
 const obj=()=>Object.create(null),safeParse=(s,f)=>{try{return JSON.parse(s)??f}catch{return f}};
 const keyOf=(k,id)=>encodeURIComponent(k+'|'+id);
 const hash=s=>{let a=2166136261,b=5381;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b,33)^s.charCodeAt(i)}return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)};
@@ -11,11 +11,11 @@ function flatten(k,raw){
  if(raw==null)return out;
  if(k===PROGRESS){for(const [id,v] of Object.entries(safeParse(raw,{})))if(v&&typeof v==='object')put(id,v)}
  else if(k===NOTES){for(const [lesson,arr] of Object.entries(safeParse(raw,{})))if(Array.isArray(arr))for(const n of arr)if(n&&typeof n.text==='string'){const created=String(n.created||'');put(lesson+':'+hash(created+'|'+n.text),{lesson,text:n.text,created})}}
- else if(k===VOCAB||k===PROJECTS){const a=safeParse(raw,[]);if(Array.isArray(a))for(const v of a)if(v&&typeof v.id==='string')put(v.id,v)}
+ else if(k===VOCAB||k===PROJECTS||k===RESOURCES){const a=safeParse(raw,[]);if(Array.isArray(a))for(const v of a)if(v&&typeof v.id==='string')put(v.id,v)}
  else if(k!==OLDNOTES)put('value',String(raw));
  return out
 }
-function inflate(k,records){const a=Object.values(records).filter(r=>r.key===k);if(k===PROGRESS){const out=obj();for(const r of a)out[r.item]=r.value;return JSON.stringify(out)}if(k===NOTES){const out=obj();for(const r of a){const n=r.value;(out[n.lesson]??=[]).push({text:n.text,created:n.created})}for(const arr of Object.values(out))arr.sort((a,b)=>a.created.localeCompare(b.created));return JSON.stringify(out)}if(k===VOCAB||k===PROJECTS)return JSON.stringify(a.map(r=>r.value));return a.length?String(a[0].value):null}
+function inflate(k,records){const a=Object.values(records).filter(r=>r.key===k);if(k===PROGRESS){const out=obj();for(const r of a)out[r.item]=r.value;return JSON.stringify(out)}if(k===NOTES){const out=obj();for(const r of a){const n=r.value;(out[n.lesson]??=[]).push({text:n.text,created:n.created})}for(const arr of Object.values(out))arr.sort((a,b)=>a.created.localeCompare(b.created));return JSON.stringify(out)}if(k===VOCAB||k===PROJECTS||k===RESOURCES)return JSON.stringify(a.map(r=>r.value));return a.length?String(a[0].value):null}
 let user=null,auth=null,db=null,F=null,A=null,onlineLoaded=false,flushing=false,cacheFailed=false,blocked=false,started=false,timer=0,state={records:obj(),pending:obj(),migration:false},cacheKey='',statusEl,action,importButton,retry;
 const uid=()=>user?.uid;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);

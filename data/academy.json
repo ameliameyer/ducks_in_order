@@ -1,46 +1,93 @@
 [
   {
-    "title": "Data preparation and problem framing",
-    "description": "Prepare trustworthy data and define a question.",
+    "id": "question",
+    "title": "Exploring the business question",
+    "description": "Clarify the decision, define success, and plan what the final deliverable needs to communicate. Decide whether the problem calls for description, prediction or intervention.",
+    "tools": "Stakeholder interviews · KPI definitions · reporting requirements",
     "lessons": [
-      "career-and-research-practice-framing-analytical-questions",
+      "career-and-research-practice-framing-analytical-questions"
+    ],
+    "references": [
+      "product-analytics-stakeholder-metric-definitions",
+      "product-analytics-metric-trees-and-north-star-metrics",
+      "career-and-research-practice-stakeholder-communication-and-decision-making"
+    ],
+    "optional": false
+  },
+  {
+    "id": "gather",
+    "title": "Gathering and understanding data",
+    "description": "Find the relevant sources, understand how data was collected, and establish whether it measures what the project needs. Check access and privacy before extracting records.",
+    "tools": "SQL · Snowflake · APIs · Python",
+    "lessons": [
       "statistics-data-collection-and-measurement-quality",
+      "statistics-sampling-and-bias",
+      "ethics-and-responsible-data-science-privacy-and-sensitive-data-handling"
+    ],
+    "references": [
+      "data-engineering-data-warehouse-architecture",
+      "snowflake-warehouses-and-compute",
+      "snowflake-security-and-roles",
+      "python-apis-with-requests",
+      "python-sql-connections-and-data-pipelines",
+      "software-engineering-apis-and-json",
+      "data-engineering-etl-versus-elt"
+    ],
+    "optional": false
+  },
+  {
+    "id": "prepare",
+    "title": "Data preparation",
+    "description": "Build a trustworthy analysis dataset at the correct level of detail. Join, filter and validate records; handle missing values and make preparation repeatable.",
+    "tools": "SQL · pandas · Snowflake · dbt",
+    "lessons": [
       "sql-query-grain-and-join-duplication",
       "python-pandas-filtering-and-grouping",
       "python-joins-and-missing-data",
       "statistics-missing-data-mechanisms",
-      "python-visualization-and-eda"
+      "mlops-and-ai-reproducible-pipelines"
+    ],
+    "references": [
+      "sql-ctes",
+      "sql-window-functions-and-over",
+      "sql-row-number-rank-dense-rank",
+      "snowflake-loading-and-transforming-data",
+      "analytics-engineering-dbt-models-and-refs",
+      "data-engineering-data-quality-contracts-and-validation"
     ],
     "optional": false
   },
   {
-    "title": "Mathematics and probability",
-    "description": "Understand model mathematics.",
+    "id": "eda",
+    "title": "Exploratory data analysis (EDA)",
+    "description": "Explore distributions, variation, relationships and unusual observations before choosing an analytical method. Use charts and summaries to spot patterns and check assumptions.",
+    "tools": "Python · Tableau · Power BI · SQL",
     "lessons": [
-      "mathematics-for-data-science-linear-algebra-vectors-and-matrices",
-      "mathematics-for-data-science-matrix-multiplication-and-transformations",
-      "mathematics-for-data-science-eigenvalues-and-eigenvectors",
-      "mathematics-for-data-science-calculus-derivatives-and-gradients",
-      "mathematics-for-data-science-partial-derivatives-and-chain-rule",
-      "mathematics-for-data-science-optimization-and-gradient-descent",
-      "mathematics-for-data-science-discrete-mathematics-and-logic",
-      "probability-counting-and-probability-rules",
-      "probability-conditional-probability-and-bayes-theorem",
       "probability-random-variables-and-expected-value",
       "probability-variance-and-covariance",
       "probability-discrete-probability-distributions",
       "probability-continuous-probability-distributions",
-      "probability-law-of-large-numbers-and-central-limit-theorem",
-      "probability-monte-carlo-simulation"
+      "python-visualization-and-eda"
+    ],
+    "references": [
+      "data-visualization-chart-selection-and-visual-perception",
+      "data-visualization-tableau-calculations-and-parameters",
+      "data-visualization-power-bi-and-dax-foundations",
+      "product-analytics-retention-and-cohort-analysis"
     ],
     "optional": false
   },
   {
-    "title": "Statistical inference",
-    "description": "Quantify uncertainty.",
+    "id": "inference",
+    "title": "Statistical analysis and uncertainty",
+    "description": "Use probability to understand sampling variation and quantify uncertainty; choose tests and estimate effects without overstating the evidence.",
+    "tools": "Python · R · SciPy · statsmodels",
     "lessons": [
-      "statistics-sampling-and-bias",
-      "statistics-maximum-likelihood-estimation",
+      "mathematics-for-data-science-discrete-mathematics-and-logic",
+      "probability-counting-and-probability-rules",
+      "probability-conditional-probability-and-bayes-theorem",
+      "probability-law-of-large-numbers-and-central-limit-theorem",
+      "probability-monte-carlo-simulation",
       "statistics-confidence-intervals",
       "statistics-hypothesis-testing",
       "statistics-statistical-power",
@@ -48,71 +95,99 @@
       "statistics-anova-and-multiple-comparisons",
       "statistics-bayesian-inference"
     ],
+    "references": [],
     "optional": false
   },
   {
-    "title": "Predictive modeling foundations",
-    "description": "Evaluate models before comparing them.",
+    "id": "approach",
+    "title": "Selecting an analytical approach",
+    "description": "Choose a method based on the question and data: numerical prediction, classification, grouping, causal investigation or a descriptive report. Not every project needs a model.",
+    "tools": "Business requirements · baseline reasoning",
+    "lessons": [
+      "machine-learning-regression-and-classification",
+      "machine-learning-unsupervised-learning-and-clustering"
+    ],
+    "references": [
+      "product-analytics-funnel-analysis",
+      "career-and-research-practice-literature-review-and-source-evaluation"
+    ],
+    "optional": false
+  },
+  {
+    "id": "model-prep",
+    "title": "Preparing for modeling",
+    "description": "Establish baselines, design train/test splits and prepare features without leaking information from the future. Decide how success will be measured before fitting a model.",
+    "tools": "pandas · NumPy · scikit-learn",
     "lessons": [
       "machine-learning-baselines-and-train-test-splits",
-      "machine-learning-regression-and-classification",
       "machine-learning-feature-engineering-and-leakage",
       "machine-learning-distance-metrics-and-feature-scaling",
       "machine-learning-feature-selection",
-      "machine-learning-loss-functions-and-optimization",
-      "machine-learning-cross-validation",
-      "machine-learning-bias-variance-and-learning-curves",
       "machine-learning-model-evaluation"
+    ],
+    "references": [
+      "python-numpy-arrays-and-broadcasting"
     ],
     "optional": false
   },
   {
-    "title": "Regression and classification",
-    "description": "Fit and diagnose supervised models.",
+    "id": "model",
+    "title": "Building models and understanding their mathematics",
+    "description": "Learn the mathematics immediately before the models that use it: vectors and matrices for regression, likelihood for probability models, derivatives for optimization, and eigenvectors for PCA. Compare algorithms by the problem they solve.",
+    "tools": "NumPy · scikit-learn · statsmodels",
     "lessons": [
+      "mathematics-for-data-science-linear-algebra-vectors-and-matrices",
+      "mathematics-for-data-science-matrix-multiplication-and-transformations",
       "statistics-linear-regression",
-      "statistics-model-assumptions-and-diagnostics",
       "statistics-nonlinear-regression-and-splines",
+      "statistics-maximum-likelihood-estimation",
+      "mathematics-for-data-science-calculus-derivatives-and-gradients",
+      "mathematics-for-data-science-partial-derivatives-and-chain-rule",
+      "mathematics-for-data-science-optimization-and-gradient-descent",
+      "machine-learning-loss-functions-and-optimization",
       "statistics-logistic-regression",
-      "machine-learning-linear-and-quadratic-discriminant-analysis",
       "statistics-generalized-linear-models",
+      "machine-learning-linear-and-quadratic-discriminant-analysis",
       "machine-learning-k-nearest-neighbors",
       "machine-learning-naive-bayes",
       "machine-learning-support-vector-machines",
-      "machine-learning-regularization-and-hyperparameter-tuning",
-      "machine-learning-class-imbalance-and-calibration"
-    ],
-    "optional": false
-  },
-  {
-    "title": "Clustering and dimensionality reduction",
-    "description": "Discover structure in unlabeled data.",
-    "lessons": [
-      "machine-learning-unsupervised-learning-and-clustering",
+      "machine-learning-decision-trees-and-random-forests",
+      "machine-learning-gradient-boosting",
       "machine-learning-k-means-clustering",
       "machine-learning-hierarchical-clustering",
       "machine-learning-dbscan-density-based-clustering",
       "machine-learning-gaussian-mixture-models",
-      "machine-learning-cluster-evaluation-and-selection",
+      "mathematics-for-data-science-eigenvalues-and-eigenvectors",
       "machine-learning-principal-component-analysis-pca",
       "machine-learning-anomaly-detection"
     ],
+    "references": [],
     "optional": false
   },
   {
-    "title": "Trees, ensembles and interpretation",
-    "description": "Compare nonlinear models and explain predictions.",
+    "id": "evaluate",
+    "title": "Evaluating and improving results",
+    "description": "Check whether results generalize, diagnose assumptions and errors, tune models fairly, and assess robustness and interpretation.",
+    "tools": "scikit-learn · validation sets · diagnostics",
     "lessons": [
-      "machine-learning-decision-trees-and-random-forests",
-      "machine-learning-gradient-boosting",
+      "statistics-model-assumptions-and-diagnostics",
+      "machine-learning-cross-validation",
+      "machine-learning-bias-variance-and-learning-curves",
+      "machine-learning-regularization-and-hyperparameter-tuning",
+      "machine-learning-class-imbalance-and-calibration",
+      "machine-learning-cluster-evaluation-and-selection",
       "machine-learning-interpretability",
-      "machine-learning-model-fairness-and-robustness"
+      "machine-learning-model-fairness-and-robustness",
+      "ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models"
     ],
+    "references": [],
     "optional": false
   },
   {
-    "title": "Experimentation and decisions",
-    "description": "Design experiments and make decisions.",
+    "id": "decision",
+    "title": "Testing business decisions",
+    "description": "Plan experiments before collecting experimental data. Estimate whether an intervention changes outcomes, then weigh benefits, costs and uncertainty.",
+    "tools": "Experiment design · Python · R · decision models",
     "lessons": [
       "experimentation-randomization-and-assignment",
       "experimentation-a-b-test-design",
@@ -124,35 +199,62 @@
       "experimentation-variance-reduction-and-cuped",
       "experimentation-quasi-experimental-designs",
       "experimentation-a-b-n-testing-and-sample-ratio-mismatch",
-      "experimentation-experiment-readouts-and-practical-significance",
       "decision-science-optimization-and-decision-thresholds",
       "decision-science-cost-benefit-and-sensitivity-analysis"
+    ],
+    "references": [
+      "product-analytics-experiment-analysis"
     ],
     "optional": false
   },
   {
-    "title": "Production and responsible data science",
-    "description": "Build reproducible, monitored models.",
+    "id": "communicate",
+    "title": "Communicating findings",
+    "description": "Make findings actionable through appropriate charts, clear recommendations and transparent limitations. Reporting requirements begin at question framing; this stage brings the deliverable together.",
+    "tools": "Tableau · Power BI · Python · written reports",
     "lessons": [
-      "mlops-and-ai-reproducible-pipelines",
+      "experimentation-experiment-readouts-and-practical-significance",
+      "ethics-and-responsible-data-science-communicating-uncertainty-and-limitations"
+    ],
+    "references": [
+      "data-visualization-storytelling-with-analytical-findings",
+      "data-visualization-dashboard-layout-and-accessibility",
+      "data-visualization-tableau-calculations-and-parameters",
+      "data-visualization-power-bi-and-dax-foundations",
+      "data-visualization-dashboard-performance-and-usability",
+      "career-and-research-practice-writing-technical-case-studies"
+    ],
+    "optional": false
+  },
+  {
+    "id": "production",
+    "title": "Implementation and monitoring",
+    "description": "Deliver repeatable analyses or models, track versions, monitor changing data and maintain documentation. Revisit earlier stages when conditions change.",
+    "tools": "Git · Python · Snowflake · dbt · model registries",
+    "lessons": [
       "mlops-and-ai-experiment-tracking",
       "mlops-and-ai-deployment-and-monitoring",
       "mlops-and-ai-data-drift",
       "mlops-and-ai-ai-assisted-analytics-verification",
-      "ethics-and-responsible-data-science-privacy-and-sensitive-data-handling",
-      "ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models",
       "ethics-and-responsible-data-science-reproducibility-and-research-integrity",
       "ethics-and-responsible-data-science-model-governance-and-documentation",
-      "ethics-and-responsible-data-science-communicating-uncertainty-and-limitations",
       "mlops-and-ai-feature-stores-and-model-registries",
       "mlops-and-ai-online-versus-batch-inference",
       "mlops-and-ai-model-retraining-strategies"
     ],
+    "references": [
+      "data-engineering-orchestration-and-scheduling",
+      "analytics-engineering-incremental-models",
+      "software-engineering-unit-and-integration-testing",
+      "software-engineering-ci-cd-fundamentals"
+    ],
     "optional": false
   },
   {
+    "id": "specializations",
     "title": "Specializations",
-    "description": "Optional extensions after the core.",
+    "description": "Explore forecasting, CLV, recommendations and deep learning when a project or career goal calls for them.",
+    "tools": "Python · PyTorch · specialized libraries",
     "lessons": [
       "statistics-survival-analysis",
       "machine-learning-customer-lifetime-value",
@@ -172,6 +274,7 @@
       "deep-learning-and-nlp-retrieval-augmented-generation-rag",
       "deep-learning-and-nlp-structured-outputs-and-ai-agents"
     ],
+    "references": [],
     "optional": true
   }
 ]
