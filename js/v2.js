@@ -154,7 +154,7 @@ async function renderDashboardProgress(){
  $('#lesson-progress').textContent=completed+' / '+ready.length;
  $('#overall-progress').value=ready.length?completed/ready.length*100:0;
  $('#overall-progress-label').textContent=(ready.length?Math.round(completed/ready.length*100):0)+'% complete';
- const root=$('#topic-progress');root.replaceChildren();
+ const root=$('#topic-progress');if(!root)return;root.replaceChildren();
  for(const track of [...new Set(ready.map(x=>x.track))]){const lessons=ready.filter(x=>x.track===track),n=lessons.filter(x=>p[x.id]?.completed===true).length;const row=elt('div','dio-topic-progress'),top=elt('div','dio-progress-label'),link=elt('a','',track);link.href='curriculum.html?track='+encodeURIComponent(track);top.append(link,elt('span','',n+' / '+lessons.length));const bar=elt('progress');bar.max=lessons.length;bar.value=n;bar.setAttribute('aria-label',track+' lesson completion');row.append(top,bar);root.append(row)}
  }
  refresh();window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);
