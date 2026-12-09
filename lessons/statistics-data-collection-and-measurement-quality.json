@@ -1,44 +1,262 @@
 {
-  "concept": "Measurement translates a real-world construct into recorded observations. Reliability is consistency across repeated measurements; validity is whether the measurement represents the intended construct. Accurate computation cannot repair an invalid definition, incomplete sampling frame or biased measurement process.",
-  "example": "import pandas as pd\nd=pd.DataFrame({'actual':[1,1,1,0,0,0,0,0], 'recorded':[1,1,0,1,0,0,0,0]})\nprint(pd.crosstab(d.actual,d.recorded))\nprint(d.actual.mean(),d.recorded.mean())",
+  "concept": "Before you analyze data, ask whether it actually represents what you want to study. Imagine a dashboard says 30% of support tickets missed their response deadline. Before recommending a staffing change, you need to know whether the system calculates that deadline correctly and includes all relevant tickets. A perfectly written query can still produce misleading results if the information it uses is wrong.\n\nThere are two important questions: Does the measurement produce consistent results (reliability)? Does it measure what we actually care about (validity)? For example, a scale that always reads two pounds too high gives consistent results but is not accurately measuring your weight.",
+  "example": "A support manager wants to know what percentage of tickets missed their first-response deadline. The database has an SLA breach flag, but we want to check whether it is accurate before using it in a report.\n\nWe independently review eight tickets. Three actually missed their deadline, and the system also flags three. Does that mean the system is correct?",
   "breakdown": [
-    "Define the construct, operational definition, unit, eligible population, observation window and source. For example, customer churn may mean cancellation, expiration or 90 days of inactivity; each measures something different.",
-    "Distinguish random measurement error from systematic bias. If a scale always adds 2 kg, repeated measurements may agree closely while remaining biased. Averaging independent zero-mean noise improves precision but does not remove systematic error.",
-    "A binary measurement can have false positives and false negatives. In the example, TP=2,FN=1,FP=1,TN=4. Sensitivity=2/3, specificity=4/5. Recorded and true prevalence both equal 3/8 by coincidence; matching aggregate totals does not establish record-level accuracy.",
-    "Audit collection coverage, duplicate events, source lineage, timestamp semantics, units, coding changes and missingness. Compare with a trusted reference sample; quantify disagreements by time and subgroup. Assess inter-rater agreement when humans label data.",
-    "For predictive modeling, verify labels mature after the prediction horizon and features are available at scoring time. Keep label definition and collection versions documented; a change in measurement can look like model drift."
+    "Agree on the measurement rule.",
+    "Distinguish consistency from measuring the right thing.",
+    "Compare verified and recorded values.",
+    "Calculate agreement and error rates.",
+    "Investigate errors and document a repeatable audit."
   ],
-  "practice": "A quality audit of 200 eligible cases finds 40 true remakes. The system flags 50, of which 30 are true remakes. Calculate sensitivity, specificity, precision, recorded prevalence and true prevalence. Propose a correction workflow.",
-  "answer": "TP=30,FN=10,FP=20,TN=140. Sensitivity=.75; specificity=.875; precision=.60; recorded prevalence=.25; true prevalence=.20. Audit original-remake links, flag definitions and eligibility; investigate disagreements by source, repair verified records, validate on a separate representative sample and document remaining uncertainty.",
+  "practice": "You independently review 200 eligible support tickets with known SLA outcomes. The review finds 40 actual breaches. The system flags 50 tickets, and 30 of those flags are correct.\n\n1. Counts: How many true positives, false positives, false negatives and true negatives are there?\n2. Measurements: Calculate accuracy, disagreement rate, sensitivity, specificity and precision using the example formulas.\n3. Breach rates: Compare the percentage flagged by the system with the percentage that actually breached.\n4. Audit: What would you investigate to explain the incorrect flags? How would you check that a correction worked?\n\nComplete this by hand or with Python. You do not need to learn another statistical method.",
+  "answer": "1. Counts: TP=30, FP=50−30=20, FN=40−30=10, TN=200−30−20−10=140.\n2. Accuracy=(30+140)/200=85%; disagreement=30/200=15%; sensitivity=30/40=75%; specificity=140/160=87.5%; precision=30/50=60%.\n3. Recorded breach rate=50/200=25%; verified breach rate=40/200=20%. The system overstates the rate by 5 percentage points.\n4. Review deadlines, response events, business-hour rules, pauses and eligibility. Check for missing or duplicate records. Correct confirmed errors and validate on a fresh representative sample using documented rules.",
   "takeaways": [
-    "Reliability and validity are different.",
-    "Aggregate agreement can conceal individual errors.",
-    "Validate measurement and coverage before drawing conclusions."
+    "Define what counts before calculating a metric.",
+    "Consistent measurements are not necessarily valid measurements.",
+    "Matching overall totals can hide errors in individual records.",
+    "Document data quality checks so they can be repeated."
   ],
   "objectives": [
-    "Specify an operational definition.",
-    "Quantify measurement disagreement.",
-    "Design a reproducible collection-quality audit."
+    "Decide exactly what counts as the event you want to measure.",
+    "Check whether the information recorded in a database matches what actually happened.",
+    "Calculate how often the recorded information is wrong.",
+    "Plan a data quality check that another analyst could repeat."
   ],
   "common_mistakes": [
-    "Treating a system flag as ground truth.",
-    "Confusing missing data with negative outcomes.",
-    "Assuming a larger sample removes systematic measurement bias."
+    "Assuming the database flag is correct without checking it.",
+    "Treating a missing or unknown result as a confirmed negative.",
+    "Assuming more data will fix a systematically incorrect measurement."
   ],
   "check": {
-    "question": "A scale consistently reads 2 kg too high. What is the main problem?",
+    "question": "Two analysts consistently use calendar hours for a business-hours SLA. What is the problem?",
     "options": [
-      "Systematic measurement bias",
-      "Random sampling variation",
-      "Perfect validity"
+      "They agree, but their measurement rule is wrong.",
+      "Agreement proves validity.",
+      "They need more tickets."
     ],
     "correct": 0,
-    "explanation": "Consistent readings can still systematically differ from the intended measurement."
+    "explanation": "Reliability is consistency; validity concerns measuring the intended outcome correctly."
   },
   "resources": [
     {
       "title": "NIST Engineering Statistics Handbook",
       "url": "https://www.itl.nist.gov/div898/handbook/"
+    }
+  ],
+  "example_title": "2. Example: Can we trust the SLA breach report?",
+  "example_format": "prose",
+  "worked_steps": [
+    {
+      "title": "Step 1 — Define what we are measuring",
+      "paragraphs": [
+        "Suppose a qualifying employee response must occur within four business hours of ticket creation. A response at or before the deadline meets the SLA. A response after the deadline, or no response once the deadline has passed, counts as a breach. Assume there are no pauses in this example.",
+        "This is an operational definition: the exact rule we use to decide what counts. Without a shared rule, two analysts might calculate different breach rates from the same records.",
+        "You may also encounter the word construct. It means an idea or characteristic we want to study, such as customer satisfaction. We cannot directly observe satisfaction in a database, so we might measure it using a survey. The survey score is our measurement; satisfaction is the construct. A missed SLA deadline, by contrast, is a directly checkable event once the rule is defined."
+      ]
+    },
+    {
+      "title": "Step 2 — Check whether the measurement is reliable and valid",
+      "paragraphs": [
+        "Reliability means consistency. If two analysts independently review the same tickets using the same rules, do they reach the same conclusions? Validity means the measurement represents what we intend to measure. If both analysts use calendar hours when the SLA requires business hours, they could agree with one another but still classify tickets incorrectly.",
+        "Random measurement errors vary from one observation to another. Systematic errors repeatedly push the results in a particular direction, such as consistently applying the wrong deadline. Collecting more records does not fix an incorrect rule."
+      ]
+    },
+    {
+      "title": "Step 3 — Compare the system with an independent review",
+      "paragraphs": [
+        "Review each ticket's creation time, qualifying first response and deadline independently of the existing flag. Assume that the review uses the correct rules, that each ticket's outcome is known, and that the verified result is our trusted reference."
+      ],
+      "blocks": [
+        {
+          "table": {
+            "headers": [
+              "Ticket",
+              "Verified breach?",
+              "System flag?"
+            ],
+            "rows": [
+              [
+                "1",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "2",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "3",
+                "Yes",
+                "No"
+              ],
+              [
+                "4",
+                "No",
+                "Yes"
+              ],
+              [
+                "5",
+                "No",
+                "No"
+              ],
+              [
+                "6",
+                "No",
+                "No"
+              ],
+              [
+                "7",
+                "No",
+                "No"
+              ],
+              [
+                "8",
+                "No",
+                "No"
+              ]
+            ]
+          }
+        },
+        {
+          "paragraphs": [
+            "The system correctly flags tickets 1 and 2. It misses ticket 3 and incorrectly flags ticket 4. It correctly leaves tickets 5–8 unflagged. These four categories have names:"
+          ]
+        },
+        {
+          "table": {
+            "headers": [
+              "Category",
+              "Meaning",
+              "Count"
+            ],
+            "rows": [
+              [
+                "True positive (TP)",
+                "A real breach was flagged",
+                "2"
+              ],
+              [
+                "False negative (FN)",
+                "A real breach was missed",
+                "1"
+              ],
+              [
+                "False positive (FP)",
+                "A nonbreach was incorrectly flagged",
+                "1"
+              ],
+              [
+                "True negative (TN)",
+                "A nonbreach was correctly unflagged",
+                "4"
+              ]
+            ]
+          }
+        },
+        {
+          "paragraphs": [
+            "Both the system and our review count three breaches. Both report 3/8 = 37.5%. But the system is wrong about two individual tickets. Matching totals do not guarantee accurate records."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Step 4 — Calculate how often the system is right or wrong",
+      "paragraphs": [
+        "We can now use these counts to answer different questions about the quality of the flag. Each calculation has a different denominator."
+      ],
+      "blocks": [
+        {
+          "table": {
+            "headers": [
+              "Measurement",
+              "Question it answers",
+              "Calculation"
+            ],
+            "rows": [
+              [
+                "Accuracy",
+                "What fraction of all records is correct?",
+                "(2 + 4)/8 = 75%"
+              ],
+              [
+                "Disagreement rate",
+                "What fraction of all records is wrong?",
+                "(1 + 1)/8 = 25%"
+              ],
+              [
+                "Sensitivity (recall)",
+                "Of the actual breaches, how many were flagged?",
+                "2/(2 + 1) = 66.7%"
+              ],
+              [
+                "Specificity",
+                "Of the actual nonbreaches, how many were correctly unflagged?",
+                "4/(4 + 1) = 80%"
+              ],
+              [
+                "Precision",
+                "Of the flagged breaches, how many were real?",
+                "2/(2 + 1) = 66.7%"
+              ]
+            ]
+          }
+        },
+        {
+          "paragraphs": [
+            "Sensitivity starts with actual breaches. Precision starts with flagged breaches. They happen to be equal in this example, but they do not have to be. These calculations measure agreement with the independent review, not consistency across repeated measurements. To assess reliability, repeat the review or compare reviewers."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Step 5 — Plan a data quality audit someone else can repeat",
+      "paragraphs": [
+        "A data quality audit is a structured check of whether recorded information is correct and complete. Start by documenting the date range, which tickets qualify, and the exact SLA rules. Select tickets using a documented method; use a representative sample if reviewing every ticket is impractical.",
+        "Review the underlying records, compare the verified results with the flags, and investigate the differences. Check for missing tickets, duplicates and incorrect business-hour settings. A report can be wrong even if every included flag is correct, because relevant tickets might be missing entirely.",
+        "After correcting a confirmed problem, review a fresh set of tickets. Record your rules, sources, selection method, calculations and findings so another analyst can repeat the audit. This is what reproducible means."
+      ]
+    }
+  ],
+  "deep_dive": {
+    "heading": "Python — automate the same audit calculations",
+    "paragraphs": [
+      "We have already counted the errors manually. Now we will use Python and pandas to repeat the process automatically. First, create one row per reviewed ticket, with 1 for a breach and 0 for no breach. Next, use conditions to count the four possible combinations. In pandas, & means both conditions must be true; .sum() counts the True values. Finally, calculate the percentages using the same denominators as the table above."
+    ],
+    "language": "Python",
+    "code": "import pandas as pd\n\n# Create one row per ticket: 1 = breach, 0 = no breach.\nd = pd.DataFrame({\n    'verified': [1, 1, 1, 0, 0, 0, 0, 0],\n    'recorded': [1, 1, 0, 1, 0, 0, 0, 0]\n})\n\n# Count each combination of verified and recorded results.\ntp = ((d.verified == 1) & (d.recorded == 1)).sum()\nfn = ((d.verified == 1) & (d.recorded == 0)).sum()\nfp = ((d.verified == 0) & (d.recorded == 1)).sum()\ntn = ((d.verified == 0) & (d.recorded == 0)).sum()\n\n# Calculate agreement and error rates.\nprint('Accuracy:', (tp + tn) / len(d))  # 0.75\nprint('Disagreement:', (fp + fn) / len(d))  # 0.25\nprint('Sensitivity:', tp / (tp + fn))  # 0.6667\nprint('Specificity:', tn / (tn + fp))  # 0.80\nprint('Precision:', tp / (tp + fp))  # 0.6667\n\n# The mean of zeros and ones is the fraction of ones.\nprint('Recorded breach rate:', d.recorded.mean())  # 0.375\nprint('Verified breach rate:', d.verified.mean())  # 0.375\n# In other datasets, a zero denominator makes a metric undefined."
+  },
+  "questions": [
+    {
+      "question": "Two analysts consistently use calendar hours for a business-hours SLA. What is the problem?",
+      "options": [
+        "They agree, but their measurement rule is wrong.",
+        "Agreement proves validity.",
+        "They need more tickets."
+      ],
+      "correct": 0,
+      "explanation": "Reliability is consistency; validity concerns measuring the intended outcome correctly."
+    },
+    {
+      "question": "A real breach is not flagged. What is this?",
+      "options": [
+        "False negative",
+        "False positive",
+        "True negative"
+      ],
+      "correct": 0,
+      "explanation": "The system missed a real positive outcome."
+    },
+    {
+      "question": "The verified and recorded breach rates are equal. What does this establish?",
+      "options": [
+        "The overall totals agree, but individual records may still disagree.",
+        "Every record is correct.",
+        "The system is reliable under repeated measurement."
+      ],
+      "correct": 0,
+      "explanation": "False positives and false negatives can cancel out in aggregate."
     }
   ]
 }
