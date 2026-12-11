@@ -2,14 +2,14 @@
   {
     "id": "housing-01",
     "title": "Clarify the business request",
-    "brief": "The Director of Customer Success needs to identify regions where housing analytics customers may need more guidance on affordability trends.",
+    "brief": "A customer emails Customer Success: “Hi team, I want to buy a house but I don't know where I can afford to — help.” Your first responsibility is to understand what they need before proposing an analysis.",
     "concept": "A decision is an action someone could take; a question specifies what evidence they need. Population is the set of units you intend to describe. Grain is what one row represents.",
-    "example": "Suppose the Director of Customer Success needs to decide which regions should receive additional affordability guidance. Compare annual price-to-income ratios across states from 2019 through 2024. One observation is one state in one year, not one home sale. Identify regions with sustained increases for further investigation; the comparison alone cannot explain what caused them.",
-    "task": "Write a one-page discovery brief: audience, decision, provisional question, proposed population, geography and period, outcome, candidate explanatory factors and what evidence would change the recommendation. Separate stakeholder requirements from your assumptions and open questions. Do not commit to a dataset, tool or final scope yet.",
-    "hint": "State-year is one candidate grain, not a confirmed requirement. Clarify the business decision first; data discovery may change geography, period or the question.",
-    "criteria": "A specific decision and question; explicit unit and period; feasible scope; no causal promise.",
-    "question": "Why is ‘what causes unaffordability?’ too broad?",
-    "answer": "It fails to specify population, measure, timeframe and causal design; an observational analysis can establish associations, not necessarily causes.",
+    "example": "The customer asks where they can afford to buy a home. Does 'afford' mean qualifying for a loan, keeping monthly expenses within a budget, or having enough savings for a down payment? Those are different questions. A customer may also have geographic restrictions or preferences. At this point, you do not know which interpretation applies; ask rather than assume.",
+    "task": "Review the customer's email. Identify what is known, what is unknown, and which decision the customer is trying to make. Draft a response with the clarifying questions you would ask. Then write a provisional internal discovery brief explaining the possible analytical question, information needed, assumptions and limitations. Leave unanswered questions open; do not invent customer responses or commit to a metric, location, period, dataset or tool yet.",
+    "hint": "Separate what a customer must tell you about their personal circumstances and preferences from what public housing data might tell you about a region. You may discover multiple possible interpretations. Consider what you need to know before promising a useful answer.",
+    "criteria": "Document the customer's stated goal and unknowns; draft clarifying questions; identify a provisional decision and analytical question; distinguish customer-specific information from public data; document assumptions and avoid promising a personalized affordability conclusion.",
+    "question": "Why would a regional home value-to-income ratio alone be insufficient to tell this customer where they can afford to buy a house?",
+    "answer": "A regional ratio describes an aggregate measure, not the customer's individual finances or borrowing eligibility. Income, savings, debts, monthly budget, geographic preferences and other housing costs may affect their decision. Clarification is needed before deciding what analysis can responsibly support them.",
     "lesson": "career-and-research-practice-framing-analytical-questions"
   },
   {
