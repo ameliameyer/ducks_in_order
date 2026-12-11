@@ -5,7 +5,7 @@ const read=id=>{try{return JSON.parse(DIOStore.getItem(key(id))||'{}')}catch{ret
 const save=(id,v)=>DIOStore.setItem(key(id),JSON.stringify(v));
 document.addEventListener('DOMContentLoaded',async()=>{
  const root=document.getElementById('housing-training'),dashboard=document.getElementById('housing-next');if(!root&&!dashboard)return;
- try{await DIOStore.ready;const r=await fetch('data/housing-training.json?v=3');if(!r.ok)throw Error('Training data unavailable');const rows=await r.json();
+ try{await DIOStore.ready;const r=await fetch('data/housing-training.json?v=4');if(!r.ok)throw Error('Training data unavailable');const rows=await r.json();
  const next=()=>rows.findIndex(a=>!read(a.id).completed);
  if(dashboard){const i=next(),a=rows[i];dashboard.replaceChildren(el('p',rows.filter(x=>read(x.id).completed).length+' of '+rows.length+' assignments marked complete'));const link=el('a',a?'Continue: '+a.title:'Review completed assignments','action');link.href='housing-affordability.html#'+(a?a.id:'housing-affordability');dashboard.append(link);return}
  let index=rows.findIndex(a=>'#'+a.id===location.hash);if(index<0)index=Math.max(0,next());
