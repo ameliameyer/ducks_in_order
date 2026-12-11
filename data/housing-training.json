@@ -112,9 +112,11 @@
     "task": "Work through EDA in stages: (1) inspect shape, dtypes, missingness and key uniqueness in Python; (2) profile distributions, quartiles, standard deviations and outliers; (3) compare periods and geographic groups; (4) examine pairwise and within-state relationships; (5) record confounders, candidate features and hypotheses for modeling. Save plots and interpretations in your notebook. For predictive claims, reserve later years before outcome-driven feature exploration and keep them untouched.",
     "hint": "Start with df.info(), df.describe(), df.isna().mean(), df.groupby('year')['price_income'].median(), and df[['price_income','migration_rate']].corr(method='spearman') after confirming actual column names. Use seaborn or matplotlib for visualizations. Avoid automatically discarding outliers and interpreting mechanically related outcome components as independent drivers.",
     "criteria": "Reproducible notebook with plots, missingness notes, three observations and two limitations.",
-    "question": "Why can an apparently strong pooled correlation become weaker or reverse within states? What would you investigate before using that feature in a model?",
-    "answer": "Differences in group composition, common trends and confounders can produce misleading aggregate associations. Inspect within-state plots, temporal trends, coverage, measurement and outcome construction. Choose features with a defensible interpretation and no leakage.",
-    "lesson": "python-visualization-and-eda"
+    "question": "Why might pooled correlation differ from within-state correlation?",
+    "answer": "Geographic composition and confounding can create different aggregate and within-group patterns.",
+    "lesson": "python-visualization-and-eda",
+    "extensionQuestion": "Why can an apparently strong pooled correlation become weaker or reverse within states? What would you investigate before using that feature in a model?",
+    "extensionAnswer": "Differences in group composition, common trends and confounders can produce misleading aggregate associations. Inspect within-state plots, temporal trends, coverage, measurement and outcome construction. Choose features with a defensible interpretation and no leakage."
   },
   {
     "id": "housing-10",
@@ -125,9 +127,11 @@
     "task": "First calculate slope, intercept, fitted values and residuals for the toy example by hand, then verify with Python. Next specify whether your project estimates descriptive associations or forecasts a future outcome. Define target, units, lagged features, baseline, sample and availability dates. Fit an intercept-only baseline and a simple model, then a justified multiple regression using statsmodels. Compare coefficient direction, units, uncertainty and fit. Consider state/year dependence and identification; do not include a national annual rate alongside full year indicators as a separately identifiable coefficient.",
     "hint": "For the toy example use statsmodels.api.OLS(y, sm.add_constant(x)).fit(). For the real model, use a documented formula and inspect missing rows explicitly. If your outcome is price-to-income, do not treat contemporaneous price or income as an independent explanation of the ratio. A predictive model needs an out-of-time baseline and training-only preprocessing; a descriptive model needs justified inference rather than a prediction score alone.",
     "criteria": "Model specification, reproducible code, coefficients and uncertainty with stated assumptions; baseline; no causal claims.",
-    "question": "What does a coefficient of -0.2 on migration_rate mean if the outcome is next-year change in log price-to-income? Does that establish migration causes affordability changes?",
-    "answer": "A one-unit increase in the predictor is associated with a 0.2 decrease in the expected change in log price-to-income, holding included variables fixed. Interpret the unit carefully (fraction vs percentage point). This does not establish causality; omitted variables, reverse causality, measurement and model assumptions matter.",
-    "lesson": "statistics-linear-regression"
+    "question": "Why is national annual mortgage rate collinear with full year fixed effects?",
+    "answer": "It is constant within each year and can be represented by the year indicators.",
+    "lesson": "statistics-linear-regression",
+    "extensionQuestion": "What does a coefficient of -0.2 on migration_rate mean if the outcome is next-year change in log price-to-income? Does that establish migration causes affordability changes?",
+    "extensionAnswer": "A one-unit increase in the predictor is associated with a 0.2 decrease in the expected change in log price-to-income, holding included variables fixed. Interpret the unit carefully (fraction vs percentage point). This does not establish causality; omitted variables, reverse causality, measurement and model assumptions matter."
   },
   {
     "id": "housing-11",
@@ -138,9 +142,11 @@
     "task": "Inspect residual-versus-fitted and time plots, influential observations, predictor correlations and potential collinearity. Explain assumptions and choose suitable uncertainty estimates (e.g. state clustering if supported by the data). Run sensitivity checks with alternate metrics or sample periods. For a predictive goal use an earlier training period, later validation period and final untouched test period; compare against a naive baseline and compute MAE/RMSE. Record limitations, revision decisions and whether the analysis answers the original question.",
     "hint": "Never repeatedly tune on the final test set. State clustering is not a universal solution for shared nationwide shocks; discuss dependence and sample limitations. If uncertainty is unreliable, narrow your conclusions. Do not delete valid influential observations just to improve fit.",
     "criteria": "Diagnostics, baseline comparison where relevant, sensitivity result, limitations and revised conclusion.",
-    "question": "Why is high training R-squared insufficient evidence of a good model?",
-    "answer": "It does not establish out-of-sample performance, correct specification, valid uncertainty or causality. A model can overfit, exploit leakage, or capture shared trends.",
-    "lesson": "statistics-linear-regression"
+    "question": "Why is random row splitting risky for state-year data?",
+    "answer": "Nearby observations share time/geography information and can leak patterns into evaluation.",
+    "lesson": "statistics-linear-regression",
+    "extensionQuestion": "Why is high training R-squared insufficient evidence of a good model?",
+    "extensionAnswer": "It does not establish out-of-sample performance, correct specification, valid uncertainty or causality. A model can overfit, exploit leakage, or capture shared trends."
   },
   {
     "id": "housing-12",
