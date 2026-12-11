@@ -5,7 +5,7 @@ const read=id=>{try{return JSON.parse(DIOStore.getItem(key(id))||'{}')}catch{ret
 const save=(id,v)=>DIOStore.setItem(key(id),JSON.stringify(v));
 document.addEventListener('DOMContentLoaded',async()=>{
  const root=document.getElementById('housing-training'),dashboard=document.getElementById('housing-next');if(!root&&!dashboard)return;
- try{await DIOStore.ready;const r=await fetch('data/housing-training.json?v=5');if(!r.ok)throw Error('Training data unavailable');const rows=await r.json();
+ try{await DIOStore.ready;const r=await fetch('data/housing-training.json?v=6');if(!r.ok)throw Error('Training data unavailable');const rows=await r.json();
  const next=()=>rows.findIndex(a=>!read(a.id).completed);
  if(dashboard){const i=next(),a=rows[i];dashboard.replaceChildren(el('p',rows.filter(x=>read(x.id).completed).length+' of '+rows.length+' assignments marked complete'));const link=el('a',a?'Continue: '+a.title:'Review completed assignments','action');link.href='housing-affordability.html#'+(a?a.id:'housing-affordability');dashboard.append(link);return}
  let index=rows.findIndex(a=>'#'+a.id===location.hash);if(index<0)index=Math.max(0,next());
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  function render(){const a=rows[index],s=read(a.id);count.textContent=rows.filter(x=>read(x.id).completed).length+' of '+rows.length+' assignments marked complete (self-assessed, not graded)';progress.value=rows.filter(x=>read(x.id).completed).length;picker.replaceChildren(...rows.map((x,i)=>{const o=el('option',String(i+1).padStart(2,'0')+' · '+x.title+(read(x.id).completed?' ✓':''));o.value=String(i);return o}));picker.value=String(index);content.replaceChildren();
  const nav=()=>{const n=el('div',undefined,'training-nav');for(const [label,step] of [['← Previous',-1],['Next →',1]]){const b=el('button',label,'btn');b.type='button';b.disabled=index+step<0||index+step>=rows.length;b.onclick=()=>go(index+step);n.append(b)}return n};
  content.append(nav(),el('h3','Assignment '+String(index+1).padStart(2,'0')+' — '+a.title));
- for(const [h,t] of [['Incoming request',a.brief],['Concept training',a.concept],['Worked example',a.example],['Your independent task',a.task]])content.append(el('h4',h),el('p',t));
+ for(const [h,field] of [['Incoming request','brief'],['Concept training','concept'],['Worked example','example'],['Your independent task','task']]){if(a.hideInstructionSections?.includes(field)||!a[field])continue;content.append(el('h4',h),el('p',a[field]))}
  const ref=el('a','Open related Academy lesson');ref.href='curriculum.html?lesson='+encodeURIComponent(a.lesson)+'&from=academy';content.append(ref);
  const hint=el('details');hint.append(el('summary','Hint — open if stuck'),el('p',a.hint));content.append(hint,el('h4','Before you mark this assignment complete'),el('p','Check each item once you have completed it. These are the deliverables and checks that show your work is ready.'));
  const criteria=a.criteria.split(';').map(x=>x.trim()).filter(Boolean),checks=[];for(const [i,t] of criteria.entries()){const l=el('label',undefined,'training-check'),c=el('input');c.type='checkbox';c.checked=!!s.checks?.[i];checks.push(c);l.append(c,document.createTextNode(' '+t));content.append(l)}

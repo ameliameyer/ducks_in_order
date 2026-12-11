@@ -10,7 +10,11 @@
     "criteria": "Document the customer's stated goal and unknowns; draft clarifying questions; identify a provisional decision and analytical question; distinguish customer-specific information from public data; document assumptions and avoid promising a personalized affordability conclusion.",
     "question": "Why would a regional home value-to-income ratio alone be insufficient to tell this customer where they can afford to buy a house?",
     "answer": "A regional ratio describes an aggregate measure, not the customer's individual finances or borrowing eligibility. Income, savings, debts, monthly budget, geographic preferences and other housing costs may affect their decision. Clarification is needed before deciding what analysis can responsibly support them.",
-    "lesson": "career-and-research-practice-framing-analytical-questions"
+    "lesson": "career-and-research-practice-framing-analytical-questions",
+    "hideInstructionSections": [
+      "concept",
+      "example"
+    ]
   },
   {
     "id": "housing-02",
