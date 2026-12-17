@@ -11,12 +11,13 @@ el('step-number').textContent='STEP '+String(n).padStart(2,'0')+' / '+steps.leng
 el('step-title').textContent=title;const [environment,actions,outcome]=guides[n-1];el('step-environment').textContent=environment;el('step-actions').textContent=actions;el('step-outcome').textContent=outcome;el('step-description').textContent=description;document.title=title+' | Ducks In Order';
 for(const [id,offset] of [['previous-step',-1],['next-step',1]]){const target=n+offset;if(target===0){el(id).href='commerce-overview.html';el(id).textContent='← Project overview'}else if(target<1||target>steps.length)el(id).hidden=true;else el(id).href='commerce-step.html?step='+target}
 const key='ducks-in-order-lesson-notes-v6',id='commerce-timeline-step-'+String(noteOrder[n-1]).padStart(2,'0');
-const initial=n===1?seed:'';
+const setupNotes="Create a free Databricks account.\n- https://www.databricks.com/learn/free-edition?utm_source=chatgpt.com\n- Sign up for Free Edition\n\nWhat is Databricks?\nhttps://docs.databricks.com/aws/en/introduction/\nDatabricks is a cloud-based platform that unifies data engineering, SQL warehousing, machine learning, and generative AI on a data lakehouse architecture.\n\nIt's primarily used to process massive datasets and build models in one place and uses the Delta Lake table format.";
+const initial=n===1?seed:n===2?setupNotes:'';
 let current=initial;
 function read(){const raw=DIOStore.getItem(key);const all=JSON.parse(raw||'{}');return all&&typeof all==='object'&&!Array.isArray(all)?all:{}}
 function show(){el('note-preview').textContent=current;el('note-empty').hidden=!!current}
 show();
-async function start(){try{if(!window.DIOStore)throw Error('Notes storage is unavailable');await DIOStore.ready;if(DIOStore.status==='blocked')throw Error('Cloud storage is unavailable; reload to retry.');const all=read();if(Array.isArray(all[id])&&all[id].length)current=all[id].map(x=>x.text).join('\n\n');show();el('edit-note').disabled=false;
+async function start(){try{if(!window.DIOStore)throw Error('Notes storage is unavailable');await DIOStore.ready;if(DIOStore.status==='blocked')throw Error('Cloud storage is unavailable; reload to retry.');const all=read();if(Array.isArray(all[id])&&all[id].length){current=all[id].map(x=>x.text).join('\n\n');if(n===2&&!current.includes('What is Databricks?'))current=(current?current+'\n\n':'')+setupNotes;}show();el('edit-note').disabled=false;
 el('edit-note').onclick=()=>{el('note-text').value=current;el('note-editor').hidden=false;el('edit-note').hidden=true;el('note-text').focus()};
 el('cancel-note').onclick=()=>{el('note-editor').hidden=true;el('edit-note').hidden=false};
 el('save-note').onclick=()=>{try{const all=read();const value=el('note-text').value;all[id]=[{text:value,created:new Date().toISOString()}];DIOStore.setItem(key,JSON.stringify(all));current=value;show();el('note-editor').hidden=true;el('edit-note').hidden=false;el('note-status').textContent=DIOStore.signedIn?'Saved locally; cloud sync follows the account status.':'Saved in this browser.'}catch(e){el('note-status').textContent='Could not save: '+e.message}};
