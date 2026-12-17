@@ -9,7 +9,7 @@ if(!valid){location.replace('commerce-analytics.html')}else{
 const el=id=>document.getElementById(id),[title,description]=steps[n-1];
 el('step-number').textContent='STEP '+String(n).padStart(2,'0')+' / '+steps.length;
 el('step-title').textContent=title;const [environment,actions,outcome]=guides[n-1];el('step-environment').textContent=environment;el('step-actions').textContent=actions;el('step-outcome').textContent=outcome;el('step-description').textContent=description;document.title=title+' | Ducks In Order';
-for(const [id,offset] of [['previous-step',-1],['next-step',1]]){const target=n+offset;if(target<1||target>steps.length)el(id).hidden=true;else el(id).href='commerce-step.html?step='+target}
+for(const [id,offset] of [['previous-step',-1],['next-step',1]]){const target=n+offset;if(target===0){el(id).href='commerce-overview.html';el(id).textContent='← Project overview'}else if(target<1||target>steps.length)el(id).hidden=true;else el(id).href='commerce-step.html?step='+target}
 const key='ducks-in-order-lesson-notes-v6',id='commerce-timeline-step-'+String(noteOrder[n-1]).padStart(2,'0');
 const initial=n===1?seed:'';
 let current=initial;
