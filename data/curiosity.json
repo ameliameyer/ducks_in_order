@@ -1,0 +1,1424 @@
+[
+  {
+    "name": "Foundations",
+    "areas": [
+      {
+        "id": "understanding-data",
+        "title": "Understanding Data",
+        "description": "Understand the structure, meaning and grain of data.",
+        "topics": [
+          {
+            "id": "types-of-analysis-descriptive-diagnostic-predictive-and-prescriptive",
+            "title": "Types of analysis: descriptive, diagnostic, predictive and prescriptive"
+          },
+          {
+            "id": "quantitative-vs-qualitative-data",
+            "title": "Quantitative vs. qualitative data"
+          },
+          {
+            "id": "discrete-vs-continuous-data",
+            "title": "Discrete vs. continuous data"
+          },
+          {
+            "id": "nominal-ordinal-interval-and-ratio-data",
+            "title": "Nominal, ordinal, interval and ratio data"
+          },
+          {
+            "id": "dependent-and-independent-variables",
+            "title": "Dependent and independent variables"
+          },
+          {
+            "id": "population-vs-sample",
+            "title": "Population vs. sample"
+          },
+          {
+            "id": "data-granularity",
+            "title": "Data granularity"
+          },
+          {
+            "id": "units-of-observation",
+            "title": "Units of observation"
+          },
+          {
+            "id": "cross-sectional-data",
+            "title": "Cross-sectional data"
+          },
+          {
+            "id": "longitudinal-data",
+            "title": "Longitudinal data"
+          },
+          {
+            "id": "time-series-data",
+            "title": "Time-series data"
+          },
+          {
+            "id": "structured-vs-unstructured-data",
+            "title": "Structured vs. unstructured data"
+          }
+        ]
+      },
+      {
+        "id": "descriptive-statistics",
+        "title": "Descriptive Statistics",
+        "description": "Summarize what happened within a dataset.",
+        "topics": [
+          {
+            "id": "mean-median-and-mode",
+            "title": "Mean, median and mode"
+          },
+          {
+            "id": "weighted-averages",
+            "title": "Weighted averages"
+          },
+          {
+            "id": "minimum-maximum-and-range",
+            "title": "Minimum, maximum and range"
+          },
+          {
+            "id": "variance",
+            "title": "Variance"
+          },
+          {
+            "id": "standard-deviation",
+            "title": "Standard deviation"
+          },
+          {
+            "id": "percentiles-and-quartiles",
+            "title": "Percentiles and quartiles"
+          },
+          {
+            "id": "interquartile-range-iqr",
+            "title": "Interquartile range (IQR)"
+          },
+          {
+            "id": "z-scores",
+            "title": "Z-scores"
+          },
+          {
+            "id": "frequency-distributions",
+            "title": "Frequency distributions"
+          },
+          {
+            "id": "skewness",
+            "title": "Skewness"
+          },
+          {
+            "id": "kurtosis",
+            "title": "Kurtosis"
+          },
+          {
+            "id": "measures-of-central-tendency",
+            "title": "Measures of central tendency"
+          },
+          {
+            "id": "measures-of-dispersion",
+            "title": "Measures of dispersion"
+          }
+        ]
+      },
+      {
+        "id": "distributions",
+        "title": "Data Distributions",
+        "description": "Understand the shape and behavior of data.",
+        "topics": [
+          {
+            "id": "normal-distribution",
+            "title": "Normal distribution"
+          },
+          {
+            "id": "right-skewed-distribution",
+            "title": "Right-skewed distribution"
+          },
+          {
+            "id": "left-skewed-distribution",
+            "title": "Left-skewed distribution"
+          },
+          {
+            "id": "bimodal-distribution",
+            "title": "Bimodal distribution"
+          },
+          {
+            "id": "uniform-distribution",
+            "title": "Uniform distribution"
+          },
+          {
+            "id": "binomial-distribution",
+            "title": "Binomial distribution"
+          },
+          {
+            "id": "bernoulli-distribution",
+            "title": "Bernoulli distribution"
+          },
+          {
+            "id": "poisson-distribution",
+            "title": "Poisson distribution"
+          },
+          {
+            "id": "exponential-distribution",
+            "title": "Exponential distribution"
+          },
+          {
+            "id": "standard-normal-distribution",
+            "title": "Standard normal distribution"
+          },
+          {
+            "id": "sampling-distributions",
+            "title": "Sampling distributions"
+          },
+          {
+            "id": "central-limit-theorem",
+            "title": "Central limit theorem"
+          },
+          {
+            "id": "law-of-large-numbers",
+            "title": "Law of large numbers"
+          }
+        ]
+      },
+      {
+        "id": "eda",
+        "title": "Exploratory Data Analysis (EDA)",
+        "description": "Investigate data before drawing conclusions.",
+        "topics": [
+          {
+            "id": "data-profiling",
+            "title": "Data profiling"
+          },
+          {
+            "id": "univariate-analysis",
+            "title": "Univariate analysis"
+          },
+          {
+            "id": "bivariate-analysis",
+            "title": "Bivariate analysis"
+          },
+          {
+            "id": "multivariate-analysis",
+            "title": "Multivariate analysis"
+          },
+          {
+            "id": "missing-value-analysis",
+            "title": "Missing value analysis"
+          },
+          {
+            "id": "outlier-detection",
+            "title": "Outlier detection"
+          },
+          {
+            "id": "data-quality-assessment",
+            "title": "Data quality assessment"
+          },
+          {
+            "id": "identifying-patterns",
+            "title": "Identifying patterns"
+          },
+          {
+            "id": "identifying-unusual-observations",
+            "title": "Identifying unusual observations"
+          },
+          {
+            "id": "identifying-relationships-between-variables",
+            "title": "Identifying relationships between variables"
+          },
+          {
+            "id": "forming-hypotheses",
+            "title": "Forming hypotheses"
+          },
+          {
+            "id": "identifying-potential-sources-of-bias",
+            "title": "Identifying potential sources of bias"
+          },
+          {
+            "id": "data-validation",
+            "title": "Data validation"
+          },
+          {
+            "id": "sensitivity-analysis",
+            "title": "Sensitivity analysis"
+          }
+        ]
+      },
+      {
+        "id": "visualization",
+        "title": "Data Visualization",
+        "description": "Choose, interpret and design visualizations that answer a question.",
+        "topics": [
+          {
+            "id": "bar-chart",
+            "title": "Bar chart"
+          },
+          {
+            "id": "line-chart",
+            "title": "Line chart"
+          },
+          {
+            "id": "histogram",
+            "title": "Histogram"
+          },
+          {
+            "id": "box-plot",
+            "title": "Box plot"
+          },
+          {
+            "id": "scatter-plot",
+            "title": "Scatter plot"
+          },
+          {
+            "id": "heatmap",
+            "title": "Heatmap"
+          },
+          {
+            "id": "pie-and-donut-charts",
+            "title": "Pie and donut charts"
+          },
+          {
+            "id": "funnel-chart",
+            "title": "Funnel chart"
+          },
+          {
+            "id": "waterfall-chart",
+            "title": "Waterfall chart"
+          },
+          {
+            "id": "stacked-bar-charts",
+            "title": "Stacked bar charts"
+          },
+          {
+            "id": "area-charts",
+            "title": "Area charts"
+          },
+          {
+            "id": "treemaps",
+            "title": "Treemaps"
+          },
+          {
+            "id": "violin-plots",
+            "title": "Violin plots"
+          },
+          {
+            "id": "density-plots",
+            "title": "Density plots"
+          },
+          {
+            "id": "pareto-charts",
+            "title": "Pareto charts"
+          },
+          {
+            "id": "geographic-maps",
+            "title": "Geographic maps"
+          },
+          {
+            "id": "bubble-charts",
+            "title": "Bubble charts"
+          },
+          {
+            "id": "bullet-charts",
+            "title": "Bullet charts"
+          },
+          {
+            "id": "control-charts",
+            "title": "Control charts"
+          },
+          {
+            "id": "cohort-heatmaps",
+            "title": "Cohort heatmaps"
+          },
+          {
+            "id": "error-bars",
+            "title": "Error bars"
+          },
+          {
+            "id": "sankey-diagrams",
+            "title": "Sankey diagrams"
+          },
+          {
+            "id": "small-multiples",
+            "title": "Small multiples"
+          },
+          {
+            "id": "choosing-the-right-visualization-for-the-question",
+            "title": "Choosing the right visualization for the question"
+          },
+          {
+            "id": "appropriate-use-of-color",
+            "title": "Appropriate use of color"
+          },
+          {
+            "id": "axis-scaling-and-truncation",
+            "title": "Axis scaling and truncation"
+          },
+          {
+            "id": "sorting-and-labeling",
+            "title": "Sorting and labeling"
+          },
+          {
+            "id": "avoiding-misleading-visualizations",
+            "title": "Avoiding misleading visualizations"
+          },
+          {
+            "id": "avoiding-unnecessary-visual-clutter",
+            "title": "Avoiding unnecessary visual clutter"
+          },
+          {
+            "id": "visual-accessibility",
+            "title": "Visual accessibility"
+          },
+          {
+            "id": "dashboard-layout-and-visual-hierarchy",
+            "title": "Dashboard layout and visual hierarchy"
+          },
+          {
+            "id": "communicating-uncertainty",
+            "title": "Communicating uncertainty"
+          },
+          {
+            "id": "choosing-appropriate-aggregation-levels",
+            "title": "Choosing appropriate aggregation levels"
+          },
+          {
+            "id": "designing-for-different-audiences",
+            "title": "Designing for different audiences"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Statistical Reasoning",
+    "areas": [
+      {
+        "id": "probability",
+        "title": "Probability",
+        "description": "Understand uncertainty and likelihood.",
+        "topics": [
+          {
+            "id": "basic-probability",
+            "title": "Basic probability"
+          },
+          {
+            "id": "joint-probability",
+            "title": "Joint probability"
+          },
+          {
+            "id": "conditional-probability",
+            "title": "Conditional probability"
+          },
+          {
+            "id": "independent-and-dependent-events",
+            "title": "Independent and dependent events"
+          },
+          {
+            "id": "mutually-exclusive-events",
+            "title": "Mutually exclusive events"
+          },
+          {
+            "id": "bayes-theorem",
+            "title": "Bayes' theorem"
+          },
+          {
+            "id": "expected-value",
+            "title": "Expected value"
+          },
+          {
+            "id": "random-variables",
+            "title": "Random variables"
+          },
+          {
+            "id": "probability-distributions",
+            "title": "Probability distributions"
+          },
+          {
+            "id": "monte-carlo-simulation",
+            "title": "Monte Carlo simulation"
+          }
+        ]
+      },
+      {
+        "id": "sampling",
+        "title": "Sampling and Statistical Inference",
+        "description": "Use samples to understand populations.",
+        "topics": [
+          {
+            "id": "random-sampling",
+            "title": "Random sampling"
+          },
+          {
+            "id": "stratified-sampling",
+            "title": "Stratified sampling"
+          },
+          {
+            "id": "cluster-sampling",
+            "title": "Cluster sampling"
+          },
+          {
+            "id": "sampling-bias",
+            "title": "Sampling bias"
+          },
+          {
+            "id": "selection-bias",
+            "title": "Selection bias"
+          },
+          {
+            "id": "survivorship-bias",
+            "title": "Survivorship bias"
+          },
+          {
+            "id": "sampling-error",
+            "title": "Sampling error"
+          },
+          {
+            "id": "standard-error",
+            "title": "Standard error"
+          },
+          {
+            "id": "confidence-intervals",
+            "title": "Confidence intervals"
+          },
+          {
+            "id": "margin-of-error",
+            "title": "Margin of error"
+          },
+          {
+            "id": "sample-size",
+            "title": "Sample size"
+          },
+          {
+            "id": "bootstrapping",
+            "title": "Bootstrapping"
+          },
+          {
+            "id": "point-estimation",
+            "title": "Point estimation"
+          }
+        ]
+      },
+      {
+        "id": "hypothesis-testing",
+        "title": "Hypothesis Testing",
+        "description": "Evaluate evidence of underlying effects and differences.",
+        "topics": [
+          {
+            "id": "null-and-alternative-hypotheses",
+            "title": "Null and alternative hypotheses"
+          },
+          {
+            "id": "statistical-significance",
+            "title": "Statistical significance"
+          },
+          {
+            "id": "p-values",
+            "title": "P-values"
+          },
+          {
+            "id": "significance-levels",
+            "title": "Significance levels"
+          },
+          {
+            "id": "type-i-and-type-ii-errors",
+            "title": "Type I and Type II errors"
+          },
+          {
+            "id": "statistical-power",
+            "title": "Statistical power"
+          },
+          {
+            "id": "effect-size",
+            "title": "Effect size"
+          },
+          {
+            "id": "practical-vs-statistical-significance",
+            "title": "Practical vs. statistical significance"
+          },
+          {
+            "id": "one-tailed-vs-two-tailed-tests",
+            "title": "One-tailed vs. two-tailed tests"
+          },
+          {
+            "id": "multiple-comparisons",
+            "title": "Multiple comparisons"
+          },
+          {
+            "id": "parametric-vs-nonparametric-tests",
+            "title": "Parametric vs. nonparametric tests"
+          },
+          {
+            "id": "one-sample-t-test",
+            "title": "One-sample t-test"
+          },
+          {
+            "id": "independent-t-test",
+            "title": "Independent t-test"
+          },
+          {
+            "id": "paired-t-test",
+            "title": "Paired t-test"
+          },
+          {
+            "id": "anova",
+            "title": "ANOVA"
+          },
+          {
+            "id": "chi-square-test",
+            "title": "Chi-square test"
+          },
+          {
+            "id": "mann-whitney-u",
+            "title": "Mann–Whitney U"
+          },
+          {
+            "id": "kruskal-wallis",
+            "title": "Kruskal–Wallis"
+          },
+          {
+            "id": "proportion-test",
+            "title": "Proportion test"
+          }
+        ]
+      },
+      {
+        "id": "correlation",
+        "title": "Correlation and Relationships",
+        "description": "Investigate relationships and their limitations.",
+        "topics": [
+          {
+            "id": "positive-and-negative-correlation",
+            "title": "Positive and negative correlation"
+          },
+          {
+            "id": "pearson-correlation",
+            "title": "Pearson correlation"
+          },
+          {
+            "id": "spearman-correlation",
+            "title": "Spearman correlation"
+          },
+          {
+            "id": "covariance",
+            "title": "Covariance"
+          },
+          {
+            "id": "linear-vs-nonlinear-relationships",
+            "title": "Linear vs. nonlinear relationships"
+          },
+          {
+            "id": "correlation-matrices",
+            "title": "Correlation matrices"
+          },
+          {
+            "id": "confounding-variables",
+            "title": "Confounding variables"
+          },
+          {
+            "id": "spurious-correlations",
+            "title": "Spurious correlations"
+          },
+          {
+            "id": "correlation-vs-causation",
+            "title": "Correlation vs. causation"
+          },
+          {
+            "id": "simpson-s-paradox",
+            "title": "Simpson's paradox"
+          },
+          {
+            "id": "multicollinearity",
+            "title": "Multicollinearity"
+          }
+        ]
+      },
+      {
+        "id": "regression",
+        "title": "Regression Analysis",
+        "description": "Estimate relationships between variables and predict outcomes.",
+        "topics": [
+          {
+            "id": "simple-linear-regression",
+            "title": "Simple linear regression"
+          },
+          {
+            "id": "multiple-linear-regression",
+            "title": "Multiple linear regression"
+          },
+          {
+            "id": "polynomial-regression",
+            "title": "Polynomial regression"
+          },
+          {
+            "id": "logistic-regression",
+            "title": "Logistic regression"
+          },
+          {
+            "id": "regression-coefficients",
+            "title": "Regression coefficients"
+          },
+          {
+            "id": "slope-and-intercept",
+            "title": "Slope and intercept"
+          },
+          {
+            "id": "ordinary-least-squares",
+            "title": "Ordinary least squares"
+          },
+          {
+            "id": "residuals",
+            "title": "Residuals"
+          },
+          {
+            "id": "r-squared",
+            "title": "R-squared"
+          },
+          {
+            "id": "adjusted-r-squared",
+            "title": "Adjusted R-squared"
+          },
+          {
+            "id": "regression-assumptions",
+            "title": "Regression assumptions"
+          },
+          {
+            "id": "heteroscedasticity",
+            "title": "Heteroscedasticity"
+          },
+          {
+            "id": "multicollinearity",
+            "title": "Multicollinearity"
+          },
+          {
+            "id": "interaction-terms",
+            "title": "Interaction terms"
+          },
+          {
+            "id": "categorical-predictors",
+            "title": "Categorical predictors"
+          },
+          {
+            "id": "ridge-and-lasso-regression",
+            "title": "Ridge and Lasso regression"
+          },
+          {
+            "id": "overfitting-and-underfitting",
+            "title": "Overfitting and underfitting"
+          },
+          {
+            "id": "interpreting-regression-results",
+            "title": "Interpreting regression results"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Applied Business Analytics",
+    "areas": [
+      {
+        "id": "metrics",
+        "title": "Business Metrics and KPIs",
+        "description": "Define and measure business performance.",
+        "topics": [
+          {
+            "id": "metrics-vs-kpis",
+            "title": "Metrics vs. KPIs"
+          },
+          {
+            "id": "leading-vs-lagging-indicators",
+            "title": "Leading vs. lagging indicators"
+          },
+          {
+            "id": "north-star-metrics",
+            "title": "North star metrics"
+          },
+          {
+            "id": "rates-ratios-and-percentages",
+            "title": "Rates, ratios and percentages"
+          },
+          {
+            "id": "percentage-changes-vs-percentage-point-changes",
+            "title": "Percentage changes vs. percentage point changes"
+          },
+          {
+            "id": "period-over-period-growth",
+            "title": "Period-over-period growth"
+          },
+          {
+            "id": "benchmarking",
+            "title": "Benchmarking"
+          },
+          {
+            "id": "targets-and-thresholds",
+            "title": "Targets and thresholds"
+          },
+          {
+            "id": "metric-decomposition",
+            "title": "Metric decomposition"
+          },
+          {
+            "id": "weighted-metrics",
+            "title": "Weighted metrics"
+          },
+          {
+            "id": "customer-acquisition-cost-cac",
+            "title": "Customer acquisition cost (CAC)"
+          },
+          {
+            "id": "customer-lifetime-value-clv",
+            "title": "Customer lifetime value (CLV)"
+          },
+          {
+            "id": "retention-and-churn",
+            "title": "Retention and churn"
+          },
+          {
+            "id": "conversion-rates",
+            "title": "Conversion rates"
+          },
+          {
+            "id": "revenue-and-profitability-metrics",
+            "title": "Revenue and profitability metrics"
+          },
+          {
+            "id": "operational-efficiency-metrics",
+            "title": "Operational efficiency metrics"
+          },
+          {
+            "id": "productivity-metrics",
+            "title": "Productivity metrics"
+          },
+          {
+            "id": "unit-economics",
+            "title": "Unit economics"
+          }
+        ]
+      },
+      {
+        "id": "diagnostic",
+        "title": "Diagnostic and Root Cause Analysis",
+        "description": "Understand why something happened.",
+        "topics": [
+          {
+            "id": "root-cause-analysis",
+            "title": "Root cause analysis"
+          },
+          {
+            "id": "variance-analysis",
+            "title": "Variance analysis"
+          },
+          {
+            "id": "trend-analysis",
+            "title": "Trend analysis"
+          },
+          {
+            "id": "comparative-analysis",
+            "title": "Comparative analysis"
+          },
+          {
+            "id": "drill-down-analysis",
+            "title": "Drill-down analysis"
+          },
+          {
+            "id": "segmentation-analysis",
+            "title": "Segmentation analysis"
+          },
+          {
+            "id": "pareto-analysis",
+            "title": "Pareto analysis"
+          },
+          {
+            "id": "five-whys",
+            "title": "Five Whys"
+          },
+          {
+            "id": "fishbone-diagrams",
+            "title": "Fishbone diagrams"
+          },
+          {
+            "id": "price-volume-and-mix-analysis",
+            "title": "Price, volume and mix analysis"
+          },
+          {
+            "id": "contribution-analysis",
+            "title": "Contribution analysis"
+          },
+          {
+            "id": "anomaly-detection",
+            "title": "Anomaly detection"
+          }
+        ]
+      },
+      {
+        "id": "customer-product",
+        "title": "Customer and Product Analytics",
+        "description": "Understand customer behavior and product performance.",
+        "topics": [
+          {
+            "id": "customer-segmentation",
+            "title": "Customer segmentation"
+          },
+          {
+            "id": "cohort-analysis",
+            "title": "Cohort analysis"
+          },
+          {
+            "id": "funnel-analysis",
+            "title": "Funnel analysis"
+          },
+          {
+            "id": "retention-analysis",
+            "title": "Retention analysis"
+          },
+          {
+            "id": "churn-analysis",
+            "title": "Churn analysis"
+          },
+          {
+            "id": "rfm-analysis-recency-frequency-monetary-value",
+            "title": "RFM analysis (recency, frequency, monetary value)"
+          },
+          {
+            "id": "customer-lifetime-value-modeling",
+            "title": "Customer lifetime value modeling"
+          },
+          {
+            "id": "customer-journey-analysis",
+            "title": "Customer journey analysis"
+          },
+          {
+            "id": "market-basket-analysis",
+            "title": "Market basket analysis"
+          },
+          {
+            "id": "behavioral-analysis",
+            "title": "Behavioral analysis"
+          },
+          {
+            "id": "product-adoption",
+            "title": "Product adoption"
+          },
+          {
+            "id": "feature-engagement",
+            "title": "Feature engagement"
+          },
+          {
+            "id": "conversion-optimization",
+            "title": "Conversion optimization"
+          },
+          {
+            "id": "customer-satisfaction-analysis",
+            "title": "Customer satisfaction analysis"
+          }
+        ]
+      },
+      {
+        "id": "experimentation",
+        "title": "Experimentation and Causal Inference",
+        "description": "Investigate whether an action caused an outcome.",
+        "topics": [
+          {
+            "id": "a-b-testing",
+            "title": "A/B testing"
+          },
+          {
+            "id": "control-and-treatment-groups",
+            "title": "Control and treatment groups"
+          },
+          {
+            "id": "randomization",
+            "title": "Randomization"
+          },
+          {
+            "id": "experimental-design",
+            "title": "Experimental design"
+          },
+          {
+            "id": "sample-size-determination",
+            "title": "Sample size determination"
+          },
+          {
+            "id": "minimum-detectable-effect",
+            "title": "Minimum detectable effect"
+          },
+          {
+            "id": "guardrail-metrics",
+            "title": "Guardrail metrics"
+          },
+          {
+            "id": "experiment-duration",
+            "title": "Experiment duration"
+          },
+          {
+            "id": "confounding-variables",
+            "title": "Confounding variables"
+          },
+          {
+            "id": "observational-vs-experimental-studies",
+            "title": "Observational vs. experimental studies"
+          },
+          {
+            "id": "causal-inference",
+            "title": "Causal inference"
+          },
+          {
+            "id": "difference-in-differences",
+            "title": "Difference-in-differences"
+          },
+          {
+            "id": "propensity-score-matching",
+            "title": "Propensity score matching"
+          },
+          {
+            "id": "selection-bias",
+            "title": "Selection bias"
+          },
+          {
+            "id": "counterfactuals",
+            "title": "Counterfactuals"
+          }
+        ]
+      },
+      {
+        "id": "storytelling",
+        "title": "Decision-Making and Data Storytelling",
+        "description": "Translate findings into decisions and recommendations.",
+        "topics": [
+          {
+            "id": "business-problem-framing",
+            "title": "Business problem framing"
+          },
+          {
+            "id": "translating-business-questions-into-analytical-questions",
+            "title": "Translating business questions into analytical questions"
+          },
+          {
+            "id": "gathering-requirements",
+            "title": "Gathering requirements"
+          },
+          {
+            "id": "defining-success-criteria",
+            "title": "Defining success criteria"
+          },
+          {
+            "id": "selecting-analytical-methodologies",
+            "title": "Selecting analytical methodologies"
+          },
+          {
+            "id": "communicating-assumptions",
+            "title": "Communicating assumptions"
+          },
+          {
+            "id": "communicating-uncertainty",
+            "title": "Communicating uncertainty"
+          },
+          {
+            "id": "executive-summaries",
+            "title": "Executive summaries"
+          },
+          {
+            "id": "data-storytelling",
+            "title": "Data storytelling"
+          },
+          {
+            "id": "presenting-to-technical-and-nontechnical-audiences",
+            "title": "Presenting to technical and nontechnical audiences"
+          },
+          {
+            "id": "developing-recommendations",
+            "title": "Developing recommendations"
+          },
+          {
+            "id": "evaluating-trade-offs",
+            "title": "Evaluating trade-offs"
+          },
+          {
+            "id": "measuring-the-impact-of-recommendations",
+            "title": "Measuring the impact of recommendations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Predictive and Advanced Analytics",
+    "areas": [
+      {
+        "id": "forecasting",
+        "title": "Time-Series Analysis and Forecasting",
+        "description": "Understand historical patterns and predict future outcomes.",
+        "topics": [
+          {
+            "id": "trends",
+            "title": "Trends"
+          },
+          {
+            "id": "seasonality",
+            "title": "Seasonality"
+          },
+          {
+            "id": "cyclical-patterns",
+            "title": "Cyclical patterns"
+          },
+          {
+            "id": "moving-averages",
+            "title": "Moving averages"
+          },
+          {
+            "id": "rolling-statistics",
+            "title": "Rolling statistics"
+          },
+          {
+            "id": "lagged-variables",
+            "title": "Lagged variables"
+          },
+          {
+            "id": "stationarity",
+            "title": "Stationarity"
+          },
+          {
+            "id": "autocorrelation",
+            "title": "Autocorrelation"
+          },
+          {
+            "id": "time-series-decomposition",
+            "title": "Time-series decomposition"
+          },
+          {
+            "id": "exponential-smoothing",
+            "title": "Exponential smoothing"
+          },
+          {
+            "id": "arima-and-sarima",
+            "title": "ARIMA and SARIMA"
+          },
+          {
+            "id": "forecasting-intervals",
+            "title": "Forecasting intervals"
+          },
+          {
+            "id": "backtesting",
+            "title": "Backtesting"
+          },
+          {
+            "id": "demand-forecasting",
+            "title": "Demand forecasting"
+          },
+          {
+            "id": "forecast-accuracy-mae-rmse-mape",
+            "title": "Forecast accuracy (MAE, RMSE, MAPE)"
+          }
+        ]
+      },
+      {
+        "id": "machine-learning",
+        "title": "Machine Learning",
+        "description": "Learn from known outcomes or discover patterns without labels.",
+        "topics": [
+          {
+            "id": "supervised-learning",
+            "title": "Supervised learning"
+          },
+          {
+            "id": "regression",
+            "title": "Regression"
+          },
+          {
+            "id": "classification",
+            "title": "Classification"
+          },
+          {
+            "id": "logistic-regression",
+            "title": "Logistic regression"
+          },
+          {
+            "id": "decision-trees",
+            "title": "Decision trees"
+          },
+          {
+            "id": "random-forests",
+            "title": "Random forests"
+          },
+          {
+            "id": "gradient-boosting",
+            "title": "Gradient boosting"
+          },
+          {
+            "id": "k-nearest-neighbors",
+            "title": "K-nearest neighbors"
+          },
+          {
+            "id": "support-vector-machines",
+            "title": "Support vector machines"
+          },
+          {
+            "id": "naive-bayes",
+            "title": "Naive Bayes"
+          },
+          {
+            "id": "unsupervised-learning",
+            "title": "Unsupervised learning"
+          },
+          {
+            "id": "k-means-clustering",
+            "title": "K-means clustering"
+          },
+          {
+            "id": "hierarchical-clustering",
+            "title": "Hierarchical clustering"
+          },
+          {
+            "id": "dbscan",
+            "title": "DBSCAN"
+          },
+          {
+            "id": "principal-component-analysis-pca",
+            "title": "Principal component analysis (PCA)"
+          },
+          {
+            "id": "dimensionality-reduction",
+            "title": "Dimensionality reduction"
+          },
+          {
+            "id": "association-rules",
+            "title": "Association rules"
+          },
+          {
+            "id": "anomaly-detection",
+            "title": "Anomaly detection"
+          }
+        ]
+      },
+      {
+        "id": "evaluation",
+        "title": "Model Evaluation and Predictive Reasoning",
+        "description": "Assess whether models are reliable and useful.",
+        "topics": [
+          {
+            "id": "training-validation-and-test-datasets",
+            "title": "Training, validation and test datasets"
+          },
+          {
+            "id": "cross-validation",
+            "title": "Cross-validation"
+          },
+          {
+            "id": "baseline-models",
+            "title": "Baseline models"
+          },
+          {
+            "id": "feature-engineering",
+            "title": "Feature engineering"
+          },
+          {
+            "id": "feature-selection",
+            "title": "Feature selection"
+          },
+          {
+            "id": "data-leakage",
+            "title": "Data leakage"
+          },
+          {
+            "id": "overfitting-and-underfitting",
+            "title": "Overfitting and underfitting"
+          },
+          {
+            "id": "bias-variance-trade-off",
+            "title": "Bias-variance trade-off"
+          },
+          {
+            "id": "confusion-matrices",
+            "title": "Confusion matrices"
+          },
+          {
+            "id": "accuracy",
+            "title": "Accuracy"
+          },
+          {
+            "id": "precision",
+            "title": "Precision"
+          },
+          {
+            "id": "recall",
+            "title": "Recall"
+          },
+          {
+            "id": "f1-score",
+            "title": "F1 score"
+          },
+          {
+            "id": "roc-curves-and-auc",
+            "title": "ROC curves and AUC"
+          },
+          {
+            "id": "mae-mse-and-rmse",
+            "title": "MAE, MSE and RMSE"
+          },
+          {
+            "id": "class-imbalance",
+            "title": "Class imbalance"
+          },
+          {
+            "id": "hyperparameter-tuning",
+            "title": "Hyperparameter tuning"
+          },
+          {
+            "id": "model-interpretability",
+            "title": "Model interpretability"
+          },
+          {
+            "id": "feature-importance",
+            "title": "Feature importance"
+          },
+          {
+            "id": "model-drift",
+            "title": "Model drift"
+          },
+          {
+            "id": "generalizability",
+            "title": "Generalizability"
+          },
+          {
+            "id": "ethical-considerations-and-fairness",
+            "title": "Ethical considerations and fairness"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Additional Specializations",
+    "areas": [
+      {
+        "id": "survival",
+        "title": "Survival Analysis",
+        "description": "Predict time until an event, such as churn or disease progression.",
+        "topics": [
+          {
+            "id": "time-to-event-data",
+            "title": "Time-to-event data"
+          },
+          {
+            "id": "survival-functions-and-censoring",
+            "title": "Survival functions and censoring"
+          }
+        ]
+      },
+      {
+        "id": "optimization",
+        "title": "Optimization",
+        "description": "Find the best decision under constraints.",
+        "topics": [
+          {
+            "id": "objectives-and-constraints",
+            "title": "Objectives and constraints"
+          },
+          {
+            "id": "optimization-methods",
+            "title": "Optimization methods"
+          }
+        ]
+      },
+      {
+        "id": "simulation",
+        "title": "Simulation",
+        "description": "Evaluate outcomes in different possible scenarios.",
+        "topics": [
+          {
+            "id": "scenario-analysis",
+            "title": "Scenario analysis"
+          },
+          {
+            "id": "simulation-methods",
+            "title": "Simulation methods"
+          }
+        ]
+      },
+      {
+        "id": "bayesian",
+        "title": "Bayesian Statistics",
+        "description": "Update beliefs using evidence.",
+        "topics": [
+          {
+            "id": "prior-and-posterior-distributions",
+            "title": "Prior and posterior distributions"
+          },
+          {
+            "id": "bayesian-inference",
+            "title": "Bayesian inference"
+          }
+        ]
+      },
+      {
+        "id": "geospatial",
+        "title": "Geospatial Analytics",
+        "description": "Understand location-based patterns.",
+        "topics": [
+          {
+            "id": "spatial-data",
+            "title": "Spatial data"
+          },
+          {
+            "id": "spatial-analysis",
+            "title": "Spatial analysis"
+          }
+        ]
+      },
+      {
+        "id": "nlp",
+        "title": "Natural Language Processing",
+        "description": "Analyze written feedback, reviews and documents.",
+        "topics": [
+          {
+            "id": "text-analysis",
+            "title": "Text analysis"
+          },
+          {
+            "id": "natural-language-processing-methods",
+            "title": "Natural language processing methods"
+          }
+        ]
+      },
+      {
+        "id": "recommendations",
+        "title": "Recommendation Systems",
+        "description": "Predict products or content someone may prefer.",
+        "topics": [
+          {
+            "id": "collaborative-filtering",
+            "title": "Collaborative filtering"
+          },
+          {
+            "id": "content-based-recommendations",
+            "title": "Content-based recommendations"
+          }
+        ]
+      },
+      {
+        "id": "deep-learning",
+        "title": "Deep Learning",
+        "description": "Model complex relationships in images, text and other data.",
+        "topics": [
+          {
+            "id": "neural-networks",
+            "title": "Neural networks"
+          },
+          {
+            "id": "deep-learning-architectures",
+            "title": "Deep learning architectures"
+          }
+        ]
+      },
+      {
+        "id": "econometrics",
+        "title": "Econometrics",
+        "description": "Model economic relationships and evaluate interventions.",
+        "topics": [
+          {
+            "id": "econometric-models",
+            "title": "Econometric models"
+          },
+          {
+            "id": "economic-causal-analysis",
+            "title": "Economic causal analysis"
+          }
+        ]
+      }
+    ]
+  }
+]
