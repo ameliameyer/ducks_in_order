@@ -36,6 +36,31 @@
                   "What do you do about it?"
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Descriptive",
+                  "Use when you want to know what happened, such as how sales performed last month."
+                ],
+                [
+                  "Diagnostic",
+                  "Use when you want to investigate why sales changed. A pattern alone does not prove the cause."
+                ],
+                [
+                  "Predictive",
+                  "Use when you want to estimate future sales or an unknown outcome."
+                ],
+                [
+                  "Prescriptive",
+                  "Use when you want to decide what action to take based on those findings."
+                ]
+              ]
             }
           ]
         }
@@ -69,6 +94,14 @@
             {
               "type": "paragraph",
               "text": "Example: Eye color is qualitative because it represents a category. Assigning numerical codes to categories doesn't necessarily make those categories quantitative."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Identify the type of data before deciding how to analyze it. For example, calculate an average order value for numerical data, but count how many customers selected each payment method for categorical data."
             }
           ]
         }
@@ -178,6 +211,14 @@
             {
               "type": "paragraph",
               "text": "The number of possible outcomes is unlimited, not the probability. The probabilities of all possible outcomes still add up to 100%."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the distinction when choosing how to summarize, visualize or model a variable. For example, the number of orders per customer is discrete, while delivery duration is continuous. Different probability distributions may be appropriate for each."
             }
           ]
         },
@@ -267,6 +308,31 @@
                   "Everything above + ratios (\"twice as much\")"
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Nominal",
+                  "Summarize categories such as product type by counts or percentages."
+                ],
+                [
+                  "Ordinal",
+                  "Compare ordered categories such as satisfaction ratings without assuming the gaps are equal."
+                ],
+                [
+                  "Interval",
+                  "Compare differences on scales like Celsius temperature, where zero does not mean none."
+                ],
+                [
+                  "Ratio",
+                  "Compare amounts like revenue or duration, where twice as much has a meaningful interpretation."
+                ]
+              ]
             }
           ]
         }
@@ -304,6 +370,14 @@
             {
               "type": "paragraph",
               "text": "An independent variable isn't always something you intentionally change. In observational research, it may be something you measure and use as a predictor. For instance, when predicting house prices using square footage, you're not physically changing the houses."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Identify these before building a model or designing a study. For example, if predicting house prices, price is the dependent variable and square footage is an independent variable. In observational data, a predictor does not automatically cause the outcome."
             }
           ]
         }
@@ -333,6 +407,14 @@
                   "smaller subset of the group you want to actually collect data from"
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use this distinction when deciding whether your results describe the entire group or are estimates based on part of it. For example, surveying 200 customers to estimate the satisfaction of all customers uses a sample."
             }
           ]
         }
@@ -357,6 +439,14 @@
             {
               "type": "paragraph",
               "text": "High granularity means more detail which allows you to drill down and spot disparities. Low granularity refers to a more aggregated view to allow for big-picture views."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Choose the level of detail you need before querying or joining data. Use individual order lines to investigate product returns, or monthly totals to review sales trends. Check that joined datasets have compatible levels of detail so totals are not counted more than once."
             }
           ]
         }
@@ -377,6 +467,14 @@
             {
               "type": "paragraph",
               "text": "An observational unit is the specific entity, person, object, event, or time period on which you collect data. It may be represented by a row in a dataset."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Identify what one observation represents before counting records or calculating statistics. If each row represents an order item rather than an order, counting rows does not tell you the number of orders."
             }
           ]
         }
@@ -401,6 +499,14 @@
             {
               "type": "paragraph",
               "text": "Examples include surveying a town in one month to estimate disease prevalence."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when comparing different subjects at roughly the same time. For example, compare store revenue across all stores in December. It is not enough on its own to show how individual stores changed over time."
             }
           ]
         },
@@ -427,6 +533,14 @@
             {
               "type": "paragraph",
               "text": "Longitudinal Data tracks the same subjects (people, households, companies, patients, etc.) across multiple points in time."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you want to see how the same customers, people or stores change over time. For example, track spending for the same customers over six months to study changes in purchasing behavior. Repeated measurements of the same customer may be related."
             }
           ]
         }
@@ -447,6 +561,14 @@
             {
               "type": "paragraph",
               "text": "A chronological sequence of measurements, usually recorded at regular intervals (every second, hour, day, etc.) that tracks how a variable changes over time."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when the order of observations matters, such as daily sales, monthly revenue or hourly website traffic. It helps you identify trends, recurring patterns and changes over time, and can be used for forecasting."
             }
           ]
         },
@@ -486,6 +608,14 @@
                   "has identifiable organizational structures without necessarily following a fixed relational schema. Ex. JSON or XML"
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Identify the format before choosing how to load and analyze it. Use SQL tables for structured transactions, parse semi-structured JSON logs, and extract information from unstructured text or images before analyzing them."
             }
           ]
         }
@@ -525,6 +655,14 @@
                 "Has customer retention changed?",
                 "Are the time periods being compared equivalent?"
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use before starting a project. Turn a broad question like 'Why are returns increasing?' into questions about return rate, products, time periods and customer groups so that you know which data to collect and how to measure the result."
             }
           ]
         }
@@ -546,6 +684,14 @@
             {
               "type": "paragraph",
               "text": "Determine whether the data and source are credible, relevant, reliable, and appropriate for your analysis."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use before relying on a dataset or claim. For example, check how a public customer survey was collected, whether respondents represent the group you want to study, and whether another analyst could reproduce the calculations."
             }
           ]
         }
@@ -753,6 +899,14 @@
                   "The probability-weighted average of a random variable. E is not the summation symbol."
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use this as a reference whenever you read a formula. For example, lowercase n means sample size and uppercase N means population size; knowing which one is used helps you choose and interpret the correct calculation."
             }
           ]
         }
@@ -952,6 +1106,27 @@
               "code": "import pandas as pd\n\nvalues = pd.Series([1, 1, 2, 4, 7])\nprint(values.describe())",
               "output": "count    5.00000\nmean     3.00000\nstd      2.54951\nmin      1.00000\n25%      1.00000\n50%      2.00000\n75%      4.00000\nmax      7.00000\ndtype: float64",
               "note": "To include the mode, use print(values.mode()), which returns a Series containing 1 for this dataset."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Mean",
+                  "Use for numerical data when you want an overall average, such as average order value. Very large or small values can pull it away from the center."
+                ],
+                [
+                  "Median",
+                  "Use when extreme values or skewed data make the mean less representative, such as house prices or income."
+                ],
+                [
+                  "Mode",
+                  "Use when you want the most common value or category, such as the most frequently purchased product size."
+                ]
+              ]
             }
           ]
         },
@@ -1078,6 +1253,14 @@
             {
               "type": "paragraph",
               "text": "The weights 1 and 3 are just an example, not a rule. You would test whether using the weighted average actually improves your predictions. You also wouldn't use March spending to predict March if you don't know it yet."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when values should not count equally. For example, if one store has 100 orders and another has 10, weight each store's average order value by its order count to calculate the average for all 110 orders. Do not simply average the two store averages."
             }
           ]
         },
@@ -1121,6 +1304,23 @@
                 [
                   "Range",
                   "Total spread (Max − Min)"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Minimum and maximum",
+                  "Use to check the smallest and largest values, spot possible data-entry errors, or identify the best and worst results."
+                ],
+                [
+                  "Range",
+                  "Use for a quick view of the full spread, such as the shortest and longest delivery times. A single extreme value can make the range misleading."
                 ]
               ]
             }
@@ -1183,6 +1383,14 @@
             {
               "type": "paragraph",
               "text": "Population A: variance = 2, so standard deviation = √2 ≈ 1.41. Population B: variance = 8, so standard deviation = √8 ≈ 2.83. They have the same mean but different spreads."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you need a mathematical measure of spread. Variance is useful in methods such as ANOVA and PCA, which you will cover later. Standard deviation is often easier to explain because it is in the original units."
             }
           ]
         }
@@ -1310,6 +1518,14 @@
                 "sql": "-- Databricks SQL\nWITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 3 UNION ALL\n    SELECT 5 UNION ALL\n    SELECT 7 UNION ALL\n    SELECT 9\n)\nSELECT\n    STDDEV_SAMP(CASE WHEN x IN (3, 5, 7)\n                     THEN x END) AS sample_sd,\n    STDDEV_POP(x) AS population_sd\nFROM observations;\n-- sample_sd = 2.0, population_sd ≈ 2.8284",
                 "note": "Python stdev and Databricks STDDEV_SAMP use n − 1 for the sample. Python pstdev and Databricks STDDEV_POP use N for the population. Do not use one in place of the other. The SQL CASE selects the three example sample values."
               }
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you want to understand how consistent values are around their mean. Two customer groups may both spend $100 on average, but the group with the larger standard deviation has more variable spending. It is also useful for creating z-scores and comparing how consistent model results are. For skewed data or extreme outliers, also consider IQR."
             }
           ]
         },
@@ -1336,7 +1552,28 @@
             "src": "assets/stat-quartiles.svg",
             "alt": "Box plot with minimum, Q1, median, Q3 and maximum."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Percentiles and quartiles help you understand where a value sits compared with the rest of the data. For example, if Q1 is $25, Q2 (the median) is $50, and Q3 is $100, then about 25% of orders cost $25 or less, half cost $50 or less, and about 75% cost $100 or less."
+            },
+            {
+              "type": "paragraph",
+              "text": "Use these cutoffs to compare customers, identify the highest-spending quarter, or see how delivery times differ between groups. Quartiles describe positions in sorted data; IQR measures the distance between Q1 and Q3. Neither requires a normal distribution."
+            },
+            {
+              "type": "paragraph",
+              "text": "When values are tied or the dataset is small, the groups may not contain exactly the same number of observations."
+            }
+          ]
+        },
+        "figuresPosition": "top"
       },
       {
         "id": "cur-descriptive-statistics-interquartile-range-iqr",
@@ -1398,6 +1635,14 @@
                 "sql": "-- Databricks SQL\nWITH observations AS (\n    SELECT x FROM VALUES\n        (1), (2), (3), (4), (5),\n        (6), (7), (8), (9) AS t(x)\n), quartiles AS (\n    SELECT\n        PERCENTILE_CONT(0.25) WITHIN GROUP\n            (ORDER BY x) AS q1,\n        PERCENTILE_CONT(0.75) WITHIN GROUP\n            (ORDER BY x) AS q3\n    FROM observations\n)\nSELECT q1, q3, q3 - q1 AS iqr\nFROM quartiles;\n-- q1 = 3.0, q3 = 7.0, iqr = 4.0",
                 "note": "Both code examples use continuous linear-interpolation percentiles. Keep the method consistent across tools. SQL syntax depends on the database; the example uses Databricks SQL."
               }
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you want to measure the spread of the middle 50% without making the result heavily depend on a few extremely high or low values. IQR does not assume a normal distribution, which makes it useful for skewed data such as order values, salaries and delivery times. If Q1 = $25 and Q3 = $100, IQR = $75: the middle half of order values spans $75. Compare this spread across customer groups. The 1.5 × IQR rule can also flag unusually low or high values for review; do not automatically delete them."
             }
           ]
         },
@@ -1420,7 +1665,103 @@
             "src": "assets/stat-z-score.svg",
             "alt": "Standard normal distribution with z-score axis and one standard deviation from the mean."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "measure",
+              "title": "Z-score",
+              "definition": "A z-score tells you how many standard deviations a value is above or below the mean.",
+              "details": [
+                [
+                  "Positive z-score",
+                  "The value is above the mean."
+                ],
+                [
+                  "Negative z-score",
+                  "The value is below the mean."
+                ],
+                [
+                  "Z-score of 0",
+                  "The value equals the mean."
+                ]
+              ],
+              "equations": [
+                {
+                  "label": "Z-score using population mean and standard deviation",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math>"
+                },
+                {
+                  "label": "Using the sample mean and standard deviation instead",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover></mrow><mrow><mi>s</mi></mrow></mfrac></math>"
+                }
+              ],
+              "examples": [
+                "Suppose the overall mean test score is μ = 70 and the population standard deviation is σ = 10.",
+                "A student scored 80, so x = 80.",
+                "Subtract the mean: 80 − 70 = 10.",
+                "Divide by the standard deviation: 10 / 10 = 1.",
+                "z = +1. The student's score is one standard deviation above the mean, matching +1 on the graph."
+              ],
+              "implementation": {
+                "python": "import pandas as pd\n\nscores = pd.Series([50, 70, 80])\nmean = 70\nsd = 10\n\nprint((scores - mean) / sd)\n# 0   -2.0\n# 1    0.0\n# 2    1.0\n# dtype: float64",
+                "sql": "WITH scores AS (\n    SELECT 50 AS score UNION ALL\n    SELECT 70 UNION ALL\n    SELECT 80\n)\nSELECT score,\n       (score - 70.0) / 10.0 AS z_score\nFROM scores\nORDER BY score;\n-- 50: -2, 70: 0, 80: 1",
+                "note": "Both examples use the given mean and standard deviation for the whole group, not the mean and standard deviation of the three displayed scores."
+              }
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Example with the numbers plugged in",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>80</mn><mo>−</mo><mn>70</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "What the symbols mean"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "x",
+                  "The individual value being compared with the mean."
+                ],
+                [
+                  "μ or x̄",
+                  "Population mean or sample mean."
+                ],
+                [
+                  "σ or s",
+                  "Population standard deviation or sample standard deviation."
+                ],
+                [
+                  "z",
+                  "Number of standard deviations above or below the mean."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Compare values measured on different scales. For example, compare a test score with scores from another test by seeing how many standard deviations above its own average each score is.",
+                "Flag values that are unusually far from the average, then investigate them rather than assuming they are errors.",
+                "Standardize numerical features before using models that are sensitive to scale. For example, put income and age on more comparable scales."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A z-score can be calculated for non-normal data as long as the standard deviation is greater than zero. However, interpreting the z-score as a probability using a normal distribution or the 68–95–99.7 rule requires a suitable normal-distribution assumption. For very skewed data, IQR is often more useful for spotting unusual values."
+            }
+          ]
+        },
+        "figuresPosition": "top"
       },
       {
         "id": "cur-descriptive-statistics-frequency-distributions",
@@ -1457,6 +1798,14 @@
                 "Histogram",
                 "Frequency polygon"
               ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use to see which values, categories or ranges occur most often. For example, count orders by product category in a bar chart or group delivery times into intervals in a histogram. These summaries reveal patterns that a single average might hide."
             }
           ]
         }
@@ -1582,6 +1931,14 @@
               "outputLabel": "Expected output",
               "output": "without_extreme | with_extreme\n----------------+-------------\n        -1.2242 |       5.7399",
               "note": "The results differ from pandas because pandas adjusts its calculation for sample size and Databricks uses the unadjusted calculation. Both return excess kurtosis and show the same increase. Compare results using the same method when possible."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you want to check whether especially extreme values may be influencing the distribution. If one customer spends far more than everyone else, kurtosis can help flag that the data deserves a closer look. It is not necessary to calculate it for every project."
             }
           ]
         }
@@ -1657,6 +2014,27 @@
                 [
                   "Interquartile range (IQR)",
                   "Spread of the middle 50% of the data."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Range",
+                  "Use for a quick view of minimum-to-maximum spread."
+                ],
+                [
+                  "Variance and standard deviation",
+                  "Use to measure spread around the mean. Standard deviation is easier to communicate."
+                ],
+                [
+                  "IQR",
+                  "Use to measure the spread of the middle half, especially when there are extreme values or skewed data."
                 ]
               ]
             }
@@ -2268,6 +2646,14 @@
             {
               "type": "paragraph",
               "text": "If you're analyzing order values, F(50) tells you the probability of an order costing $50 or less. In an actual dataset, estimate this by dividing the number of orders costing $50 or less by the total number of orders. This is called an empirical CDF."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use when you want to know the probability of a value being at or below a chosen number, or falling between two cutoffs. For example, estimate what percentage of orders are delivered within three days."
             }
           ]
         }
