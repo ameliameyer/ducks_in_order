@@ -1,7 +1,7 @@
 [
   {
     "id": "understanding",
-    "title": "Understanding data & research",
+    "title": "Data and Research",
     "topics": [
       {
         "id": "cur-understanding-data-types-of-analysis-descriptive-diagnostic-predictive-and-prescriptive",
@@ -13,7 +13,32 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Descriptive",
+                  "What's happening in real time"
+                ],
+                [
+                  "Diagnostic",
+                  "Why it's happening"
+                ],
+                [
+                  "Predictive",
+                  "What is likely to happen"
+                ],
+                [
+                  "Prescriptive",
+                  "What do you do about it?"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-quantitative-vs-qualitative-data",
@@ -25,7 +50,24 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Quantitative",
+                  "Numerical and measurable (counts, amounts, scales) telling how much/many"
+                ],
+                [
+                  "Qualitative",
+                  "Descriptive, non-numerical (words, labels, images, observations) telling why/how"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-discrete-vs-continuous-data",
@@ -37,7 +79,64 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Discrete",
+                  "Separate, countable jumps (usually whole numbers)",
+                  "Examples include cents, number of books on a shelf, number of siblings."
+                ],
+                [
+                  "Continuous",
+                  "Can take any number along an unbroken range including fractions and decimals",
+                  "Examples include Age (because time is continuous), height, weight."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Examples where the distinction can be misleading"
+            },
+            {
+              "type": "paragraph",
+              "text": "The distinction depends on the variable being measured and how it is recorded. A continuous quantity can be rounded into discrete values, and a discrete variable can have decimal-valued increments."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Example",
+                "Discrete representation",
+                "Continuous representation or interpretation"
+              ],
+              "rows": [
+                [
+                  "Age",
+                  "Age in completed years: 26, 27, 28.",
+                  "Exact elapsed time since birth, including fractions of a year."
+                ],
+                [
+                  "Height",
+                  "Height recorded to the nearest inch: 65, 66, 67.",
+                  "Actual height can lie anywhere between those recorded values."
+                ],
+                [
+                  "Money",
+                  "A price recorded in cents changes in discrete $0.01 steps, even though dollars are written with decimals.",
+                  "A monetary quantity may be approximated as continuous for some statistical models; the actual recorded cents remain discrete."
+                ],
+                [
+                  "Time",
+                  "Number of whole minutes recorded or number of clock ticks.",
+                  "Exact elapsed duration can take values between ticks."
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-nominal-ordinal-interval-and-ratio-data",
@@ -49,7 +148,77 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Nominal",
+                  "Names/labels (zipcodes, jersey numbers, etc.)"
+                ],
+                [
+                  "Ordinal",
+                  "Order without guaranteed spacing (agree, neutral, disagree, etc.)"
+                ],
+                [
+                  "Interval",
+                  "Equal steps, arbitrary zero (ex. 0 F doesn't mean no temperature)"
+                ],
+                [
+                  "Ratio",
+                  "true zero actually means none"
+                ]
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Scale",
+                "Order matters?",
+                "Equal gaps?",
+                "True zero?",
+                "Examples",
+                "Typical summaries"
+              ],
+              "rows": [
+                [
+                  "Nominal",
+                  "No",
+                  "No",
+                  "No",
+                  "Blood type, ZIP code, eye color, jersey numbers",
+                  "Counts, mode, %"
+                ],
+                [
+                  "Ordinal",
+                  "Yes",
+                  "No (or unknown)",
+                  "No",
+                  "Race rank (1st, 2nd), education level, Likert ratings",
+                  "Counts, median, percentiles"
+                ],
+                [
+                  "Interval",
+                  "Yes",
+                  "Yes",
+                  "No",
+                  "Temperature (°F / °C), calendar years",
+                  "Mean, SD, differences"
+                ],
+                [
+                  "Ratio",
+                  "Yes",
+                  "Yes",
+                  "Yes",
+                  "Weight, height, checkout time, income, word count",
+                  "Everything above + ratios (\"twice as much\")"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-dependent-and-independent-variables",
@@ -61,7 +230,28 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Dependent",
+                  "The factor that is measures (plant height)"
+                ],
+                [
+                  "Independent",
+                  "The factor that is changes (amount of sunlight)"
+                ],
+                [
+                  "Controlled",
+                  "The factors kept constant (plant species, soil type, and water amount)"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-population-vs-sample",
@@ -73,7 +263,24 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Population",
+                  "Entire group you want to draw conclusions about"
+                ],
+                [
+                  "Sample",
+                  "smaller subset of the group you want to actually collect data from"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-data-granularity",
@@ -85,7 +292,19 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Data Granularity describes the level of detail at which data is collected, stored, and analyzed."
+            },
+            {
+              "type": "paragraph",
+              "text": "High granularity means more detail which allows you to drill down and spot disparities. Low granularity refers to a more aggregated view to allow for big-picture views."
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-units-of-observation",
@@ -97,7 +316,15 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "An observational unit is the specific entity, person, object, event, or time period on which you collect data. In a dataset, this is represented by each row whereas the columns are the variables."
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-cross-sectional-data",
@@ -109,7 +336,19 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A snapshot of multiple subjects (people, households, companies, countries, etc.) marked at a single point in time or within a narrow window to allow comparing differences right now rather than over time."
+            },
+            {
+              "type": "paragraph",
+              "text": "Examples include surveying a town in one month to estimate disease prevalence."
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-longitudinal-data",
@@ -121,7 +360,15 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Longitudinal Data tracks the same subjects (people, households, companies, patients, etc.) across multiple points in time. Observations are usually correlated (which violates regression and independence assumptions)"
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-time-series-data",
@@ -133,7 +380,15 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A chronological sequence of measurements, usually recorded at regular intervals (every second, hour, day, etc.) that tracks how a variable changes over time."
+            }
+          ]
+        }
       },
       {
         "id": "cur-understanding-data-structured-vs-unstructured-data",
@@ -145,7 +400,24 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Structured",
+                  "a fixed schema (rows and columns)"
+                ],
+                [
+                  "Unstructured",
+                  "no predefined format (photos, videos, emails, raw text, etc.)"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "career-and-research-practice-framing-analytical-questions",
