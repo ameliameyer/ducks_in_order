@@ -1142,6 +1142,10 @@
           {
             "src": "assets/stat-spread.svg",
             "alt": "Two sets of observations with the same mean and different standard deviations."
+          },
+          {
+            "src": "assets/stat-standard-deviation-normal.svg",
+            "alt": "Normal bell curve: approximately 68% of values within one standard deviation of the mean, 95% within two, and 99.7% within three. These percentages apply to a normal distribution; the five observed values in the dot plot are not assumed to follow this curve."
           }
         ],
         "authored": {
