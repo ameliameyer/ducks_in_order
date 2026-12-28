@@ -646,12 +646,14 @@
               "definition": "Average of a set of numerical observations.",
               "equations": [
                 {
-                  "label": "Sample mean",
-                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>"
+                  "label": "Sample mean (x̄)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
+                  "definition": "The average of observations from a subset of the population. Divide by n, the sample size. It is a statistic used to estimate the population mean."
                 },
                 {
-                  "label": "Population mean",
-                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></math>"
+                  "label": "Population mean (μ)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></math>",
+                  "definition": "The average of all observations in the population of interest. Divide by N, the population size. It is a population parameter."
                 }
               ],
               "examples": [
@@ -661,14 +663,6 @@
               ],
               "details": [
                 [
-                  "Sample mean (x̄)",
-                  "The average of observations from a subset of the population. Divide by n, the sample size. It is a statistic used to estimate the population mean."
-                ],
-                [
-                  "Population mean (μ)",
-                  "The average of all observations in the population of interest. Divide by N, the population size. It is a population parameter."
-                ],
-                [
                   "Which one applies?",
                   "If the five observations are a sample from a larger group, x̄ = 3 and μ is generally unknown. If they represent the entire population of interest, μ = 3. The arithmetic is the same; the scope and interpretation differ."
                 ]
@@ -677,7 +671,8 @@
                 "python": "from statistics import mean\n\nvalues = [1, 1, 2, 4, 7]\nprint(sum(values) / len(values))  # 3.0\nprint(mean(values))               # 3",
                 "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n)\nSELECT AVG(CAST(x AS DECIMAL(18, 4))) AS mean\nFROM observations;\n-- Result: 3.0000",
                 "note": "The same Python and SQL operations calculate either mean. Whether the input contains a sample or an entire population determines which interpretation applies. The SQL cast avoids integer-only averages in dialects such as SQL Server."
-              }
+              },
+              "layout": "paired"
             },
             {
               "type": "measure",
