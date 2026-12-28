@@ -1953,13 +1953,115 @@
           }
         ],
         "legacy": [],
-        "resources": [],
+        "resources": [
+          [
+            "DIO – Mean, Median and Mode (formulas, worked examples, Python and SQL)",
+            "https://ameliameyer.github.io/ducks_in_order/curriculum.html?topic=cur-descriptive-statistics-mean-median-and-mode"
+          ]
+        ],
         "figures": [
           {
             "src": "assets/stat-central-tendency.svg",
             "alt": "Dot plot comparing the mean, median and mode."
           }
-        ]
+        ],
+        "exampleDataset": "1, 2, 2, 3, 7",
+        "figuresPosition": "top",
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Measures of central tendency describe the center or a typical value of a dataset. Instead of looking at every number individually, a measure of central tendency gives you one number or category to summarize the group."
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Mean",
+                  "The average of the values. Add them together and divide by the number of values."
+                ],
+                [
+                  "Median",
+                  "The middle value when the data is sorted, or the average of the two middle values if there is an even number of observations."
+                ],
+                [
+                  "Mode",
+                  "The most frequently occurring value or category. There can be more than one mode."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Example"
+            },
+            {
+              "type": "paragraph",
+              "text": "Using the values shown in the graph (1, 2, 2, 3, 7):"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Measure",
+                "Calculation",
+                "Result"
+              ],
+              "rows": [
+                [
+                  "Mean",
+                  "(1 + 2 + 2 + 3 + 7) / 5",
+                  "3"
+                ],
+                [
+                  "Median",
+                  "Third value in the sorted dataset",
+                  "2"
+                ],
+                [
+                  "Mode",
+                  "2 appears twice; every other value appears once",
+                  "2"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The mean is higher than the median in this example because the largest value, 7, pulls the average up. The median and mode are both 2. Different measures can give different answers, even for the same dataset."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Measure",
+                "When to choose it",
+                "Project example"
+              ],
+              "rows": [
+                [
+                  "Mean",
+                  "Use when you want the arithmetic average of numerical values and extreme values are not distorting your interpretation.",
+                  "Average order value or average exam score."
+                ],
+                [
+                  "Median",
+                  "Use when you want a typical numerical value or ordered rank and the data is skewed or includes extremes.",
+                  "Typical house price, salary or delivery time."
+                ],
+                [
+                  "Mode",
+                  "Use when you want the most common value or category, including non-numerical categories.",
+                  "Most frequently purchased product size or payment method."
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "A measure of central tendency tells you where the data is centered, but it does not tell you how spread out the data is. Look at it alongside a measure of dispersion such as range, standard deviation or IQR."
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-measures-of-dispersion",
