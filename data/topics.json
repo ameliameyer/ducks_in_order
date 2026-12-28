@@ -2187,8 +2187,169 @@
           [
             "OpenStax – Normal distribution",
             "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ],
+          [
+            "SciPy – normal PDF and CDF",
+            "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html"
+          ],
+          [
+            "Databricks – RANGE",
+            "https://docs.databricks.com/aws/en/sql/language-manual/functions/range"
           ]
-        ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-normal-standard-comparison.svg",
+            "alt": "Normal bell curve with mean 70 and standard deviation 10, corresponding z-scores −3 through +3, and approximately 68.27%, 95.45% and 99.73% of values within one, two and three standard deviations."
+          }
+        ],
+        "figuresPosition": "top",
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A normal distribution (Gaussian distribution or bell curve) is a symmetric, bell-shaped continuous probability distribution defined by the mean and standard deviation. Most values cluster around the center and extreme values taper off symmetrically on both sides."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The mean, median and mode are all equal to μ.",
+                "Probabilities correspond to the area under the curve over an interval rather than a single point.",
+                "The total area under the curve is 1 (100%)."
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "PDF formula"
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Normal probability density function (PDF)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>σ</mi><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup></math>"
+                }
+              ]
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "x",
+                  "The value you want to evaluate."
+                ],
+                [
+                  "μ (mu)",
+                  "The mean of the distribution."
+                ],
+                [
+                  "σ (sigma)",
+                  "The standard deviation of the distribution, which must be greater than zero."
+                ],
+                [
+                  "e",
+                  "Euler's number, approximately 2.718."
+                ],
+                [
+                  "π",
+                  "Pi, approximately 3.142."
+                ],
+                [
+                  "f(x)",
+                  "The height of the probability density curve at x, not the probability of that exact value."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Example"
+            },
+            {
+              "type": "paragraph",
+              "text": "Suppose test scores follow a normal distribution with a mean of 70 and standard deviation of 10. Find the height of the curve at a score of 80."
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Plug in x = 80, μ = 70, σ = 10",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>f</mi><mo>(</mo><mn>80</mn><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>10</mn><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mn>80</mn><mo>−</mo><mn>70</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>)</mo></mrow><mn>2</mn></msup></mrow></msup><mo>≈</mo><mn>0.0242</mn></math>"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The value 0.0242 is a density, not a 2.42% chance of scoring exactly 80. To find the probability of a score between two values, calculate the area under the curve between those values using the CDF."
+            },
+            {
+              "type": "heading",
+              "text": "68–95–99.7 rule"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Standard deviations from the mean",
+                "Score range in this example",
+                "Approximate % of values"
+              ],
+              "rows": [
+                [
+                  "μ ± 1σ",
+                  "60 to 80",
+                  "68%"
+                ],
+                [
+                  "μ ± 2σ",
+                  "50 to 90",
+                  "95%"
+                ],
+                [
+                  "μ ± 3σ",
+                  "40 to 100",
+                  "99.7%"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "These percentages apply to any normal distribution, regardless of its mean or standard deviation. They do not automatically apply to skewed or other non-normal data."
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate in Python",
+              "text": "Use scipy.stats.norm. The PDF gives the height at a value; subtracting two CDF values gives the area between them. The mean is loc and the standard deviation is scale.",
+              "code": "from scipy.stats import norm\n\nmu, sigma, x = 70, 10, 80\nprint(f'z-score: {(x - mu) / sigma:.2f}')\nprint(f'PDF at 80: {norm.pdf(x, loc=mu, scale=sigma):.4f}')\n\nfor k in [1, 2, 3]:\n    lower = mu - k * sigma\n    upper = mu + k * sigma\n    probability = (norm.cdf(upper, loc=mu, scale=sigma)\n                   - norm.cdf(lower, loc=mu, scale=sigma))\n    print(f'Within {k} SD: {probability:.2%}')",
+              "output": "z-score: 1.00\nPDF at 80: 0.0242\nWithin 1 SD: 68.27%\nWithin 2 SD: 95.45%\nWithin 3 SD: 99.73%"
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate the PDF and z-score in Databricks SQL",
+              "language": "SQL",
+              "text": "Use the same numbers in the formula. EXP() calculates e raised to a power, and PI() returns π.",
+              "code": "WITH parameters AS (\n    SELECT 80.0 AS x, 70.0 AS mu, 10.0 AS sigma\n)\nSELECT\n    (x - mu) / sigma AS z_score,\n    ROUND(EXP(-0.5 * POWER((x - mu) / sigma, 2))\n          / (sigma * SQRT(2 * PI())), 4) AS pdf\nFROM parameters;",
+              "outputLabel": "Expected output",
+              "output": "z_score | pdf\n--------+-------\n   1.00 | 0.0242"
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate the percentages in Databricks SQL",
+              "language": "SQL",
+              "text": "To estimate the area under the curve in SQL, split it into thin rectangles, each 0.001 units wide, and add their areas. The example uses the standard normal curve, which gives the same percentages for the three standard-deviation ranges.",
+              "code": "WITH bounds AS (\n    SELECT k FROM VALUES (1), (2), (3) AS b(k)\n), grid AS (\n    SELECT -3 + (id + 0.5) / 1000.0 AS z\n    FROM range(6000)\n)\nSELECT k AS standard_deviations,\n       ROUND(100 * SUM(\n           EXP(-z * z / 2) / SQRT(2 * PI()) * 0.001\n       ), 2) AS percentage\nFROM bounds CROSS JOIN grid\nWHERE ABS(z) < k\nGROUP BY k\nORDER BY k;",
+              "outputLabel": "Expected output (approximate)",
+              "output": "standard_deviations | percentage\n--------------------+-----------\n                  1 |      68.27\n                  2 |      95.45\n                  3 |      99.73",
+              "note": "Python's CDF is simpler for calculating model-based probabilities. This SQL approach is an approximation of the area under the curve, not a count of observations in an actual dataset."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use a normal distribution when numerical data is approximately symmetric and bell-shaped, or when a statistical method calls for a normal model and its assumptions are reasonable. For example, estimate the chance that a manufacturing measurement falls within an acceptable range. Check the shape of your data instead of assuming it is normal."
+            }
+          ]
+        }
       },
       {
         "id": "cur-distributions-right-skewed-distribution",
@@ -2337,8 +2498,115 @@
           [
             "OpenStax – Normal distribution",
             "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ],
+          [
+            "DIO – Normal distribution and percentage calculations",
+            "https://ameliameyer.github.io/ducks_in_order/curriculum.html?topic=cur-distributions-normal-distribution"
+          ],
+          [
+            "DIO – Z-scores",
+            "https://ameliameyer.github.io/ducks_in_order/curriculum.html?topic=cur-descriptive-statistics-z-scores"
           ]
-        ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-normal-standard-comparison.svg",
+            "alt": "Normal bell curve with mean 70 and standard deviation 10, corresponding z-scores −3 through +3, and approximately 68.27%, 95.45% and 99.73% of values within one, two and three standard deviations."
+          }
+        ],
+        "figuresPosition": "top",
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The standard normal distribution has μ = 0 and σ = 1. You can convert any value x from a normal distribution into a z-score (how many standard deviations it sits from the mean)."
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Convert a value into a z-score",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math>"
+                },
+                {
+                  "label": "Standard normal PDF (μ = 0, σ = 1)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>f</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn><mi>π</mi></msqrt></mrow></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></msup></math>"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Example"
+            },
+            {
+              "type": "paragraph",
+              "text": "Using the distribution in the graph, the mean score is 70 and the standard deviation is 10. A score of 80 is one standard deviation above the mean."
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Plug in x = 80, μ = 70 and σ = 10",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>z</mi><mo>=</mo><mfrac><mrow><mn>80</mn><mo>−</mo><mn>70</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>1</mn></math>"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Original score",
+                "Z-score",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "50",
+                  "−2",
+                  "Two standard deviations below the mean"
+                ],
+                [
+                  "70",
+                  "0",
+                  "At the mean"
+                ],
+                [
+                  "80",
+                  "+1",
+                  "One standard deviation above the mean"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The scores change scale, but their position relative to the distribution stays the same. A score of 80 in the original distribution corresponds to z = 1 in the standard normal distribution. The probability of a score at or below 80 is the same as the probability Z ≤ 1 (about 84.13%)."
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate in Python",
+              "text": "Standardize the original values and use norm.cdf() with no mean or standard deviation specified to find a standard normal probability.",
+              "code": "from scipy.stats import norm\n\nmu, sigma = 70, 10\nfor x in [50, 70, 80]:\n    z = (x - mu) / sigma\n    print(f'{x}: z = {z:.1f}')\n\nprint(f'P(Z <= 1): {norm.cdf(1):.4f}')",
+              "output": "50: z = -2.0\n70: z = 0.0\n80: z = 1.0\nP(Z <= 1): 0.8413"
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate z-scores in Databricks SQL",
+              "language": "SQL",
+              "text": "Apply the same calculation to each value.",
+              "code": "WITH scores AS (\n    SELECT score FROM VALUES (50), (70), (80) AS t(score)\n)\nSELECT score,\n       (score - 70.0) / 10.0 AS z_score\nFROM scores\nORDER BY score;",
+              "outputLabel": "Expected output",
+              "output": "score | z_score\n------+--------\n   50 |   -2.0\n   70 |    0.0\n   80 |    1.0",
+              "note": "The mean and standard deviation are the known values for the whole distribution. To approximate probability areas in SQL, use the area calculation in the Normal Distribution lesson."
+            },
+            {
+              "type": "heading",
+              "text": "When to use it"
+            },
+            {
+              "type": "paragraph",
+              "text": "Use the standard normal distribution when comparing values from different normal distributions or finding probabilities using standardized scores. For example, compare how far above average two test scores are even if the tests use different scales. You can calculate z-scores for non-normal data too, but that does not make the distribution normal."
+            }
+          ]
+        }
       },
       {
         "id": "cur-distributions-sampling-distributions",
