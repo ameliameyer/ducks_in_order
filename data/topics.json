@@ -648,31 +648,73 @@
                 {
                   "label": "Sample mean (x̄)",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>",
-                  "definition": "The average of observations from a subset of the population. Divide by n, the sample size. It is a statistic used to estimate the population mean."
+                  "definition": "The average of only the values in your sample. Add them together and divide by the number of values in the sample (n).",
+                  "workedExample": {
+                    "values": "1, 1, 2, 4, 7",
+                    "steps": [
+                      {
+                        "text": "n = 5: there are 5 observations in the sample."
+                      },
+                      {
+                        "text": "i = 1: start with the first value. The number above ∑ is 5, so stop at value 5."
+                      },
+                      {
+                        "text": "xᵢ is the value at position i. x₁ = 1, x₂ = 1, x₃ = 2, x₄ = 4, x₅ = 7.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>5</mn></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mn>5</mn></mfrac></math>"
+                      },
+                      {
+                        "text": "Add all 5 values and divide by 5.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>7</mn></mrow><mn>5</mn></mfrac></math>"
+                      },
+                      {
+                        "text": "Simplify and calculate the average.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mn>15</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>3</mn></math>"
+                      }
+                    ]
+                  }
                 },
                 {
                   "label": "Population mean (μ)",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></math>",
-                  "definition": "The average of all observations in the population of interest. Divide by N, the population size. It is a population parameter."
+                  "definition": "The average of every value in the group you're studying. Add them together and divide by the total number of values in the population (N).",
+                  "workedExample": {
+                    "values": "1, 1, 2, 4, 7, 5, 6, 7, 8, 9",
+                    "steps": [
+                      {
+                        "text": "N = 10: there are 10 observations in the population."
+                      },
+                      {
+                        "text": "i = 1: start with the first value. The number above ∑ is 10, so stop at value 10."
+                      },
+                      {
+                        "text": "xᵢ is the value at position i. x₁ = 1, x₂ = 1, x₃ = 2, x₄ = 4, x₅ = 7, x₆ = 5, x₇ = 6, x₈ = 7, x₉ = 8, x₁₀ = 9.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>10</mn></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mn>10</mn></mfrac></math>"
+                      },
+                      {
+                        "text": "Add all 10 values and divide by 10.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>9</mn></mrow><mn>10</mn></mfrac></math>"
+                      },
+                      {
+                        "text": "Simplify and calculate the average.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><mn>50</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>5</mn></math>"
+                      }
+                    ]
+                  }
                 }
-              ],
-              "examples": [
-                "Count the observations: n = 5.",
-                "Add all observations: 1 + 1 + 2 + 4 + 7 = 15.",
-                "Divide the sum by the count: x̄ = 15 / 5 = 3."
               ],
               "details": [
                 [
                   "Which one applies?",
-                  "If the five observations are a sample from a larger group, x̄ = 3 and μ is generally unknown. If they represent the entire population of interest, μ = 3. The arithmetic is the same; the scope and interpretation differ."
+                  "If you only know the sales numbers for 5 stores, the sample mean is 3. The population mean is unknown unless you have data for all 10 stores. In this example, we have all 10 values for comparison, so we can calculate the population mean of 5."
                 ]
               ],
               "implementation": {
-                "python": "from statistics import mean\n\nvalues = [1, 1, 2, 4, 7]\nprint(sum(values) / len(values))  # 3.0\nprint(mean(values))               # 3",
-                "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n)\nSELECT AVG(CAST(x AS DECIMAL(18, 4))) AS mean\nFROM observations;\n-- Result: 3.0000",
-                "note": "The same Python and SQL operations calculate either mean. Whether the input contains a sample or an entire population determines which interpretation applies. The SQL cast avoids integer-only averages in dialects such as SQL Server."
+                "python": "from statistics import mean\n\npopulation = [1, 1, 2, 4, 7, 5, 6, 7, 8, 9]\nsample = [1, 1, 2, 4, 7]\n\nprint(sum(sample) / len(sample))          # 3.0\nprint(sum(population) / len(population))  # 5.0\n\nprint(mean(sample))      # 3\nprint(mean(population))  # 5",
+                "sql": "WITH observations AS (\n    SELECT 1 AS store_id, 1 AS x UNION ALL\n    SELECT 2, 1 UNION ALL\n    SELECT 3, 2 UNION ALL\n    SELECT 4, 4 UNION ALL\n    SELECT 5, 7 UNION ALL\n    SELECT 6, 5 UNION ALL\n    SELECT 7, 6 UNION ALL\n    SELECT 8, 7 UNION ALL\n    SELECT 9, 8 UNION ALL\n    SELECT 10, 9\n)\nSELECT\n    AVG(CASE WHEN store_id <= 5\n             THEN CAST(x AS DECIMAL(18, 4))\n        END) AS sample_mean,\n    AVG(CAST(x AS DECIMAL(18, 4))) AS population_mean\nFROM observations;\n-- Sample: 3.0, population: 5.0",
+                "note": "Both means use the same calculation. The difference is whether you use only the sample values or all the population values. In the SQL example, AVG ignores NULLs, so the CASE expression limits the sample mean to the first five stores. Casting avoids integer-only averages in SQL Server."
               },
-              "layout": "paired"
+              "layout": "paired",
+              "exampleIntro": "Imagine there are 10 stores. We have sales numbers for 5 of them in the sample shown in the graph. For comparison, here are the sales numbers for all 10 stores."
             },
             {
               "type": "measure",
