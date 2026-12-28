@@ -83,7 +83,12 @@
           }
         ],
         "legacy": [],
-        "resources": [],
+        "resources": [
+          [
+            "DIO – Cumulative distribution function (CDF)",
+            "https://ameliameyer.github.io/ducks_in_order/curriculum.html?topic=topic-probability-cumulative-distribution-function"
+          ]
+        ],
         "authored": {
           "blocks": [
             {
@@ -132,6 +137,48 @@
                   "Sometimes approximated as continuous in statistical models"
                 ]
               ]
+            },
+            {
+              "type": "heading",
+              "text": "Why the formulas differ"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Discrete (∑)",
+                  "To accumulate probability, add the probability of each eligible outcome. Discrete outcomes can be enumerated, even if the list is countably infinite."
+                ],
+                [
+                  "Continuous (∫)",
+                  "Between any two distinct real numbers there are infinitely many possible values. For a continuous distribution with a probability density, integrate the density to calculate the probability over an interval (the area under the curve)."
+                ]
+              ]
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Discrete: add probability masses",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>≤</mo><mi>a</mi></mrow></munder><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+                },
+                {
+                  "label": "Continuous: integrate probability density",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>a</mi><mo>)</mo><mo>=</mo><munderover><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mi>a</mi></munderover><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></math>"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "X is the random variable, x is a possible value or integration variable, a is the cutoff, p(x) is the probability mass function (PMF), f(x) is the probability density function (PDF), and dx indicates integration with respect to x. The sum or integral accumulates probability up to a, which is the cumulative distribution function (CDF)."
+            },
+            {
+              "type": "paragraph",
+              "text": "Example: a fair die has a probability of 1/6 for each individual outcome, so P(X ≤ 3) = 1/6 + 1/6 + 1/6 = 1/2. A continuous uniform variable on [0, 6] has constant density 1/6, so P(X ≤ 3) is the area from 0 to 3: 3 × (1/6) = 1/2. For a continuous density, P(X = 3) = 0, even though values near 3 can occur."
+            },
+            {
+              "type": "paragraph",
+              "text": "The distinction applies to accumulating probability and related calculations such as expected value; not every discrete formula contains a sum or every continuous formula an integral."
             }
           ]
         }
@@ -1766,6 +1813,167 @@
             "https://openstax.org/books/introductory-statistics/pages/6-introduction"
           ]
         ]
+      },
+      {
+        "id": "topic-probability-cumulative-distribution-function",
+        "title": "Cumulative distribution function (CDF)",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Penn State STAT 414 – Continuous random variables: PDF, CDF and expectations",
+            "https://online.stat.psu.edu/stat414/Lesson14"
+          ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-cdf-comparison.svg",
+            "alt": "CDF comparison: a fair six-sided die has a staircase CDF; a continuous uniform distribution on [0, 6] has a straight rising CDF. Both have F(3) = 0.5."
+          }
+        ],
+        "figuresPosition": "top",
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The cumulative distribution function (CDF) gives the probability that a random variable X takes a value less than or equal to a specified cutoff a. Every random variable has a CDF, including discrete and continuous random variables."
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Cumulative distribution function",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>F</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>a</mi><mo>)</mo></math>"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "PMF, PDF and CDF"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Function",
+                "What it represents"
+              ],
+              "rows": [
+                [
+                  "PMF: p(x)",
+                  "Discrete probability at a particular outcome: P(X = x)."
+                ],
+                [
+                  "PDF: f(x)",
+                  "Probability density at x; the area over an interval is probability. The density itself is not a probability."
+                ],
+                [
+                  "CDF: F(a)",
+                  "Cumulative probability up to and including a, for either type of random variable."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Discrete example: a fair six-sided die"
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Discrete: add probability masses",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>a</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>≤</mo><mi>a</mi></mrow></munder><mi>p</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Each outcome from 1 to 6 has probability 1/6. At a = 3, add the probabilities for 1, 2 and 3: F(3) = 1/6 + 1/6 + 1/6 = 0.5. At a = 3.5, F(3.5) is still 0.5. The CDF jumps at the possible outcomes and stays flat between them."
+            },
+            {
+              "type": "heading",
+              "text": "Continuous example: uniform on [0, 6]"
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Continuous: integrate probability density",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>P</mi><mo>(</mo><mi>X</mi><mo>≤</mo><mi>a</mi><mo>)</mo><mo>=</mo><munderover><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mi>a</mi></munderover><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mi>d</mi><mi>x</mi></math>"
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The density is 1/6 between 0 and 6 and zero elsewhere. At a = 3, integrate from 0 to 3: F(3) = (3 − 0) × 1/6 = 0.5. At a = 3.5, F(3.5) = 3.5/6 ≈ 0.5833. The CDF increases continuously across the interval. The probability of any single exact value is zero."
+            },
+            {
+              "type": "heading",
+              "text": "Interpretation"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "The CDF is between 0 and 1, or 0% and 100%.",
+                "It never decreases as the cutoff increases; it tends to 0 toward negative infinity and 1 toward positive infinity.",
+                "P(X > a) = 1 − F(a).",
+                "P(a < X ≤ b) = F(b) − F(a). For a continuous density, including or excluding the endpoints does not change the probability; for discrete outcomes, it can."
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Symbols"
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "X",
+                  "Random variable"
+                ],
+                [
+                  "x",
+                  "Possible outcome or integration variable"
+                ],
+                [
+                  "a, b",
+                  "Cutoff values"
+                ],
+                [
+                  "F(a)",
+                  "CDF evaluated at a"
+                ],
+                [
+                  "p(x)",
+                  "Probability mass function"
+                ],
+                [
+                  "f(x)",
+                  "Probability density function"
+                ],
+                [
+                  "∑",
+                  "Summation: add the appropriate probability masses"
+                ],
+                [
+                  "∫, dx",
+                  "Integral and integration variable: accumulate area under the density"
+                ],
+                [
+                  "∞",
+                  "Infinity; the lower bound −∞ means include all values below the cutoff."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Project application"
+            },
+            {
+              "type": "paragraph",
+              "text": "If X is order value, F(50) is the probability an order is $50 or less. An empirical CDF estimates this from observed orders by dividing the count of orders at or below $50 by the total count. It is not necessarily identical to a theoretical distribution's CDF."
+            }
+          ]
+        }
       },
       {
         "id": "probability-law-of-large-numbers-and-central-limit-theorem",
