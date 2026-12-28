@@ -590,7 +590,7 @@
             {
               "type": "measure",
               "title": "Mean",
-              "definition": "Average",
+              "definition": "Average of a set of numerical observations.",
               "equations": [
                 {
                   "label": "Sample mean",
@@ -605,7 +605,26 @@
                 "Count the observations: n = 5.",
                 "Add all observations: 1 + 1 + 2 + 4 + 7 = 15.",
                 "Divide the sum by the count: x̄ = 15 / 5 = 3."
-              ]
+              ],
+              "details": [
+                [
+                  "Sample mean (x̄)",
+                  "The average of observations from a subset of the population. Divide by n, the sample size. It is a statistic used to estimate the population mean."
+                ],
+                [
+                  "Population mean (μ)",
+                  "The average of all observations in the population of interest. Divide by N, the population size. It is a population parameter."
+                ],
+                [
+                  "Which one applies?",
+                  "If the five observations are a sample from a larger group, x̄ = 3 and μ is generally unknown. If they represent the entire population of interest, μ = 3. The arithmetic is the same; the scope and interpretation differ."
+                ]
+              ],
+              "implementation": {
+                "python": "from statistics import mean\n\nvalues = [1, 1, 2, 4, 7]\nprint(sum(values) / len(values))  # 3.0\nprint(mean(values))               # 3",
+                "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n)\nSELECT AVG(CAST(x AS DECIMAL(18, 4))) AS mean\nFROM observations;\n-- Result: 3.0000",
+                "note": "The same Python and SQL operations calculate either mean. Whether the input contains a sample or an entire population determines which interpretation applies. The SQL cast avoids integer-only averages in dialects such as SQL Server."
+              }
             },
             {
               "type": "measure",
@@ -626,7 +645,12 @@
                 "Count the observations: n = 5 (odd).",
                 "Find the middle position: (5 + 1) / 2 = 3.",
                 "Select the third value: median = 2."
-              ]
+              ],
+              "implementation": {
+                "python": "from statistics import median\n\nvalues = [1, 1, 2, 4, 7]\nprint(median(values))  # 2",
+                "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n), ranked AS (\n    SELECT x,\n           ROW_NUMBER() OVER (ORDER BY x) AS rn,\n           COUNT(*) OVER () AS n\n    FROM observations\n)\nSELECT AVG(CAST(x AS DECIMAL(18, 4))) AS median\nFROM ranked\nWHERE rn IN (FLOOR((n + 1) / 2.0),\n             FLOOR((n + 2) / 2.0));\n-- Result: 2.0000",
+                "note": "The SQL ranks the observations, finds the middle position(s), then averages the selected values. It works for both odd and even counts."
+              }
             },
             {
               "type": "measure",
@@ -642,7 +666,20 @@
                 "Count how often each value occurs: 1 → 2 times; 2 → 1 time; 4 → 1 time; 7 → 1 time.",
                 "Find the highest frequency: 2 occurrences.",
                 "Select the value with that frequency: mode = 1."
-              ]
+              ],
+              "implementation": {
+                "python": "from statistics import multimode\n\nvalues = [1, 1, 2, 4, 7]\nprint(multimode(values))  # [1]",
+                "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n), frequencies AS (\n    SELECT x, COUNT(*) AS frequency\n    FROM observations\n    GROUP BY x\n)\nSELECT x AS mode\nFROM frequencies\nWHERE frequency = (SELECT MAX(frequency)\n                   FROM frequencies)\nORDER BY x;\n-- Result: 1",
+                "note": "Both approaches return every tied mode if more than one value shares the highest frequency."
+              }
+            },
+            {
+              "type": "code-example",
+              "title": "Descriptive statistics in Python",
+              "text": "Pandas provides a quick numerical summary with describe(). It reports the sample standard deviation (using n − 1), but not the mode. The 50% row is the median.",
+              "code": "import pandas as pd\n\nvalues = pd.Series([1, 1, 2, 4, 7])\nprint(values.describe())",
+              "output": "count    5.00000\nmean     3.00000\nstd      2.54951\nmin      1.00000\n25%      1.00000\n50%      2.00000\n75%      4.00000\nmax      7.00000\ndtype: float64",
+              "note": "To include the mode, use print(values.mode()), which returns a Series containing 1 for this dataset."
             },
             {
               "type": "heading",
