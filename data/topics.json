@@ -623,6 +623,141 @@
     "title": "Descriptive statistics",
     "topics": [
       {
+        "id": "topic-descriptive-statistical-notation",
+        "title": "Statistical notation",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "table",
+              "headers": [
+                "Symbol",
+                "Name / how to read it",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "x̄",
+                  "x-bar",
+                  "Sample mean — the average of the observed sample values."
+                ],
+                [
+                  "μ",
+                  "Mu (Greek letter)",
+                  "Population mean — the average of the whole population."
+                ],
+                [
+                  "∑ or Σ",
+                  "Summation / capital sigma",
+                  "Add the specified values together. The limits below and above the symbol identify where the sum starts and ends."
+                ],
+                [
+                  "n",
+                  "Lowercase n",
+                  "Number of observations in the sample."
+                ],
+                [
+                  "N",
+                  "Uppercase N",
+                  "Number of observations in the population."
+                ],
+                [
+                  "i",
+                  "Index i",
+                  "Position or index of an observation; in a sum it runs through the observations."
+                ],
+                [
+                  "xᵢ",
+                  "x sub i",
+                  "Value of the i-th observation in the original data."
+                ],
+                [
+                  "x₍ᵢ₎",
+                  "x sub (i)",
+                  "The i-th value after sorting from smallest to largest (used for the median)."
+                ],
+                [
+                  "v",
+                  "Value v",
+                  "A possible observed value that is being counted to find the mode."
+                ],
+                [
+                  "count(v)",
+                  "Count of v",
+                  "Number of observations equal to v."
+                ],
+                [
+                  "arg max",
+                  "Argument of the maximum",
+                  "The value or values that produce the largest result; for the mode, the value(s) with the highest count."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Related symbols used in descriptive statistics"
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Symbol",
+                "Name / how to read it",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "σ",
+                  "Lowercase sigma",
+                  "Population standard deviation — spread around the population mean."
+                ],
+                [
+                  "s",
+                  "Lowercase s",
+                  "Sample standard deviation — spread around the sample mean."
+                ],
+                [
+                  "σ²",
+                  "Sigma squared",
+                  "Population variance — the square of the population standard deviation."
+                ],
+                [
+                  "s²",
+                  "s squared",
+                  "Sample variance — the square of the sample standard deviation."
+                ],
+                [
+                  "Q₁, Q₂, Q₃",
+                  "First, second and third quartiles",
+                  "The 25th, 50th (median) and 75th percentiles, respectively."
+                ],
+                [
+                  "IQR",
+                  "Interquartile range",
+                  "Q₃ − Q₁; the spread between the first and third quartiles."
+                ],
+                [
+                  "z",
+                  "z-score",
+                  "Standardized distance from the relevant mean in units of standard deviation."
+                ],
+                [
+                  "wᵢ",
+                  "w sub i",
+                  "Weight assigned to the i-th observation in a weighted mean."
+                ],
+                [
+                  "E[X]",
+                  "Expected value of X",
+                  "The probability-weighted average of a random variable. E is not the summation symbol."
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
         "id": "cur-descriptive-statistics-mean-median-and-mode",
         "title": "Mean, median and mode",
         "curiosity": [
@@ -770,134 +905,6 @@
               "code": "import pandas as pd\n\nvalues = pd.Series([1, 1, 2, 4, 7])\nprint(values.describe())",
               "output": "count    5.00000\nmean     3.00000\nstd      2.54951\nmin      1.00000\n25%      1.00000\n50%      2.00000\n75%      4.00000\nmax      7.00000\ndtype: float64",
               "note": "To include the mode, use print(values.mode()), which returns a Series containing 1 for this dataset."
-            },
-            {
-              "type": "heading",
-              "text": "Statistical notation"
-            },
-            {
-              "type": "table",
-              "headers": [
-                "Symbol",
-                "Name / how to read it",
-                "Meaning"
-              ],
-              "rows": [
-                [
-                  "x̄",
-                  "x-bar",
-                  "Sample mean — the average of the observed sample values."
-                ],
-                [
-                  "μ",
-                  "Mu (Greek letter)",
-                  "Population mean — the average of the whole population."
-                ],
-                [
-                  "∑ or Σ",
-                  "Summation / capital sigma",
-                  "Add the specified values together. The limits below and above the symbol identify where the sum starts and ends."
-                ],
-                [
-                  "n",
-                  "Lowercase n",
-                  "Number of observations in the sample."
-                ],
-                [
-                  "N",
-                  "Uppercase N",
-                  "Number of observations in the population."
-                ],
-                [
-                  "i",
-                  "Index i",
-                  "Position or index of an observation; in a sum it runs through the observations."
-                ],
-                [
-                  "xᵢ",
-                  "x sub i",
-                  "Value of the i-th observation in the original data."
-                ],
-                [
-                  "x₍ᵢ₎",
-                  "x sub (i)",
-                  "The i-th value after sorting from smallest to largest (used for the median)."
-                ],
-                [
-                  "v",
-                  "Value v",
-                  "A possible observed value that is being counted to find the mode."
-                ],
-                [
-                  "count(v)",
-                  "Count of v",
-                  "Number of observations equal to v."
-                ],
-                [
-                  "arg max",
-                  "Argument of the maximum",
-                  "The value or values that produce the largest result; for the mode, the value(s) with the highest count."
-                ]
-              ]
-            },
-            {
-              "type": "heading",
-              "text": "Related symbols used in descriptive statistics"
-            },
-            {
-              "type": "table",
-              "headers": [
-                "Symbol",
-                "Name / how to read it",
-                "Meaning"
-              ],
-              "rows": [
-                [
-                  "σ",
-                  "Lowercase sigma",
-                  "Population standard deviation — spread around the population mean."
-                ],
-                [
-                  "s",
-                  "Lowercase s",
-                  "Sample standard deviation — spread around the sample mean."
-                ],
-                [
-                  "σ²",
-                  "Sigma squared",
-                  "Population variance — the square of the population standard deviation."
-                ],
-                [
-                  "s²",
-                  "s squared",
-                  "Sample variance — the square of the sample standard deviation."
-                ],
-                [
-                  "Q₁, Q₂, Q₃",
-                  "First, second and third quartiles",
-                  "The 25th, 50th (median) and 75th percentiles, respectively."
-                ],
-                [
-                  "IQR",
-                  "Interquartile range",
-                  "Q₃ − Q₁; the spread between the first and third quartiles."
-                ],
-                [
-                  "z",
-                  "z-score",
-                  "Standardized distance from the relevant mean in units of standard deviation."
-                ],
-                [
-                  "wᵢ",
-                  "w sub i",
-                  "Weight assigned to the i-th observation in a weighted mean."
-                ],
-                [
-                  "E[X]",
-                  "Expected value of X",
-                  "The probability-weighted average of a random variable. E is not the summation symbol."
-                ]
-              ]
             }
           ]
         },
