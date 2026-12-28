@@ -1425,6 +1425,14 @@
           [
             "NIST – Measures of skewness and kurtosis",
             "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm"
+          ],
+          [
+            "pandas – DataFrame.kurt",
+            "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.kurt.html"
+          ],
+          [
+            "Databricks SQL – KURTOSIS",
+            "https://docs.databricks.com/aws/en/sql/language-manual/functions/kurtosis"
           ]
         ],
         "figures": [
@@ -1483,6 +1491,24 @@
             {
               "type": "paragraph",
               "text": "In a project, high kurtosis can be a reason to look more closely at unusually large or small values. It doesn't mean those values are wrong or should be deleted."
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate kurtosis in Python",
+              "text": "Start with ten spending values. Add one unusually high value (80) and compare the excess kurtosis before and after. Pandas uses excess kurtosis, so the normal-distribution reference point is 0.",
+              "code": "import pandas as pd\n\ndf = pd.DataFrame({\n    'spending': [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 80]\n})\n\n# Compare without and with the last value\nprint(f'Without extreme value: {df.iloc[:-1][\"spending\"].kurt():.4f}')\nprint(f'With extreme value:    {df[\"spending\"].kurt():.4f}')",
+              "output": "Without extreme value: -1.2000\nWith extreme value:    10.3999",
+              "note": "The high value (80) makes kurtosis much higher. In a real project, investigate that value rather than automatically removing it."
+            },
+            {
+              "type": "code-example",
+              "title": "Calculate kurtosis in Databricks SQL",
+              "language": "SQL",
+              "text": "Use KURTOSIS() to compare the same spending values.",
+              "code": "WITH observations AS (\n    SELECT spending\n    FROM VALUES (10), (11), (12), (13), (14),\n                (15), (16), (17), (18), (19), (80)\n    AS t(spending)\n)\nSELECT\n    ROUND(KURTOSIS(CASE WHEN spending <> 80\n                        THEN spending END), 4) AS without_extreme,\n    ROUND(KURTOSIS(spending), 4) AS with_extreme\nFROM observations;",
+              "outputLabel": "Expected output",
+              "output": "without_extreme | with_extreme\n----------------+-------------\n        -1.2242 |       5.7399",
+              "note": "The results differ from pandas because pandas adjusts its calculation for sample size and Databricks uses the unadjusted calculation. Both return excess kurtosis and show the same increase. Compare results using the same method when possible."
             }
           ]
         }
