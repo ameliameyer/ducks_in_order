@@ -21,11 +21,11 @@
               "entries": [
                 [
                   "Descriptive",
-                  "What's happening in real time"
+                  "What's happening"
                 ],
                 [
                   "Diagnostic",
-                  "Why it's happening"
+                  "Why it's happening (this indicates potential causes but does not prove the cause)"
                 ],
                 [
                   "Predictive",
@@ -58,13 +58,17 @@
               "entries": [
                 [
                   "Quantitative",
-                  "Numerical and measurable (counts, amounts, scales) telling how much/many"
+                  "Numerical and measurable (counts, amounts, scales)"
                 ],
                 [
                   "Qualitative",
-                  "Descriptive, non-numerical (words, labels, images, observations) telling why/how"
+                  "Descriptive, non-numerical (words, labels, images, observations)"
                 ]
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Example: Eye color is qualitative because it represents a category. Assigning numerical codes to categories doesn't necessarily make those categories quantitative."
             }
           ]
         }
@@ -87,51 +91,45 @@
               "entries": [
                 [
                   "Discrete",
-                  "Separate, countable jumps (usually whole numbers)",
-                  "Examples include cents, number of books on a shelf, number of siblings."
+                  "Separate, countable jumps (usually whole numbers)"
                 ],
                 [
                   "Continuous",
-                  "Can take any number along an unbroken range including fractions and decimals",
-                  "Examples include Age (because time is continuous), height, weight."
+                  "Can take any number along an unbroken range including fractions and decimals"
                 ]
               ]
             },
             {
-              "type": "heading",
-              "text": "Examples where the distinction can be misleading"
-            },
-            {
               "type": "paragraph",
-              "text": "The distinction depends on the variable being measured and how it is recorded. A continuous quantity can be rounded into discrete values, and a discrete variable can have decimal-valued increments."
+              "text": "A number containing decimals is not automatically continuous. Prices recorded in increments of $0.01 are a great example."
             },
             {
               "type": "table",
               "headers": [
-                "Example",
-                "Discrete representation",
-                "Continuous representation or interpretation"
+                "Variable",
+                "Discrete",
+                "Continuous"
               ],
               "rows": [
                 [
                   "Age",
-                  "Age in completed years: 26, 27, 28.",
-                  "Exact elapsed time since birth, including fractions of a year."
+                  "Completed years",
+                  "Exact time since birth"
                 ],
                 [
                   "Height",
-                  "Height recorded to the nearest inch: 65, 66, 67.",
-                  "Actual height can lie anywhere between those recorded values."
-                ],
-                [
-                  "Money",
-                  "A price recorded in cents changes in discrete $0.01 steps, even though dollars are written with decimals.",
-                  "A monetary quantity may be approximated as continuous for some statistical models; the actual recorded cents remain discrete."
+                  "Rounded to whole inches",
+                  "Actual height"
                 ],
                 [
                   "Time",
-                  "Number of whole minutes recorded or number of clock ticks.",
-                  "Exact elapsed duration can take values between ticks."
+                  "Recorded whole minutes",
+                  "Exact elapsed duration"
+                ],
+                [
+                  "Money",
+                  "Transactions recorded in cents",
+                  "Sometimes approximated as continuous in statistical models"
                 ]
               ]
             }
@@ -212,7 +210,7 @@
                   "Yes",
                   "Yes",
                   "Yes",
-                  "Weight, height, checkout time, income, word count",
+                  "Weight, height, checkout time duration(h/m), word count",
                   "Everything above + ratios (\"twice as much\")"
                 ]
               ]
@@ -249,6 +247,10 @@
                   "The factors kept constant (plant species, soil type, and water amount)"
                 ]
               ]
+            },
+            {
+              "type": "paragraph",
+              "text": "An independent variable isn't always something you intentionally change. In observational research, it may be something you measure and use as a predictor. For instance, when predicting house prices using square footage, you're not physically changing the houses."
             }
           ]
         }
@@ -321,7 +323,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "An observational unit is the specific entity, person, object, event, or time period on which you collect data. In a dataset, this is represented by each row whereas the columns are the variables."
+              "text": "An observational unit is the specific entity, person, object, event, or time period on which you collect data. It may be represented by a row in a dataset."
             }
           ]
         }
@@ -365,7 +367,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Longitudinal Data tracks the same subjects (people, households, companies, patients, etc.) across multiple points in time. Observations are usually correlated (which violates regression and independence assumptions)"
+              "text": "Longitudinal Data tracks the same subjects (people, households, companies, patients, etc.) across multiple points in time."
             }
           ]
         }
@@ -412,7 +414,11 @@
                 ],
                 [
                   "Unstructured",
-                  "no predefined format (photos, videos, emails, raw text, etc.)"
+                  "no predefined tabular schema format (photos, videos, emails, raw text, etc.)"
+                ],
+                [
+                  "Semi-structured data",
+                  "has identifiable organizational structures without necessarily following a fixed relational schema. Ex. JSON or XML"
                 ]
               ]
             }
@@ -426,7 +432,37 @@
         "legacy": [
           "career-and-research-practice-framing-analytical-questions"
         ],
-        "resources": []
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The process of turning a vague business question into a specific question that can actually be answered with data."
+            },
+            {
+              "type": "heading",
+              "text": "Example"
+            },
+            {
+              "type": "paragraph",
+              "text": "Why are sales declining (business question)?"
+            },
+            {
+              "type": "paragraph",
+              "text": "This leads to"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Has the number of customers decreased?",
+                "Has the average order value decreased?",
+                "Is the decline concentrated in certain products of regions?",
+                "Has customer retention changed?",
+                "Are the time periods being compared equivalent?"
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "career-and-research-practice-literature-review-and-source-evaluation",
@@ -435,6 +471,46 @@
         "legacy": [
           "career-and-research-practice-literature-review-and-source-evaluation"
         ],
+        "resources": [],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Investigate existing research, methods, and findings before analyzing data."
+            },
+            {
+              "type": "paragraph",
+              "text": "Determine whether the data is credible, relevant, reliable, and appropriate for your analysis."
+            }
+          ]
+        }
+      },
+      {
+        "id": "topic-understanding-primary-vs-secondary-data",
+        "title": "Primary vs. secondary data",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-understanding-data-provenance",
+        "title": "Data provenance",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-understanding-reliability-vs-validity",
+        "title": "Reliability vs. validity",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-understanding-operational-definitions",
+        "title": "Operational definitions — how an abstract concept is defined in measurable terms",
+        "curiosity": [],
+        "legacy": [],
         "resources": []
       }
     ],
@@ -453,6 +529,28 @@
         "OpenStax Introductory Statistics – sampling and data",
         "https://openstax.org/books/introductory-statistics/pages/1-introduction"
       ]
+    ],
+    "futureReview": [
+      {
+        "id": "cur-experimentation-observational-vs-experimental-studies",
+        "title": "Observational studies vs. experimental studies"
+      },
+      {
+        "id": "topic-understanding-primary-vs-secondary-data",
+        "title": "Primary vs. secondary data"
+      },
+      {
+        "id": "topic-understanding-data-provenance",
+        "title": "Data provenance"
+      },
+      {
+        "id": "topic-understanding-reliability-vs-validity",
+        "title": "Reliability vs. validity"
+      },
+      {
+        "id": "topic-understanding-operational-definitions",
+        "title": "Operational definitions — how an abstract concept is defined in measurable terms"
+      }
     ]
   },
   {
