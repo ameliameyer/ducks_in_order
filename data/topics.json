@@ -588,28 +588,9 @@
         "authored": {
           "blocks": [
             {
-              "type": "definitions",
-              "entries": [
-                [
-                  "Mean",
-                  "Average"
-                ],
-                [
-                  "Median",
-                  "The middle (or average of two middle numbers) when sorted from smallest to largest"
-                ],
-                [
-                  "Mode",
-                  "The value that shows up the most times"
-                ]
-              ]
-            },
-            {
-              "type": "heading",
-              "text": "Formulas"
-            },
-            {
-              "type": "formula",
+              "type": "measure",
+              "title": "Mean",
+              "definition": "Average",
               "equations": [
                 {
                   "label": "Sample mean",
@@ -618,7 +599,19 @@
                 {
                   "label": "Population mean",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></math>"
-                },
+                }
+              ],
+              "examples": [
+                "Count the observations: n = 5.",
+                "Add all observations: 1 + 1 + 2 + 4 + 7 = 15.",
+                "Divide the sum by the count: x̄ = 15 / 5 = 3."
+              ]
+            },
+            {
+              "type": "measure",
+              "title": "Median",
+              "definition": "The middle (or average of two middle numbers) when sorted from smallest to largest",
+              "equations": [
                 {
                   "label": "Median (odd number of observations)",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></msub></math>"
@@ -626,13 +619,30 @@
                 {
                   "label": "Median (even number of observations)",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub></mrow><mn>2</mn></mfrac></math>"
-                },
+                }
+              ],
+              "examples": [
+                "Sort the observations: 1, 1, 2, 4, 7.",
+                "Count the observations: n = 5 (odd).",
+                "Find the middle position: (5 + 1) / 2 = 3.",
+                "Select the third value: median = 2."
+              ]
+            },
+            {
+              "type": "measure",
+              "title": "Mode",
+              "definition": "The value that shows up the most times",
+              "equations": [
                 {
                   "label": "Mode",
                   "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Mode</mtext><mo>=</mo><munder><mi>arg max</mi><mi>v</mi></munder><mtext>count</mtext><mo>(</mo><mi>v</mi><mo>)</mo></math>"
                 }
               ],
-              "symbols": "Multiple values can tie for the mode."
+              "examples": [
+                "Count how often each value occurs: 1 → 2 times; 2 → 1 time; 4 → 1 time; 7 → 1 time.",
+                "Find the highest frequency: 2 occurrences.",
+                "Select the value with that frequency: mode = 1."
+              ]
             },
             {
               "type": "heading",
@@ -766,10 +776,12 @@
         },
         "figures": [
           {
-            "src": "assets/stat-central-tendency.svg",
-            "alt": "Dot plot of five observations, showing mean, median and mode."
+            "src": "assets/stat-mean-median-mode.svg",
+            "alt": "Dot plot of 1, 1, 2, 4, 7 showing mode = 1, median = 2, mean = 3."
           }
-        ]
+        ],
+        "figuresPosition": "top",
+        "exampleDataset": "1, 1, 2, 4, 7"
       },
       {
         "id": "cur-descriptive-statistics-weighted-averages",
