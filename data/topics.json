@@ -1,0 +1,6550 @@
+[
+  {
+    "id": "understanding",
+    "title": "Understanding data & research",
+    "topics": [
+      {
+        "id": "cur-understanding-data-types-of-analysis-descriptive-diagnostic-predictive-and-prescriptive",
+        "title": "Types of analysis: descriptive, diagnostic, predictive and prescriptive",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "types-of-analysis-descriptive-diagnostic-predictive-and-prescriptive"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-quantitative-vs-qualitative-data",
+        "title": "Quantitative vs. qualitative data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "quantitative-vs-qualitative-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-discrete-vs-continuous-data",
+        "title": "Discrete vs. continuous data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "discrete-vs-continuous-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-nominal-ordinal-interval-and-ratio-data",
+        "title": "Nominal, ordinal, interval and ratio data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "nominal-ordinal-interval-and-ratio-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-dependent-and-independent-variables",
+        "title": "Dependent and independent variables",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "dependent-and-independent-variables"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-population-vs-sample",
+        "title": "Population vs. sample",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "population-vs-sample"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-data-granularity",
+        "title": "Data granularity",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "data-granularity"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-units-of-observation",
+        "title": "Units of observation",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "units-of-observation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-cross-sectional-data",
+        "title": "Cross-sectional data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "cross-sectional-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-longitudinal-data",
+        "title": "Longitudinal data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "longitudinal-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-time-series-data",
+        "title": "Time-series data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "time-series-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-understanding-data-structured-vs-unstructured-data",
+        "title": "Structured vs. unstructured data",
+        "curiosity": [
+          {
+            "area": "understanding-data",
+            "topic": "structured-vs-unstructured-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-framing-analytical-questions",
+        "title": "Framing analytical questions",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-framing-analytical-questions"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-literature-review-and-source-evaluation",
+        "title": "Literature review and source evaluation",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-literature-review-and-source-evaluation"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "understanding-data",
+        "title": "Understanding Data"
+      }
+    ],
+    "resources": [
+      [
+        "UC Berkeley Data 100 – course materials",
+        "https://ds100.org/"
+      ],
+      [
+        "OpenStax Introductory Statistics – sampling and data",
+        "https://openstax.org/books/introductory-statistics/pages/1-introduction"
+      ]
+    ]
+  },
+  {
+    "id": "descriptive",
+    "title": "Descriptive statistics",
+    "topics": [
+      {
+        "id": "cur-descriptive-statistics-mean-median-and-mode",
+        "title": "Mean, median and mode",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "mean-median-and-mode"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-weighted-averages",
+        "title": "Weighted averages",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "weighted-averages"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-descriptive-statistics-minimum-maximum-and-range",
+        "title": "Minimum, maximum and range",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "minimum-maximum-and-range"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-variance",
+        "title": "Variance",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "variance"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-standard-deviation",
+        "title": "Standard deviation",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "standard-deviation"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-percentiles-and-quartiles",
+        "title": "Percentiles and quartiles",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "percentiles-and-quartiles"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-interquartile-range-iqr",
+        "title": "Interquartile range (IQR)",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "interquartile-range-iqr"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-z-scores",
+        "title": "Z-scores",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "z-scores"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-descriptive-statistics-frequency-distributions",
+        "title": "Frequency distributions",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "frequency-distributions"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-descriptive-statistics-skewness",
+        "title": "Skewness",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "skewness"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Descriptive statistics chapter",
+            "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-descriptive-statistics-kurtosis",
+        "title": "Kurtosis",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "kurtosis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-descriptive-statistics-measures-of-central-tendency",
+        "title": "Measures of central tendency",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "measures-of-central-tendency"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-descriptive-statistics-measures-of-dispersion",
+        "title": "Measures of dispersion",
+        "curiosity": [
+          {
+            "area": "descriptive-statistics",
+            "topic": "measures-of-dispersion"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "descriptive-statistics",
+        "title": "Descriptive Statistics"
+      }
+    ],
+    "resources": [
+      [
+        "OpenStax – Descriptive Statistics",
+        "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+      ],
+      [
+        "NIST Engineering Statistics Handbook – exploratory data analysis",
+        "https://www.itl.nist.gov/div898/handbook/eda/eda.htm"
+      ]
+    ]
+  },
+  {
+    "id": "probability",
+    "title": "Probability & distributions",
+    "topics": [
+      {
+        "id": "cur-distributions-normal-distribution",
+        "title": "Normal distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "normal-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Continuous random variables",
+            "https://openstax.org/books/introductory-statistics/pages/5-introduction"
+          ],
+          [
+            "OpenStax – Normal distribution",
+            "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-right-skewed-distribution",
+        "title": "Right-skewed distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "right-skewed-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-distributions-left-skewed-distribution",
+        "title": "Left-skewed distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "left-skewed-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-distributions-bimodal-distribution",
+        "title": "Bimodal distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "bimodal-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-distributions-uniform-distribution",
+        "title": "Uniform distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "uniform-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Continuous random variables",
+            "https://openstax.org/books/introductory-statistics/pages/5-introduction"
+          ],
+          [
+            "OpenStax – Normal distribution",
+            "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-binomial-distribution",
+        "title": "Binomial distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "binomial-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Discrete random variables",
+            "https://openstax.org/books/introductory-statistics/pages/4-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-bernoulli-distribution",
+        "title": "Bernoulli distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "bernoulli-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Discrete random variables",
+            "https://openstax.org/books/introductory-statistics/pages/4-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-poisson-distribution",
+        "title": "Poisson distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "poisson-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Discrete random variables",
+            "https://openstax.org/books/introductory-statistics/pages/4-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-exponential-distribution",
+        "title": "Exponential distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "exponential-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Continuous random variables",
+            "https://openstax.org/books/introductory-statistics/pages/5-introduction"
+          ],
+          [
+            "OpenStax – Normal distribution",
+            "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-standard-normal-distribution",
+        "title": "Standard normal distribution",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "standard-normal-distribution"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Continuous random variables",
+            "https://openstax.org/books/introductory-statistics/pages/5-introduction"
+          ],
+          [
+            "OpenStax – Normal distribution",
+            "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-sampling-distributions",
+        "title": "Sampling distributions",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "sampling-distributions"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Central limit theorem",
+            "https://openstax.org/books/introductory-statistics/pages/7-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-central-limit-theorem",
+        "title": "Central limit theorem",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "central-limit-theorem"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Central limit theorem",
+            "https://openstax.org/books/introductory-statistics/pages/7-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-distributions-law-of-large-numbers",
+        "title": "Law of large numbers",
+        "curiosity": [
+          {
+            "area": "distributions",
+            "topic": "law-of-large-numbers"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-basic-probability",
+        "title": "Basic probability",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "basic-probability"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-joint-probability",
+        "title": "Joint probability",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "joint-probability"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-conditional-probability",
+        "title": "Conditional probability",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "conditional-probability"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-independent-and-dependent-events",
+        "title": "Independent and dependent events",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "independent-and-dependent-events"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-mutually-exclusive-events",
+        "title": "Mutually exclusive events",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "mutually-exclusive-events"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-bayes-theorem",
+        "title": "Bayes' theorem",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "bayes-theorem"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-expected-value",
+        "title": "Expected value",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "expected-value"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-random-variables",
+        "title": "Random variables",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "random-variables"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-probability-distributions",
+        "title": "Probability distributions",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "probability-distributions"
+          }
+        ],
+        "legacy": [
+          "statistics-probability-distributions"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-probability-monte-carlo-simulation",
+        "title": "Monte Carlo simulation",
+        "curiosity": [
+          {
+            "area": "probability",
+            "topic": "monte-carlo-simulation"
+          }
+        ],
+        "legacy": [
+          "probability-monte-carlo-simulation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-probability-and-distributions",
+        "title": "Probability and distributions",
+        "curiosity": [],
+        "legacy": [
+          "statistics-probability-and-distributions"
+        ],
+        "resources": []
+      },
+      {
+        "id": "probability-counting-and-probability-rules",
+        "title": "Counting and probability rules",
+        "curiosity": [],
+        "legacy": [
+          "probability-counting-and-probability-rules"
+        ],
+        "resources": []
+      },
+      {
+        "id": "probability-conditional-probability-and-bayes-theorem",
+        "title": "Conditional probability and Bayes theorem",
+        "curiosity": [],
+        "legacy": [
+          "probability-conditional-probability-and-bayes-theorem"
+        ],
+        "resources": []
+      },
+      {
+        "id": "probability-random-variables-and-expected-value",
+        "title": "Random variables and expected value",
+        "curiosity": [],
+        "legacy": [
+          "probability-random-variables-and-expected-value"
+        ],
+        "resources": []
+      },
+      {
+        "id": "probability-variance-and-covariance",
+        "title": "Variance and covariance",
+        "curiosity": [],
+        "legacy": [
+          "probability-variance-and-covariance"
+        ],
+        "resources": []
+      },
+      {
+        "id": "probability-discrete-probability-distributions",
+        "title": "Discrete probability distributions",
+        "curiosity": [],
+        "legacy": [
+          "probability-discrete-probability-distributions"
+        ],
+        "resources": [
+          [
+            "OpenStax – Discrete random variables",
+            "https://openstax.org/books/introductory-statistics/pages/4-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "probability-continuous-probability-distributions",
+        "title": "Continuous probability distributions",
+        "curiosity": [],
+        "legacy": [
+          "probability-continuous-probability-distributions"
+        ],
+        "resources": [
+          [
+            "OpenStax – Continuous random variables",
+            "https://openstax.org/books/introductory-statistics/pages/5-introduction"
+          ],
+          [
+            "OpenStax – Normal distribution",
+            "https://openstax.org/books/introductory-statistics/pages/6-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "probability-law-of-large-numbers-and-central-limit-theorem",
+        "title": "Law of large numbers and central limit theorem",
+        "curiosity": [],
+        "legacy": [
+          "probability-law-of-large-numbers-and-central-limit-theorem"
+        ],
+        "resources": [
+          [
+            "OpenStax – Central limit theorem",
+            "https://openstax.org/books/introductory-statistics/pages/7-introduction"
+          ]
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "id": "distributions",
+        "title": "Data Distributions"
+      },
+      {
+        "id": "probability",
+        "title": "Probability"
+      }
+    ],
+    "resources": [
+      [
+        "Penn State STAT 414 – probability theory",
+        "https://online.stat.psu.edu/stat414/"
+      ],
+      [
+        "SciPy statistical distributions",
+        "https://docs.scipy.org/doc/scipy/tutorial/stats.html"
+      ],
+      [
+        "OpenStax – Probability topics",
+        "https://openstax.org/books/introductory-statistics/pages/3-introduction"
+      ]
+    ]
+  },
+  {
+    "id": "inference",
+    "title": "Statistical inference & hypothesis testing",
+    "topics": [
+      {
+        "id": "cur-sampling-random-sampling",
+        "title": "Random sampling",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "random-sampling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-stratified-sampling",
+        "title": "Stratified sampling",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "stratified-sampling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-cluster-sampling",
+        "title": "Cluster sampling",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "cluster-sampling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-sampling-bias",
+        "title": "Sampling bias",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "sampling-bias"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-selection-bias",
+        "title": "Selection bias",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "selection-bias"
+          },
+          {
+            "area": "experimentation",
+            "topic": "selection-bias"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-survivorship-bias",
+        "title": "Survivorship bias",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "survivorship-bias"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-sampling-error",
+        "title": "Sampling error",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "sampling-error"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-standard-error",
+        "title": "Standard error",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "standard-error"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-confidence-intervals",
+        "title": "Confidence intervals",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "confidence-intervals"
+          }
+        ],
+        "legacy": [
+          "statistics-confidence-intervals"
+        ],
+        "resources": [
+          [
+            "OpenStax – Confidence intervals",
+            "https://openstax.org/books/introductory-statistics/pages/8-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-sampling-margin-of-error",
+        "title": "Margin of error",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "margin-of-error"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Confidence intervals",
+            "https://openstax.org/books/introductory-statistics/pages/8-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-sampling-sample-size",
+        "title": "Sample size",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "sample-size"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-bootstrapping",
+        "title": "Bootstrapping",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "bootstrapping"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-sampling-point-estimation",
+        "title": "Point estimation",
+        "curiosity": [
+          {
+            "area": "sampling",
+            "topic": "point-estimation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-null-and-alternative-hypotheses",
+        "title": "Null and alternative hypotheses",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "null-and-alternative-hypotheses"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-statistical-significance",
+        "title": "Statistical significance",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "statistical-significance"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-p-values",
+        "title": "P-values",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "p-values"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-significance-levels",
+        "title": "Significance levels",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "significance-levels"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-type-i-and-type-ii-errors",
+        "title": "Type I and Type II errors",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "type-i-and-type-ii-errors"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-statistical-power",
+        "title": "Statistical power",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "statistical-power"
+          }
+        ],
+        "legacy": [
+          "statistics-statistical-power"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-effect-size",
+        "title": "Effect size",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "effect-size"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-practical-vs-statistical-significance",
+        "title": "Practical vs. statistical significance",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "practical-vs-statistical-significance"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-one-tailed-vs-two-tailed-tests",
+        "title": "One-tailed vs. two-tailed tests",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "one-tailed-vs-two-tailed-tests"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-multiple-comparisons",
+        "title": "Multiple comparisons",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "multiple-comparisons"
+          }
+        ],
+        "legacy": [
+          "experimentation-multiple-comparisons"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-parametric-vs-nonparametric-tests",
+        "title": "Parametric vs. nonparametric tests",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "parametric-vs-nonparametric-tests"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-one-sample-t-test",
+        "title": "One-sample t-test",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "one-sample-t-test"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-independent-t-test",
+        "title": "Independent t-test",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "independent-t-test"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-paired-t-test",
+        "title": "Paired t-test",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "paired-t-test"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-anova",
+        "title": "ANOVA",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "anova"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – F distribution and one-way ANOVA",
+            "https://openstax.org/books/introductory-statistics/pages/13-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-hypothesis-testing-chi-square-test",
+        "title": "Chi-square test",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "chi-square-test"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "OpenStax – Chi-square distribution",
+            "https://openstax.org/books/introductory-statistics/pages/11-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "cur-hypothesis-testing-mann-whitney-u",
+        "title": "Mann–Whitney U",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "mann-whitney-u"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-kruskal-wallis",
+        "title": "Kruskal–Wallis",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "kruskal-wallis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-hypothesis-testing-proportion-test",
+        "title": "Proportion test",
+        "curiosity": [
+          {
+            "area": "hypothesis-testing",
+            "topic": "proportion-test"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-bayesian-prior-and-posterior-distributions",
+        "title": "Prior and posterior distributions",
+        "curiosity": [
+          {
+            "area": "bayesian",
+            "topic": "prior-and-posterior-distributions"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-bayesian-bayesian-inference",
+        "title": "Bayesian inference",
+        "curiosity": [
+          {
+            "area": "bayesian",
+            "topic": "bayesian-inference"
+          }
+        ],
+        "legacy": [
+          "statistics-bayesian-inference"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-sampling-and-bias",
+        "title": "Sampling and bias",
+        "curiosity": [],
+        "legacy": [
+          "statistics-sampling-and-bias"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-hypothesis-testing",
+        "title": "Hypothesis testing",
+        "curiosity": [],
+        "legacy": [
+          "statistics-hypothesis-testing"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-anova-and-multiple-comparisons",
+        "title": "ANOVA and multiple comparisons",
+        "curiosity": [],
+        "legacy": [
+          "statistics-anova-and-multiple-comparisons"
+        ],
+        "resources": [
+          [
+            "OpenStax – F distribution and one-way ANOVA",
+            "https://openstax.org/books/introductory-statistics/pages/13-introduction"
+          ]
+        ]
+      },
+      {
+        "id": "statistics-bootstrap-and-permutation-tests",
+        "title": "Bootstrap and permutation tests",
+        "curiosity": [],
+        "legacy": [
+          "statistics-bootstrap-and-permutation-tests"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-maximum-likelihood-estimation",
+        "title": "Maximum likelihood estimation",
+        "curiosity": [],
+        "legacy": [
+          "statistics-maximum-likelihood-estimation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-generalized-linear-models",
+        "title": "Generalized linear models",
+        "curiosity": [],
+        "legacy": [
+          "statistics-generalized-linear-models"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-inference-likelihood-and-log-likelihood",
+        "title": "Likelihood and log-likelihood",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-inference-statistical-estimators-and-bias",
+        "title": "Statistical estimators and bias",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "sampling",
+        "title": "Sampling and Statistical Inference"
+      },
+      {
+        "id": "hypothesis-testing",
+        "title": "Hypothesis Testing"
+      },
+      {
+        "id": "bayesian",
+        "title": "Bayesian Statistics"
+      }
+    ],
+    "resources": [
+      [
+        "Penn State STAT 415 – mathematical statistics",
+        "https://online.stat.psu.edu/stat415/"
+      ],
+      [
+        "OpenStax – hypothesis testing",
+        "https://openstax.org/books/introductory-statistics/pages/9-introduction"
+      ],
+      [
+        "NIST Engineering Statistics Handbook",
+        "https://www.itl.nist.gov/div898/handbook/"
+      ]
+    ]
+  },
+  {
+    "id": "regression",
+    "title": "Correlation & regression",
+    "topics": [
+      {
+        "id": "cur-correlation-positive-and-negative-correlation",
+        "title": "Positive and negative correlation",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "positive-and-negative-correlation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-pearson-correlation",
+        "title": "Pearson correlation",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "pearson-correlation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-spearman-correlation",
+        "title": "Spearman correlation",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "spearman-correlation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-covariance",
+        "title": "Covariance",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "covariance"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-linear-vs-nonlinear-relationships",
+        "title": "Linear vs. nonlinear relationships",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "linear-vs-nonlinear-relationships"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-correlation-matrices",
+        "title": "Correlation matrices",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "correlation-matrices"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-confounding-variables",
+        "title": "Confounding variables",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "confounding-variables"
+          },
+          {
+            "area": "experimentation",
+            "topic": "confounding-variables"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-spurious-correlations",
+        "title": "Spurious correlations",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "spurious-correlations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-correlation-vs-causation",
+        "title": "Correlation vs. causation",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "correlation-vs-causation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-simpson-s-paradox",
+        "title": "Simpson's paradox",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "simpson-s-paradox"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-correlation-multicollinearity",
+        "title": "Multicollinearity",
+        "curiosity": [
+          {
+            "area": "correlation",
+            "topic": "multicollinearity"
+          },
+          {
+            "area": "regression",
+            "topic": "multicollinearity"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-simple-linear-regression",
+        "title": "Simple linear regression",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "simple-linear-regression"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-multiple-linear-regression",
+        "title": "Multiple linear regression",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "multiple-linear-regression"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-polynomial-regression",
+        "title": "Polynomial regression",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "polynomial-regression"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-logistic-regression",
+        "title": "Logistic regression",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "logistic-regression"
+          },
+          {
+            "area": "machine-learning",
+            "topic": "logistic-regression"
+          }
+        ],
+        "legacy": [
+          "statistics-logistic-regression"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-regression-coefficients",
+        "title": "Regression coefficients",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "regression-coefficients"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-slope-and-intercept",
+        "title": "Slope and intercept",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "slope-and-intercept"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-ordinary-least-squares",
+        "title": "Ordinary least squares",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "ordinary-least-squares"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-residuals",
+        "title": "Residuals",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "residuals"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-r-squared",
+        "title": "R-squared",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "r-squared"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-adjusted-r-squared",
+        "title": "Adjusted R-squared",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "adjusted-r-squared"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-regression-assumptions",
+        "title": "Regression assumptions",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "regression-assumptions"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-heteroscedasticity",
+        "title": "Heteroscedasticity",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "heteroscedasticity"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-interaction-terms",
+        "title": "Interaction terms",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "interaction-terms"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-categorical-predictors",
+        "title": "Categorical predictors",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "categorical-predictors"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-ridge-and-lasso-regression",
+        "title": "Ridge and Lasso regression",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "ridge-and-lasso-regression"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-regression-interpreting-regression-results",
+        "title": "Interpreting regression results",
+        "curiosity": [
+          {
+            "area": "regression",
+            "topic": "interpreting-regression-results"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "statistics-linear-regression",
+        "title": "Linear regression",
+        "curiosity": [],
+        "legacy": [
+          "statistics-linear-regression"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-model-assumptions-and-diagnostics",
+        "title": "Model assumptions and diagnostics",
+        "curiosity": [],
+        "legacy": [
+          "statistics-model-assumptions-and-diagnostics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-nonlinear-regression-and-splines",
+        "title": "Nonlinear regression and splines",
+        "curiosity": [],
+        "legacy": [
+          "statistics-nonlinear-regression-and-splines"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "correlation",
+        "title": "Correlation and Relationships"
+      },
+      {
+        "id": "regression",
+        "title": "Regression Analysis"
+      }
+    ],
+    "resources": [
+      [
+        "Penn State – Regression Methods",
+        "https://online.stat.psu.edu/stat501/"
+      ],
+      [
+        "An Introduction to Statistical Learning",
+        "https://www.statlearning.com/"
+      ],
+      [
+        "statsmodels documentation",
+        "https://www.statsmodels.org/stable/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "math",
+    "title": "Mathematics for data science",
+    "topics": [
+      {
+        "id": "mathematics-for-data-science-linear-algebra-vectors-and-matrices",
+        "title": "Linear algebra: vectors and matrices",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-linear-algebra-vectors-and-matrices"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-matrix-multiplication-and-transformations",
+        "title": "Matrix multiplication and transformations",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-matrix-multiplication-and-transformations"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-eigenvalues-and-eigenvectors",
+        "title": "Eigenvalues and eigenvectors",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-eigenvalues-and-eigenvectors"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-calculus-derivatives-and-gradients",
+        "title": "Calculus: derivatives and gradients",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-calculus-derivatives-and-gradients"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-partial-derivatives-and-chain-rule",
+        "title": "Partial derivatives and chain rule",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-partial-derivatives-and-chain-rule"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-optimization-and-gradient-descent",
+        "title": "Optimization and gradient descent",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-optimization-and-gradient-descent"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mathematics-for-data-science-discrete-mathematics-and-logic",
+        "title": "Discrete mathematics and logic",
+        "curiosity": [],
+        "legacy": [
+          "mathematics-for-data-science-discrete-mathematics-and-logic"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-math-logarithms-and-exponential-functions",
+        "title": "Logarithms and exponential functions",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-math-dot-products-and-vector-norms",
+        "title": "Dot products and vector norms",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-math-matrix-rank-and-systems-of-equations",
+        "title": "Matrix rank and systems of equations",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "Mathematics for Machine Learning – free book",
+        "https://mml-book.github.io/"
+      ],
+      [
+        "MIT OpenCourseWare – Linear Algebra",
+        "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      ],
+      [
+        "MIT OpenCourseWare – Multivariable Calculus",
+        "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      ]
+    ]
+  },
+  {
+    "id": "sql",
+    "title": "SQL",
+    "topics": [
+      {
+        "id": "sql-ctes",
+        "title": "CTEs",
+        "curiosity": [],
+        "legacy": [
+          "sql-ctes"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – WITH queries",
+            "https://www.postgresql.org/docs/current/queries-with.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-window-functions-and-over",
+        "title": "Window functions and OVER",
+        "curiosity": [],
+        "legacy": [
+          "sql-window-functions-and-over"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – Window functions",
+            "https://www.postgresql.org/docs/current/tutorial-window.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-row-number-rank-dense-rank",
+        "title": "ROW_NUMBER, RANK, DENSE_RANK",
+        "curiosity": [],
+        "legacy": [
+          "sql-row-number-rank-dense-rank"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – Window functions",
+            "https://www.postgresql.org/docs/current/tutorial-window.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-lag-and-lead",
+        "title": "LAG and LEAD",
+        "curiosity": [],
+        "legacy": [
+          "sql-lag-and-lead"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – Window functions",
+            "https://www.postgresql.org/docs/current/tutorial-window.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-conditional-aggregation",
+        "title": "Conditional aggregation",
+        "curiosity": [],
+        "legacy": [
+          "sql-conditional-aggregation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-date-and-cohort-analysis",
+        "title": "Date and cohort analysis",
+        "curiosity": [],
+        "legacy": [
+          "sql-date-and-cohort-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-query-grain-and-join-duplication",
+        "title": "Query grain and join duplication",
+        "curiosity": [],
+        "legacy": [
+          "sql-query-grain-and-join-duplication"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – Joins between tables",
+            "https://www.postgresql.org/docs/current/tutorial-join.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-execution-plans-and-indexes",
+        "title": "Execution plans and indexes",
+        "curiosity": [],
+        "legacy": [
+          "sql-execution-plans-and-indexes"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-sql-dialect-portability",
+        "title": "SQL dialect portability",
+        "curiosity": [],
+        "legacy": [
+          "sql-sql-dialect-portability"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-recursive-ctes",
+        "title": "Recursive CTEs",
+        "curiosity": [],
+        "legacy": [
+          "sql-recursive-ctes"
+        ],
+        "resources": [
+          [
+            "PostgreSQL – WITH queries",
+            "https://www.postgresql.org/docs/current/queries-with.html"
+          ]
+        ]
+      },
+      {
+        "id": "sql-subqueries-and-exists",
+        "title": "Subqueries and EXISTS",
+        "curiosity": [],
+        "legacy": [
+          "sql-subqueries-and-exists"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-set-operations-and-null-semantics",
+        "title": "Set operations and NULL semantics",
+        "curiosity": [],
+        "legacy": [
+          "sql-set-operations-and-null-semantics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-transactions-and-isolation-levels",
+        "title": "Transactions and isolation levels",
+        "curiosity": [],
+        "legacy": [
+          "sql-transactions-and-isolation-levels"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-query-optimization-and-sargability",
+        "title": "Query optimization and SARGability",
+        "curiosity": [],
+        "legacy": [
+          "sql-query-optimization-and-sargability"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-views-and-stored-procedures",
+        "title": "Views and stored procedures",
+        "curiosity": [],
+        "legacy": [
+          "sql-views-and-stored-procedures"
+        ],
+        "resources": []
+      },
+      {
+        "id": "sql-data-modeling-and-dimensional-schemas",
+        "title": "Data modeling and dimensional schemas",
+        "curiosity": [],
+        "legacy": [
+          "sql-data-modeling-and-dimensional-schemas"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-sql-select-where-and-order-by",
+        "title": "SELECT, WHERE and ORDER BY",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-sql-group-by-and-having",
+        "title": "GROUP BY and HAVING",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-sql-inner-left-right-and-full-joins",
+        "title": "INNER, LEFT, RIGHT and FULL joins",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "PostgreSQL – Joins between tables",
+            "https://www.postgresql.org/docs/current/tutorial-join.html"
+          ]
+        ]
+      },
+      {
+        "id": "topic-sql-case-expressions-and-null-handling",
+        "title": "CASE expressions and null handling",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-sql-primary-and-foreign-keys",
+        "title": "Primary and foreign keys",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-sql-data-types-and-date-functions",
+        "title": "Data types and date functions",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "PostgreSQL – SQL tutorial",
+        "https://www.postgresql.org/docs/current/tutorial.html"
+      ],
+      [
+        "Microsoft – Transact-SQL reference",
+        "https://learn.microsoft.com/en-us/sql/t-sql/language-reference"
+      ],
+      [
+        "Databricks SQL language reference",
+        "https://docs.databricks.com/en/sql/language-manual/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "python",
+    "title": "Python",
+    "topics": [
+      {
+        "id": "python-functions-and-data-structures",
+        "title": "Functions and data structures",
+        "curiosity": [],
+        "legacy": [
+          "python-functions-and-data-structures"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-pandas-filtering-and-grouping",
+        "title": "pandas filtering and grouping",
+        "curiosity": [],
+        "legacy": [
+          "python-pandas-filtering-and-grouping"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-joins-and-missing-data",
+        "title": "Joins and missing data",
+        "curiosity": [],
+        "legacy": [
+          "python-joins-and-missing-data"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-vectorization-and-performance",
+        "title": "Vectorization and performance",
+        "curiosity": [],
+        "legacy": [
+          "python-vectorization-and-performance"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-visualization-and-eda",
+        "title": "Exploratory Data Analysis (EDA) and visualization",
+        "curiosity": [],
+        "legacy": [
+          "python-visualization-and-eda"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-testing-and-packaging",
+        "title": "Testing and packaging",
+        "curiosity": [],
+        "legacy": [
+          "python-testing-and-packaging"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-numpy-arrays-and-broadcasting",
+        "title": "NumPy arrays and broadcasting",
+        "curiosity": [],
+        "legacy": [
+          "python-numpy-arrays-and-broadcasting"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-file-handling-and-json",
+        "title": "File handling and JSON",
+        "curiosity": [],
+        "legacy": [
+          "python-file-handling-and-json"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-type-hints-and-dataclasses",
+        "title": "Type hints and dataclasses",
+        "curiosity": [],
+        "legacy": [
+          "python-type-hints-and-dataclasses"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-apis-with-requests",
+        "title": "APIs with requests",
+        "curiosity": [],
+        "legacy": [
+          "python-apis-with-requests"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-debugging-and-profiling",
+        "title": "Debugging and profiling",
+        "curiosity": [],
+        "legacy": [
+          "python-debugging-and-profiling"
+        ],
+        "resources": []
+      },
+      {
+        "id": "python-sql-connections-and-data-pipelines",
+        "title": "SQL connections and data pipelines",
+        "curiosity": [],
+        "legacy": [
+          "python-sql-connections-and-data-pipelines"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-python-python-variables-types-and-control-flow",
+        "title": "Python variables, types and control flow",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-python-python-lists-dictionaries-and-loops",
+        "title": "Python lists, dictionaries and loops",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-python-python-functions-and-exception-handling",
+        "title": "Python functions and exception handling",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-python-matplotlib-and-seaborn",
+        "title": "Matplotlib and seaborn",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "Python tutorial",
+        "https://docs.python.org/3/tutorial/"
+      ],
+      [
+        "pandas user guide",
+        "https://pandas.pydata.org/docs/user_guide/"
+      ],
+      [
+        "NumPy user guide",
+        "https://numpy.org/doc/stable/user/index.html"
+      ]
+    ]
+  },
+  {
+    "id": "eda",
+    "title": "Exploratory data analysis & data quality",
+    "topics": [
+      {
+        "id": "cur-eda-data-profiling",
+        "title": "Data profiling",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "data-profiling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-univariate-analysis",
+        "title": "Univariate analysis",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "univariate-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-bivariate-analysis",
+        "title": "Bivariate analysis",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "bivariate-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-multivariate-analysis",
+        "title": "Multivariate analysis",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "multivariate-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-missing-value-analysis",
+        "title": "Missing value analysis",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "missing-value-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-outlier-detection",
+        "title": "Outlier detection",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "outlier-detection"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-data-quality-assessment",
+        "title": "Data quality assessment",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "data-quality-assessment"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-identifying-patterns",
+        "title": "Identifying patterns",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "identifying-patterns"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-identifying-unusual-observations",
+        "title": "Identifying unusual observations",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "identifying-unusual-observations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-identifying-relationships-between-variables",
+        "title": "Identifying relationships between variables",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "identifying-relationships-between-variables"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-forming-hypotheses",
+        "title": "Forming hypotheses",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "forming-hypotheses"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-identifying-potential-sources-of-bias",
+        "title": "Identifying potential sources of bias",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "identifying-potential-sources-of-bias"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-data-validation",
+        "title": "Data validation",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "data-validation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-eda-sensitivity-analysis",
+        "title": "Sensitivity analysis",
+        "curiosity": [
+          {
+            "area": "eda",
+            "topic": "sensitivity-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "statistics-missing-data-mechanisms",
+        "title": "Missing data mechanisms",
+        "curiosity": [],
+        "legacy": [
+          "statistics-missing-data-mechanisms"
+        ],
+        "resources": []
+      },
+      {
+        "id": "statistics-data-collection-and-measurement-quality",
+        "title": "Data collection and measurement quality",
+        "curiosity": [],
+        "legacy": [
+          "statistics-data-collection-and-measurement-quality"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "eda",
+        "title": "Exploratory Data Analysis (EDA)"
+      }
+    ],
+    "resources": [
+      [
+        "UC Berkeley Data 100 – Data Cleaning and EDA",
+        "https://ds100.org/course-notes-su23/eda/eda.html"
+      ],
+      [
+        "pandas user guide",
+        "https://pandas.pydata.org/docs/user_guide/"
+      ],
+      [
+        "NIST – exploratory data analysis",
+        "https://www.itl.nist.gov/div898/handbook/eda/eda.htm"
+      ]
+    ]
+  },
+  {
+    "id": "engineering",
+    "title": "Data engineering & Databricks",
+    "topics": [
+      {
+        "id": "data-engineering-relational-database-design-and-normalization",
+        "title": "Relational database design and normalization",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-relational-database-design-and-normalization"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-data-warehouse-architecture",
+        "title": "Data warehouse architecture",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-data-warehouse-architecture"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-etl-versus-elt",
+        "title": "ETL versus ELT",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-etl-versus-elt"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-batch-versus-streaming-ingestion",
+        "title": "Batch versus streaming ingestion",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-batch-versus-streaming-ingestion"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-data-quality-contracts-and-validation",
+        "title": "Data quality contracts and validation",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-data-quality-contracts-and-validation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-orchestration-and-scheduling",
+        "title": "Orchestration and scheduling",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-orchestration-and-scheduling"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-incremental-loads-and-change-data-capture",
+        "title": "Incremental loads and change data capture",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-incremental-loads-and-change-data-capture"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-data-governance-and-lineage",
+        "title": "Data governance and lineage",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-data-governance-and-lineage"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-conceptual-logical-and-physical-data-modeling",
+        "title": "Conceptual logical and physical data modeling",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-conceptual-logical-and-physical-data-modeling"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-entity-relationship-diagrams",
+        "title": "Entity relationship diagrams",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-entity-relationship-diagrams"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-bigquery-and-cloud-storage",
+        "title": "BigQuery and cloud storage",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-bigquery-and-cloud-storage"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-engineering-distributed-computing-fundamentals",
+        "title": "Distributed computing fundamentals",
+        "curiosity": [],
+        "legacy": [
+          "data-engineering-distributed-computing-fundamentals"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-engineering-databricks-workspace-and-compute",
+        "title": "Databricks workspace and compute",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-unity-catalog-catalogs-schemas-tables-and-volumes",
+        "title": "Unity Catalog: catalogs, schemas, tables and volumes",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-databricks-sql-and-sql-warehouses",
+        "title": "Databricks SQL and SQL warehouses",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-spark-dataframes-and-pyspark",
+        "title": "Spark DataFrames and PySpark",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-delta-lake-and-acid-transactions",
+        "title": "Delta Lake and ACID transactions",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-medallion-architecture-bronze-silver-and-gold",
+        "title": "Medallion architecture: Bronze, Silver and Gold",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-databricks-jobs-and-pipelines",
+        "title": "Databricks jobs and pipelines",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      },
+      {
+        "id": "topic-engineering-spark-query-plans-and-partitioning",
+        "title": "Spark query plans and partitioning",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "Databricks – Free Edition limitations",
+            "https://docs.databricks.com/gcp/en/getting-started/free-edition-limitations"
+          ],
+          [
+            "Databricks – medallion architecture",
+            "https://answers.databricks.com/medallion-bronze-silver-gold-architecture"
+          ]
+        ]
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "Databricks documentation",
+        "https://docs.databricks.com/"
+      ],
+      [
+        "Apache Spark SQL and DataFrames guide",
+        "https://spark.apache.org/docs/latest/sql-programming-guide.html"
+      ],
+      [
+        "Kimball dimensional modeling techniques",
+        "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/"
+      ]
+    ]
+  },
+  {
+    "id": "snowflake",
+    "title": "Snowflake",
+    "topics": [
+      {
+        "id": "snowflake-warehouses-and-compute",
+        "title": "Warehouses and compute",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-warehouses-and-compute"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-loading-and-transforming-data",
+        "title": "Loading and transforming data",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-loading-and-transforming-data"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-semi-structured-data",
+        "title": "Semi-structured data",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-semi-structured-data"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-query-profiling-and-cost",
+        "title": "Query profiling and cost",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-query-profiling-and-cost"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-security-and-roles",
+        "title": "Security and roles",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-security-and-roles"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-snowflake-security-and-roles",
+        "title": "Snowflake security and roles",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-snowflake-security-and-roles"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-micro-partitions-and-pruning",
+        "title": "Micro-partitions and pruning",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-micro-partitions-and-pruning"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-streams-and-tasks",
+        "title": "Streams and tasks",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-streams-and-tasks"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-cost-and-warehouse-optimization",
+        "title": "Cost and warehouse optimization",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-cost-and-warehouse-optimization"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-snowflake-sql-and-sample-data-practice",
+        "title": "Snowflake SQL and sample data practice",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-snowflake-sql-and-sample-data-practice"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-snowflake-stages-and-copy-into",
+        "title": "Snowflake stages and COPY INTO",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-snowflake-stages-and-copy-into"
+        ],
+        "resources": []
+      },
+      {
+        "id": "snowflake-snowflake-dimensional-warehouse-project",
+        "title": "Snowflake dimensional warehouse project",
+        "curiosity": [],
+        "legacy": [
+          "snowflake-snowflake-dimensional-warehouse-project"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "Snowflake documentation",
+        "https://docs.snowflake.com/"
+      ],
+      [
+        "Snowflake SQL reference",
+        "https://docs.snowflake.com/en/sql-reference"
+      ]
+    ]
+  },
+  {
+    "id": "analytics-eng",
+    "title": "Analytics engineering",
+    "topics": [
+      {
+        "id": "analytics-engineering-dimensional-modeling",
+        "title": "Dimensional modeling",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-dimensional-modeling"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-dbt-models-and-refs",
+        "title": "dbt models and refs",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-dbt-models-and-refs"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-tests-and-documentation",
+        "title": "Tests and documentation",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-tests-and-documentation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-incremental-models",
+        "title": "Incremental models",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-incremental-models"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-git-and-ci",
+        "title": "Git and CI",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-git-and-ci"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-dbt-tests-and-documentation",
+        "title": "dbt tests and documentation",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-dbt-tests-and-documentation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-semantic-layers-and-metric-definitions",
+        "title": "Semantic layers and metric definitions",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-semantic-layers-and-metric-definitions"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-slowly-changing-dimensions",
+        "title": "Slowly changing dimensions",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-slowly-changing-dimensions"
+        ],
+        "resources": []
+      },
+      {
+        "id": "analytics-engineering-data-contracts-and-lineage",
+        "title": "Data contracts and lineage",
+        "curiosity": [],
+        "legacy": [
+          "analytics-engineering-data-contracts-and-lineage"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "dbt documentation",
+        "https://docs.getdbt.com/"
+      ],
+      [
+        "Kimball dimensional modeling techniques",
+        "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/"
+      ]
+    ]
+  },
+  {
+    "id": "software",
+    "title": "Software engineering",
+    "topics": [
+      {
+        "id": "software-engineering-git-and-collaborative-version-control",
+        "title": "Git and collaborative version control",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-git-and-collaborative-version-control"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-command-line-and-environments",
+        "title": "Command line and environments",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-command-line-and-environments"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-debugging-and-logging",
+        "title": "Debugging and logging",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-debugging-and-logging"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-unit-and-integration-testing",
+        "title": "Unit and integration testing",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-unit-and-integration-testing"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-apis-and-json",
+        "title": "APIs and JSON",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-apis-and-json"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-code-organization-and-documentation",
+        "title": "Code organization and documentation",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-code-organization-and-documentation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "software-engineering-ci-cd-fundamentals",
+        "title": "CI/CD fundamentals",
+        "curiosity": [],
+        "legacy": [
+          "software-engineering-ci-cd-fundamentals"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-software-virtual-environments-and-dependency-management",
+        "title": "Virtual environments and dependency management",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "Pro Git – free book",
+        "https://git-scm.com/book/en/v2"
+      ],
+      [
+        "Python documentation",
+        "https://docs.python.org/3/"
+      ],
+      [
+        "The Missing Semester of Your CS Education – written notes",
+        "https://missing.csail.mit.edu/"
+      ]
+    ]
+  },
+  {
+    "id": "visualization",
+    "title": "Data visualization & BI",
+    "topics": [
+      {
+        "id": "cur-visualization-bar-chart",
+        "title": "Bar chart",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "bar-chart"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-line-chart",
+        "title": "Line chart",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "line-chart"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-histogram",
+        "title": "Histogram",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "histogram"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-box-plot",
+        "title": "Box plot",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "box-plot"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-scatter-plot",
+        "title": "Scatter plot",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "scatter-plot"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-heatmap",
+        "title": "Heatmap",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "heatmap"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-pie-and-donut-charts",
+        "title": "Pie and donut charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "pie-and-donut-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-funnel-chart",
+        "title": "Funnel chart",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "funnel-chart"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-waterfall-chart",
+        "title": "Waterfall chart",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "waterfall-chart"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-stacked-bar-charts",
+        "title": "Stacked bar charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "stacked-bar-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-area-charts",
+        "title": "Area charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "area-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-treemaps",
+        "title": "Treemaps",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "treemaps"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-violin-plots",
+        "title": "Violin plots",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "violin-plots"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-density-plots",
+        "title": "Density plots",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "density-plots"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-pareto-charts",
+        "title": "Pareto charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "pareto-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-geographic-maps",
+        "title": "Geographic maps",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "geographic-maps"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-bubble-charts",
+        "title": "Bubble charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "bubble-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-bullet-charts",
+        "title": "Bullet charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "bullet-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-control-charts",
+        "title": "Control charts",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "control-charts"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-cohort-heatmaps",
+        "title": "Cohort heatmaps",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "cohort-heatmaps"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-error-bars",
+        "title": "Error bars",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "error-bars"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-sankey-diagrams",
+        "title": "Sankey diagrams",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "sankey-diagrams"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-small-multiples",
+        "title": "Small multiples",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "small-multiples"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-choosing-the-right-visualization-for-the-question",
+        "title": "Choosing the right visualization for the question",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "choosing-the-right-visualization-for-the-question"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-appropriate-use-of-color",
+        "title": "Appropriate use of color",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "appropriate-use-of-color"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-axis-scaling-and-truncation",
+        "title": "Axis scaling and truncation",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "axis-scaling-and-truncation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-sorting-and-labeling",
+        "title": "Sorting and labeling",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "sorting-and-labeling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-avoiding-misleading-visualizations",
+        "title": "Avoiding misleading visualizations",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "avoiding-misleading-visualizations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-avoiding-unnecessary-visual-clutter",
+        "title": "Avoiding unnecessary visual clutter",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "avoiding-unnecessary-visual-clutter"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-visual-accessibility",
+        "title": "Visual accessibility",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "visual-accessibility"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-dashboard-layout-and-visual-hierarchy",
+        "title": "Dashboard layout and visual hierarchy",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "dashboard-layout-and-visual-hierarchy"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-communicating-uncertainty",
+        "title": "Communicating uncertainty",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "communicating-uncertainty"
+          },
+          {
+            "area": "storytelling",
+            "topic": "communicating-uncertainty"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-choosing-appropriate-aggregation-levels",
+        "title": "Choosing appropriate aggregation levels",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "choosing-appropriate-aggregation-levels"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-visualization-designing-for-different-audiences",
+        "title": "Designing for different audiences",
+        "curiosity": [
+          {
+            "area": "visualization",
+            "topic": "designing-for-different-audiences"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "data-visualization-chart-selection-and-visual-perception",
+        "title": "Chart selection and visual perception",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-chart-selection-and-visual-perception"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-visualization-dashboard-layout-and-accessibility",
+        "title": "Dashboard layout and accessibility",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-dashboard-layout-and-accessibility"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-visualization-tableau-calculations-and-parameters",
+        "title": "Tableau calculations and parameters",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-tableau-calculations-and-parameters"
+        ],
+        "resources": [
+          [
+            "Tableau Desktop help",
+            "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+          ]
+        ]
+      },
+      {
+        "id": "data-visualization-power-bi-and-dax-foundations",
+        "title": "Power BI and DAX foundations",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-power-bi-and-dax-foundations"
+        ],
+        "resources": [
+          [
+            "Microsoft Learn – DAX reference",
+            "https://learn.microsoft.com/en-us/dax/"
+          ]
+        ]
+      },
+      {
+        "id": "data-visualization-storytelling-with-analytical-findings",
+        "title": "Storytelling with analytical findings",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-storytelling-with-analytical-findings"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-visualization-dashboard-performance-and-usability",
+        "title": "Dashboard performance and usability",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-dashboard-performance-and-usability"
+        ],
+        "resources": []
+      },
+      {
+        "id": "data-visualization-tableau-data-connections-and-relationships",
+        "title": "Tableau data connections and relationships",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-tableau-data-connections-and-relationships"
+        ],
+        "resources": [
+          [
+            "Tableau Desktop help",
+            "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+          ]
+        ]
+      },
+      {
+        "id": "data-visualization-tableau-dashboard-design-and-actions",
+        "title": "Tableau dashboard design and actions",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-tableau-dashboard-design-and-actions"
+        ],
+        "resources": [
+          [
+            "Tableau Desktop help",
+            "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+          ]
+        ]
+      },
+      {
+        "id": "data-visualization-tableau-lod-expressions-and-table-calculations",
+        "title": "Tableau LOD expressions and table calculations",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-tableau-lod-expressions-and-table-calculations"
+        ],
+        "resources": [
+          [
+            "Tableau Desktop help",
+            "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+          ]
+        ]
+      },
+      {
+        "id": "data-visualization-tableau-publishing-and-performance",
+        "title": "Tableau publishing and performance",
+        "curiosity": [],
+        "legacy": [
+          "data-visualization-tableau-publishing-and-performance"
+        ],
+        "resources": [
+          [
+            "Tableau Desktop help",
+            "https://help.tableau.com/current/pro/desktop/en-us/default.htm"
+          ]
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "id": "visualization",
+        "title": "Data Visualization"
+      }
+    ],
+    "resources": [
+      [
+        "Tableau – visual best practices",
+        "https://help.tableau.com/current/pro/desktop/en-us/visual_best_practices.htm"
+      ],
+      [
+        "Fundamentals of Data Visualization – free book",
+        "https://clauswilke.com/dataviz/"
+      ],
+      [
+        "Microsoft Learn – Power BI",
+        "https://learn.microsoft.com/en-us/power-bi/"
+      ]
+    ]
+  },
+  {
+    "id": "business",
+    "title": "Business & diagnostic analytics",
+    "topics": [
+      {
+        "id": "cur-metrics-metrics-vs-kpis",
+        "title": "Metrics vs. KPIs",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "metrics-vs-kpis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-leading-vs-lagging-indicators",
+        "title": "Leading vs. lagging indicators",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "leading-vs-lagging-indicators"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-north-star-metrics",
+        "title": "North star metrics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "north-star-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-rates-ratios-and-percentages",
+        "title": "Rates, ratios and percentages",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "rates-ratios-and-percentages"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-percentage-changes-vs-percentage-point-changes",
+        "title": "Percentage changes vs. percentage point changes",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "percentage-changes-vs-percentage-point-changes"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-period-over-period-growth",
+        "title": "Period-over-period growth",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "period-over-period-growth"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-benchmarking",
+        "title": "Benchmarking",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "benchmarking"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-targets-and-thresholds",
+        "title": "Targets and thresholds",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "targets-and-thresholds"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-metric-decomposition",
+        "title": "Metric decomposition",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "metric-decomposition"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-weighted-metrics",
+        "title": "Weighted metrics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "weighted-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-customer-acquisition-cost-cac",
+        "title": "Customer acquisition cost (CAC)",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "customer-acquisition-cost-cac"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-customer-lifetime-value-clv",
+        "title": "Customer lifetime value (CLV)",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "customer-lifetime-value-clv"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-retention-and-churn",
+        "title": "Retention and churn",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "retention-and-churn"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-conversion-rates",
+        "title": "Conversion rates",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "conversion-rates"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-revenue-and-profitability-metrics",
+        "title": "Revenue and profitability metrics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "revenue-and-profitability-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-operational-efficiency-metrics",
+        "title": "Operational efficiency metrics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "operational-efficiency-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-productivity-metrics",
+        "title": "Productivity metrics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "productivity-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-metrics-unit-economics",
+        "title": "Unit economics",
+        "curiosity": [
+          {
+            "area": "metrics",
+            "topic": "unit-economics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-root-cause-analysis",
+        "title": "Root cause analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "root-cause-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-variance-analysis",
+        "title": "Variance analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "variance-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-trend-analysis",
+        "title": "Trend analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "trend-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-comparative-analysis",
+        "title": "Comparative analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "comparative-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-drill-down-analysis",
+        "title": "Drill-down analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "drill-down-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-segmentation-analysis",
+        "title": "Segmentation analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "segmentation-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-pareto-analysis",
+        "title": "Pareto analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "pareto-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-five-whys",
+        "title": "Five Whys",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "five-whys"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-fishbone-diagrams",
+        "title": "Fishbone diagrams",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "fishbone-diagrams"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-price-volume-and-mix-analysis",
+        "title": "Price, volume and mix analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "price-volume-and-mix-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-diagnostic-contribution-analysis",
+        "title": "Contribution analysis",
+        "curiosity": [
+          {
+            "area": "diagnostic",
+            "topic": "contribution-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-saas-revenue-and-churn-metrics",
+        "title": "SaaS revenue and churn metrics",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-saas-revenue-and-churn-metrics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-financial-analytics-and-unit-economics",
+        "title": "Financial analytics and unit economics",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-financial-analytics-and-unit-economics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-marketing-attribution-and-acquisition",
+        "title": "Marketing attribution and acquisition",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-marketing-attribution-and-acquisition"
+        ],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-healthcare-analytics-and-claims",
+        "title": "Healthcare analytics and claims",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-healthcare-analytics-and-claims"
+        ],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-operations-analytics-and-capacity",
+        "title": "Operations analytics and capacity",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-operations-analytics-and-capacity"
+        ],
+        "resources": []
+      },
+      {
+        "id": "business-and-domain-analytics-e-commerce-analytics-and-demand",
+        "title": "E-commerce analytics and demand",
+        "curiosity": [],
+        "legacy": [
+          "business-and-domain-analytics-e-commerce-analytics-and-demand"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "metrics",
+        "title": "Business Metrics and KPIs"
+      },
+      {
+        "id": "diagnostic",
+        "title": "Diagnostic and Root Cause Analysis"
+      }
+    ],
+    "resources": [
+      [
+        "UC Berkeley Data 100 – analytical workflow",
+        "https://ds100.org/"
+      ],
+      [
+        "Google Analytics – help and documentation",
+        "https://support.google.com/analytics/"
+      ],
+      [
+        "OpenStax – Principles of Marketing",
+        "https://openstax.org/details/books/principles-marketing"
+      ]
+    ]
+  },
+  {
+    "id": "product",
+    "title": "Customer & product analytics",
+    "topics": [
+      {
+        "id": "cur-customer-product-customer-segmentation",
+        "title": "Customer segmentation",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "customer-segmentation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-cohort-analysis",
+        "title": "Cohort analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "cohort-analysis"
+          }
+        ],
+        "legacy": [
+          "product-analytics-retention-and-cohort-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-funnel-analysis",
+        "title": "Funnel analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "funnel-analysis"
+          }
+        ],
+        "legacy": [
+          "product-analytics-funnels-and-activation",
+          "product-analytics-funnel-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-retention-analysis",
+        "title": "Retention analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "retention-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-churn-analysis",
+        "title": "Churn analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "churn-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-rfm-analysis-recency-frequency-monetary-value",
+        "title": "RFM analysis (recency, frequency, monetary value)",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "rfm-analysis-recency-frequency-monetary-value"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-customer-lifetime-value-modeling",
+        "title": "Customer lifetime value modeling",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "customer-lifetime-value-modeling"
+          }
+        ],
+        "legacy": [
+          "machine-learning-customer-lifetime-value"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-customer-journey-analysis",
+        "title": "Customer journey analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "customer-journey-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-market-basket-analysis",
+        "title": "Market basket analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "market-basket-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-behavioral-analysis",
+        "title": "Behavioral analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "behavioral-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-product-adoption",
+        "title": "Product adoption",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "product-adoption"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-feature-engagement",
+        "title": "Feature engagement",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "feature-engagement"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-conversion-optimization",
+        "title": "Conversion optimization",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "conversion-optimization"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-customer-product-customer-satisfaction-analysis",
+        "title": "Customer satisfaction analysis",
+        "curiosity": [
+          {
+            "area": "customer-product",
+            "topic": "customer-satisfaction-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-north-star-and-guardrail-metrics",
+        "title": "North-star and guardrail metrics",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-north-star-and-guardrail-metrics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-retention-and-cohorts",
+        "title": "Retention and cohorts",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-retention-and-cohorts"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-segmentation-and-metric-design",
+        "title": "Segmentation and metric design",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-segmentation-and-metric-design"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-experiment-analysis",
+        "title": "Experiment analysis",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-experiment-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-metric-trees-and-north-star-metrics",
+        "title": "Metric trees and north star metrics",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-metric-trees-and-north-star-metrics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-segmentation-and-behavioral-analysis",
+        "title": "Segmentation and behavioral analysis",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-segmentation-and-behavioral-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "product-analytics-stakeholder-metric-definitions",
+        "title": "Stakeholder metric definitions",
+        "curiosity": [],
+        "legacy": [
+          "product-analytics-stakeholder-metric-definitions"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "customer-product",
+        "title": "Customer and Product Analytics"
+      }
+    ],
+    "resources": [
+      [
+        "Google Analytics – help and documentation",
+        "https://support.google.com/analytics/"
+      ],
+      [
+        "Amplitude – analytics documentation",
+        "https://amplitude.com/docs/analytics"
+      ],
+      [
+        "An Introduction to Statistical Learning",
+        "https://www.statlearning.com/"
+      ]
+    ]
+  },
+  {
+    "id": "experiments",
+    "title": "Experimentation & causal inference",
+    "topics": [
+      {
+        "id": "cur-experimentation-a-b-testing",
+        "title": "A/B testing",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "a-b-testing"
+          }
+        ],
+        "legacy": [
+          "experimentation-a-b-test-design"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-control-and-treatment-groups",
+        "title": "Control and treatment groups",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "control-and-treatment-groups"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-randomization",
+        "title": "Randomization",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "randomization"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-experimental-design",
+        "title": "Experimental design",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "experimental-design"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-sample-size-determination",
+        "title": "Sample size determination",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "sample-size-determination"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-minimum-detectable-effect",
+        "title": "Minimum detectable effect",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "minimum-detectable-effect"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-guardrail-metrics",
+        "title": "Guardrail metrics",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "guardrail-metrics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-experiment-duration",
+        "title": "Experiment duration",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "experiment-duration"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-observational-vs-experimental-studies",
+        "title": "Observational vs. experimental studies",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "observational-vs-experimental-studies"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-causal-inference",
+        "title": "Causal inference",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "causal-inference"
+          }
+        ],
+        "legacy": [
+          "experimentation-causal-inference"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-difference-in-differences",
+        "title": "Difference-in-differences",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "difference-in-differences"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-propensity-score-matching",
+        "title": "Propensity score matching",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "propensity-score-matching"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-experimentation-counterfactuals",
+        "title": "Counterfactuals",
+        "curiosity": [
+          {
+            "area": "experimentation",
+            "topic": "counterfactuals"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "experimentation-randomization-and-assignment",
+        "title": "Randomization and assignment",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-randomization-and-assignment"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-power-and-sample-size",
+        "title": "Power and sample size",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-power-and-sample-size"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-randomization-and-validity",
+        "title": "Randomization and validity",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-randomization-and-validity"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-sequential-testing-and-peeking",
+        "title": "Sequential testing and peeking",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-sequential-testing-and-peeking"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-variance-reduction-and-cuped",
+        "title": "Variance reduction and CUPED",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-variance-reduction-and-cuped"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-quasi-experimental-designs",
+        "title": "Quasi-experimental designs",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-quasi-experimental-designs"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-a-b-n-testing-and-sample-ratio-mismatch",
+        "title": "A/B/n testing and sample ratio mismatch",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-a-b-n-testing-and-sample-ratio-mismatch"
+        ],
+        "resources": []
+      },
+      {
+        "id": "experimentation-experiment-readouts-and-practical-significance",
+        "title": "Experiment readouts and practical significance",
+        "curiosity": [],
+        "legacy": [
+          "experimentation-experiment-readouts-and-practical-significance"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-experiments-instrumental-variables",
+        "title": "Instrumental variables",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-experiments-regression-discontinuity-design",
+        "title": "Regression discontinuity design",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "experimentation",
+        "title": "Experimentation and Causal Inference"
+      }
+    ],
+    "resources": [
+      [
+        "Causal Inference: What If – free book",
+        "https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/"
+      ],
+      [
+        "Penn State – Design and Analysis of Experiments",
+        "https://online.stat.psu.edu/stat503/"
+      ],
+      [
+        "Penn State STAT 415 – statistical inference",
+        "https://online.stat.psu.edu/stat415/"
+      ]
+    ]
+  },
+  {
+    "id": "ml",
+    "title": "Machine learning",
+    "topics": [
+      {
+        "id": "cur-machine-learning-supervised-learning",
+        "title": "Supervised learning",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "supervised-learning"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-regression",
+        "title": "Regression",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "regression"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-classification",
+        "title": "Classification",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "classification"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-decision-trees",
+        "title": "Decision trees",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "decision-trees"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Decision trees",
+            "https://scikit-learn.org/stable/modules/tree.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-random-forests",
+        "title": "Random forests",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "random-forests"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Ensembles",
+            "https://scikit-learn.org/stable/modules/ensemble.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-gradient-boosting",
+        "title": "Gradient boosting",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "gradient-boosting"
+          }
+        ],
+        "legacy": [
+          "machine-learning-gradient-boosting"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Ensembles",
+            "https://scikit-learn.org/stable/modules/ensemble.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-k-nearest-neighbors",
+        "title": "K-nearest neighbors",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "k-nearest-neighbors"
+          }
+        ],
+        "legacy": [
+          "machine-learning-k-nearest-neighbors"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-support-vector-machines",
+        "title": "Support vector machines",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "support-vector-machines"
+          }
+        ],
+        "legacy": [
+          "machine-learning-support-vector-machines"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Support vector machines",
+            "https://scikit-learn.org/stable/modules/svm.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-naive-bayes",
+        "title": "Naive Bayes",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "naive-bayes"
+          }
+        ],
+        "legacy": [
+          "machine-learning-naive-bayes"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Naive Bayes",
+            "https://scikit-learn.org/stable/modules/naive_bayes.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-unsupervised-learning",
+        "title": "Unsupervised learning",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "unsupervised-learning"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-k-means-clustering",
+        "title": "K-means clustering",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "k-means-clustering"
+          }
+        ],
+        "legacy": [
+          "machine-learning-k-means-clustering"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Clustering",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-hierarchical-clustering",
+        "title": "Hierarchical clustering",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "hierarchical-clustering"
+          }
+        ],
+        "legacy": [
+          "machine-learning-hierarchical-clustering"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Clustering",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-dbscan",
+        "title": "DBSCAN",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "dbscan"
+          }
+        ],
+        "legacy": [
+          "machine-learning-dbscan-density-based-clustering"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Clustering",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-principal-component-analysis-pca",
+        "title": "Principal component analysis (PCA)",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "principal-component-analysis-pca"
+          }
+        ],
+        "legacy": [
+          "machine-learning-principal-component-analysis-pca"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Decomposing signals and PCA",
+            "https://scikit-learn.org/stable/modules/decomposition.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-dimensionality-reduction",
+        "title": "Dimensionality reduction",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "dimensionality-reduction"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Decomposing signals and PCA",
+            "https://scikit-learn.org/stable/modules/decomposition.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-machine-learning-association-rules",
+        "title": "Association rules",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "association-rules"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-machine-learning-anomaly-detection",
+        "title": "Anomaly detection",
+        "curiosity": [
+          {
+            "area": "machine-learning",
+            "topic": "anomaly-detection"
+          },
+          {
+            "area": "diagnostic",
+            "topic": "anomaly-detection"
+          }
+        ],
+        "legacy": [
+          "machine-learning-anomaly-detection"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-recommendations-collaborative-filtering",
+        "title": "Collaborative filtering",
+        "curiosity": [
+          {
+            "area": "recommendations",
+            "topic": "collaborative-filtering"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-recommendations-content-based-recommendations",
+        "title": "Content-based recommendations",
+        "curiosity": [
+          {
+            "area": "recommendations",
+            "topic": "content-based-recommendations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-regression-and-classification",
+        "title": "Regression and classification",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-regression-and-classification"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-tree-models-and-ensembles",
+        "title": "Tree models and ensembles",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-tree-models-and-ensembles"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Ensembles",
+            "https://scikit-learn.org/stable/modules/ensemble.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-unsupervised-learning-and-clustering",
+        "title": "Unsupervised learning and clustering",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-unsupervised-learning-and-clustering"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Clustering",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-recommendation-systems",
+        "title": "Recommendation systems",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-recommendation-systems"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-decision-trees-and-random-forests",
+        "title": "Decision trees and random forests",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-decision-trees-and-random-forests"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Decision trees",
+            "https://scikit-learn.org/stable/modules/tree.html"
+          ],
+          [
+            "scikit-learn – Ensembles",
+            "https://scikit-learn.org/stable/modules/ensemble.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-gaussian-mixture-models",
+        "title": "Gaussian mixture models and expectation-maximization",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-gaussian-mixture-models"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Clustering",
+            "https://scikit-learn.org/stable/modules/clustering.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-linear-and-quadratic-discriminant-analysis",
+        "title": "Linear and quadratic discriminant analysis",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-linear-and-quadratic-discriminant-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-ml-classification-and-regression-pipelines",
+        "title": "Classification and regression pipelines",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-ml-neural-network-basics-for-tabular-data",
+        "title": "Neural network basics for tabular data",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "machine-learning",
+        "title": "Machine Learning"
+      },
+      {
+        "id": "recommendations",
+        "title": "Recommendation Systems"
+      }
+    ],
+    "resources": [
+      [
+        "An Introduction to Statistical Learning – Python edition and labs",
+        "https://www.statlearning.com/"
+      ],
+      [
+        "scikit-learn user guide",
+        "https://scikit-learn.org/stable/user_guide.html"
+      ],
+      [
+        "Google Machine Learning Crash Course",
+        "https://developers.google.com/machine-learning/crash-course"
+      ]
+    ]
+  },
+  {
+    "id": "evaluation",
+    "title": "Model evaluation & improvement",
+    "topics": [
+      {
+        "id": "cur-evaluation-training-validation-and-test-datasets",
+        "title": "Training, validation and test datasets",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "training-validation-and-test-datasets"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-cross-validation",
+        "title": "Cross-validation",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "cross-validation"
+          }
+        ],
+        "legacy": [
+          "machine-learning-cross-validation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-baseline-models",
+        "title": "Baseline models",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "baseline-models"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-feature-engineering",
+        "title": "Feature engineering",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "feature-engineering"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-evaluation-feature-selection",
+        "title": "Feature selection",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "feature-selection"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-evaluation-data-leakage",
+        "title": "Data leakage",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "data-leakage"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-overfitting-and-underfitting",
+        "title": "Overfitting and underfitting",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "overfitting-and-underfitting"
+          },
+          {
+            "area": "regression",
+            "topic": "overfitting-and-underfitting"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-bias-variance-trade-off",
+        "title": "Bias-variance trade-off",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "bias-variance-trade-off"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-confusion-matrices",
+        "title": "Confusion matrices",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "confusion-matrices"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-accuracy",
+        "title": "Accuracy",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "accuracy"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-precision",
+        "title": "Precision",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "precision"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-recall",
+        "title": "Recall",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "recall"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-f1-score",
+        "title": "F1 score",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "f1-score"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-roc-curves-and-auc",
+        "title": "ROC curves and AUC",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "roc-curves-and-auc"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-mae-mse-and-rmse",
+        "title": "MAE, MSE and RMSE",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "mae-mse-and-rmse"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-class-imbalance",
+        "title": "Class imbalance",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "class-imbalance"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-hyperparameter-tuning",
+        "title": "Hyperparameter tuning",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "hyperparameter-tuning"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Tuning hyperparameters",
+            "https://scikit-learn.org/stable/modules/grid_search.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-evaluation-model-interpretability",
+        "title": "Model interpretability",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "model-interpretability"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-feature-importance",
+        "title": "Feature importance",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "feature-importance"
+          }
+        ],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "cur-evaluation-model-drift",
+        "title": "Model drift",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "model-drift"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-generalizability",
+        "title": "Generalizability",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "generalizability"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-evaluation-ethical-considerations-and-fairness",
+        "title": "Ethical considerations and fairness",
+        "curiosity": [
+          {
+            "area": "evaluation",
+            "topic": "ethical-considerations-and-fairness"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-baselines-and-train-test-splits",
+        "title": "Baselines and train-test splits",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-baselines-and-train-test-splits"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-feature-engineering-and-leakage",
+        "title": "Feature engineering and leakage",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-feature-engineering-and-leakage"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-model-evaluation",
+        "title": "Model evaluation",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-model-evaluation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-interpretability",
+        "title": "Interpretability",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-interpretability"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-regularization-and-hyperparameter-tuning",
+        "title": "Regularization and hyperparameter tuning",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-regularization-and-hyperparameter-tuning"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Tuning hyperparameters",
+            "https://scikit-learn.org/stable/modules/grid_search.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-class-imbalance-and-calibration",
+        "title": "Class imbalance and calibration",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-class-imbalance-and-calibration"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Probability calibration",
+            "https://scikit-learn.org/stable/modules/calibration.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-model-fairness-and-robustness",
+        "title": "Model fairness and robustness",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-model-fairness-and-robustness"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-distance-metrics-and-feature-scaling",
+        "title": "Distance metrics and feature scaling",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-distance-metrics-and-feature-scaling"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-loss-functions-and-optimization",
+        "title": "Loss functions and optimization",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-loss-functions-and-optimization"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-cluster-evaluation-and-selection",
+        "title": "Cluster evaluation, stability and model selection",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-cluster-evaluation-and-selection"
+        ],
+        "resources": []
+      },
+      {
+        "id": "machine-learning-feature-selection",
+        "title": "Feature selection and dimensionality control",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-feature-selection"
+        ],
+        "resources": [
+          [
+            "scikit-learn – Preprocessing data",
+            "https://scikit-learn.org/stable/modules/preprocessing.html"
+          ]
+        ]
+      },
+      {
+        "id": "machine-learning-bias-variance-and-learning-curves",
+        "title": "Bias–variance trade-off and learning curves",
+        "curiosity": [],
+        "legacy": [
+          "machine-learning-bias-variance-and-learning-curves"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-evaluation-precision-recall-curves",
+        "title": "Precision-recall curves",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-evaluation-model-calibration-and-reliability-diagrams",
+        "title": "Model calibration and reliability diagrams",
+        "curiosity": [],
+        "legacy": [],
+        "resources": [
+          [
+            "scikit-learn – Probability calibration",
+            "https://scikit-learn.org/stable/modules/calibration.html"
+          ]
+        ]
+      },
+      {
+        "id": "topic-evaluation-nested-cross-validation",
+        "title": "Nested cross-validation",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-evaluation-learning-curves",
+        "title": "Learning curves",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-evaluation-error-analysis-and-slices",
+        "title": "Error analysis and slices",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "evaluation",
+        "title": "Model Evaluation and Predictive Reasoning"
+      }
+    ],
+    "resources": [
+      [
+        "scikit-learn – model evaluation",
+        "https://scikit-learn.org/stable/modules/model_evaluation.html"
+      ],
+      [
+        "scikit-learn – cross-validation",
+        "https://scikit-learn.org/stable/modules/cross_validation.html"
+      ],
+      [
+        "An Introduction to Statistical Learning",
+        "https://www.statlearning.com/"
+      ]
+    ]
+  },
+  {
+    "id": "forecasting",
+    "title": "Time series & forecasting",
+    "topics": [
+      {
+        "id": "cur-forecasting-trends",
+        "title": "Trends",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "trends"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-seasonality",
+        "title": "Seasonality",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "seasonality"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-cyclical-patterns",
+        "title": "Cyclical patterns",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "cyclical-patterns"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-moving-averages",
+        "title": "Moving averages",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "moving-averages"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-rolling-statistics",
+        "title": "Rolling statistics",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "rolling-statistics"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-lagged-variables",
+        "title": "Lagged variables",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "lagged-variables"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-stationarity",
+        "title": "Stationarity",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "stationarity"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-autocorrelation",
+        "title": "Autocorrelation",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "autocorrelation"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-time-series-decomposition",
+        "title": "Time-series decomposition",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "time-series-decomposition"
+          }
+        ],
+        "legacy": [
+          "time-series-and-forecasting-time-series-decomposition"
+        ],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-exponential-smoothing",
+        "title": "Exponential smoothing",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "exponential-smoothing"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-arima-and-sarima",
+        "title": "ARIMA and SARIMA",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "arima-and-sarima"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-forecasting-intervals",
+        "title": "Forecasting intervals",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "forecasting-intervals"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-backtesting",
+        "title": "Backtesting",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "backtesting"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-demand-forecasting",
+        "title": "Demand forecasting",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "demand-forecasting"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-forecasting-forecast-accuracy-mae-rmse-mape",
+        "title": "Forecast accuracy (MAE, RMSE, MAPE)",
+        "curiosity": [
+          {
+            "area": "forecasting",
+            "topic": "forecast-accuracy-mae-rmse-mape"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "time-series-and-forecasting-trend-seasonality-and-stationarity",
+        "title": "Trend seasonality and stationarity",
+        "curiosity": [],
+        "legacy": [
+          "time-series-and-forecasting-trend-seasonality-and-stationarity"
+        ],
+        "resources": []
+      },
+      {
+        "id": "time-series-and-forecasting-forecast-baselines-and-backtesting",
+        "title": "Forecast baselines and backtesting",
+        "curiosity": [],
+        "legacy": [
+          "time-series-and-forecasting-forecast-baselines-and-backtesting"
+        ],
+        "resources": []
+      },
+      {
+        "id": "time-series-and-forecasting-arima-and-exponential-smoothing",
+        "title": "ARIMA and exponential smoothing",
+        "curiosity": [],
+        "legacy": [
+          "time-series-and-forecasting-arima-and-exponential-smoothing"
+        ],
+        "resources": []
+      },
+      {
+        "id": "time-series-and-forecasting-forecast-accuracy-and-uncertainty",
+        "title": "Forecast accuracy and uncertainty",
+        "curiosity": [],
+        "legacy": [
+          "time-series-and-forecasting-forecast-accuracy-and-uncertainty"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "forecasting",
+        "title": "Time-Series Analysis and Forecasting"
+      }
+    ],
+    "resources": [
+      [
+        "Forecasting: Principles and Practice – free book",
+        "https://otexts.com/fpp3/"
+      ],
+      [
+        "statsmodels – time series analysis",
+        "https://www.statsmodels.org/stable/tsa.html"
+      ]
+    ]
+  },
+  {
+    "id": "deep",
+    "title": "Deep learning & NLP",
+    "topics": [
+      {
+        "id": "cur-nlp-text-analysis",
+        "title": "Text analysis",
+        "curiosity": [
+          {
+            "area": "nlp",
+            "topic": "text-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-nlp-natural-language-processing-methods",
+        "title": "Natural language processing methods",
+        "curiosity": [
+          {
+            "area": "nlp",
+            "topic": "natural-language-processing-methods"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-deep-learning-neural-networks",
+        "title": "Neural networks",
+        "curiosity": [
+          {
+            "area": "deep-learning",
+            "topic": "neural-networks"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-deep-learning-deep-learning-architectures",
+        "title": "Deep learning architectures",
+        "curiosity": [
+          {
+            "area": "deep-learning",
+            "topic": "deep-learning-architectures"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-neural-network-fundamentals",
+        "title": "Neural network fundamentals",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-neural-network-fundamentals"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-backpropagation-intuition",
+        "title": "Backpropagation intuition",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-backpropagation-intuition"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-pytorch-training-loops",
+        "title": "PyTorch training loops",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-pytorch-training-loops"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-embeddings-and-vector-representations",
+        "title": "Embeddings and vector representations",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-embeddings-and-vector-representations"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-natural-language-processing-basics",
+        "title": "Natural language processing basics",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-natural-language-processing-basics"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-transformers-and-attention",
+        "title": "Transformers and attention",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-transformers-and-attention"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-llm-evaluation-and-responsible-use",
+        "title": "LLM evaluation and responsible use",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-llm-evaluation-and-responsible-use"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-retrieval-augmented-generation-rag",
+        "title": "Retrieval-augmented generation (RAG)",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-retrieval-augmented-generation-rag"
+        ],
+        "resources": []
+      },
+      {
+        "id": "deep-learning-and-nlp-structured-outputs-and-ai-agents",
+        "title": "Structured outputs and AI agents",
+        "curiosity": [],
+        "legacy": [
+          "deep-learning-and-nlp-structured-outputs-and-ai-agents"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-deep-convolutional-neural-networks-and-computer-vision",
+        "title": "Convolutional neural networks and computer vision",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-deep-sequence-models-and-recurrent-neural-networks",
+        "title": "Sequence models and recurrent neural networks",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "nlp",
+        "title": "Natural Language Processing"
+      },
+      {
+        "id": "deep-learning",
+        "title": "Deep Learning"
+      }
+    ],
+    "resources": [
+      [
+        "Dive into Deep Learning – free book",
+        "https://d2l.ai/"
+      ],
+      [
+        "PyTorch tutorials – written examples",
+        "https://pytorch.org/tutorials/"
+      ],
+      [
+        "Hugging Face LLM course",
+        "https://huggingface.co/learn/llm-course"
+      ]
+    ]
+  },
+  {
+    "id": "mlops",
+    "title": "MLOps & AI systems",
+    "topics": [
+      {
+        "id": "mlops-and-ai-reproducible-pipelines",
+        "title": "Reproducible pipelines",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-reproducible-pipelines"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-experiment-tracking",
+        "title": "Experiment tracking",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-experiment-tracking"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-deployment-and-monitoring",
+        "title": "Deployment and monitoring",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-deployment-and-monitoring"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-data-drift",
+        "title": "Data drift",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-data-drift"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-ai-assisted-analytics-verification",
+        "title": "AI-assisted analytics verification",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-ai-assisted-analytics-verification"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-feature-stores-and-model-registries",
+        "title": "Feature stores and model registries",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-feature-stores-and-model-registries"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-online-versus-batch-inference",
+        "title": "Online versus batch inference",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-online-versus-batch-inference"
+        ],
+        "resources": []
+      },
+      {
+        "id": "mlops-and-ai-model-retraining-strategies",
+        "title": "Model retraining strategies",
+        "curiosity": [],
+        "legacy": [
+          "mlops-and-ai-model-retraining-strategies"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-mlops-model-serving-and-apis",
+        "title": "Model serving and APIs",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-mlops-data-and-model-versioning",
+        "title": "Data and model versioning",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [],
+    "resources": [
+      [
+        "MLflow documentation",
+        "https://mlflow.org/docs/latest/"
+      ],
+      [
+        "Google – Rules of Machine Learning",
+        "https://developers.google.com/machine-learning/guides/rules-of-ml"
+      ],
+      [
+        "Databricks documentation",
+        "https://docs.databricks.com/"
+      ]
+    ]
+  },
+  {
+    "id": "decision",
+    "title": "Decision science & optimization",
+    "topics": [
+      {
+        "id": "cur-optimization-objectives-and-constraints",
+        "title": "Objectives and constraints",
+        "curiosity": [
+          {
+            "area": "optimization",
+            "topic": "objectives-and-constraints"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-optimization-optimization-methods",
+        "title": "Optimization methods",
+        "curiosity": [
+          {
+            "area": "optimization",
+            "topic": "optimization-methods"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-simulation-scenario-analysis",
+        "title": "Scenario analysis",
+        "curiosity": [
+          {
+            "area": "simulation",
+            "topic": "scenario-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-simulation-simulation-methods",
+        "title": "Simulation methods",
+        "curiosity": [
+          {
+            "area": "simulation",
+            "topic": "simulation-methods"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "decision-science-optimization-and-decision-thresholds",
+        "title": "Optimization and decision thresholds",
+        "curiosity": [],
+        "legacy": [
+          "decision-science-optimization-and-decision-thresholds"
+        ],
+        "resources": []
+      },
+      {
+        "id": "decision-science-cost-benefit-and-sensitivity-analysis",
+        "title": "Cost-benefit and sensitivity analysis",
+        "curiosity": [],
+        "legacy": [
+          "decision-science-cost-benefit-and-sensitivity-analysis"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "optimization",
+        "title": "Optimization"
+      },
+      {
+        "id": "simulation",
+        "title": "Simulation"
+      }
+    ],
+    "resources": [
+      [
+        "SciPy optimization tutorial",
+        "https://docs.scipy.org/doc/scipy/tutorial/optimize.html"
+      ],
+      [
+        "Google OR-Tools documentation",
+        "https://developers.google.com/optimization"
+      ],
+      [
+        "Penn State STAT 414 – probability theory",
+        "https://online.stat.psu.edu/stat414/"
+      ]
+    ]
+  },
+  {
+    "id": "specializations",
+    "title": "Specialized methods",
+    "topics": [
+      {
+        "id": "cur-survival-time-to-event-data",
+        "title": "Time-to-event data",
+        "curiosity": [
+          {
+            "area": "survival",
+            "topic": "time-to-event-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-survival-survival-functions-and-censoring",
+        "title": "Survival functions and censoring",
+        "curiosity": [
+          {
+            "area": "survival",
+            "topic": "survival-functions-and-censoring"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-geospatial-spatial-data",
+        "title": "Spatial data",
+        "curiosity": [
+          {
+            "area": "geospatial",
+            "topic": "spatial-data"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-geospatial-spatial-analysis",
+        "title": "Spatial analysis",
+        "curiosity": [
+          {
+            "area": "geospatial",
+            "topic": "spatial-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-econometrics-econometric-models",
+        "title": "Econometric models",
+        "curiosity": [
+          {
+            "area": "econometrics",
+            "topic": "econometric-models"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-econometrics-economic-causal-analysis",
+        "title": "Economic causal analysis",
+        "curiosity": [
+          {
+            "area": "econometrics",
+            "topic": "economic-causal-analysis"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "statistics-survival-analysis",
+        "title": "Survival analysis",
+        "curiosity": [],
+        "legacy": [
+          "statistics-survival-analysis"
+        ],
+        "resources": []
+      },
+      {
+        "id": "topic-specializations-graph-and-network-analytics",
+        "title": "Graph and network analytics",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "topic-specializations-spatial-autocorrelation",
+        "title": "Spatial autocorrelation",
+        "curiosity": [],
+        "legacy": [],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "survival",
+        "title": "Survival Analysis"
+      },
+      {
+        "id": "geospatial",
+        "title": "Geospatial Analytics"
+      },
+      {
+        "id": "econometrics",
+        "title": "Econometrics"
+      }
+    ],
+    "resources": [
+      [
+        "An Introduction to Statistical Learning",
+        "https://www.statlearning.com/"
+      ],
+      [
+        "GeoPandas user guide",
+        "https://geopandas.org/en/stable/docs/user_guide.html"
+      ],
+      [
+        "Penn State statistics course notes",
+        "https://online.stat.psu.edu/statprogram/"
+      ]
+    ]
+  },
+  {
+    "id": "ethics",
+    "title": "Ethics, communication & career practice",
+    "topics": [
+      {
+        "id": "cur-storytelling-business-problem-framing",
+        "title": "Business problem framing",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "business-problem-framing"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-translating-business-questions-into-analytical-questions",
+        "title": "Translating business questions into analytical questions",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "translating-business-questions-into-analytical-questions"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-gathering-requirements",
+        "title": "Gathering requirements",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "gathering-requirements"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-defining-success-criteria",
+        "title": "Defining success criteria",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "defining-success-criteria"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-selecting-analytical-methodologies",
+        "title": "Selecting analytical methodologies",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "selecting-analytical-methodologies"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-communicating-assumptions",
+        "title": "Communicating assumptions",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "communicating-assumptions"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-executive-summaries",
+        "title": "Executive summaries",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "executive-summaries"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-data-storytelling",
+        "title": "Data storytelling",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "data-storytelling"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-presenting-to-technical-and-nontechnical-audiences",
+        "title": "Presenting to technical and nontechnical audiences",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "presenting-to-technical-and-nontechnical-audiences"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-developing-recommendations",
+        "title": "Developing recommendations",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "developing-recommendations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-evaluating-trade-offs",
+        "title": "Evaluating trade-offs",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "evaluating-trade-offs"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "cur-storytelling-measuring-the-impact-of-recommendations",
+        "title": "Measuring the impact of recommendations",
+        "curiosity": [
+          {
+            "area": "storytelling",
+            "topic": "measuring-the-impact-of-recommendations"
+          }
+        ],
+        "legacy": [],
+        "resources": []
+      },
+      {
+        "id": "ethics-and-responsible-data-science-privacy-and-sensitive-data-handling",
+        "title": "Privacy and sensitive data handling",
+        "curiosity": [],
+        "legacy": [
+          "ethics-and-responsible-data-science-privacy-and-sensitive-data-handling"
+        ],
+        "resources": []
+      },
+      {
+        "id": "ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models",
+        "title": "Fairness and bias in data and models",
+        "curiosity": [],
+        "legacy": [
+          "ethics-and-responsible-data-science-fairness-and-bias-in-data-and-models"
+        ],
+        "resources": []
+      },
+      {
+        "id": "ethics-and-responsible-data-science-reproducibility-and-research-integrity",
+        "title": "Reproducibility and research integrity",
+        "curiosity": [],
+        "legacy": [
+          "ethics-and-responsible-data-science-reproducibility-and-research-integrity"
+        ],
+        "resources": []
+      },
+      {
+        "id": "ethics-and-responsible-data-science-model-governance-and-documentation",
+        "title": "Model governance and documentation",
+        "curiosity": [],
+        "legacy": [
+          "ethics-and-responsible-data-science-model-governance-and-documentation"
+        ],
+        "resources": []
+      },
+      {
+        "id": "ethics-and-responsible-data-science-communicating-uncertainty-and-limitations",
+        "title": "Communicating uncertainty and limitations",
+        "curiosity": [],
+        "legacy": [
+          "ethics-and-responsible-data-science-communicating-uncertainty-and-limitations"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-writing-technical-case-studies",
+        "title": "Writing technical case studies",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-writing-technical-case-studies"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-portfolio-project-design",
+        "title": "Portfolio project design",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-portfolio-project-design"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-stakeholder-communication-and-decision-making",
+        "title": "Stakeholder communication and decision-making",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-stakeholder-communication-and-decision-making"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-sql-and-python-technical-interviews",
+        "title": "SQL and Python technical interviews",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-sql-and-python-technical-interviews"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-statistics-and-machine-learning-interviews",
+        "title": "Statistics and machine learning interviews",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-statistics-and-machine-learning-interviews"
+        ],
+        "resources": []
+      },
+      {
+        "id": "career-and-research-practice-analytical-business-case-interviews",
+        "title": "Analytical business case interviews",
+        "curiosity": [],
+        "legacy": [
+          "career-and-research-practice-analytical-business-case-interviews"
+        ],
+        "resources": []
+      }
+    ],
+    "areas": [
+      {
+        "id": "storytelling",
+        "title": "Decision-Making and Data Storytelling"
+      }
+    ],
+    "resources": [
+      [
+        "NIST AI Risk Management Framework",
+        "https://www.nist.gov/itl/ai-risk-management-framework"
+      ],
+      [
+        "UC Berkeley Data 100 – data science lifecycle",
+        "https://ds100.org/"
+      ],
+      [
+        "Fundamentals of Data Visualization",
+        "https://clauswilke.com/dataviz/"
+      ]
+    ]
+  }
+]
