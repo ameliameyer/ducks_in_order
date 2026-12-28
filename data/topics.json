@@ -350,7 +350,13 @@
               "text": "Examples include surveying a town in one month to estimate disease prevalence."
             }
           ]
-        }
+        },
+        "figures": [
+          {
+            "src": "assets/stat-cross-sectional-data.svg",
+            "alt": "January revenue across four stores. Each bar represents a different store measured in the same month."
+          }
+        ]
       },
       {
         "id": "cur-understanding-data-longitudinal-data",
@@ -390,7 +396,13 @@
               "text": "A chronological sequence of measurements, usually recorded at regular intervals (every second, hour, day, etc.) that tracks how a variable changes over time."
             }
           ]
-        }
+        },
+        "figures": [
+          {
+            "src": "assets/stat-time-series-data.svg",
+            "alt": "Store A's monthly revenue from January through June. Each point represents the same store measured at a different time."
+          }
+        ]
       },
       {
         "id": "cur-understanding-data-structured-vs-unstructured-data",
