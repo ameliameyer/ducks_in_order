@@ -836,7 +836,35 @@
             "src": "assets/stat-weighted.svg",
             "alt": "Number line comparing equal-weight and weighted mean for two values."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Average where each value is multiplied by a weight (measure of its importance, size, or frequency) before you sum them and divide by the total weight."
+            },
+            {
+              "type": "heading",
+              "text": "How does this relate to feature engineering?"
+            },
+            {
+              "type": "paragraph",
+              "text": "A weighted average can turn several measurements into a single model input (feature). For instance, a rolling average of customer spending can give more weight to recent months if recent behavior is more relevant to a prediction."
+            },
+            {
+              "type": "heading",
+              "text": "Example"
+            },
+            {
+              "type": "paragraph",
+              "text": "Using the values and weights in the illustration: (60 × 1 + 80 × 3) / (1 + 3) = 75. The ordinary average is 70. A model could use the weighted average as a feature instead of, or alongside, the ordinary average."
+            },
+            {
+              "type": "paragraph",
+              "text": "Weights should have a defensible meaning, and features for prediction should be calculated using only information available at prediction time to avoid data leakage. A weighted-average feature is different from weighting rows in a model's training loss."
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-minimum-maximum-and-range",
@@ -859,7 +887,28 @@
             "src": "assets/stat-range.svg",
             "alt": "Number line showing the minimum, maximum and range."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Minimum",
+                  "Lowest number in the set"
+                ],
+                [
+                  "Maximum",
+                  "Highest number in the set"
+                ],
+                [
+                  "Range",
+                  "Total spread (Max − Min)"
+                ]
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-variance",
@@ -882,7 +931,44 @@
             "src": "assets/stat-spread.svg",
             "alt": "Two sets of observations with equal means and different population variances."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Average of the squared differences from the mean. A measure of how spread out a set of numbers is."
+            },
+            {
+              "type": "heading",
+              "text": "How does variance relate to standard deviation?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Standard deviation is the square root of variance. Variance is expressed in squared units, while standard deviation is expressed in the original units of the observations."
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Population",
+                  "Variance = σ²; standard deviation = σ = √σ². Population variance divides the sum of squared deviations by N."
+                ],
+                [
+                  "Sample",
+                  "Sample variance = s²; sample standard deviation = s = √s². When estimating population variance from a sample, divide the sum of squared deviations from the sample mean by n − 1."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Example from the illustration"
+            },
+            {
+              "type": "paragraph",
+              "text": "Population A: variance = 2, so standard deviation = √2 ≈ 1.41. Population B: variance = 8, so standard deviation = √8 ≈ 2.83. They have the same mean but different spreads."
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-standard-deviation",
@@ -905,7 +991,15 @@
             "src": "assets/stat-spread.svg",
             "alt": "Two sets of observations with the same mean and different standard deviations."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "How spread out values are around the mean of the dataset. A low standard deviation means numbers cluster tightly near the average; a high one means they stretch across a wider range."
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-percentiles-and-quartiles",
@@ -944,6 +1038,14 @@
           [
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
+          ],
+          [
+            "pandas – Series.quantile",
+            "https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html"
+          ],
+          [
+            "Databricks SQL – PERCENTILE_CONT",
+            "https://docs.databricks.com/aws/en/sql/language-manual/functions/percentile_cont"
           ]
         ],
         "figures": [
@@ -951,7 +1053,42 @@
             "src": "assets/stat-quartiles.svg",
             "alt": "Box plot highlighting the interquartile range from Q1 to Q3."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "measure",
+              "title": "Interquartile range",
+              "definition": "How spread out the middle 50% of a dataset is",
+              "details": [
+                [
+                  "Quartile convention",
+                  "There are several ways to calculate quartiles. For this manual example, include Q2 in both halves because there are nine observations. This matches the linear-interpolation quartiles in the illustration and the Python and SQL examples for these data. Other datasets can give different results with different methods."
+                ]
+              ],
+              "equations": [
+                {
+                  "label": "Interquartile range",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>IQR</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></math>"
+                }
+              ],
+              "examples": [
+                "Sort the data from smallest to largest: 1, 2, 3, 4, 5, 6, 7, 8, 9.",
+                "Find the median (Q2): the middle value is 5.",
+                "Find Q1 (25th percentile): the median of the lower half (1, 2, 3, 4, 5) is 3.",
+                "Find Q3 (75th percentile): the median of the upper half (5, 6, 7, 8, 9) is 7.",
+                "IQR = Q3 − Q1 = 7 − 3 = 4."
+              ],
+              "implementation": {
+                "python": "import pandas as pd\n\nvalues = pd.Series([1, 2, 3, 4, 5, 6, 7, 8, 9])\nq1 = values.quantile(0.25, interpolation='linear')\nq3 = values.quantile(0.75, interpolation='linear')\niqr = q3 - q1\n\nprint(f'Q1: {q1}, Q3: {q3}, IQR: {iqr}')\n# Q1: 3.0, Q3: 7.0, IQR: 4.0",
+                "sql": "-- Databricks SQL\nWITH observations AS (\n    SELECT x FROM VALUES\n        (1), (2), (3), (4), (5),\n        (6), (7), (8), (9) AS t(x)\n), quartiles AS (\n    SELECT\n        PERCENTILE_CONT(0.25) WITHIN GROUP\n            (ORDER BY x) AS q1,\n        PERCENTILE_CONT(0.75) WITHIN GROUP\n            (ORDER BY x) AS q3\n    FROM observations\n)\nSELECT q1, q3, q3 - q1 AS iqr\nFROM quartiles;\n-- q1 = 3.0, q3 = 7.0, iqr = 4.0",
+                "note": "Both code examples use continuous linear-interpolation percentiles. Keep the method consistent across tools. SQL syntax depends on the database; the example uses Databricks SQL."
+              }
+            }
+          ]
+        },
+        "exampleDataset": "1, 2, 3, 4, 5, 6, 7, 8, 9",
+        "figuresPosition": "top"
       },
       {
         "id": "cur-descriptive-statistics-z-scores",
@@ -987,7 +1124,28 @@
             "src": "assets/stat-frequency.svg",
             "alt": "Histogram with equal-width bins and illustrative frequency counts."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Organize raw data into categories, values, or intervals, and determine how often each occurs."
+            },
+            {
+              "type": "heading",
+              "text": "Visualizations"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "Bar graph",
+                "Pie chart",
+                "Histogram",
+                "Frequency polygon"
+              ]
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-skewness",
@@ -1022,13 +1180,71 @@
           }
         ],
         "legacy": [],
-        "resources": [],
+        "resources": [
+          [
+            "NIST – Measures of skewness and kurtosis",
+            "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm"
+          ]
+        ],
         "figures": [
           {
             "src": "assets/stat-kurtosis.svg",
             "alt": "Standardized uniform, normal and Laplace densities with kurtosis and extreme tail probabilities."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A statistical measure of tailedness and sensitivity to extreme values relative to a normal distribution."
+            },
+            {
+              "type": "paragraph",
+              "text": "A normal distribution has a raw kurtosis of 3 (and excess kurtosis of 0)."
+            },
+            {
+              "type": "heading",
+              "text": "Understanding kurtosis"
+            },
+            {
+              "type": "paragraph",
+              "text": "Kurtosis describes how strongly extreme deviations contribute to the distribution relative to its overall spread. It is not simply how tall the peak is, how wide the distribution is, or how many values occur in the tails."
+            },
+            {
+              "type": "paragraph",
+              "text": "To compare distributions with different scales, standardize the values using their mean and standard deviation. Raw kurtosis is the average fourth power of these standardized deviations. A deviation of 3 standard deviations contributes 3⁴ = 81, while a deviation of 1 contributes 1⁴ = 1. Extreme deviations therefore have a much larger influence."
+            },
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Low kurtosis",
+                  "Less than 3 (negative excess kurtosis): typically lighter extreme tails than the normal distribution."
+                ],
+                [
+                  "Normal distribution",
+                  "Raw kurtosis = 3; excess kurtosis = 0."
+                ],
+                [
+                  "High kurtosis",
+                  "Greater than 3 (positive excess kurtosis): large standardized deviations contribute more strongly."
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Reading the illustration"
+            },
+            {
+              "type": "paragraph",
+              "text": "The uniform, normal and Laplace distributions shown have the same variance, but different raw kurtoses (1.8, 3 and 6). The Laplace distribution places more probability beyond three standard deviations in this example. Kurtosis itself does not uniquely determine that tail probability."
+            },
+            {
+              "type": "paragraph",
+              "text": "In a project, a high sample kurtosis can motivate investigating extreme observations. It does not prove those observations are errors, or tell you to remove them."
+            }
+          ]
+        }
       },
       {
         "id": "cur-descriptive-statistics-measures-of-central-tendency",
@@ -1064,7 +1280,48 @@
             "src": "assets/stat-spread.svg",
             "alt": "Two distributions with the same mean and different dispersion."
           }
-        ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Non-negative numbers that show how spread out a dataset is around a central value."
+            },
+            {
+              "type": "heading",
+              "text": "How is this different from standard deviation?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Measures of dispersion are a category of statistics. Standard deviation is one specific measure of dispersion, alongside range, variance and IQR."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Measure",
+                "What it describes"
+              ],
+              "rows": [
+                [
+                  "Range",
+                  "Distance between the minimum and maximum."
+                ],
+                [
+                  "Variance",
+                  "Mean squared deviation from the mean (with a sample adjustment when estimating population variance)."
+                ],
+                [
+                  "Standard deviation",
+                  "Square root of variance, in the original units."
+                ],
+                [
+                  "Interquartile range (IQR)",
+                  "Spread of the middle 50% of the data."
+                ]
+              ]
+            }
+          ]
+        }
       }
     ],
     "areas": [
@@ -1081,6 +1338,10 @@
       [
         "NIST Engineering Statistics Handbook – exploratory data analysis",
         "https://www.itl.nist.gov/div898/handbook/eda/eda.htm"
+      ],
+      [
+        "GeeksforGeeks – Statistics in Maths",
+        "https://www.geeksforgeeks.org/maths/statistics/"
       ]
     ]
   },
