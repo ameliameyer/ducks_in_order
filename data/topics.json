@@ -180,7 +180,14 @@
               "text": "The number of possible outcomes is unlimited, not the probability. The probabilities of all possible outcomes still add up to 100%."
             }
           ]
-        }
+        },
+        "figures": [
+          {
+            "src": "assets/stat-discrete-continuous.svg",
+            "alt": "Discrete die rolls have individual probabilities at 1 through 6 (the blue bars for 1, 2 and 3 add to 50%). Continuous height has possible values along a curve; the shaded area between 65 and 66 inches represents probability. The height curve is illustrative, not observed data."
+          }
+        ],
+        "figuresPosition": "top"
       },
       {
         "id": "cur-understanding-data-nominal-ordinal-interval-and-ratio-data",
