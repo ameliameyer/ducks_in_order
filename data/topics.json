@@ -21,7 +21,7 @@
               "entries": [
                 [
                   "Descriptive",
-                  "What's happening"
+                  "What's happening?"
                 ],
                 [
                   "Diagnostic",
@@ -29,7 +29,7 @@
                 ],
                 [
                   "Predictive",
-                  "What is likely to happen"
+                  "What is likely to happen?  (can predict future events or unknown outcomes in the present)"
                 ],
                 [
                   "Prescriptive",
@@ -62,7 +62,7 @@
                 ],
                 [
                   "Qualitative",
-                  "Descriptive, non-numerical (words, labels, images, observations)"
+                  "Descriptive, non-numerical (words, labels, images, observations, 1-5 score rating)"
                 ]
               ]
             },
@@ -236,11 +236,11 @@
               "entries": [
                 [
                   "Dependent",
-                  "The factor that is measures (plant height)"
+                  "The factor that is measured (plant height)"
                 ],
                 [
                   "Independent",
-                  "The factor that is changes (amount of sunlight)"
+                  "The factor that is changed (amount of sunlight)"
                 ],
                 [
                   "Controlled",
@@ -456,7 +456,7 @@
               "items": [
                 "Has the number of customers decreased?",
                 "Has the average order value decreased?",
-                "Is the decline concentrated in certain products of regions?",
+                "Is the decline concentrated in certain products or regions?",
                 "Has customer retention changed?",
                 "Are the time periods being compared equivalent?"
               ]
@@ -480,7 +480,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Determine whether the data is credible, relevant, reliable, and appropriate for your analysis."
+              "text": "Determine whether the data and source are credible, relevant, reliable, and appropriate for your analysis."
             }
           ]
         }
@@ -572,6 +572,63 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "authored": {
+          "blocks": [
+            {
+              "type": "definitions",
+              "entries": [
+                [
+                  "Mean",
+                  "Average"
+                ],
+                [
+                  "Median",
+                  "The middle (or average of two middle numbers) when sorted from smallest to largest"
+                ],
+                [
+                  "Mode",
+                  "The value that shows up the most times"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Formulas"
+            },
+            {
+              "type": "formula",
+              "equations": [
+                {
+                  "label": "Sample mean",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mover><mi>x</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></math>"
+                },
+                {
+                  "label": "Population mean",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mi>μ</mi><mo>=</mo><mfrac><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>N</mi></mfrac></math>"
+                },
+                {
+                  "label": "Median (odd number of observations)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></msub></math>"
+                },
+                {
+                  "label": "Median (even number of observations)",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub></mrow><mn>2</mn></mfrac></math>"
+                },
+                {
+                  "label": "Mode",
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Mode</mtext><mo>=</mo><munder><mi>arg max</mi><mi>v</mi></munder><mtext>count</mtext><mo>(</mo><mi>v</mi><mo>)</mo></math>"
+                }
+              ],
+              "symbols": "∑ = summation (add all observations); n = number of sample observations; N = number of population observations; xᵢ = individual observation; x₍ᵢ₎ = observation in position i after sorting; count(v) = number of times value v occurs. Multiple values can tie for the mode."
+            }
+          ]
+        },
+        "figures": [
+          {
+            "src": "assets/stat-central-tendency.svg",
+            "alt": "Dot plot of five observations, showing mean, median and mode."
+          }
         ]
       },
       {
@@ -584,7 +641,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-weighted.svg",
+            "alt": "Number line comparing equal-weight and weighted mean for two values."
+          }
+        ]
       },
       {
         "id": "cur-descriptive-statistics-minimum-maximum-and-range",
@@ -601,6 +664,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-range.svg",
+            "alt": "Number line showing the minimum, maximum and range."
+          }
         ]
       },
       {
@@ -618,6 +687,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-spread.svg",
+            "alt": "Two sets of observations with equal means and different population variances."
+          }
         ]
       },
       {
@@ -635,6 +710,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-spread.svg",
+            "alt": "Two sets of observations with the same mean and different standard deviations."
+          }
         ]
       },
       {
@@ -652,6 +733,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-quartiles.svg",
+            "alt": "Box plot with minimum, Q1, median, Q3 and maximum."
+          }
         ]
       },
       {
@@ -669,6 +756,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-quartiles.svg",
+            "alt": "Box plot highlighting the interquartile range from Q1 to Q3."
+          }
         ]
       },
       {
@@ -681,7 +774,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-z-score.svg",
+            "alt": "Standard normal distribution with z-score axis and one standard deviation from the mean."
+          }
+        ]
       },
       {
         "id": "cur-descriptive-statistics-frequency-distributions",
@@ -693,7 +792,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-frequency.svg",
+            "alt": "Histogram with equal-width bins and illustrative frequency counts."
+          }
+        ]
       },
       {
         "id": "cur-descriptive-statistics-skewness",
@@ -710,6 +815,12 @@
             "OpenStax – Descriptive statistics chapter",
             "https://openstax.org/books/introductory-statistics/pages/2-introduction"
           ]
+        ],
+        "figures": [
+          {
+            "src": "assets/stat-skewness.svg",
+            "alt": "Left-skewed, symmetric and right-skewed density curves."
+          }
         ]
       },
       {
@@ -722,7 +833,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-kurtosis.svg",
+            "alt": "Standardized uniform, normal and Laplace densities with kurtosis and extreme tail probabilities."
+          }
+        ]
       },
       {
         "id": "cur-descriptive-statistics-measures-of-central-tendency",
@@ -734,7 +851,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-central-tendency.svg",
+            "alt": "Dot plot comparing the mean, median and mode."
+          }
+        ]
       },
       {
         "id": "cur-descriptive-statistics-measures-of-dispersion",
@@ -746,7 +869,13 @@
           }
         ],
         "legacy": [],
-        "resources": []
+        "resources": [],
+        "figures": [
+          {
+            "src": "assets/stat-spread.svg",
+            "alt": "Two distributions with the same mean and different dispersion."
+          }
+        ]
       }
     ],
     "areas": [
