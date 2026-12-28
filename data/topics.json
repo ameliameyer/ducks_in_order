@@ -989,11 +989,11 @@
             },
             {
               "type": "heading",
-              "text": "How does this relate to feature engineering?"
+              "text": "What does a weight mean?"
             },
             {
               "type": "paragraph",
-              "text": "A weighted average can turn several measurements into a single model input (feature). For instance, a rolling average of customer spending can give more weight to recent months if recent behavior is more relevant to a prediction."
+              "text": "A weight tells us how much influence a value should have on the average. If two values have the same weight, they count equally. A weight of 3 makes a value count three times as much as a value with a weight of 1."
             },
             {
               "type": "heading",
@@ -1001,14 +1001,87 @@
             },
             {
               "type": "paragraph",
-              "text": "Using the values and weights in the illustration: (60 × 1 + 80 × 3) / (1 + 3) = 75. The ordinary average is 70. A model could use the weighted average as a feature instead of, or alongside, the ordinary average."
+              "text": "Suppose you want to predict how much a customer will spend in March. You know what they spent in January and February. You decide to give February more weight because it is more recent."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Month",
+                "Spending",
+                "Weight",
+                "Spending × weight"
+              ],
+              "rows": [
+                [
+                  "January",
+                  "$60",
+                  "1",
+                  "$60"
+                ],
+                [
+                  "February",
+                  "$80",
+                  "3",
+                  "$240"
+                ],
+                [
+                  "Total",
+                  "$140",
+                  "4",
+                  "$300"
+                ]
+              ]
             },
             {
               "type": "paragraph",
-              "text": "Weights should have a defensible meaning, and features for prediction should be calculated using only information available at prediction time to avoid data leakage. A weighted-average feature is different from weighting rows in a model's training loss."
+              "text": "Ordinary average: ($60 + $80) / 2 = $70."
+            },
+            {
+              "type": "paragraph",
+              "text": "Weighted average: ($60 × 1 + $80 × 3) / (1 + 3) = $300 / 4 = $75."
+            },
+            {
+              "type": "paragraph",
+              "text": "The weighted average is closer to $80 because February was given three times as much weight as January."
+            },
+            {
+              "type": "heading",
+              "text": "How does this relate to feature engineering?"
+            },
+            {
+              "type": "paragraph",
+              "text": "A feature is a piece of information (often a column in your dataset) that a model uses to make a prediction. Feature engineering means creating useful new columns from the data you already have."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Customer",
+                "January spending",
+                "February spending",
+                "Average spending",
+                "Weighted average spending"
+              ],
+              "rows": [
+                [
+                  "Customer A",
+                  "$60",
+                  "$80",
+                  "$70",
+                  "$75"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "The weighted average is a new column you calculated from the existing spending columns. You can give that column to a model that predicts March spending. It may be useful if recent spending is a better clue than older spending."
+            },
+            {
+              "type": "paragraph",
+              "text": "The weights 1 and 3 are just an example, not a rule. You would test whether using the weighted average actually improves your predictions. You also wouldn't use March spending to predict March if you don't know it yet."
             }
           ]
-        }
+        },
+        "figuresPosition": "top"
       },
       {
         "id": "cur-descriptive-statistics-minimum-maximum-and-range",
