@@ -858,24 +858,55 @@
               "equations": [
                 {
                   "label": "Median (odd number of observations)",
-                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></msub></math>"
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>)</mo></mrow></msub></math>",
+                  "workedExample": {
+                    "values": "1, 1, 2, 4, 7",
+                    "steps": [
+                      {
+                        "text": "n = 5 (the number of values). There are 5 values, so there is one middle position."
+                      },
+                      {
+                        "text": "Find the middle position by substituting 5 for n.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mfrac><mrow><mn>5</mn><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></math>"
+                      },
+                      {
+                        "text": "x₍₃₎ means the third value in the sorted dataset. The third value is 2.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><msub><mi>x</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></msub><mo>=</mo><mn>2</mn></math>"
+                      }
+                    ]
+                  }
                 },
                 {
                   "label": "Median (even number of observations)",
-                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub></mrow><mn>2</mn></mfrac></math>"
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>)</mo></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mo>(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub></mrow><mn>2</mn></mfrac></math>",
+                  "workedExample": {
+                    "values": "1, 1, 2, 4",
+                    "steps": [
+                      {
+                        "text": "To see what happens when there are an even number of values, use the first four values from the same example. n = 4."
+                      },
+                      {
+                        "text": "Find the two middle positions.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mfrac><mrow><mn>4</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mo>,</mo><mfrac><mrow><mn>4</mn></mrow><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></math>"
+                      },
+                      {
+                        "text": "The second value is 1 and the third value is 2. Add them and divide by 2.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mo>(</mo><mn>3</mn><mo>)</mo></mrow></msub></mrow><mn>2</mn></mfrac></math>"
+                      },
+                      {
+                        "text": "Plug in those values.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Median</mtext><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>1.5</mn></math>"
+                      }
+                    ]
+                  }
                 }
               ],
-              "examples": [
-                "Sort the observations: 1, 1, 2, 4, 7.",
-                "Count the observations: n = 5 (odd).",
-                "Find the middle position: (5 + 1) / 2 = 3.",
-                "Select the third value: median = 2."
-              ],
               "implementation": {
-                "python": "from statistics import median\n\nvalues = [1, 1, 2, 4, 7]\nprint(median(values))  # 2",
+                "python": "from statistics import median\n\nvalues = [1, 1, 2, 4, 7]\nprint(median(values))      # 2 (odd count)\nprint(median(values[:4]))  # 1.5 (even count)",
                 "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n), ranked AS (\n    SELECT x,\n           ROW_NUMBER() OVER (ORDER BY x) AS rn,\n           COUNT(*) OVER () AS n\n    FROM observations\n)\nSELECT AVG(CAST(x AS DECIMAL(18, 4))) AS median\nFROM ranked\nWHERE rn IN (FLOOR((n + 1) / 2.0),\n             FLOOR((n + 2) / 2.0));\n-- Result: 2.0000",
-                "note": "The SQL ranks the observations, finds the middle position(s), then averages the selected values. It works for both odd and even counts."
-              }
+                "note": "The SQL ranks the observations, finds the middle position(s), then averages the selected values. It works for both odd and even counts. Remove the row containing 7 to try the four-value example."
+              },
+              "layout": "paired"
             },
             {
               "type": "measure",
@@ -884,19 +915,35 @@
               "equations": [
                 {
                   "label": "Mode",
-                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Mode</mtext><mo>=</mo><munder><mi>arg max</mi><mi>v</mi></munder><mtext>count</mtext><mo>(</mo><mi>v</mi><mo>)</mo></math>"
+                  "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Mode</mtext><mo>=</mo><munder><mi>arg max</mi><mi>v</mi></munder><mtext>count</mtext><mo>(</mo><mi>v</mi><mo>)</mo></math>",
+                  "workedExample": {
+                    "values": "1, 1, 2, 4, 7",
+                    "steps": [
+                      {
+                        "text": "v represents each different value in the dataset. Here, v can be 1, 2, 4 or 7."
+                      },
+                      {
+                        "text": "Count how many times each value appears.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>count</mtext><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn><mo>;</mo><mtext>count</mtext><mo>(</mo><mn>2</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>;</mo><mtext>count</mtext><mo>(</mo><mn>4</mn><mo>)</mo><mo>=</mo><mn>1</mn><mo>;</mo><mtext>count</mtext><mo>(</mo><mn>7</mn><mo>)</mo><mo>=</mo><mn>1</mn></math>"
+                      },
+                      {
+                        "text": "arg max asks which value has the greatest count. The greatest count is 2, but the value that appears twice is 1.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><munder><mi>arg max</mi><mi>v</mi></munder><mtext>count</mtext><mo>(</mo><mi>v</mi><mo>)</mo><mo>=</mo><mn>1</mn></math>"
+                      },
+                      {
+                        "text": "The mode is the value 1, not the frequency 2.",
+                        "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><mtext>Mode</mtext><mo>=</mo><mn>1</mn></math>"
+                      }
+                    ]
+                  }
                 }
-              ],
-              "examples": [
-                "Count how often each value occurs: 1 → 2 times; 2 → 1 time; 4 → 1 time; 7 → 1 time.",
-                "Find the highest frequency: 2 occurrences.",
-                "Select the value with that frequency: mode = 1."
               ],
               "implementation": {
                 "python": "from statistics import multimode\n\nvalues = [1, 1, 2, 4, 7]\nprint(multimode(values))  # [1]",
                 "sql": "WITH observations AS (\n    SELECT 1 AS x UNION ALL\n    SELECT 1 UNION ALL\n    SELECT 2 UNION ALL\n    SELECT 4 UNION ALL\n    SELECT 7\n), frequencies AS (\n    SELECT x, COUNT(*) AS frequency\n    FROM observations\n    GROUP BY x\n)\nSELECT x AS mode\nFROM frequencies\nWHERE frequency = (SELECT MAX(frequency)\n                   FROM frequencies)\nORDER BY x;\n-- Result: 1",
                 "note": "Both approaches return every tied mode if more than one value shares the highest frequency."
-              }
+              },
+              "layout": "paired"
             },
             {
               "type": "code-example",
@@ -1293,7 +1340,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A statistical measure of tailedness and sensitivity to extreme values relative to a normal distribution."
+              "text": "Kurtosis measures how much extreme values affect the shape of a distribution compared to a normal distribution."
             },
             {
               "type": "paragraph",
@@ -1305,18 +1352,18 @@
             },
             {
               "type": "paragraph",
-              "text": "Kurtosis describes how strongly extreme deviations contribute to the distribution relative to its overall spread. It is not simply how tall the peak is, how wide the distribution is, or how many values occur in the tails."
+              "text": "Think about how far each value is from the average, measured in standard deviations. Kurtosis gives much more importance to values that are far from the average. It isn't simply a measure of how tall the peak is or how spread out the data are."
             },
             {
               "type": "paragraph",
-              "text": "To compare distributions with different scales, standardize the values using their mean and standard deviation. Raw kurtosis is the average fourth power of these standardized deviations. A deviation of 3 standard deviations contributes 3⁴ = 81, while a deviation of 1 contributes 1⁴ = 1. Extreme deviations therefore have a much larger influence."
+              "text": "For example, if a value is 1 standard deviation from the mean, raising 1 to the fourth power gives 1. If a value is 3 standard deviations from the mean, raising 3 to the fourth power gives 81. That is why a few very extreme values can make kurtosis much higher. Raw kurtosis averages these fourth-power distances."
             },
             {
               "type": "definitions",
               "entries": [
                 [
                   "Low kurtosis",
-                  "Less than 3 (negative excess kurtosis): typically lighter extreme tails than the normal distribution."
+                  "Raw kurtosis below 3 (excess kurtosis below 0). Extreme values have less influence than in a normal distribution."
                 ],
                 [
                   "Normal distribution",
@@ -1324,7 +1371,7 @@
                 ],
                 [
                   "High kurtosis",
-                  "Greater than 3 (positive excess kurtosis): large standardized deviations contribute more strongly."
+                  "Raw kurtosis above 3 (excess kurtosis above 0). Extreme values have more influence than in a normal distribution."
                 ]
               ]
             },
@@ -1334,11 +1381,11 @@
             },
             {
               "type": "paragraph",
-              "text": "The uniform, normal and Laplace distributions shown have the same variance, but different raw kurtoses (1.8, 3 and 6). The Laplace distribution places more probability beyond three standard deviations in this example. Kurtosis itself does not uniquely determine that tail probability."
+              "text": "The three curves in the image have the same variance, but different kurtoses: uniform = 1.8, normal = 3 and Laplace = 6. The Laplace curve has more probability far from the mean in this example. Kurtosis alone cannot tell you the exact probability of an extreme value."
             },
             {
               "type": "paragraph",
-              "text": "In a project, a high sample kurtosis can motivate investigating extreme observations. It does not prove those observations are errors, or tell you to remove them."
+              "text": "In a project, high kurtosis can be a reason to look more closely at unusually large or small values. It doesn't mean those values are wrong or should be deleted."
             }
           ]
         }
